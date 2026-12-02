@@ -61,7 +61,7 @@ The original version 0.2-draft package was prepared before a public GitHub relea
 
 ## Release metadata and integrity
 
-The release edition incorporates the confirmed identification of Astra 6.2 Ultra for Xiang Tang's bosonic proof development and manuscript drafting. The final metadata update changes only `README.md`, `CITATION.cff`, `CHANGELOG.md`, `PROVENANCE.md`, `MANIFEST.json`, and the root `SHA256SUMS`. The mathematical manuscripts, result index, licenses, computational packages, and historical verification records retain the bytes of the preceding disclosure edition. The manifest inventory and root checksums have been regenerated for this release edition.
+The release edition incorporates the confirmed identification of Astra 6.2 Ultra for the bosonic proof development and manuscript drafting. The final metadata update changes only `README.md`, `CITATION.cff`, `CHANGELOG.md`, `PROVENANCE.md`, `MANIFEST.json`, and the root `SHA256SUMS`. The mathematical manuscripts, result index, licenses, computational packages, and historical verification records retain the bytes of the preceding disclosure edition. The manifest inventory and root checksums have been regenerated for this release edition.
 
 The internal preparation dates, source hashes, and review records remain evidence of the stages they actually describe. A later DOI addition to the live repository should retain that history and refresh the affected inventory and checksums.
 
