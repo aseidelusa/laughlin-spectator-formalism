@@ -1,0 +1,1302 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.94in,headheight=14pt,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{booktabs,tabularx,array,enumitem,xcolor,graphicx,tikz,fancyhdr,hyperref}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\definecolor{navy}{RGB}{22,42,70}
+\definecolor{teal}{RGB}{6,103,119}
+\definecolor{muted}{RGB}{92,107,121}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdfauthor={Research synthesis for Alexander Seidel and Xiang Tang},pdftitle={The Bosonic Laughlin Gap: Auxiliary-Space Algebra and a Proof Program}}
+\setlength{\parskip}{0.37em}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=1.5em,itemsep=0.12em,topsep=0.20em}
+\setlist[enumerate]{leftmargin=1.6em,itemsep=0.15em,topsep=0.20em}
+\allowdisplaybreaks[2]
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\footnotesize\color{muted} Bosonic $V_0$ gap | research memorandum}\fancyhead[R]{\footnotesize\color{muted} 1 November 2026}\fancyfoot[C]{\footnotesize\color{muted}\thepage}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\HH}{\mathcal H}\newcommand{\KK}{\mathcal K}\newcommand{\FF}{\mathcal F}
+\newcommand{\Ran}{\operatorname{Ran}}\newcommand{\Ker}{\operatorname{ker}}
+\newcommand{\Span}{\operatorname{span}}\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\supp}{\operatorname{supp}}\newcommand{\id}{\mathbb I}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}\newcommand{\ip}[2]{\left\langle #1,#2\right\rangle}
+\newcommand{\Pf}{\mathsf P}\newcommand{\Qf}{\mathsf Q}
+\newcommand{\cA}{\mathsf A}\newcommand{\cV}{\mathsf V}\newcommand{\cG}{\mathsf G}
+\newcommand{\cC}{\mathsf C}\newcommand{\cD}{\mathsf D}
+\newcommand{\pair}{\mathcal T}\newcommand{\texttag}[1]{\textcolor{teal}{\textbf{#1}}}
+\begin{document}
+\begin{titlepage}
+\thispagestyle{empty}
+\vspace*{0.80in}
+{\large\color{teal}\bfseries MATHEMATICAL RESEARCH MEMORANDUM}\par
+\vspace{0.40in}
+{\fontsize{25}{30}\selectfont\bfseries\color{navy} The Bosonic Laughlin Gap\par}
+\vspace{0.13in}
+{\fontsize{17}{22}\selectfont Auxiliary-space algebra, contact sources,\par parity, and a viable induction program\par}
+\vspace{0.55in}
+{\large Prepared for discussion by Alexander Seidel and Xiang Tang}\par
+\vspace{0.12in}
+{\color{muted}1 November 2026 \quad | \quad Working synthesis, not a completed proof}\par
+\vspace{0.10in}{\small\color{muted}Expanded Section 2 edition: spaces, maps, and normalizations made explicit.}\par
+
+\vspace{0.62in}
+\begin{tikzpicture}[>=Latex, every node/.style={align=center},node distance=1.15cm]
+\node[draw=teal,thick,rounded corners=2pt,fill=teal!6,text width=2.35in,minimum height=.72in] (phys) {Physical bosonic $V_0$ Hamiltonian\\$H_{n+2}=\pair_{n+2}\pair_{n+2}^{\dagger}$};
+\node[draw=navy,thick,rounded corners=2pt,fill=navy!5,text width=2.35in,minimum height=.72in,right=1.2in of phys] (aux) {Auxiliary Gram and penalty\\$G_n=A_n+V_n$};
+\draw[->,thick] (aux)--node[above,fill=white]{sufficient gap}(phys);
+\node[draw=teal!75!black,rounded corners,fill=teal!5,text width=2.30in,minimum height=.70in,below=1.1in of phys] (source) {Contact-free inputs\\$\Pf\KK_n=\Delta_n^2\,\mathrm{Sym}$};
+\node[draw=teal!75!black,rounded corners,fill=teal!5,text width=2.30in,minimum height=.70in,below=1.1in of aux] (positive) {Contact-positive amplitudes\\$\Qf\KK_n=\Ran C^\dagger$};
+\draw[->,thick] (source)--node[above,fill=white]{$X=\Qf A_n\Pf$}(positive);
+\node[below=.30in of source,text width=2.30in,align=center]{\footnotesize Source geometry, pre-zero modes,\\and inverse-weighted coupling};
+\node[below=.30in of positive,text width=2.30in,align=center]{\footnotesize Reflection, even/odd parity,\\and triple-pair exchange};
+\end{tikzpicture}
+\vfill
+\noindent\begin{minipage}{0.93\textwidth}\color{muted}\small
+\textbf{Status.} The uniform auxiliary half-gap $G_n\ge\tfrac12\id$ has not been proved. The purpose of this memorandum is to consolidate rigorous identities and selected numerical evidence into a self-contained framework, isolate the two genuinely missing estimates, and suggest conceptual directions where new input may be most effective. Inequalities designated \emph{targets} are not asserted as theorems.
+\end{minipage}
+\end{titlepage}
+\begingroup\small\setlength{\parskip}{0pt}\setcounter{tocdepth}{1}\tableofcontents\endgroup
+\clearpage
+
+\section{Executive synopsis and reading guide}
+\subsection*{The problem in one paragraph}
+For the bosonic contact pseudopotential $V_0$ in the lowest Landau level, the Laughlin states span the zero-energy space. A uniform positive spectral gap above this kernel is expected in suitable geometries and normalizations. In the oscillator/symmetrizer method reviewed here, the positive spectrum of the physical $(n+2)$-particle contact Hamiltonian is represented by a Gram operator on a space with $n$ symmetrized \emph{spectators} and one distinguished pair. This Gram operator is positive but has a large, artificial kernel. A larger auxiliary operator
+\begin{equation}\label{eq:G-def-intro}
+G_n(1,1)=I+\sum_{i=1}^n\bigl(2\Gamma_i+E_{i,1}\bigr)+\sum_{i<j}P_{ij}
+\end{equation}
+is also positive by construction; it agrees with the physical Gram operator on its non-spurious range. Hence $G_n(1,1)\ge\delta\id$ implies the desired physical positive-energy bound $\delta$. The conjectured, numerically supported target is $\delta=1/2$.
+
+\subsection*{What has actually been established}
+\begin{itemize}
+\item A \textbf{canonical, COM-free} oscillator description and exact positive splitting of $G_n$ into the physical Gram operator plus penalties on spurious directions (Sections~\ref{sec:operators}--\ref{sec:physical}).
+\item A \textbf{two-spectator-step induction architecture} reducing the half-gap to a diagonal contact-positive estimate and an inverse-weighted contact-free/contact-positive coupling estimate (Section~\ref{sec:induction}).
+\item A \textbf{closed contact-source formula} for $CA_n p$, $p\in\Ker V_n$, and the exact pre-zero-mode restriction of the generated state (Section~\ref{sec:source}).
+\item A \textbf{finite polynomial majorant} for the contact pseudoinverse, with finite-sector numerical coupling ratios below $0.8$ but no uniform estimate (Section~\ref{sec:coupling}).
+\item A \textbf{uniform local contact compression} and a proof of the diagonal estimate for $n=3$ at every degree (Section~\ref{sec:diag}).
+\item The \textbf{reflection and parity decomposition} of the entire contact-positive form, and new exact three-pair exchange and Gram identities on odd contact amplitudes (Sections~\ref{sec:parity}--\ref{sec:threepair}).
+\end{itemize}
+
+\subsection*{What remains open}
+The current proof architecture asks for the two estimates
+\begin{equation}\label{eq:main-two-targets}
+\boxed{\quad \Qf A_n\Qf+\tfrac15V_n\ge\tfrac12\Qf,\qquad
+X^\dagger V_n^+X\le\tfrac45\Pf(A_n-\tfrac12)\Pf.\quad}
+\end{equation}
+Neither is known uniformly in $n$ and angular momentum. A key conceptual danger is to replace the \emph{special} contact source $CA_np$ by a generic remaining-spectator zero mode, or to replace the full contact-positive operator by a generic projector-overlap model. Both operations throw away cancellations known to be essential.
+
+The memorandum gives a concise derivation of the framework first (Sections~\ref{sec:operators}--\ref{sec:induction}); then explains the two sides of the proof (Sections~\ref{sec:source}--\ref{sec:threepair}); then identifies a small set of promising new tasks and important limitations (Section~\ref{sec:outlook}). Technical checks and a provenance guide follow in appendices.
+
+\section{From the physical contact Hamiltonian to the auxiliary Gram operator}\label{sec:physical}
+
+This section distinguishes the physical $N$-boson Hilbert space from the auxiliary space on which the spectator Hamiltonian acts. We write $N=n+2$: $n$ is the number of spectators, not the number of physical particles. The construction passes between the two spaces by creating or removing a distinguished pair in relative angular momentum zero.
+
+For clarity, we first retain the overall center-of-mass oscillator. All maps are then explicit substitutions between ordinary Bargmann spaces. At the end of the section we factor out that oscillator and identify the precise relative space used in the rest of the memorandum. This is a definition of the maps, not a prescription to perform numerical calculations in a larger space.
+
+\subsection{Bargmann space, particle labels, and bosonic symmetry}
+
+Let $\mathcal B_d$ be the Bargmann Hilbert space of entire functions of $d$ complex variables, with inner product
+\[
+ \langle F,G\rangle_{\mathcal B_d}
+ =\int_{\mathbb C^d}\overline{F(\mathbf z)}\,G(\mathbf z)
+       \prod_{a=1}^d\frac{e^{-|z_a|^2}\,d^2z_a}{\pi}.
+\]
+Thus
+\[
+ \|z_1^{k_1}\cdots z_d^{k_d}\|^2=\prod_{a=1}^d k_a!,
+ \qquad
+ |k_1,\ldots,k_d\rangle
+ \longleftrightarrow
+ \frac{z_1^{k_1}\cdots z_d^{k_d}}{\sqrt{k_1!\cdots k_d!}}.
+\]
+The Gaussian factor of a lowest-Landau-level wavefunction is included in the measure; the functions written below are its holomorphic factors. In each coordinate, creation is multiplication by that coordinate and annihilation is differentiation.
+
+Use $\mathbf Z=(Z_1,\ldots,Z_N)$ for the physical coordinate vector.
+The \emph{labelled} $N$-particle space is
+\[
+ \mathcal L_N:=\mathcal B_N.
+\]
+No permutation symmetry is imposed on $\mathcal L_N$. For $\sigma\in S_N$, define $(\mathsf U_\sigma F)(\mathbf Z)
+=F(Z_{\sigma^{-1}(1)},\ldots,Z_{\sigma^{-1}(N)})$.
+The orthogonal symmetrizer is
+\[
+ S_N:=\frac1{N!}\sum_{\sigma\in S_N}\mathsf U_\sigma:
+ \mathcal L_N\longrightarrow\mathcal L_N.
+\]
+The physical bosonic space is its range:
+\[
+ \boxed{\quad
+ \mathcal H_N:=S_N\mathcal L_N
+ =\{\,\Psi\in\mathcal B_N:\Psi\text{ is symmetric in all }N
+       \text{ coordinates}\,\}.
+ \quad}
+\]
+Here $\mathcal B_N$ describes $N$ coordinate oscillators before imposing particle statistics; it is not already the symmetric $N$-particle space.
+
+\subsection{The physical contact projector and Hamiltonian}
+
+For two distinct labels $a,b$, introduce their normalized relative and center coordinates
+\[
+ v_{ab}=\frac{Z_a-Z_b}{\sqrt2},
+ \qquad u_{ab}=\frac{Z_a+Z_b}{\sqrt2}.
+\]
+This is an orthogonal change of Bargmann coordinates. The relative-angular-momentum-zero projector
+\[
+ P_{ab}^{(0)}:\mathcal L_N\longrightarrow\mathcal L_N
+\]
+keeps only the coefficient of $v_{ab}^0$, leaving $u_{ab}$ and the other coordinates unchanged. Equivalently,
+\[
+ (P_{ab}^{(0)}F)(\mathbf Z)
+ =F\!\left(Z_1,\ldots,
+       \underset{a}{\frac{Z_a+Z_b}{2}},\ldots,
+       \underset{b}{\frac{Z_a+Z_b}{2}},\ldots,Z_N\right).
+\]
+There is no delta-function normalization to infer in this convention:
+$P_{ab}^{(0)}$ is an orthogonal projector, with eigenvalues zero and one.
+
+An individual $P_{ab}^{(0)}$ need not preserve $\mathcal H_N$.
+Its sum over all unordered pairs does, because that sum commutes with every particle permutation. The physical Hamiltonian is
+\begin{equation}\label{eq:H-N}
+ \boxed{\quad
+ H_N^{V_0}:=
+ \left.\sum_{1\le a<b\le N}P_{ab}^{(0)}\right|_{\mathcal H_N}
+ :\mathcal H_N\longrightarrow\mathcal H_N .
+ \quad}
+\end{equation}
+Every pair projector has coefficient one. In particular,
+\[
+ \langle\Psi,H_N^{V_0}\Psi\rangle
+ =\sum_{a<b}\|P_{ab}^{(0)}\Psi\|^2.
+\]
+An ordinary physical zero mode is a nonzero $\Psi\in\mathcal H_N$
+annihilated by every $P_{ab}^{(0)}$. At fixed polynomial degree these
+are precisely the symmetric polynomials divisible by
+$\prod_{a<b}(Z_a-Z_b)^2$.
+
+\subsection{A different Hilbert space: spectators and one pair center}
+
+Choose the last two particle labels as the distinguished pair and write
+\[
+ \mathbf Z=(z_1,\ldots,z_n,y_1,y_2),\qquad
+ u=\frac{y_1+y_2}{\sqrt2},\qquad
+ v=\frac{y_1-y_2}{\sqrt2}.
+\]
+We shall freeze the distinguished relative coordinate $v$ in its vacuum.
+The remaining variables are the $n$ spectator coordinates $z_i$ and
+the distinguished pair-center coordinate $u$.
+
+The labelled auxiliary space and its spectator-symmetric subspace are
+\[
+ \widetilde{\mathcal K}_n:=\mathcal B_{n+1},
+ \qquad
+ \boxed{\quad
+ \mathcal K_n:=
+ \{\,f(z_1,\ldots,z_n;u)\in\mathcal B_{n+1}:
+              f\text{ is symmetric in }z_1,\ldots,z_n\,\}.
+ \quad}
+\]
+The semicolon separates the distinguished pair center from the
+spectator variables. In particular, $u$ is \emph{not} required to be
+interchangeable with a $z_i$. The auxiliary inner product is
+\[
+ \langle f,g\rangle_{\mathcal K_n}
+ =\int\overline{f(z;u)}\,g(z;u)
+      \left(\prod_{i=1}^n\frac{e^{-|z_i|^2}d^2z_i}{\pi}\right)
+      \frac{e^{-|u|^2}d^2u}{\pi}.
+\]
+
+Define the pair-vacuum embedding
+\[
+ \boxed{\quad
+ M_N:\mathcal K_n\longrightarrow\mathcal L_N,\qquad
+ (M_Nf)(z;y_1,y_2)
+ =f\!\left(z;\frac{y_1+y_2}{\sqrt2}\right).
+ \quad}
+\]
+In the $(z,u,v)$ coordinates this is simply $f(z;u)\mapsto f(z;u)\otimes
+|0\rangle_v$. Since the constant function in $v$ has Bargmann norm one,
+\[
+ M_N^\dagger M_N=I_{\mathcal K_n}.
+\]
+Thus $M_N$ is an isometry. Its image has symmetry among the $n$
+spectators and symmetry within the distinguished pair, but is generally
+\emph{not} fully symmetric in all $N$ particles.
+
+It is useful to make its adjoint explicit as well:
+\[
+ (M_N^\dagger F)(z;u)
+ =\frac1{n!}\sum_{\pi\in S_n}
+ F\!\left(z_{\pi(1)},\ldots,z_{\pi(n)};
+                       \frac{u}{\sqrt2},\frac{u}{\sqrt2}\right),
+ \qquad F\in\mathcal L_N.
+\]
+It first takes the distinguished pair's vacuum component and then
+symmetrizes the spectators.
+
+\paragraph{A small but important domain point.}
+Let $\mathsf S_n^{\mathrm{sp}}$ symmetrize only the first $n$ labels.
+On all of $\mathcal L_N$,
+\[
+ M_NM_N^\dagger
+ =\mathsf S_n^{\mathrm{sp}}P_{N-1,N}^{(0)}.
+\]
+It is not just $P_{N-1,N}^{(0)}$ on arbitrary labelled states.
+The extension $\widetilde M_N:\widetilde{\mathcal K}_n\to\mathcal L_N$
+defined by the same substitution, without spectator symmetry, does satisfy
+$\widetilde M_N\widetilde M_N^\dagger=P_{N-1,N}^{(0)}$.
+On fully symmetric physical states the extra $\mathsf S_n^{\mathrm{sp}}$
+is redundant.
+
+\subsection{The pair-symmetrization map and its adjoint}
+
+We can now define the map between the two different Hilbert spaces:
+\begin{equation}\label{eq:T-N}
+ \boxed{\quad
+ \pair_N:=\sqrt{\binom N2}\,S_NM_N:
+       \mathcal K_n\longrightarrow\mathcal H_N.
+ \quad}
+\end{equation}
+Thus $M_N$ inserts a pair-relative vacuum, and $S_N$ then makes all
+$N$ particles indistinguishable. Unlike $M_N$, $\pair_N$ is not an
+isometry: different choices of distinguished pair give overlapping
+physical states, and some auxiliary combinations symmetrize to zero.
+
+Since $f$ is spectator-symmetric, its symmetrization can be written as
+a sum over unordered choices of distinguished pair:
+\[
+ (\pair_N f)(\mathbf Z)
+ =\frac1{\sqrt{\binom N2}}
+   \sum_{a<b}
+      f\!\left(\mathbf Z_{\widehat a,\widehat b};
+                    \frac{Z_a+Z_b}{\sqrt2}\right).
+\]
+Here $\mathbf Z_{\widehat a,\widehat b}$ is the list of the $N-2$
+coordinates other than $Z_a,Z_b$; their order is immaterial.
+There are $n!\,2!$ permutations representing each unordered choice,
+so $N!=\binom N2n!2!$ gives exactly this normalization.
+
+Its adjoint goes in the opposite direction:
+\[
+ \boxed{\quad
+ \pair_N^\dagger:\mathcal H_N\longrightarrow\mathcal K_n,\qquad
+ (\pair_N^\dagger\Psi)(z;u)
+ =\sqrt{\binom N2}\,
+      \Psi\!\left(z_1,\ldots,z_n,
+                     \frac{u}{\sqrt2},\frac{u}{\sqrt2}\right).
+ \quad}
+\]
+The last expression is a pair-contact \emph{amplitude}, not a physical
+$N$-particle state. The removed relative coordinate is absent, but the
+pair-center coordinate is retained.
+
+The domains can be displayed without suppressing the intermediate space:
+\[
+ \mathcal K_n
+ \ \xrightarrow{\ M_N\ }\ 
+ \mathcal L_N
+ \ \xrightarrow{\ \sqrt{\binom N2}\,S_N\ }\ 
+ \mathcal H_N,
+ \qquad
+ \mathcal H_N\xrightarrow{\ \pair_N^\dagger\ }\mathcal K_n.
+\]
+
+\subsection{The two Gram operators act on different spaces}
+
+Applying the preceding formulas to a fully symmetric $\Psi$ gives
+\[
+ \begin{aligned}
+ (\pair_N\pair_N^\dagger\Psi)(\mathbf Z)
+ &=\sum_{a<b}
+   \Psi\!\left(\mathbf Z_{\widehat a,\widehat b},
+                 \frac{Z_a+Z_b}{2},\frac{Z_a+Z_b}{2}\right)\\
+ &=\sum_{a<b}(P_{ab}^{(0)}\Psi)(\mathbf Z).
+ \end{aligned}
+\]
+The second equality uses the symmetry of $\Psi$ to restore the
+original coordinate order. This proves the first identity below,
+including its normalization. Define the second operator by reversing
+the order of the maps:
+\begin{equation}\label{eq:TT}
+ \boxed{\begin{aligned}
+ H_N^{V_0}&=\pair_N\pair_N^\dagger
+       &&\text{on }\mathcal H_N,\\
+ \bar H_n&:=\pair_N^\dagger\pair_N
+       &&\text{on }\mathcal K_n,\qquad N=n+2.
+ \end{aligned}}
+\end{equation}
+Both are positive, but they are \emph{not the same operator on the
+same Hilbert space}. Their quadratic forms are
+\[
+ \langle\Psi,H_N^{V_0}\Psi\rangle
+       =\|\pair_N^\dagger\Psi\|^2,
+ \qquad
+ \langle f,\bar H_n f\rangle
+       =\|\pair_Nf\|^2.
+\]
+
+Every map above preserves total polynomial degree. Let
+$\mathcal H_{N,L}$ and $\mathcal K_{n,L}$ denote their homogeneous
+degree-$L$ subspaces. These are finite-dimensional. If
+\[
+ \bar H_n f=\lambda f,\qquad \lambda>0,\qquad \|f\|=1,
+\]
+then
+\[
+ \Psi=\frac{\pair_Nf}{\sqrt\lambda}
+ \quad\text{satisfies}\quad
+ H_N^{V_0}\Psi=\lambda\Psi,\qquad \|\Psi\|=1.
+\]
+Conversely, a normalized physical eigenstate with energy $\lambda>0$
+gives $f=\pair_N^\dagger\Psi/\sqrt\lambda$.
+The maps are inverse to each other on these eigenspaces. Consequently,
+the positive spectra, including multiplicities, coincide in every
+degree sector.
+
+\subsection{Physical effective states, spurious vectors, and physical zero modes}
+
+At fixed $L$, define
+\[
+ \begin{aligned}
+ \mathcal Z_{N,L}^{\mathrm{phys}}
+   &:=\ker(H_N^{V_0}|_{\mathcal H_{N,L}})
+     =\ker(\pair_N^\dagger|_{\mathcal H_{N,L}}),\\
+ \mathcal K_{n,L}^{\mathrm{spur}}
+   &:=\ker(\pair_N|_{\mathcal K_{n,L}})
+     =\ker(\bar H_n|_{\mathcal K_{n,L}}),\\
+ \mathcal K_{n,L}^{\mathrm{eff}}
+   &:=\Ran(\pair_N^\dagger|_{\mathcal H_{N,L}})
+     =(\mathcal K_{n,L}^{\mathrm{spur}})^\perp .
+ \end{aligned}
+\]
+Thus
+\[
+ \boxed{\qquad
+ \mathcal K_{n,L}
+ =\mathcal K_{n,L}^{\mathrm{eff}}
+       \oplus\mathcal K_{n,L}^{\mathrm{spur}}.
+ \qquad}
+\]
+The word \emph{physical} in ``physical effective space'' refers to an
+auxiliary vector lying in $\Ran\pair_N^\dagger$; that vector still
+belongs to $\mathcal K_n$, not to $\mathcal H_N$.
+
+There are two different kinds of zero:
+a physical zero mode is a nonzero $\Psi$ with
+$\pair_N^\dagger\Psi=0$; a spurious auxiliary vector is a nonzero $f$
+with $\pair_N f=0$. The latter represents the \emph{zero physical
+vector}, not a physical state of zero energy.
+
+For example, with one spectator,
+\[
+ f(z;u)=\sqrt{\frac23}z-\frac{u}{\sqrt3}
+\]
+is nonzero in $\mathcal K_1$, but $M_3f=(2z-y_1-y_2)/\sqrt6$
+has vanishing full symmetrization. Hence $\pair_3 f=0$.
+This is the elementary three-particle auxiliary null relation.
+
+All range statements here are sectorwise, so no closed-range or
+spectral-gap assumption has been made. In the complete Bargmann
+direct sum, the effective subspace is more precisely
+$\overline{\Ran\pair_N^\dagger}=(\ker\pair_N)^\perp$.
+
+\subsection{The auxiliary oscillator operators}
+
+To define the individual terms of $\bar H_n$, work first on the
+labelled auxiliary space $\widetilde{\mathcal K}_n$. Define
+\[
+ a_i=\partial_{z_i},\quad a_i^\dagger=z_i,\qquad
+ b=\partial_u,\quad b^\dagger=u.
+\]
+These $n+1$ oscillators are independent and canonical:
+\[
+ [a_i,a_j^\dagger]=\delta_{ij},\qquad [b,b^\dagger]=1,
+ \qquad [a_i,b^\dagger]=0.
+\]
+Here $b$ is the distinguished pair-center oscillator, not a Fourier
+oscillator from the older notes.
+
+For each spectator set
+\[
+ c_i=\sqrt{\frac23}a_i-\frac1{\sqrt3}b,
+ \qquad
+ [c_i,c_j^\dagger]=\frac23\delta_{ij}+\frac13.
+\]
+Each $c_i$ is a normalized oscillator, but the different $c_i$ are
+not independent. Let
+\[
+ E_{i,k}:=1_{\{k\}}(c_i^\dagger c_i),\qquad
+ \Gamma_i:=\sum_{k=0}^{\infty}\left(-\frac12\right)^k E_{i,k}.
+\]
+The notation $\Gamma_i=(-1/2)^{c_i^\dagger c_i}$ always means this
+spectral definition; it does not require a choice of logarithm.
+
+For two spectators define the mutually orthogonal canonical modes
+\[
+ r_{ij}=\frac{a_i-a_j}{\sqrt2},\qquad
+ g_{ij}=\frac{a_i+a_j}{2}-\frac b{\sqrt2}.
+\]
+They describe, respectively, the relative motion of the two spectators
+and the relative motion of their center against the distinguished
+pair center. Put
+\[
+ \begin{aligned}
+ P_{ij}&:=1_{\{0\}}(r_{ij}^\dagger r_{ij}),\\
+ R_{ij}&:=(-1)^{g_{ij}^\dagger g_{ij}},\\
+ P_{g_{ij}\,\mathrm{odd}}&:=\frac{I-R_{ij}}2,\qquad
+ D_{ij}:=P_{ij}R_{ij}.
+ \end{aligned}
+\]
+The two factors in $D_{ij}$ commute. Thus $D_{ij}$ is self-adjoint,
+but need not be positive: it can equal $-1$ on a relative-vacuum,
+odd-pair-center state. In contrast,
+\[
+ P_{ij}-D_{ij}
+ =2P_{ij}P_{g_{ij}\,\mathrm{odd}}\ge0.
+\]
+
+\paragraph{Individual terms versus symmetric sums.}
+The individual $a_i$, $c_i$, $\Gamma_i$, $E_{i,k}$, and $P_{ij}$
+are defined on $\widetilde{\mathcal K}_n$ and need not preserve
+spectator symmetry. The sums used below do preserve it and are
+restricted to $\mathcal K_n$. An assertion such as $E_{i,1}f=0$
+for symmetric $f$ is an equality in the labelled auxiliary space;
+it does not require $E_{i,1}$ to preserve $\mathcal K_n$.
+
+\subsection{Derivation of the auxiliary Gram expansion}
+
+In
+$\bar H_n=\binom N2 M_N^\dagger S_NM_N$, the unordered distinguished
+pair after symmetrization has three possible relationships with the
+original pair $\{y_1,y_2\}$. There is one identical pair, $2n$ pairs
+sharing one particle with it, and $\binom n2$ disjoint pairs. Their
+total is $\binom N2$.
+
+The identical-pair contribution is the identity. The other two
+contributions can be computed by simple oscillator substitutions.
+
+\paragraph{One shared particle.}
+Exchange spectator $z_i$ with $y_1$. On the two relative creation
+coordinates
+\[
+ c_i^\dagger=\frac{2z_i-y_1-y_2}{\sqrt6},
+ \qquad v^\dagger=\frac{y_1-y_2}{\sqrt2},
+\]
+this exchange acts by
+\[
+ \begin{pmatrix}c_i^\dagger\\ v^\dagger\end{pmatrix}
+ \longmapsto
+ \begin{pmatrix}
+  -\frac12&\frac{\sqrt3}{2}\\[1mm]
+  \frac{\sqrt3}{2}&\frac12
+ \end{pmatrix}
+ \begin{pmatrix}c_i^\dagger\\ v^\dagger\end{pmatrix}.
+\]
+Compressing the input and output to $v$-occupation zero therefore
+multiplies the state with $k$ quanta in $c_i$ by $(-1/2)^k$.
+This is exactly $\Gamma_i$. Exchanging $z_i$ with $y_2$ gives the
+same compressed operator, accounting for the coefficient two.
+
+\paragraph{Two disjoint pairs.}
+Exchange the pair $\{z_i,z_j\}$ with $\{y_1,y_2\}$, using the
+representative permutation $(i,y_1)(j,y_2)$. It interchanges
+$r_{ij}^\dagger$ and $v^\dagger$ and changes
+$g_{ij}^\dagger$ to $-g_{ij}^\dagger$.
+Compressing $v$ to its vacuum forces $r_{ij}$ to its vacuum as well,
+while the sign change of $g_{ij}$ gives its parity. The result is
+$D_{ij}=P_{ij}R_{ij}$.
+
+After summing these labelled contributions, the result preserves
+spectator symmetry. Hence
+\begin{equation}\label{eq:Hbar}
+ \boxed{\quad
+ \bar H_n
+ =\left.\left(I+2\sum_{i=1}^n\Gamma_i+
+                        \sum_{1\le i<j\le n}D_{ij}\right)
+              \right|_{\mathcal K_n}.
+ \quad}
+\end{equation}
+Although positivity is not termwise evident in this expression,
+$\bar H_n\ge0$ follows already from $\bar H_n=\pair_N^\dagger\pair_N$.
+
+\subsection{Two constraints on the physical effective space}
+
+We now justify the two relations needed for the positive completion.
+Let $f=\pair_N^\dagger\Psi$ with $\Psi\in\mathcal H_N$.
+
+\paragraph{The occupation-one constraint.}
+Fix one spectator and the distinguished pair. Along with $c_i^\dagger$
+and $v^\dagger$, use their triple-center coordinate
+\[
+ t=\frac{z_i+y_1+y_2}{\sqrt3}.
+\]
+Hold $t$ and all other spectator coordinates fixed. The coefficient
+of $(c_i^\dagger)^1$ in the pair-restricted wavefunction is proportional
+to
+\[
+ \left.(2\partial_{z_i}-\partial_{y_1}-\partial_{y_2})\Psi
+           \right|_{z_i=y_1=y_2}.
+\]
+It is zero because the three derivatives agree on that diagonal by
+bosonic symmetry. This proves, including arbitrary dependence on
+all companion coordinates,
+\[
+ \boxed{\quad E_{i,1}\pair_N^\dagger=0. \quad}
+\]
+
+\paragraph{The pair-center exchange constraint.}
+Apply $P_{ij}$ to $f$. Both spectators $z_i,z_j$ now coincide, as do
+the two members of the original distinguished pair. In physical
+coordinates the relevant restriction has the form
+\[
+ \Psi(\ldots,\xi,\xi,\eta,\eta).
+\]
+Full bosonic symmetry makes this invariant under
+$\xi\leftrightarrow\eta$. At fixed four-particle center, that exchange
+is $g_{ij}^\dagger\mapsto-g_{ij}^\dagger$. Therefore
+\[
+ R_{ij}P_{ij}f=P_{ij}f,
+ \qquad
+ \boxed{\quad(P_{ij}-D_{ij})\pair_N^\dagger=0.\quad}
+\]
+Equivalently, there is no odd pair-center component after projecting
+the two spectators onto contact.
+
+These constraints hold on the physical effective space. They are
+not asserted for arbitrary auxiliary states.
+
+\subsection{The positive completion and the sufficient gap theorem}
+
+On the spectator-symmetric auxiliary space define
+\[
+ \begin{aligned}
+ U_n&:=\left.\sum_iE_{i,1}\right|_{\mathcal K_n},
+ & V_n&:=\left.\sum_{i<j}P_{ij}\right|_{\mathcal K_n},\\
+ A_n&:=\left.\left(I+2\sum_i\Gamma_i+\sum_iE_{i,1}\right)
+               \right|_{\mathcal K_n},
+ & G_n(1,1)&:=A_n+V_n .
+ \end{aligned}
+\]
+These are the operators used in the rest of the memorandum.
+In particular, $V_n$ acts on the \emph{spectators}; it is not the
+physical $(n+2)$-particle Hamiltonian $H_N^{V_0}$.
+The projector onto $\ker V_n$ used later is also distinct from
+the projector onto $\ker\pair_N$.
+
+Define the auxiliary penalty
+\[
+ \Lambda_n
+ :=U_n+\left.\sum_{i<j}(P_{ij}-D_{ij})\right|_{\mathcal K_n}.
+\]
+Its summands are positive. Equations \eqref{eq:Hbar} and the preceding
+definitions give
+\begin{equation}\label{eq:positive-completion}
+ \boxed{\quad
+ G_n(1,1)=\bar H_n+\Lambda_n
+ =\bar H_n+\sum_iE_{i,1}
+       +2\sum_{i<j}P_{ij}P_{g_{ij}\,\mathrm{odd}}\ge0 .
+ \quad}
+\end{equation}
+All terms in this equation are understood as the indicated symmetric
+sums restricted to $\mathcal K_n$.
+
+The two physical constraints just proved show that
+$\Lambda_n$ annihilates $\mathcal K_{n,L}^{\mathrm{eff}}$.
+Since $\Lambda_n$ is self-adjoint, it has no matrix elements between
+that space and $\mathcal K_{n,L}^{\mathrm{spur}}$.
+Meanwhile $\bar H_n$ annihilates the spurious space. Thus
+\[
+ \boxed{\quad
+ G_n(1,1)
+ =\left.\bar H_n\right|_{\mathcal K_{n,L}^{\mathrm{eff}}}
+   \ \oplus\
+   \left.\Lambda_n\right|_{\mathcal K_{n,L}^{\mathrm{spur}}}.
+ \quad}
+\]
+This is an exact reducing decomposition. It does not assume a gap
+for either block.
+
+\begin{proposition}[Sufficiency of the auxiliary gap]
+Suppose there is a constant $\delta>0$, independent of $n$ and degree
+$L$, such that
+\[
+ G_n(1,1)\ge\delta I_{\mathcal K_{n,L}}.
+\]
+Then, for $N=n+2$,
+\[
+ \boxed{\quad
+ H_N^{V_0}\ge
+ \delta\bigl(I_{\mathcal H_{N,L}}
+       -P_{\mathcal Z_{N,L}^{\mathrm{phys}}}\bigr)
+ \quad}
+\]
+in every physical degree sector, with the same constant.
+\end{proposition}
+\begin{proof}
+Restrict the auxiliary bound to $\mathcal K_{n,L}^{\mathrm{eff}}$.
+There $G_n(1,1)=\bar H_n$, so every positive eigenvalue of $\bar H_n$
+is at least $\delta$. The eigenstate correspondence following
+\eqref{eq:TT} transfers precisely those positive eigenvalues to
+$H_N^{V_0}$. The physical zero modes are excluded by the displayed
+projector.
+\end{proof}
+
+The converse is not automatic. A physical gap controls the effective
+block of $G_n$, but gives no bound by itself on its spurious penalty
+block. Thus $G_n(1,1)\ge\frac12 I$ is a sufficient auxiliary theorem
+we seek, not a restatement of a known or assumed physical gap.
+
+\subsection{Removing the overall center of mass}
+
+The preceding definitions used all coordinate oscillators solely to
+make the maps explicit. They are compatible with an exact removal
+of the overall center of mass.
+
+On the physical labelled space and the auxiliary space, respectively,
+the normalized total-center annihilators are
+\[
+ d_{\mathrm{phys}}
+ =\frac{\sum_i\partial_{z_i}+\partial_{y_1}+\partial_{y_2}}
+        {\sqrt{n+2}},
+ \qquad
+ d_0=\frac{\sum_i a_i+\sqrt2\,b}{\sqrt{n+2}}.
+\]
+The coefficients $\sqrt2$ in the auxiliary formula reflect the two
+physical particles represented by $u$.
+
+Define
+\[
+ \mathcal H_N^{\mathrm{rel}}=\ker d_{\mathrm{phys}}\cap\mathcal H_N,
+ \qquad
+ \mathcal K_n^{\mathrm{rel}}=\ker d_0\cap\mathcal K_n.
+\]
+These are the center-of-mass \emph{vacuum} spaces; they retain all
+internal relative motion. Direct substitution gives
+\[
+ d_{\mathrm{phys}}M_N=M_Nd_0,
+ \qquad
+ d_{\mathrm{phys}}\pair_N=\pair_Nd_0,
+\]
+and the analogous identities for center creation. Thus
+$\pair_N$ and $\pair_N^\dagger$ restrict to maps between
+$\mathcal K_n^{\mathrm{rel}}$ and $\mathcal H_N^{\mathrm{rel}}$.
+
+Every physical pair projector is independent of the physical center
+coordinate. Likewise,
+\[
+ [d_0,c_i^\dagger]=[d_0,r_{ij}^\dagger]
+                 =[d_0,g_{ij}^\dagger]=0.
+\]
+Therefore $H_N^{V_0}$, $\bar H_n$, and $G_n$ act as the identity
+on the respective overall-center factor. All identities and the
+gap implication remain valid after removing that factor.
+
+To connect with the next section, the $n$ independent $c_i^\dagger$
+span the auxiliary relative one-particle space. Hence the finite-degree
+vectors in $\mathcal K_n^{\mathrm{rel}}$ are exactly
+\[
+ f(c_1^\dagger,\ldots,c_n^\dagger)|0\rangle,
+ \qquad f\text{ a symmetric polynomial}.
+\]
+They can be made canonical without changing permutation symmetry:
+\[
+ \alpha_i=
+ \sqrt{\frac32}\left[
+ c_i-\frac1n\left(1-\sqrt{\frac2{n+2}}\right)
+              \sum_jc_j\right],
+ \qquad [\alpha_i,\alpha_j^\dagger]=\delta_{ij}.
+\]
+Equivalently,
+\[
+ c_i=\sqrt{\frac23}\left(\alpha_i+\gamma_n\sum_j\alpha_j\right),
+ \qquad
+ \gamma_n=\frac{\sqrt{(n+2)/2}-1}{n}.
+\]
+These formulas apply for $n\ge1$; the $N=2$ physical problem is the
+single pair projector and needs no spectator coordinates.
+
+At relative degree $L$,
+\[
+ \mathcal K_{n,L}^{\mathrm{rel}}
+ \cong\mathbb C[\alpha_1^\dagger,\ldots,\alpha_n^\dagger]^{S_n}_L.
+\]
+There are $n$ auxiliary relative modes: one pair-relative mode was
+fixed in its vacuum and the overall center mode was then removed
+from the original $N=n+2$ labelled modes. The physical relative
+space still has $N-1=n+1$ coordinate modes before imposing symmetry;
+$\pair_N$ is not an identification of these coordinate spaces.
+
+\paragraph{Convention for the remainder of the memorandum.}
+From Section~3 onward, $\mathcal K_n$ and its homogeneous sectors
+denote this center-of-mass-free auxiliary space, and the same
+operator symbols denote their restrictions to it. The surviving
+collective oscillator $\sum_i\alpha_i/\sqrt n$ is \emph{not} the
+removed overall center: it describes relative motion between the
+spectator cloud and the distinguished pair. No physical-effective
+restriction is imposed unless explicitly stated.
+
+
+\section{Canonical oscillators and the Laughlin contact ideal}\label{sec:operators}
+\subsection{Permutation-equivariant, COM-free coordinates}
+Let $\alpha_i$, $1\le i\le n$, be canonical annihilators, $[\alpha_i,\alpha_j^\dagger]=\delta_{ij}$, acting on the $n$-dimensional relative oscillator space of $N=n+2$ bosons. The spectator permutation group permutes their indices; the surviving collective combination $\sum_i\alpha_i$ is a \emph{relative} coordinate between the spectator cloud and the distinguished pair, not the removed global COM.
+
+Define
+\begin{equation}\label{eq:c-alpha}
+\gamma_n=\frac{\sqrt{(n+2)/2}-1}{n},\qquad
+c_i=\sqrt{\frac23}\left(\alpha_i+\gamma_n\sum_j\alpha_j\right).
+\end{equation}
+A direct computation using $2\gamma_n+n\gamma_n^2=1/2$ yields
+\begin{equation}\label{eq:comm-c}
+[c_i,c_j^\dagger]=\frac23\delta_{ij}+\frac13.
+\end{equation}
+Each $c_i$ is individually normalized, but different $c_i$ are not orthogonal. This nonorthogonality is part of the structure behind the exchange and projector-overlap estimates; treating the $c_i$ as independent canonical modes changes the problem.
+
+Set
+\begin{equation}\label{eq:AG}
+\Gamma_i=(-\tfrac12)^{c_i^\dagger c_i},\qquad
+K_i=2\Gamma_i+E_{i,1},\qquad
+A_n=\id+\sum_iK_i,\qquad
+V_n=\sum_{i<j}P_{ij},\quad G_n=A_n+V_n.
+\end{equation}
+Here $E_{i,k}$ is the projector onto $k$ quanta in normalized mode $c_i$, and
+$P_{ij}$ projects the spectator relative mode $(\alpha_i-\alpha_j)/\sqrt2$ onto its vacuum.
+
+\subsection{The exact contact-free subspace}
+Represent homogeneous states by polynomials in $x_i=\alpha_i^\dagger$, equipped with the canonical Bargmann norm $\norm{x_1^{k_1}\cdots x_n^{k_n}}^2=\prod_i k_i!$. A polynomial is annihilated by every spectator contact projector precisely when it vanishes to order at least two at each spectator coincidence $x_i=x_j$. Because it is symmetric, this means divisibility by the squared Vandermonde,
+\begin{equation}\label{eq:Laughlin-ideal}
+\boxed{\quad\Ker V_n\cap\KK_{n,L}=\Delta_n(x)^2\,\mathbb C[x_1,\ldots,x_n]_{L-n(n-1)}^{S_n},\qquad
+\Delta_n(x)=\prod_{i<j}(x_i-x_j).\quad}
+\end{equation}
+The notation $\mathbb C[x]^{S_n}_k$ denotes homogeneous symmetric polynomials of degree $k$, interpreted as zero for $k<0$.
+
+Let $\Pf=P_{\Ker V_n}$ and $\Qf=\id-\Pf$. The exact orthogonal projector $\Pf$ can be written with the multiplication map $M_\Delta:F\mapsto\Delta_n^2F$,
+\begin{equation}\label{eq:P-mult}
+\Pf=M_\Delta(M_\Delta^\dagger M_\Delta)^{-1}M_\Delta^\dagger
+\end{equation}
+on its nonzero degree sectors. This formula is especially important in computation: the multiplication map has a highly nontrivial metric, and the naive symmetric-monomial coordinate norm is not interchangeable with it.
+
+\section{The half-gap induction and its exact logical requirements}\label{sec:induction}
+\subsection{The contact $P/Q$ decomposition}
+For this section suppress $n$. With $P=\Pf$, $Q=\Qf$, define
+\begin{equation}\label{eq:HX}
+H=P(A-\tfrac12)P,\qquad X=QAP.
+\end{equation}
+On the orthogonal decomposition $P\KK\oplus Q\KK$,
+\begin{equation}\label{eq:block}
+G-\tfrac12\id=\begin{pmatrix}
+ H&X^\dagger\\ X&Q(A-\tfrac12)Q+V
+\end{pmatrix}.
+\end{equation}
+A sufficient pair of bounds is
+\begin{equation}\label{eq:BBCC}
+\boxed{\quad Q A Q+\beta V\ge\tfrac12Q,\qquad
+X^\dagger V^+X\le\kappa H,\qquad \beta+\kappa\le1.\quad}
+\end{equation}
+The second inequality includes the requirement $H\ge0$; it is meaningful as a quadratic-form domination. The Moore--Penrose inverse $V^+$ is zero on $P\KK$ and inverse to $V$ on $Q\KK$ in each finite sector.
+
+\begin{lemma}[Contact-weighted square completion]\label{lem:completion}
+If \eqref{eq:BBCC} holds in a finite angular-momentum sector, then $G\ge\tfrac12\id$ in that sector.
+\end{lemma}
+\begin{proof}
+For $p=Pp$ and $q=Qq$, put $h=\ip p{Hp}$ and $v=\ip q{Vq}$. Since $Xp\in\Ran V$, Cauchy--Schwarz with $V^{1/2}$ gives $|\ip q{Xp}|^2\le v\ip p{X^\dagger V^+Xp}\le\kappa hv$. Therefore
+\begin{align*}
+\ip{p+q}{(G-\tfrac12)(p+q)}
+&\ge h-2\sqrt{\kappa hv}+(1-\beta)v\\
+&=(\sqrt h-\sqrt{\kappa v})^2+(1-\beta-\kappa)v\ge0.
+\end{align*}
+\end{proof}
+
+The most studied allocation is $\beta=1/5$, $\kappa=4/5$. These fractions are sufficient targets, \emph{not} independently established optimal constants. A different allocation is possible if new estimates support it.
+
+\subsection{Why the induction advances by two spectators}
+The normalized pair-annihilation map $C$ on the $n$ spectators obeys $C^\dagger C=V_n$. The nonzero spectrum of $V_n$ equals that of $D_n:=CC^\dagger$, the contact Gram operator on the space containing $n-2$ remaining spectators and one removed-pair center. This is precisely the lower-particle distinguished-pair Gram geometry: $D_n$ agrees with the physical Gram block of the $(n-2)$-spectator auxiliary construction, up to its spurious kernel and a harmless free coordinate.
+
+Consequently, under the induction hypothesis $G_{n-2}\ge\tfrac12\id$,
+\begin{equation}\label{eq:ind-contact-gap}
+\boxed{\quad V_n\ge\tfrac12\Qf,\qquad
+D_n\ge\tfrac12P_{\Ran D_n}.\quad}
+\end{equation}
+This is a \emph{derived} lower bound on the current spectator contact operator, not an assumption about the current $G_n$. In particular, the contact inverse is controlled by this lower-spectator hypothesis. The small $n$ cases supply the two parity classes for an $n\mapsto n+2$ induction.
+
+\paragraph{What should not be conflated.} The diagonal estimate in \eqref{eq:BBCC} is independent of the induction. The coupling estimate can exploit \eqref{eq:ind-contact-gap}. A source estimate known only for vectors $Xp$ is not a bound on arbitrary $Q$-vectors. Conversely, an odd-parity inequality on arbitrary contact amplitudes must not assume the source's special vanishing properties.
+
+\section{Contact sources and pre-zero-modes}\label{sec:source}
+\subsection{Contact maps and the generated source}
+The pair contact map acts on symmetric polynomials by
+\begin{equation}\label{eq:C-map}
+(Cp)(z_1,\ldots,z_{n-2},w)=\sqrt{\binom n2}\,p(z_1,\ldots,z_{n-2},w/\sqrt2,w/\sqrt2).
+\end{equation}
+Its orbital components are the familiar pair annihilators
+\begin{equation}\label{eq:C-orb}
+C_\ell=\frac1{\sqrt2}\sum_{r=0}^\ell 2^{-\ell/2}\sqrt{\binom\ell r}\ d_r d_{\ell-r},\qquad C=(C_\ell)_\ell.
+\end{equation}
+Let $p\in\Ker V_n$ and define
+\begin{equation}\label{eq:source-def}
+x=Q A_np,\qquad s=Cx=CA_np.
+\end{equation}
+The second equality uses $CP=0$. The vector $x$ is a \emph{pre-zero-mode}: it may have nonzero spectator contacts, but applying two spectator-pair annihilators kills it. More precisely,
+\begin{equation}\label{eq:prezero}
+\boxed{\quad C_mC_\ell A_np=0 \quad\text{for all }m,\ell.\quad}
+\end{equation}
+This follows from $[C_m,[C_\ell,A_n]]=0$. Every $K_i$ is a one-spectator operator (with operator-valued coefficients in the distinguished pair coordinate), so its commutator with a quadratic pair annihilator has one spectator annihilator; a second such commutator vanishes. Since $C_\ell p=0$, moving the annihilators past $A_n$ proves \eqref{eq:prezero}.
+
+Equivalently, each component of $s$ is a zero mode of the $n-2$ remaining spectators. This is a strong restriction, but not an invariance statement for the entire pre-zero-mode space under $V_n$.
+
+\subsection{An exact all-degree source formula}
+For a compact expression in canonical $\alpha$ coordinates, put
+\[
+u_i=e_i+\gamma_n{\mathbf{1}},\qquad \mathcal D_i=u_i\cdot\nabla,
+\qquad h=u_i\cdot y,
+\]
+where $y$ lies on the selected-pair coincidence hyperplane and $i$ is one of its two touching spectator indices. Since $\norm{u_i}^2=3/2$, the oscillator $c_i=\sqrt{2/3}\,u_i\cdot\alpha$ is normalized. Acting with $\Gamma_i=(-1/2)^{N_{c_i}}$ amounts to an exact linear substitution in Bargmann space; $E_{i,1}$ is its first Taylor coefficient.
+
+For a symmetric contact-free input $p$ the two touching terms yield
+\begin{equation}\label{eq:source-exact}
+\boxed{\quad
+\frac{CA_np}{\sqrt{\binom n2}}=
+4\,p(y-u_i h)+\frac43 h\,\mathcal D_i p\!\left(y-\frac23u_i h\right).
+\quad}
+\end{equation}
+The first term is the combined Gamma substitution; the second is the combined occupation-one derivative. Contributions from spectators not touching the selected contact pair vanish because $p\in\Ker V_n$. Formula \eqref{eq:source-exact} holds for every degree and every symmetric Laughlin multiplier. It retains the collective relative oscillator and the derivative of the multiplier; neither may be discarded.
+
+\paragraph{Why this is more than a formula for a norm.} The two pieces of \eqref{eq:source-exact} interfere destructively. They should \emph{not} be bounded independently if a near-sharp source inequality is sought. The formula also controls special oscillator channels: in a natural touching-pair basis $r=(\alpha_i-\alpha_j)/\sqrt2$ and the orthogonal $h$, the contact-source rows have no $h$-occupation $0,1,3$; the $h=2$ amplitude is only $5/9$ of its Gamma contribution. Higher rows decay rapidly with degree, but their coherent combination with Laughlin multipliers remains important.
+
+\subsection{The practical distinction between generic zero modes and actual sources}
+The pre-zero-mode identity ensures that $s=CA_np$ is a zero mode in the remaining spectators. Additional divisibility and parity follow from the exact source formula. For example, when one further annihilates two remaining spectators, the source starts at total order twelve in appropriate four-particle relative coordinates and has restricted parity. These constraints help explain the small observed leakage ratios.
+
+Nevertheless, \emph{support and divisibility alone do not measure the Bargmann cost of producing an output}. In a four-spectator exact calculation, multiplying $p=\Delta_4^2$ by a degree-one symmetric polynomial already produces a source not divisible by the universal degree-twelve source polynomial. At degree sixteen the map from five natural multiplier directions has full rank onto the five-dimensional output allowed by the known selection rules. Thus it is incorrect to restrict all higher-degree sources to the principal ideal generated by a single minimal-degree polynomial. The input norm and the derivative of the multiplier are indispensable.
+
+\section{Inverse-weighted coupling and the finite-product route}\label{sec:coupling}
+\subsection{Why the contact inverse cannot be replaced by a source norm}
+Let $D=CC^\dagger$ and $s=CXp$. The minimal-norm contact amplitude $y_p$ satisfying $C^\dagger y_p=Xp$ is
+\begin{equation}\label{eq:minimal-inverse}
+y_p=D^+s,\qquad
+\boxed{\quad\ip p{X^\dagger V^+Xp}=\norm{D^+s}^2.\quad}
+\end{equation}
+The right-hand side involves two powers of $D^+$ in the source quadratic form. A bound on $\norm s^2$ alone is not adequate; even the induction estimate $D\ge\tfrac12P_{\Ran D}$ can lose too much information. Moreover, $s$ is in $\Ran D$, but splitting it into selected occupation channels may produce pieces outside $\Ran D$; independent inverse estimates on those pieces may be meaningless.
+
+\subsection{Polynomial majorants: retain finite contact algebra}
+Under the lower-particle induction $V\ge\tfrac12Q$, one may replace $V^+$ on $Q$ by an explicit polynomial majorant of $1/\lambda$ on $[1/2,\infty)$. For any real polynomial $t$ define
+\begin{equation}\label{eq:r-general}
+r_t(\lambda)=2-2(2\lambda-1)t(\lambda)+\lambda(2\lambda-1)t(\lambda)^2.
+\end{equation}
+A simple completion gives
+\begin{equation}\label{eq:r-identity}
+\boxed{\quad r_t(\lambda)-\frac1\lambda=
+\frac{(2\lambda-1)(\lambda t(\lambda)-1)^2}{\lambda}\ge0
+\qquad(\lambda\ge\tfrac12).\quad}
+\end{equation}
+The successful affine trial $t_*(\lambda)=15/8-13\lambda/16$ yields
+\begin{equation}\label{eq:rstar}
+\boxed{\quad r_*(\lambda)=\frac{338\lambda^4-1729\lambda^3+3412\lambda^2-3236\lambda+1472}{256}.\quad}
+\end{equation}
+A sufficient inverse-free coupling lemma is therefore
+\begin{equation}\label{eq:rstar-target}
+\boxed{\quad X^\dagger r_*(V)X\le\frac45 H.\quad}\tag{C$_*$}
+\end{equation}
+The advantage is conceptual: $r_*(V)$ is a finite combination of connected contact words, and the pre-zero-mode property allows many terms to be reduced to explicitly local processes. The polynomial is not a proof of (C$_*$), which remains open.
+
+\subsection{What the contact-moment reductions teach us}
+Because $C_mC_\ell x=0$, the early contact moments can be written in terms of the commutator kernel
+\[
+\mathsf K_{m\ell}=[C_m,C_\ell^\dagger],\qquad
+(\mathsf Ks)_m=\sum_\ell[C_m,C_\ell^\dagger]s_\ell.
+\]
+With $x=Xp$ and $s=Cx$, the exact identities include
+\begin{align}\label{eq:moments}
+\ip x{Vx}&=\norm s^2, &
+\ip x{V^2x}&=\ip s{\mathsf Ks},\\
+\ip x{V^3x}&=\norm{\mathsf Ks}^2, &
+\ip x{V^4x}&=\ip s{\mathsf K^3s}+\ell(x),\nonumber
+\end{align}
+where $\ell(x)\ge0$ is the connected four-spectator leakage term. The latter may be expressed as a positive four-particle pair-center overlap; it is a \emph{specific} local error, not a sum over all remote spectators.
+
+Using \eqref{eq:rstar}, this gives the exact decomposition
+\begin{equation}\label{eq:quartic-decomp}
+\ip x{r_*(V)x}=\mathcal B(p)+\frac{169}{128}\ell(x),
+\end{equation}
+where $\mathcal B$ is an explicit signed combination of the first three commutator moments and $\norm x^2$. The strong cancellation between $\mathcal B$ and the leakage contribution should be preserved when attempting a sharp estimate. Finite-sector tests report optimal ratios around $0.75$--$0.76$ against $H$; this is encouraging but provides no uniform bound.
+
+\paragraph{A quantitatively important warning.} Uniform bounds on leakage for \emph{generic} zero-mode outputs have been proved (one improved coefficient is $27/8$ times $\norm s^2$), but the conjectured source-specific ratio needed by a particular split estimate is around $2/45$. The disparity is structural. The generic coherent-pair estimate behind $27/8$ is sharp for generic Laughlin zero modes; the needed gain must exploit that $s$ is the \emph{particular image} $CA_np$, with its correlated substitution/derivative and input metric. We do not pursue further generic-coefficient optimization here.
+
+\section{The diagonal contact-positive inequality}\label{sec:diag}
+\subsection{An inverse-free target}
+The other principal lemma is
+\begin{equation}\label{eq:B-target}
+\boxed{\quad Q A_n Q+\frac15V_n\ge\frac12 Q.\quad}\tag{B}
+\end{equation}
+Since $\Ran C^\dagger=Q\KK$ in each finite sector, B is equivalent to the \emph{contact-output} inequality
+\begin{equation}\label{eq:B-output}
+\boxed{\quad C(A_n-\tfrac12)C^\dagger+\frac15D^2\ge0.\quad}\tag{B$'$}
+\end{equation}
+Unlike the coupling lemma, this statement does not invoke a contact pseudoinverse or the lower-$n$ induction hypothesis. Its apparently positive form still hides interference between the $n$ different single-spectator terms and overlapping contact ranges.
+
+\subsection{The touching pair: a positive local compression}
+Select a spectator pair $i,j$. Let $r=(\alpha_i-\alpha_j)/\sqrt2$ be its relative oscillator and $h$ the orthogonal normalized pair-center relative oscillator. Then
+\[
+c_i=\frac r{\sqrt3}+\sqrt{\frac23}\,h,
+\qquad c_j=-\frac r{\sqrt3}+\sqrt{\frac23}\,h.
+\]
+Let $J$ insert the $r$-vacuum and $P_e=JJ^\dagger$. The two touching terms obey the exact positive compression
+\begin{equation}\label{eq:F}
+\boxed{\quad F:=J^\dagger(K_i+K_j)J=4E_{h,0}+4N_h3^{-N_h}\ge0.\quad}
+\end{equation}
+Their off-contact coupling is $T=(\id-P_e)A_nJ$; the non-touching $K_a$ commute with $P_e$. An exact all-degree calculation proves the sharp shifted bound
+\begin{equation}\label{eq:T-sharp}
+T^\dagger T\le\frac89(F+\tfrac12\id),
+\end{equation}
+with equality in the $h=2$ channel. There is no uniform unshifted estimate $T^\dagger T\le cF$. This local result is strong, but a local estimate cannot simply be summed over overlapping pair-contact ranges.
+
+\subsection{An all-angular-momentum theorem at three spectators}
+A separate two-mode occupation-projector overlap estimate gives
+\[
+\id+K_i+K_j\ge\frac{373}{648}\id
+\]
+for modes with overlap $[c_i,c_j^\dagger]=1/3$. Summing the three spectator pairs yields $A_3\ge157/432$. Independently, the three-spectator contact Gram has nonzero spectrum bounded below by $3/4$. Hence
+\begin{equation}\label{eq:B-n3}
+\boxed{\quad Q_3A_3Q_3+\frac{59}{324}V_3\ge\frac12Q_3\quad}\qquad\text{for all degrees.}
+\end{equation}
+In particular, B is true for $n=3$ with room to spare. This is a completed finite-particle theorem, not a numerical scan, but the pairwise averaging proof does not remain uniform as $n$ increases.
+
+\section{Reflection, double-pair parity, and the full contact-positive form}\label{sec:parity}
+\subsection{Two lower-particle frames differ by an oscillator reflection}
+On contact-output space, write $m=n-2$, with coordinates $z_1,\dots,z_m,w$. The normalized oscillator
+\begin{equation}\label{eq:h}
+h=\gamma_n\sum_{a=1}^m z_a+\frac{1+2\gamma_n}{\sqrt2}w,
+\qquad \Pi=(-1)^{N_h}
+\end{equation}
+is a genuine canonical relative mode. If $v_a$ denotes the remaining-spectator mode inherited from the original $n$-spectator auxiliary system, and $\rho_a=\sqrt{2/3}\,z_a-w/\sqrt3$ the natural mode of the lower-particle contact problem, an exact reflection identity gives
+\begin{equation}\label{eq:reflection}
+\boxed{\quad\Pi v_a\Pi=\rho_a,\qquad \Pi P_{ab}\Pi=P_{ab}.\quad}
+\end{equation}
+Thus the apparent mismatch of the two collective oscillator frames is merely the reflection $h\mapsto-h$. This allows lower-particle Gram identities to be transferred without confusing their coordinate frames.
+
+With $F$ from \eqref{eq:F}, one finds
+\begin{equation}\label{eq:A0-ref}
+\boxed{\quad A_0:=J^\dagger A_nJ=\Pi(D+\mathscr R)\Pi+F-V_{\mathrm{rem}},\qquad
+\mathscr R\ge0,\quad D\mathscr R=\mathscr RD=0.\quad}
+\end{equation}
+Here $V_{\mathrm{rem}}$ is the contact operator of the $n-2$ remaining spectators, and $\mathscr R$ is the lower-particle auxiliary penalty. Under the lower-$n$ half-gap hypothesis, $D+\mathscr R\ge\tfrac12\id$. Equation \eqref{eq:A0-ref} is exact; the latter inequality is conditional.
+
+\subsection{A second Gram decomposition, now with parity}
+Return to the original distinguished-pair map $\pair_{n+2}$. Let $U_n=\sum_iE_{i,1}$, and define on contact-output space
+\begin{equation}\label{eq:K-and-U}
+\mathscr K=(\pair_{n+2}C^\dagger)^\dagger(\pair_{n+2}C^\dagger),
+\qquad U=CU_nC^\dagger.
+\end{equation}
+Both are positive. The physical Gram identity may be written
+\[
+\bar H_n=A_n-U_n+C^\dagger\Pi C.
+\]
+Sandwiching it by $C$ and $C^\dagger$ gives
+\begin{equation}\label{eq:parity-identity}
+\boxed{\quad CA_nC^\dagger=\mathscr K+U-D\Pi D.\quad}
+\end{equation}
+Moreover,
+\begin{equation}\label{eq:K-even}
+\boxed{\quad\Pi\mathscr K=\mathscr K\Pi=\mathscr K.\quad}
+\end{equation}
+Indeed $\pair_{n+2}C^\dagger$ symmetrizes a state obtained by creating two contact pairs. Exchanging those pairs leaves the final bosonic state unchanged, while it acts as $h\mapsto-h$ on the contact-output coordinates. Thus the double-pair Gram term $\mathscr K$ has \emph{even} $h$-parity.
+
+This is a central structural result: unlike a generic contact-frame anticommutator decomposition, each of $\mathscr K$, $U$, and $D\Pi D$ separately kills $\Ker D$. There is no hidden range--kernel cancellation to be restored by hand. Equations \eqref{eq:B-output} and \eqref{eq:parity-identity} reduce the full diagonal target to
+\begin{equation}\label{eq:parity-B}
+\boxed{\quad\mathscr K+U-D\Pi D-\tfrac12D+\tfrac15D^2\ge0.\quad}
+\end{equation}
+
+\subsection{Even, odd, and mixed contact blocks}
+Let $P_\pm=(\id\pm\Pi)/2$ and define $d_\pm=P_\pm DP_\pm$, $b=P_+DP_-$, $u_{\sigma\tau}=P_\sigma UP_\tau$, and $k=P_+\mathscr KP_+$. For a general coefficient $\beta$ in \eqref{eq:B-output}, the matrix blocks of the left-hand side are
+\begin{align}\label{eq:parity-blocks}
+\mathcal B_{++}&=k+u_{++}-(1-\beta)d_+^2+(1+\beta)bb^\dagger-\tfrac12d_+,\\
+\mathcal B_{--}&=u_{--}+(1+\beta)d_-^2-(1-\beta)b^\dagger b-\tfrac12d_-,\\
+\mathcal B_{+-}&=u_{+-}-(1-\beta)d_+b+(1+\beta)bd_--\tfrac12b.
+\end{align}
+The unknown full physical Gram term $k$ is absent from the odd row and column. At $\beta=1/5$, the odd block target becomes
+\begin{equation}\label{eq:odd-target}
+\boxed{\quad u+\frac65d^2-\frac45b^\dagger b-\frac12d\ge0,\qquad u=P_-UP_-,\ d=d_-.\quad}\tag{O}
+\end{equation}
+This is a clear independent subproblem. Its principal negative term is the leakage of an odd contact amplitude into even parity under $D$, namely $b^\dagger b$; the $d^2$ term retains contact amplitude in odd parity. The occupation-one penalty $u$ supplies an additional positive control. Positivity of O alone, however, would not imply positivity of the full matrix because $\mathcal B_{+-}$ remains.
+
+\paragraph{A careful domain point.} Parity $P_\pm$ need not preserve $\Ran D$. All block identities act on the full contact-output space. An estimate on a canonical odd lift can be extended only after checking the relevant kernel and range projections; it cannot be assumed automatically on arbitrary odd outputs.
+
+\section{Three-pair exchange and the canonical odd subspace}\label{sec:threepair}
+\subsection{Why a third pair introduces an $S_3$ identity}
+On odd contact-output space set $F_o=C^\dagger P_-$ and
+\begin{equation}\label{eq:Ycanonical}
+\mathcal Y=\Ran(F_o^\dagger)=\Ran(P_-C).
+\end{equation}
+Every state in $\Ran F_o$ has a unique minimal-norm odd lift in $\mathcal Y$; its orthogonal complement is $\Ker F_o$. The compressed contact operator $d=F_o^\dagger F_o$ has range $\mathcal Y$ and vanishes on its orthogonal complement. The odd inequality O also annihilates this kernel, so canonical lifts are the natural testing space.
+
+For $n\ge4$, let $C_{\mathrm{rem}}$ annihilate a pair among the remaining spectators. After this operation there are three contact-pair centers, which we label $0,1,2$. Their exchanges are represented by $\tau_{ab}\in S_3$. Let $\Alt_3$ denote the antisymmetrizer in those three centers and set
+\[
+\ell=\Alt_3 C_{\mathrm{rem}}P_-.
+\]
+
+\begin{theorem}[Cyclic three-pair relation]\label{thm:cyclic}
+For any canonical odd lift $y\in\mathcal Y$, the amplitude $a=C_{\mathrm{rem}}y$ satisfies
+\begin{equation}\label{eq:cyclic}
+\boxed{\quad \tau_{01}a=-a,\qquad \Alt_3 a=0,\qquad
+(\tau_{02}+\tau_{12})a=a.\quad}
+\end{equation}
+For an arbitrary odd output $y$, the exact exchange identity is
+\begin{equation}\label{eq:exchange-identity}
+\ip{C_{\mathrm{rem}}y}{\tau_{12}C_{\mathrm{rem}}y}
+=\frac12\norm{C_{\mathrm{rem}}y}^2-\frac32\norm{\ell y}^2.
+\end{equation}
+In particular, $\ell d=0$.
+\end{theorem}
+\begin{proof}[Proof idea]
+The contact-pair annihilators commute, so $C_{\mathrm{rem}}Cy$ is symmetric under exchanging the two newly removed pairs. Projecting to odd parity under interchange of the original and first pair produces a $\tau_{01}$-odd vector with no fully alternating $S_3$ component. In the $\tau_{01}$-odd subspace, the $S_3$ group algebra gives
+$3\Alt_3=\id-\tau_{02}-\tau_{12}$ and
+$P_{01,-}\tau_{12}P_{01,-}=\tfrac12P_{01,-}-\tfrac32\Alt_3$.
+These prove the statements. Since $\Ran d\subset\mathcal Y$, $\ell d=0$.
+\end{proof}
+
+This identifies the canonical lifted three-pair amplitude with the odd line in the $[2,1]$ representation, and excludes the sign representation. It is an exact representation-theoretic cancellation, not a bound on pair-center overlaps. Importantly, the cancellation controls repeated powers of the \emph{odd-compressed} $d$; it does not say that $D$ preserves odd parity.
+
+\subsection{The lower-particle penalty after odd compression}
+Let $U_\rho=\sum_{a=1}^{n-2}E_{\rho_a,1}$, $V_{\mathrm{rem}}=C_{\mathrm{rem}}^\dagger C_{\mathrm{rem}}$, and $e=P_-U_\rho P_-$, $v=P_-V_{\mathrm{rem}}P_-$. The lower-particle penalty $\mathscr R$ in \eqref{eq:A0-ref} satisfies the \emph{exact} odd-sector identity
+\begin{equation}\label{eq:Rodd}
+\boxed{\quad P_-\mathscr RP_-=e+\frac12v+\frac32\ell^\dagger\ell.\quad}
+\end{equation}
+The last term vanishes on canonical odd lifts, but is essential on arbitrary odd amplitudes. Under the lower-particle half-gap hypothesis, \eqref{eq:A0-ref} yields on $\mathcal Y$
+\begin{equation}\label{eq:odd-lower-ind}
+\boxed{\quad d+P_\mathcal Y(e+\tfrac12v)P_\mathcal Y\ge\tfrac12\id_\mathcal Y.\quad}
+\end{equation}
+This explains a subtle point: although $\mathscr R D=0$, the odd canonical lift $\mathcal Y=\Ran(P_-C)$ need not lie in $\Ran D$, so the compressed penalty is not necessarily zero. The remaining-particle structure provides actual positive energy on these lifts.
+
+\subsection{A sharp local odd-parity cancellation}
+The two touching Gamma substitutions cancel before taking norms on odd $h$-occupations:
+\begin{equation}\label{eq:gamma-odd-cancel}
+(\Gamma_i+\Gamma_j)JP_-=0.
+\end{equation}
+Thus the odd off-contact coupling $T_-=TP_-$ is produced solely by $E_{i,1}+E_{j,1}$. Its exact occupation profile has sharp bounds
+\begin{equation}\label{eq:T-odd-bound}
+\boxed{\quad T_-^\dagger T_-\le f:=P_-FP_-,\qquad
+T_-^\dagger T_-\le\frac{1280}{19683}\id_- .\quad}
+\end{equation}
+The second constant is attained at $h$-occupation five; the emission vanishes at $h=1,3$. The norm coefficient is about $0.065$, dramatically below the unrestricted local $8/9$. But $T_-$ is \emph{not} the same as the leakage $b=P_+DP_-$ in O. Replacing one by the other would be an error.
+
+\subsection{A new positive Gram matrix}
+Define on full odd output space $u=P_-CU_nC^\dagger P_-$ and $f=P_-FP_-$. The triple-pair identity, together with exact pair-counting under the spectator symmetrizer, yields
+\begin{theorem}[Odd Gram completion]\label{thm:gram}
+For all $n$ and all degrees,
+\begin{equation}\label{eq:gram}
+\boxed{\quad
+\begin{pmatrix}
+(n-1)u & u-2de\\
+u-2ed & f
+\end{pmatrix}\ge0.
+\quad}
+\end{equation}
+In particular,
+\begin{equation}\label{eq:gramCS}
+|\ip x{(u-2de)y}|^2\le(n-1)\ip x{ux}\ip y{fy}
+\qquad\text{for every odd }x,y.
+\end{equation}
+\end{theorem}
+\begin{proof}[Proof of the Gram representation]
+Let $E=E_{i,1}+E_{j,1}$ for the selected pair, $S$ the full spectator symmetrizer, and $J$ its relative-vacuum embedding. On the odd output space define
+\[
+L_1=N E^{1/2}SJP_-,\qquad L_2=E^{1/2}JP_-,\quad N=\binom n2.
+\]
+The exact counting identity $SES=(2/n)SU_nS$ yields
+\[
+L_1^\dagger L_1=(n-1)u,\qquad L_2^\dagger L_2=f.
+\]
+The nontrivial cross term is $L_1^\dagger L_2=u-2de$: it follows by comparing the odd part of $CA_nC^\dagger$ with the reflected lower-particle compression, using \eqref{eq:Rodd} and $\ell d=0$ so that the remaining-contact and alternating-defect terms cancel. The displayed matrix is therefore $(L_1,L_2)^\dagger(L_1,L_2)$ and is positive.
+\end{proof}
+
+The result is unconditional and uses the \emph{actual} bosonic pair algebra, not a generic projector overlap estimate. It is still insufficient for O: the block estimate controls a joint $u,d,e,f$ correlation, whereas O contains $b^\dagger b$. The factor $n-1$ is also explicit. The correct next difficulty is to connect even-parity leakage to this Gram structure with an $n$-uniform coefficient.
+
+\section{What is promising now---and what is not}\label{sec:outlook}
+\subsection{The two active proof mechanisms}
+It is useful to think of the present program as two distinct instances of the same basic question: how much can contact amplitudes avoid the additional constraints imposed by symmetrization?
+
+\textbf{Contact-free side.} Starting from $p=\Delta_n^2F$, the operator $A_n$ generates an exceptionally constrained pre-zero-mode. The exact source formula, Gamma--$E_1$ cancellation, and double-contact annihilation should make its inverse-weighted contact amplitude small compared with $\ip p{Hp}$. The missing theorem is the uniform coupling bound (C$_*$) or a replacement with comparable strength. Its difficulty is the input metric and the minimal contact-amplitude lift, not merely the set of output monomials.
+
+\textbf{Contact-positive side.} The full double-pair Gram term has even $h$-parity, and the odd contact block has the exact form O. A three-pair exchange algebra and a positive Gram completion constrain canonical odd lifts. The missing theorem is a bound on $b^\dagger b=P_-DP_+DP_-$ that retains both odd contact energy and occupation-one structure, together with control of the even/mixed parity blocks.
+
+In both cases the most favorable constraints apply to a \emph{particular image} of a map. A proof that treats arbitrary output amplitudes, or separates terms that cancel before squaring, is liable to require impossible constants.
+
+\subsection{A short, prioritized list of research questions}
+\begin{enumerate}
+\item \textbf{Can the three-pair algebra describe $b^\dagger b$?} Normal order $P_-DP_+DP_-$ on canonical odd lifts, retaining the $S_3$ cyclic relation after another pair annihilation. Seek an identity in terms of $u,d,e,f$ and the positive double-pair Gram, not merely a norm estimate. This is the most concrete local calculation now suggested by the parity program.
+\item \textbf{Can the source be estimated against its \emph{input} metric?} Instead of bounding $s=CA_np$ as a generic zero mode, develop a confluent coherent-orbital Gram estimate for the combined Gamma evaluation and $E_1$ derivative, with $p=\Delta_n^2F$ in the exact Bargmann norm. The source formula \eqref{eq:source-exact} is a natural starting point.
+\item \textbf{Could a joint $P/Q$ identity supersede both lemmas?} The two block inequalities are sufficient, but may be significantly stronger than $G_n\ge1/2$. The same partial symmetrization produces the source constraints, the spurious parity sector, and the double-pair Gram. One should look for an identity that cancels their dangerous cross terms \emph{before} estimating individual norms.
+\item \textbf{What should be proved on the physical effective range instead?} The physical gap needs control only on $\Ran\pair_N^\dagger$; the full auxiliary gap demands more. If the spurious sector ultimately sets the bottleneck, a direct physical-range estimate could be substantially simpler, though it would require a new framework that does not assume an unknown physical gap.
+\end{enumerate}
+
+\subsection{A disciplined role for numerical work}
+Numbers have been useful for rejecting overly strong sufficient conditions and identifying which occupation channels matter. They have \emph{not} yet supplied asymptotic proof mechanisms. Future numerical experiments should answer a specific algebraic question: compute a candidate local operator, identify its dangerous states, and seek an exact rational or certified witness when it fails. Scanning additional low eigenvalues of $G_n$ is unlikely to change the present proof situation.
+
+\subsection{One informative counterexample, and two cautions}
+The stronger claim $A_n\ge\tfrac12$ on the odd-contact image is false: a certified vector at $(n,L)=(6,30)$ has normalized bare energy approximately $0.461901$, while its $V_n$-expectation is about $1.977915$ and $A_n+V_n/5$ is safely above $1/2$. Thus contact energy is essential even in the algebraically simplified odd sector. This does \emph{not} contradict O or B.
+
+A separate certified test falsifies an attractive \emph{stronger frame inequality} at coefficient $4/5$; it does not falsify B. Finally, the minimal degree-twelve contact source does not generate all higher-degree source outputs as a principal ideal. Both are reasons to avoid overstrengthening the target merely to make the algebra look simple.
+
+\paragraph{Judgment.} The recent progress is real and largely algebraic: a canonical model, a correct two-step induction, an exact pre-zero-mode source, a rational inverse majorant, a parity-resolved double-pair Gram, and an $S_3$ exchange rule. It does not yet constitute a near-complete gap proof. The most useful human intervention now may be to see whether these relations are shadows of a simpler positive operator identity rather than refine another coefficient in an already overconstrained sufficient condition.
+
+\section{A concise inventory of proof status}\label{sec:status}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.47\textwidth}>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Statement or mechanism}&\textbf{Status}\\\midrule
+$H_N^{V_0}=\pair_N\pair_N^\dagger$, physical auxiliary positive-spectrum equivalence & Exact Gram construction\\
+$G_n=\bar H_n+U_n+2\sum P_{ij}P_{g_{ij}\,\mathrm{odd}}$ & Exact positive decomposition\\
+$\Ker V_n=\Delta_n^2\mathrm{Sym}$ with canonical metric & Exact\\
+Induction $G_{n-2}\ge1/2\implies V_n\ge Q/2$ & Established conditional implication\\
+Pre-zero-mode $C_mC_\ell A_np=0$ and source formula & Exact, all degrees\\
+Quartic majorant $r_*\ge1/\lambda$ for $\lambda\ge1/2$ & Exact algebraic inequality\\
+$X^\dagger r_*(V)X\le(4/5)H$ & Open, finite-sector numerical support\\
+Diagonal B for $n=3$ at all degrees & Proved with coefficient $59/324$\\
+Diagonal B uniformly in $n$ & Open\\
+Reflection $\Pi v\Pi=\rho$; $CA_nC^\dagger=\mathscr K+U-D\Pi D$ & Exact, all degrees\\
+Canonical three-pair cyclic identity and odd Gram completion & Exact, all degrees\\
+Odd block O and full parity-block positivity & Open\\
+Uniform $G_n\ge1/2$ (or any positive constant) & Open\\\bottomrule
+\end{tabularx}
+\normalsize
+
+\appendix
+\section{Technical details worth retaining}
+\subsection{Deriving the polynomial inverse majorant}
+From \eqref{eq:r-general}, expand
+\[
+\lambda r_t(\lambda)-1
+=(2\lambda-1)(\lambda t(\lambda)-1)^2.
+\]
+This proves \eqref{eq:r-identity} directly. It also makes its limitation transparent: reducing the inductive spectral threshold to $\delta<1/2$ increases the cost of the residual $\id-Vt(V)$ in the analogous majorant. A weaker target gap is not automatically easier to prove in this method.
+
+\subsection{Contact-frame geometry and the older symmetrizer identity}
+Let $S$ be the full spectator symmetrizer and $J$ the contact-pair insertion, with $N=\binom n2$. Then
+\[
+C^\dagger=\sqrt N\,SJ,\qquad D=NJ^\dagger SJ,\qquad
+Y=(\id-JJ^\dagger)SJ,
+\]
+and hence
+\begin{equation}\label{eq:Y-gram}
+\boxed{\quad Y^\dagger Y=\frac DN-\frac{D^2}{N^2}.\quad}
+\end{equation}
+If $T=(\id-JJ^\dagger)A_nJ$ and $A_0=J^\dagger A_nJ$, symmetry $[S,A_n]=0$ gives
+\begin{align*}
+CA_nC^\dagger&=\frac12\{A_0,D\}+\frac N2(T^\dagger Y+Y^\dagger T),\\
+[A_0,D]&=N(Y^\dagger T-T^\dagger Y).
+\end{align*}
+These identities are helpful for tracing the origin of the coherence correction, but the parity decomposition \eqref{eq:parity-identity} is the more efficient starting point for positivity: it handles $\Ker D$ term by term. In particular, the anticommutator alone need not preserve $\Ran D$ and cannot simply be asserted positive.
+
+\subsection{Relation to the partial symmetrizer}
+The older tagged-particle partial symmetrizer $\mathscr B_n$ satisfies
+\[
+\boxed{\quad\mathscr B_n^\dagger\mathscr B_n=\id+\sum_i\Gamma_i,\quad
+A_n=2\mathscr B_n^\dagger\mathscr B_n-\id+U_n.\quad}
+\]
+This exposes three positive pieces in $A_n+\beta V_n+(1/2)\id$, but it does not by itself establish the required lower bound. The deeper opportunity is that the tagged symmetrizer and the double-pair contact map come from the same bosonic symmetrization procedure; the parity identity packages a nontrivial part of their relationship.
+
+\subsection{The odd-parity block from the double-pair identity}
+Writing $D=\bigl(\begin{smallmatrix}d_+&b\\b^\dagger&d_-\end{smallmatrix}\bigr)$ and $\Pi=\operatorname{diag}(1,-1)$ gives
+\[
+D\Pi D=\begin{pmatrix}
+d_+^2-bb^\dagger&d_+b-bd_-\\
+b^\dagger d_+-d_-b^\dagger&b^\dagger b-d_-^2
+\end{pmatrix},\qquad
+D^2=\begin{pmatrix}
+d_+^2+bb^\dagger&d_+b+bd_-\\
+b^\dagger d_++d_-b^\dagger&b^\dagger b+d_-^2
+\end{pmatrix}.
+\]
+Substituting into \eqref{eq:parity-B} yields \eqref{eq:parity-blocks} and, in particular, the odd target O. This elementary derivation is useful because it makes the signs unambiguous and shows why neither the retained odd-contact term nor the mixing $b$ may be discarded.
+
+\subsection{Deriving the source formula directly from a single normalized mode}
+The simplest way to recover \eqref{eq:source-exact} is to use the elementary action of functions of one oscillator number operator. Let $v$ be a normalized vector in the canonical $\alpha$-space, so $c=v\cdot\alpha$, and write $z=v\cdot y$. The Bargmann variable decomposes uniquely as $y=y_\perp+vz$, with $v\cdot y_\perp=0$. For any polynomial $p$, its one-mode expansion reads
+\[
+p(y_\perp+vz)=\sum_{k\ge0}z^k p_k(y_\perp),
+\qquad p_k=\frac1{k!}(v\cdot\nabla)^k p(y_\perp).
+\]
+Consequently the spectral multiplier $q^{c^\dagger c}$ acts by a substitution,
+\begin{equation}\label{eq:appendix-Gamma}
+(q^{c^\dagger c}p)(y)=p\!\left(y+(q-1)v(v\cdot y)\right),
+\end{equation}
+while the one-quantum projection is
+\begin{equation}\label{eq:appendix-E1}
+(E_1p)(y)=(v\cdot y)(v\cdot\nabla)p\!\left(y-v(v\cdot y)\right).
+\end{equation}
+For our spectator mode $c_i$, $v_i=\sqrt{2/3}\,u_i$, $u_i=e_i+\gamma_n{\mathbf{1}}$, and $h=u_i\cdot y$. Equations \eqref{eq:appendix-Gamma} and \eqref{eq:appendix-E1} become
+\begin{align*}
+(\Gamma_i p)(y)&=p(y-u_i h),\\
+(E_{i,1}p)(y)&=\frac23h\,\mathcal D_i p\!\left(y-\frac23u_i h\right).
+\end{align*}
+On the chosen contact hyperplane, only the two spectator indices $i,j$ touching that pair contribute to $CA_np$: all others preserve the zero at $x_i=x_j$. Symmetry of $p$ makes the two touching contributions agree. Multiplying the Gamma term by its coefficient two in $K_i$, and then summing over $i,j$, produces the coefficients four and $4/3$ in \eqref{eq:source-exact}.
+
+This derivation shows precisely why the full $E_{i,1}$ derivative is unavoidable. Whenever $p=\Delta_n^2F$, the differential operator acts on the \emph{entire product}, including $F$. Replacing the source by the action on $\Delta_n^2$ alone would miss terms that already change the relative degree-thirteen and degree-sixteen source coefficients.
+
+\subsection{The elementary three-particle auxiliary null channel}
+For a single spectator ($n=1$), the distinguished-pair Gram operator has the exact one-mode form
+\[
+\bar H_1=\id+2(-\tfrac12)^{N_c}.
+\]
+Its eigenvalue at occupation $k$ is $1+2(-1/2)^k$. The unique zero within the relative oscillator tower is at $k=1$, while the least positive value is $3/4$ at $k=3$. This makes the otherwise abstract spurious-kernel issue concrete: the occupation-one mode is a linear relation among the three ways of choosing a contact pair.
+
+The completed auxiliary operator is $G_1=\bar H_1+E_{c,1}$, so its occupation-one eigenvalue is raised to $1$, and $G_1\ge3/4$. More generally, the penalty $\sum_iE_{i,1}$ appearing in \eqref{eq:positive-completion} removes lifted versions of this elementary three-particle relation. The other penalty in \eqref{eq:positive-completion} removes odd exchange between two contact pairs. This explains why the completion has exactly the two types of terms it does, rather than an ad hoc collection of positive operators.
+
+For two spectators, the contact Gram and pair-overlap calculus can also be analyzed exactly; the needed base half-gap is available from the previous all-degree calculations. Beyond these base cases, however, the difficulty is collective: neither the occupation-one penalty nor the contact energy can be handled as a collection of independent one- or two-mode estimates with constants uniform in $n$.
+
+\subsection{The three-spectator diagonal proof in slightly more detail}
+The $n=3$ diagonal estimate \eqref{eq:B-n3} follows from a useful elementary projective geometry. For any normalized mode $c$,
+\begin{equation}\label{eq:Ki-minorant}
+K(c)=2(-\tfrac12)^{N_c}+E_{c,1}\ \ge\ -\frac1{16}\id-\frac3{16}E_{c,3}.
+\end{equation}
+This is a scalar check in each occupation sector: occupation three is the only channel more negative than $-1/16$, and its exact value is $-1/4$. For a pair of modes $c_i,c_j$ with overlap $1/3$, $E_{i,3}$ and $E_{j,3}$ become rank-one projections in each homogeneous two-mode degree $d\ge3$. Their mutual overlap is the finite binomial sum
+\begin{equation}\label{eq:ad-formula}
+a_d=3^{-d}\sum_{r=0}^{\min(3,d-3)}(-8)^r\binom3r\binom{d-3}r.
+\end{equation}
+Direct rational evaluation in the finite head, followed by a monotone absolute-sum estimate on the tail, gives
+$\sup_{d\ge3}|a_d|=145/243$, attained at $d=5$. Hence the sum of the two rank-one projections has norm at most $1+145/243$, and \eqref{eq:Ki-minorant} implies
+\[
+\id+K_i+K_j\ge\id-\frac18\id-\frac3{16}\left(1+\frac{145}{243}\right)\id
+=\frac{373}{648}\id.
+\]
+For $n=3$, average this last bound over the three spectator pairs. Since each $K_i$ occurs twice,
+\[
+A_3=\frac12\sum_{i<j}(\id+K_i+K_j)-\frac12\id
+\ge\frac{157}{432}\id.
+\]
+The nonzero eigenvalues of the three-spectator contact Gram start at $3/4$; therefore
+\[
+Q_3(A_3-\tfrac12)Q_3+\frac{59}{324}V_3
+\ge\left(\frac{157}{432}-\frac12+\frac{59}{324}\frac34\right)Q_3=0.
+\]
+This proof is efficient and completely uniform in angular momentum. Its limitation is also transparent: averaging a fixed two-mode lower bound over $\binom n2$ pairs does not retain an $n$-independent lower bound on $A_n$ as $n$ grows. The local mechanism alone does not prove Lemma B.
+
+\subsection{Why an odd source is not the same as an odd contact amplitude}
+Two different parity statements enter the present program and should not be confused.
+
+The first concerns $s=CA_np$ for $p\in\Ker V_n$. This source is a special image of a contact-free state. Its vanishing conditions, Gamma--$E_1$ cancellation, and pre-zero-mode property follow from the input Laughlin ideal. In a touching-pair oscillator basis, it has restricted occupation rows (including the absent degrees $0,1,3$).
+
+The second concerns an \emph{arbitrary} odd contact amplitude $y=P_-y$, not necessarily in $\Ran C$ and not generally obtained from a contact-free source. Its physical auxiliary image $q=C^\dagger y$ is spurious by double-pair exchange, but $Dy$ can have even components. The canonical odd lift space $\mathcal Y=\Ran(P_-C)$ is a further proper subspace, and the cyclic three-pair relation is strongest there. Thus there are three nested types of restrictions, each with a different origin:
+\[
+\boxed{\text{Laughlin source }CA_n\Pf}
+\qquad\text{versus}\qquad
+\boxed{\text{odd outputs }P_-\HH_{\mathrm{out}}}
+\qquad\text{versus}\qquad
+\boxed{\text{canonical odd lifts }\mathcal Y}.
+\]
+No general inclusion between the special source subspace and the odd-output space is implied by these labels. An eventual joint proof might exploit the common pair-symmetrization algebra, but it must connect these spaces by an explicit map and not simply transfer a selection rule from one to another.
+
+\section{Sources and reproducibility}\label{sec:refs}
+This working memorandum synthesizes the accompanying internal research reports and their mathematical certificates (October--November 2026). It is not an independent refereed verification of every lengthy computer-assisted calculation. The algebraic statements have proofs in the respective reports; numerical statements here are identified as such. For a rigorous writeup intended for publication, the few computer-assisted negative witnesses should be rechecked from their original archived input vectors and interval arithmetic.
+
+\begin{itemize}
+\item \emph{Canonical oscillators and the bosonic auxiliary half-gap}: canonical $\alpha_i$ construction, Laughlin multiplication metric, and elementary source identities.
+\item \emph{Pre-zero-mode reductions for the bosonic quartic contact estimate}: the commutator-moment expansion and four-particle leakage.
+\item \emph{Induction-assisted contact-source estimates for the bosonic half-gap}: inverse-weighted coupling and the finite-product hierarchy.
+\item \emph{Four-particle exclusion, source multipliers, and the uniform bosonic gap}: nonorthogonal coherent-orbital inequalities, exact source rows, and the higher-degree multiplier obstruction.
+\item \emph{The contact-positive block: sharp local control and symmetry coherence}: the $n=3$ theorem, local touching-pair compression, and contact-frame geometry.
+\item \emph{Symmetry coherence and contact-pair parity in the bosonic auxiliary problem}: reflection, double-pair parity and its full block decomposition.
+\item \emph{Odd contact amplitudes, three-pair exchange, and a positive Gram completion}: three-pair cyclic identity, odd Gram positivity, local odd cancellation, and the certified bare-energy counterexample.
+\end{itemize}
+
+\medskip
+\textbf{Bottom line.} The active program now has two concrete missing inequalities, both tied to special symmetrizer-generated images. The mathematics developed so far is useful independently of the eventual gap proof; the next decisive step must turn the image geometry into an \emph{effective, uniform} positive inequality rather than another formal decomposition.
+\end{document}

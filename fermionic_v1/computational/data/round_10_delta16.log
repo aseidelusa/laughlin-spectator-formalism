@@ -1,0 +1,18 @@
+compressed data/compact_M10_P8.json cost 0.7571637947664915 gap 0.24165618931389482
+four 6 1 1 True 
+four 8 1 1 True 
+four 9 1 1 True 
+four 10 2 2 True 
+four 11 1 1 True 
+four 12 3 3 True 
+four 13 2 2 True 
+four 14 4 4 True 
+four 15 3 3 True 
+four 16 5 5 True 
+four 17 4 4 True 
+four 18 7 6 True 
+four 19 5 5 True 
+four 20 8 7 True 
+four 21 7 6 True 
+four 22 10 7 False negative pivot 9
+seconds 1.7559194564819336

@@ -1,0 +1,77 @@
+Ten-orbital fermionic V1 certificate: fresh verification
+Source archive: fermionic_v1_compact_bound.zip
+Witness: data/compact_M9_P7.json
+M=9 means active orbitals 0,...,9 (10 orbitals); P=7 means tag levels 0,...,7 (8 levels).
+Verification uses Python standard library; no optimizer or external numerical libraries.
+Command: sha256sum -c SHA256SUMS
+README.md: OK
+angular_local.py: OK
+benchmark_gao_ldl.py: OK
+check_normalized.py: OK
+check_sphere_transfer.py: OK
+compact_exact.py: OK
+data/compact_M10_P8.json: OK
+data/compact_M9_P7.json: OK
+data/final_verification.log: OK
+data/gao_benchmark.log: OK
+data/gao_benchmark_metadata.json: OK
+data/gao_comparison.json: OK
+data/gao_ldl_benchmark.log: OK
+data/gao_ldl_benchmark_metadata.json: OK
+data/general_compressed_M10_P8.log: OK
+data/general_white_M9_P7.log: OK
+data/normalization_checks.json: OK
+data/opt_M10_P8_general_compressed.json: OK
+data/opt_M11_P9_contact.json: OK
+data/opt_M9_P7_contact_slack.json: OK
+data/opt_M9_P7_general_compressed_whiten.json: OK
+data/own_benchmark_metadata.json: OK
+data/round_10_delta16.log: OK
+data/round_final9.log: OK
+data/sphere_transfer_diagnostics.json: OK
+data/verified10.log: OK
+data/verified9.log: OK
+data/verified_M10_P8.json: OK
+data/verified_M10_P8_rational.json: OK
+data/verified_M9_P7.json: OK
+data/verified_M9_P7_rational.json: OK
+exact_certificate.py: OK
+fermionic_v1_compact_bound_report.pdf: OK
+general_pair.py: OK
+optimize_family.py: OK
+report.tex: OK
+round_general.py: OK
+verify_compact.py: OK
+Exit status: 0
+Command: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B verify_compact.py data/compact_M9_P7.json
+Scalar inequalities and four-body source kernels PASS
+Strict local comparison PASS: 140 nonzero blocks, max 20
+Averaged four-body comparison PASS: 19 blocks, max 12
+{
+  "status": "PASS",
+  "certificate": "data/compact_M9_P7.json",
+  "elimination": "fraction-free integer",
+  "M": 9,
+  "P": 7,
+  "active_orbitals": 10,
+  "tag_levels": 8,
+  "nonzero_local_blocks": 140,
+  "identically_zero_local_blocks": 25,
+  "local_maximum_size": 20,
+  "local_total_dimension": 948,
+  "local_total_rank": 846,
+  "four_blocks": 19,
+  "four_maximum_size": 12,
+  "four_total_dimension": 94,
+  "four_total_rank": 62,
+  "source_kernel_blocks": 20,
+  "local_margin": "1/2097152",
+  "h_cost_decimal": 0.7955126467138598,
+  "tail_decimal": 0.004095444549819471,
+  "gamma_decimal": 0.20039190873632073,
+  "certificate_bytes": 127915,
+  "seconds": 4.010793447494507
+}
+Exit status: 0
+Fresh verification complete. Exact gamma: 203688047831250856284223365783615201536037032104490278458917992099200074396038389059935461/1016448463990965028715354394881467681640626781598865948740923545201694922067277001418342400
+Elapsed seconds (including SHA checks): 4.097

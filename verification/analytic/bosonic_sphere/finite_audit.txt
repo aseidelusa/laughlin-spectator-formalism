@@ -1,0 +1,116 @@
+FINITE-SPHERE / ALL-FLUX SUBSTANTIVE AUDIT
+
+Source: bosonic_v0/analytic/bosonic_laughlin_gap.tex
+SHA256: cb3aa9a68fc24b9252db077fa9863ef9e4419ee40a2fe8191a07e2a3433da622
+Scope: Section VI (Finite spheres and the all-flux bound), Proposition
+prop:zeros, and the deduction at Laughlin flux. No manuscript edits.
+Status: PASS within scope. No logical gap, circularity, or range error found.
+This is a mathematical audit with exact arithmetic cross-checks, not a
+formal proof-assistant certification. General spherical identities and
+the quantitative large-flux Appendix A are audited separately.
+
+1. PASS — prop:zeros (spherical zero modes).
+Multiplication of two U_d spinors is the nonzero equivariant map to the
+maximal-spin U_{2d}; its kernel is exactly the remaining pair channels.
+Hence vanishing pair contact is equivalent to polynomial vanishing at
+coincidence. Separate homogeneity extends this to proportional spinors.
+The localization/divisibility argument with [ij]=u_i v_j-v_i u_j is valid;
+primitiveness and coprimality to u_i remove the localization. Bosonic
+symmetry makes the first quotient antisymmetric, giving a second factor.
+The distinct brackets are nonassociate irreducibles in a polynomial UFD,
+so their squared product divides the wave function. The remaining degree
+in each spinor is d-2(N-1). A negative degree rules out zero modes; degree
+zero leaves a single constant, and the bracket product is a spin singlet.
+This proves uniqueness at Laughlin flux and absence of kernel below it.
+
+2. PASS — prop:triple, eq:triple, eq:table.
+For d>=3, p_(d,q+1)/p_(d,q)=(d-q)/(2d-q) makes p_(d,q) decreasing.
+The worst allowed odd channel is q=3 because s_1=0. Its value is
+(d-2)/[4(2d-1)]. Dropping even contributions and using sum s_q=N-2
+gives the stated comparison. States with <H>=0 are annihilated by each
+positive pair projector and by D, so the h>0 derivation extends correctly.
+For d=1,2 no adverse odd channel remains. For d=0 the direct expansion
+works: H=M I, D=6 binom(N,4) I, and H^2-H-D=6 binom(N,3) I>=0.
+The five Laughlin entries are exactly 1, 6/7, 7/11, 2/5, 3/19.
+
+3. PASS — exact first Laughlin gaps.
+N=2,d=2: the projector has eigenvalues 0 (multiplicity 1) and 1 (5).
+N=3,d=4: direct exact construction of the full Hamiltonian in bosonic
+orbit-sum monomial bases, independent of the spectral argument in the
+text, gives 0 (1), 36/35 (5), 6/7 (7), 10/7 (9), 3 (13).
+Thus its positive gap is exactly 6/7. The dimension is 35. The separately
+counted highest-weight defects have multiplicities 1,1,2,3,4,4,5, so
+the stated multiplicity-free spin decomposition 6,4,3,2,0 is correct.
+The J=0 state is the unique zero mode; the exchange formula is applied
+only to positive-energy states, so its q=6 is not an out-of-range use.
+
+4. PASS — cor:twelve and tab:twelve.
+All 24 integer table entries were recomputed with exact rational
+arithmetic and agree with the manuscript. All 39 coefficients at
+d=12, k=0,2,3, q=0,...,12 independently agree with Wigner 6j values.
+Because x_k>=0, subtracting the indicated multiples gives lower bounds.
+The constant terms are 17/24 and 77/150, respectively. The resulting
+coefficients at N=7 are 19/48 and 1781/4200>5/12. For 2<=N<=13 the
+second is at least 1331/4200>3/10; for N>=14 the occupation lemma gives
+H>=I. This covers every N>=2 with no gap between ranges. Excluding
+q=1 is justified by physical Bose symmetry, not by deleting a bad
+channel on the whole auxiliary space.
+
+5. PASS — d=0,1,2 edge cases and eq:flux2.
+For d=0,1 every symmetric pair lies in the maximal-spin channel, so
+H=binom(N,2) I. At d=2 the symmetric pair spins 0 and 2 have S_i.S_j
+eigenvalues -2 and 1; summing (S_i.S_j+2)/3 yields exactly
+H=[J^2+2N(N-2)]/6. Exact full-matrix checks for N=2,...,5 agree.
+For d=2 the spectra (energy: multiplicity) are:
+N=2: 0:1, 1:5;
+N=3: 4/3:3, 3:7;
+N=4: 8/3:1, 11/3:5, 6:9;
+N=5: 16/3:3, 7:7, 10:11.
+
+6. PASS — lem:finite, coherent occupation.
+The coherent pair integral is P_ij/(2d+1), and the one-particle
+integral is I/(d+1), with normalized Haar measure. Integration of
+(nu_g-mu I)^2>=0 gives the second-moment bound directly; occupations
+at distinct g need not commute. Thus H>=(2d+1)mu(mu-1)/2 I.
+At N=d+2 this scalar is 1+d/[2(d+1)^2]>=1 and increases thereafter.
+This includes d=0 and does not conflict with possible zero modes:
+N>=d+2 is strictly below the flux needed for a Laughlin zero mode.
+
+7. PASS — lem:finite, eq:det (integer-lattice argument).
+The unnormalized monomial split coefficients have denominator dividing
+binom(2d,a+b), so multiplication by their LCM clears all denominators.
+The invariant integer lattice has the distinct-permutation orbit sums
+as an integral basis. Its complexification is the whole bosonic space,
+of dimension binom(N+d,N). The matrix need not be Euclidean symmetric;
+self-adjointness in the physical inner product ensures real nonnegative
+eigenvalues. Removing zero roots from the integer characteristic
+polynomial makes the product of positive eigenvalues a positive integer.
+Bounding every other factor by L_d binom(N,2) proves eq:det. A positive
+eigenvalue exists on the fully polarized state. For d=0, L_0=1 and
+m_(N,0)=1, so the formula correctly gives the bound 1, with no 0^0 issue.
+
+8. PASS, CONDITIONAL ON APPENDIX A — cor:c, eq:global-c.
+The case split is exhaustive: d>=D_* uses the 1/60 large-flux theorem;
+d<D_*, N>=d+2 uses H>=I; the remainder has N<=d+1<=D_*.
+Every binomial(2d,a) divides (2d)!, hence L_d<=L. Also binom(N,2)
+<=binom(D_*,2) and binom(N+d,N)<=2^(N+d)<=2^(2D_*).
+Monotonicity in these positive integer upper bounds gives the common
+c_* exactly as written. The expression is positive and <=1/120, so it
+is below both constants in the other cases. This is a valid quantitative
+finite-sector completion, not an inference of uniformity from merely
+pointwise finite-dimensional positivity. There is no circularity within
+this finite-sector argument. Its premise from Appendix A must be audited
+separately before declaring the complete spherical theorem established.
+
+9. PASS, CONDITIONAL ON LARGE-FLUX THEOREM — Laughlin sequence.
+At d=2(N-1), the unique singlet zero mode identifies the positive spectral
+gap with the excitation gap at that particle number and flux. Uniform-in-N
+large-flux bounds pass to this sequence as N->infinity. The condition
+d>=2^37 is equivalent to N>=2^36+1. The all-flux c_* covers the remaining
+sizes. No hidden exchange of nonuniform limits is used.
+
+Reproducible supplementary checks:
+  finite_checks.py — exact Fraction/SymPy computations; no SDP or floats.
+  finite_checks.json — successful output, status PASS.
+The code is an independent arithmetic cross-check; the manuscript's
+finite-sphere proofs remain expressible as finite hand-checkable algebra.

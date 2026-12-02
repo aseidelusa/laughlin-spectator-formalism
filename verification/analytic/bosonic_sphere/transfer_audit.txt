@@ -1,0 +1,47 @@
+ROOT AUDIT: UNIFORM LARGE-FLUX TRANSFER
+
+Source: bosonic_v0/analytic/bosonic_laughlin_gap.tex, Section V.B,
+equations labelled eq:knorm, eq:margin and eq:error.
+
+1. The planar weighted norm bound is valid. On |s|=3/2 one has
+   |L_k(s)| <= 4*8^k. Cauchy bounds the coefficient by
+   4*8^k*(2/3)^q. For q >=12(k+1), split the exponential into
+   two halves: 8*(2/3)^6<1 and sqrt(2/3)<5/6 imply an upper bound
+   4*(5/6)^q. Below the cutoff the diagonal-unitary bound |ell_kq|<=1
+   gives at most 12^3*(k+1)^3. The entire geometric weighted sum
+   contributes 1584. Thus the claimed bound 4096*(k+1)^3 is conservative.
+
+2. The coefficient-error split is correct. The omitted k tail is a
+   planar tail, not an uncontrolled spherical tail. Each retained k
+   has a spherical realization once d>=k. Choose K first from summable
+   t_k*(k+1)^3, then choose d from convergence of finitely many retained
+   coefficient sequences and of the p=10 coherent coefficients.
+
+3. The occupation estimate s_q <=16(q+1)^2*(1+v) converts the weighted
+   coefficient norm into an expectation bound, without any factor of N.
+   Each of the two norm budgets is epsilon/64; multiplication by16
+   therefore gives epsilon*(1+v)/2. The coherent pair-cost discrepancy
+   is at most epsilon*v/2. Their total is at most epsilon*(1+v).
+
+4. The scalar comparison is correctly oriented. The truncated sum of
+   nonnegative t_k is no larger than the full sum, so replacing it by
+   the full sum only weakens the lower bound. The only negative residual
+   coefficient is r_1, and spherical physical extraction gives s_1=0.
+   All other residual contributions can be dropped.
+
+5. The normalized estimate is consequently
+   e >= (gamma-epsilon)+(eta-epsilon)*v,
+   with a threshold depending on epsilon but not N. Multiplication by
+   h=<H> gives the asserted operator quadratic-form bound. If h=0,
+   every pair projector kills the state and so do H^2 and D.
+
+6. Choosing 0<epsilon<min(gamma,eta) and using D>=0 yields a uniform
+   lower bound on the positive spectrum for every N. This proves
+   liminf_{d->infinity} inf_{N>=2} Delta(H_{N,d}) >= gamma.
+   Since the flux threshold is uniform in N, it applies to the
+   Laughlin sequence d=2(N-1), giving the same lower limit there.
+
+Scope: This checks the logical transfer and its normalization using the
+recoupling, coherent and occupation lemmas audited separately. It does not
+infer uniformity from convergence at fixed N or from numerical tests.
+No unresolved issue was identified in this part of the proof.

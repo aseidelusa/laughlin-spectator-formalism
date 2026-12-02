@@ -1,0 +1,57 @@
+assembled 0 / 190 seconds 0.14350533485412598
+assembled 30 / 190 seconds 0.5979702472686768
+assembled 60 / 190 seconds 3.572675943374634
+assembled 90 / 190 seconds 11.31834888458252
+assembled 120 / 190 seconds 18.478896856307983
+assembled 150 / 190 seconds 22.433661699295044
+assembled 180 / 190 seconds 23.424245357513428
+solving 2363 variables 212 blocks max 32 assembly seconds 24.027234315872192
+/workspace/scratch/8ef834f0f6c4/fermionic_v1_compact_bound/optimize_family.py:141: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  for j in range(i,len(v)):row[ri[T][i,j]]+=.5*v[i]*v[j]*(1 if i==j else 2)
+{
+  "M": 10,
+  "P": 8,
+  "general": true,
+  "slacks": false,
+  "status": "optimal_inaccurate",
+  "cost": 0.7522108072322835,
+  "tail": 0.0011800159196136883,
+  "gap": 0.2466091768481028,
+  "seconds": 106.9155912399292,
+  "solve_time": 60.754969745,
+  "variables": 2363,
+  "blocks": 212,
+  "largest_block": 32,
+  "local_blocks": 190,
+  "local_largest": 32,
+  "h": [
+    0.44639255157242946,
+    0.11202919296002235,
+    0.0720063800700889,
+    0.00013375384156202728,
+    0.04015410082650092,
+    0.037454991273833,
+    0.03595321203338711,
+    0.002443559726352528,
+    0.0056430649281071
+  ],
+  "qduals": {
+    "2": 0.0004359172695638533,
+    "4": 0.0030618646777882644,
+    "5": 1.5816853391090713,
+    "6": 0.12073430905095259,
+    "7": 0.6531227854607752,
+    "8": 0.2774976292223748,
+    "9": 0.7152493766436281,
+    "10": 0.23806399719965435,
+    "11": 0.7461023199375156,
+    "12": 0.3100044012945743,
+    "13": 0.627188602095789,
+    "14": 0.5775331882530673,
+    "15": 0.44087422711019486,
+    "16": 0.6765952979008724,
+    "17": 0.45411735532147096,
+    "18": 0.7169253939282794
+  },
+  "slack_values": {}
+}

@@ -1,0 +1,14 @@
+{
+  "source_filename": "Bosonic-Laughlin-gap-improved-1.tex",
+  "source_sha256": "cb3aa9a68fc24b9252db077fa9863ef9e4419ee40a2fe8191a07e2a3433da622",
+  "gamma": "86493971/1025024000",
+  "eta": "72872120059/74973184000",
+  "weighted_norm_geometric_sum": "1584",
+  "weighted_norm_coefficient_bound": 3312,
+  "weighted_norm_budget": 4096,
+  "circle_split_ratio": "512/729",
+  "epsilon_error_factor": "1/2",
+  "large_flux_gamma_minus_001": "85468947/1025024000",
+  "large_flux_margin_above_1_12": "150841/3075072000",
+  "moderate_flux_margin_above_1_60": "9466909/15375360000"
+}

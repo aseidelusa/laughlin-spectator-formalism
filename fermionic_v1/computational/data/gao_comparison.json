@@ -1,0 +1,16 @@
+{
+  "paper_url": "https://arxiv.org/abs/2610.12700",
+  "certificate_sha256": "b9a94d46c8a90e0206d98b700712686d3f2bc2725efcadab3e6513759abbba81",
+  "certificate_bytes": 688915,
+  "verifier_sha256": "ded1fd1769185bae6df52c95f144832c71c7cfe13d9c36de5556b0f3ec848a45",
+  "original": {
+    "exit_code": 0,
+    "wall_seconds": 49.837408449006034,
+    "max_child_RSS_KiB": 22896
+  },
+  "ldl": {
+    "exit_code": 0,
+    "wall_seconds": 42.637119951003115,
+    "max_child_RSS_KiB": 22648
+  }
+}

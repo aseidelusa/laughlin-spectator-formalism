@@ -1,0 +1,76 @@
+Fresh verification of eleven-orbital fermionic V1 certificate
+Source archive: fermionic_v1_compact_bound.zip
+Command: python3 verify_compact.py data/compact_M10_P8.json
+Python: 3.12.16
+Started (UTC): 2026-12-02T00:46:15.988550+00:00
+Source checksum verification:
+README.md: OK
+angular_local.py: OK
+benchmark_gao_ldl.py: OK
+check_normalized.py: OK
+check_sphere_transfer.py: OK
+compact_exact.py: OK
+data/compact_M10_P8.json: OK
+data/compact_M9_P7.json: OK
+data/final_verification.log: OK
+data/gao_benchmark.log: OK
+data/gao_benchmark_metadata.json: OK
+data/gao_comparison.json: OK
+data/gao_ldl_benchmark.log: OK
+data/gao_ldl_benchmark_metadata.json: OK
+data/general_compressed_M10_P8.log: OK
+data/general_white_M9_P7.log: OK
+data/normalization_checks.json: OK
+data/opt_M10_P8_general_compressed.json: OK
+data/opt_M11_P9_contact.json: OK
+data/opt_M9_P7_contact_slack.json: OK
+data/opt_M9_P7_general_compressed_whiten.json: OK
+data/own_benchmark_metadata.json: OK
+data/round_10_delta16.log: OK
+data/round_final9.log: OK
+data/sphere_transfer_diagnostics.json: OK
+data/verified10.log: OK
+data/verified9.log: OK
+data/verified_M10_P8.json: OK
+data/verified_M10_P8_rational.json: OK
+data/verified_M9_P7.json: OK
+data/verified_M9_P7_rational.json: OK
+exact_certificate.py: OK
+fermionic_v1_compact_bound_report.pdf: OK
+general_pair.py: OK
+optimize_family.py: OK
+report.tex: OK
+round_general.py: OK
+verify_compact.py: OK
+Scalar inequalities and four-body source kernels PASS
+Strict local comparison PASS: 190 nonzero blocks, max 32
+Averaged four-body comparison PASS: 22 blocks, max 16
+{
+  "status": "PASS",
+  "certificate": "data/compact_M10_P8.json",
+  "elimination": "fraction-free integer",
+  "M": 10,
+  "P": 8,
+  "active_orbitals": 11,
+  "tag_levels": 9,
+  "nonzero_local_blocks": 190,
+  "identically_zero_local_blocks": 30,
+  "local_maximum_size": 32,
+  "local_total_dimension": 1948,
+  "local_total_rank": 1760,
+  "four_blocks": 22,
+  "four_maximum_size": 16,
+  "four_total_dimension": 136,
+  "four_total_rank": 83,
+  "source_kernel_blocks": 23,
+  "local_margin": "1/2097152",
+  "h_cost_decimal": 0.7571637947664915,
+  "tail_decimal": 0.0011800159196136883,
+  "gamma_decimal": 0.24165618931389482,
+  "certificate_bytes": 256858,
+  "seconds": 7.372850656509399
+}
+Process exit code: 0
+Wall time (seconds): 7.424446
+Exact gamma: 5551146202284447291653469132724395266029559236172221183281973983045852935474459396467689775549948129/22971256056156249508730095752607842865102963749622516116221689494629831269607078562630294527016960000
+Verification JSON: /workspace/scratch/189fd409e918/laughlin_archive_staging/verification/fermionic_v1_11_orbitals.json

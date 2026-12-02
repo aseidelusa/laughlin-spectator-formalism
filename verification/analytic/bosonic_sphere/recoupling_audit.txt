@@ -1,0 +1,210 @@
+SPHERICAL RECOUPLING AND OCCUPATION AUDIT
+
+Source: bosonic_v0/analytic/bosonic_laughlin_gap.tex
+Scope: Section IV and Section V through Lemma [Total occupation of a range
+of spectator channels], approximately source lines 790–1121.
+Status: PASS for the assigned scope. No substantive mathematical error,
+singular endpoint, or concealed particle-number dependence was found.
+This is a direct audit of the present source, not evidence of what an earlier
+checkpoint or earlier model had verified. It does not by itself audit the
+later transfer theorem or the final numerical threshold.
+
+METHOD AND INDEPENDENT CHECKS
+
+I independently derived the operator normalizations, the exchange scalar,
+the recoupling sign and factorial formula, the coherent-state projection
+formula, the occupation cap, and the band estimate. These all-range
+derivations are the basis of the verdict. Exact finite checks provide
+additional protection against convention and indexing errors; they are
+not treated as a proof of a general claim.
+
+The companion script check_recoupling.py ran successfully using SymPy 1.14.0:
+  * 505 exact comparisons of eq:racah with the Wigner 6j symbol, covering
+    d=1,...,10 and every k,q in 0,...,d. All eigenvalues also had |ell|<=1.
+  * 54 independent direct coupled-spin swap expectations, covering d=1,...,4
+    and every k,q. Each CG state had exact norm one, and its swap expectation
+    agreed with eq:racah. This checks the exchange phase without merely
+    repeating the 6j factorial substitution.
+  * 404 exact comparisons of eq:sb with squared CG projection coefficients,
+    covering d=1,...,8, every p=0,...,2d and q=0,...,min(p,d).
+  * 524 exact comparisons of every eigenvalue entering delta_{p,d} in
+    eq:sph-two, covering d=1,...,8 and every p=0,...,2d, j=0,...,p.
+All passed. Machine-readable counts are in recoupling_exact_checks.json.
+
+1. PAIR EXTRACTION, PHYSICAL SUBSPACE, AND SELECTION RULE
+
+Labels: eq:cg, eq:f and the preceding extraction construction.
+
+With the stated orthonormal monomials, multiplication maps
+  |a>_d |b>_d -> sqrt(C(d,a) C(d,b)/C(2d,a+b)) |a+b>_{2d}.
+Vandermonde's identity shows multiplication times its adjoint is the identity
+on U_{2d}. Thus multiplication is exactly W*, and WW* is the maximal-pair-spin
+projector, without an omitted normalization constant. The irreducible-space
+argument in the text is also sufficient.
+
+For N>=2, multiplying a fixed-pair extraction by sqrt(C(N,2)) gives B*B=H
+on the symmetric N-particle space. Each disjoint second contact is counted
+once for each chosen first contact, so B*VB=D with the text's ordered-disjoint
+pair convention. In particular, no factor two is missing.
+
+The one-step-lowered magnetic weight of Sym^3 U_d is one-dimensional for
+d>=1 and is already in its top-spin summand. Therefore the spin 3d/2-1
+summand is absent. Pair multiplication is equivariant, so E_{i,1}B Psi=0
+holds also in an N-particle state: the other particles simply supply tensor
+coefficients. The physical restriction s_1=0 is genuine and is not asserted
+on arbitrary auxiliary vectors. If h=0, all P_a Psi vanish; the separate
+zero-energy treatment is valid. N=2 gives no spectators and causes no issue.
+
+2. SINGLE EXCHANGE AND INTERNAL-EXCITATION POSITIVITY
+
+Labels: lem:ex0, eq:square-sph, eq:split, eq:sph-stars.
+
+The split coefficients in eq:split follow directly from the multiplication
+matrix above. Evaluating the highest polynomial F_q after splitting and
+swapping with x=(1,0) indeed selects the term with all q lowerings in the
+marked variable and then r=0. The scalar is (-1)^q C(d,q)/C(2d,q).
+Counting the two possible common particles of overlapping contacts produces
+the factor 2 in eq:square-sph.
+
+The isometric embedding I_k exists exactly in the asserted range 0<=k<=d:
+the spins in U_{d+2k} tensor U_d range from k to d+k. The swap compression
+(I_k* tensor I) tau (I_k tensor I) is self-adjoint and contractive.
+The phase of I_k cancels. Anchoring all terms at the same first particle
+makes their target spaces identical even for odd k, and the construction
+does not silently symmetrize the unequal-degree pair.
+
+In x_{k,d}, diagonal terms sum to 2h before division by 2h. For each first
+unordered contact, the two possible anchors give two equal compressed-swap
+terms, canceling the factor 1/2 and leaving coefficient one in front of
+sum_q ell_{kq}^{(d)} s_q. Hence both the identity and nonnegativity are valid
+for compatible amplitudes f=B Psi/sqrt(h). Their origin is this physical
+image; one should not extend this positivity conclusion to arbitrary f
+without a separate argument.
+
+3. EXACT RECOUPLING AND WEIGHTED CONVERGENCE
+
+Labels: lem:racah, eq:racah, eq:A, eq:elllim, eq:majorant.
+
+I checked the factorial identity against the primary authoritative Racah
+formula, NIST Digital Library of Mathematical Functions, Section 34.4,
+equation 34.4.2: https://dlmf.nist.gov/34.4.E2 .
+
+For sigma=d/2, a=sigma+k, b=c=sigma, j=d, J=3sigma-q, converting
+((ab)j,c)J to ((ac)j,b)J gives three phase exponents:
+  a+b-j=k;
+  a+b+c+J=3d+k-q;
+  j+b-J=q.
+Their sum is 3d+2k, hence the overall sign (-1)^{3d}. The dimension factor
+is 2d+1. This gives exactly the 6j symbol printed in the manuscript.
+
+The four triangle factors times that dimension factor reduce to
+  (2d+1) k!(d-k)!(d+k)!/(2d+k+1)!
+    times (d-q)! q! (2d-q)!/(3d-q+1)!.
+Writing the Racah summation variable as 3d-q+i gives denominator
+  (d-q-k+i)!^2 i!^2 (k-i)! (q-i)! (d+k-i)!
+and numerator (3d-q+i+1)! with total sign (-1)^{q+i}.
+The potentially additional lower limit i>=k+q-d is exactly implemented by
+the stated zero convention for (d-q) falling (k-i). Dividing by the k=i=0
+term gives eq:A and the two binomial coefficients without residual factors.
+The boundary formulas k=0 and q=0 both follow.
+
+For fixed k and d>=2k+2, the denominator of A is >=d^{2k}; its numerator is
+<= (3d/2)^i d^{2(k-i)} (4d)^i. Thus A<=6^i. Also
+  C(d,q)/C(2d,q) = product_{r=0}^{q-1} (d-r)/(2d-r) <=2^{-q}.
+Summing the resulting binomial majorant gives
+  |ell_{kq}^{(d)}| <=2^{-q}[7(q+1)]^k.
+The planar formula has the same or a smaller majorant. Its product with
+(q+1)^2 is summable for each fixed k. Pointwise convergence plus dominated
+convergence therefore proves eq:elllim. The extension by zero for q>d is
+legitimate. This is a fixed-k argument: it does not assert uniformity for
+k increasing with d, and the later proof must retain a finite k cutoff.
+
+4. COHERENT MEASUREMENTS AND THE SHARPER PAIR COST
+
+Labels: eq:nocc, lem:sph-coherent, eq:sr, eq:sb, eq:sph-two.
+
+For each g, the projector onto two particles in the coherent orbital is
+dominated by the pair's maximal-spin projector. Summing gives
+C(n_g,2)<=V. The scalar integer inequality m<=1+C(m,2) then gives n_g<=I+V.
+The normalized Haar twirl of a rank-one projector on U_d is I/(d+1), hence
+n<=(d+1)(1+v). The same twirl on the marked U_{2d} gives the correctly
+normalized bound R_p^{(d)}<=I+V.
+
+An independent derivation of the spectral coefficients is as follows.
+For degrees m,l the highest polynomial of defect q has norm squared
+  C(m+l-q+1,q)/(C(m,q) C(l,q)).
+The Vandermonde sum in the manuscript is correct. Its normalized
+|q>_m |0>_l coefficient squared is C(l,q)/C(m+l-q+1,q). Lowering p-q times
+contributes the squared factor
+  C(p,q) (m-q) falling (p-q)/(m+l-2q) falling (p-q).
+Dividing the projected trace by the irrep dimension m+l-2q+1 and multiplying
+by m+1 yields eq:sb at m=2d,l=d. No normalization is omitted.
+
+All denominators are nonzero in 0<=q<=min(p,d), 0<=p<=2d. In particular
+p-q<=2d-q<=3d-2q. Coefficients for q>p vanish by the magnetic-weight limit.
+For fixed p the support is finite, so the weighted convergence follows
+directly from the displayed factorial ratios.
+
+For eq:sph-two, apply the same derivation with m=l=2d to the tag and the
+maximal-spin space of a spectator pair. The resulting operator is zero on
+the orthogonal complement of that pair space; its top eigenvalue is exactly
+the stated maximum over j=0,...,p. Since p<=2d, this includes precisely the
+possible nonzero irreps. At the endpoint p=j=2d, apparent zero-base factors
+have length zero and equal one; there is no 0/0. Summing the resulting
+operator bounds over unordered spectator pairs gives delta_{p,d} V, without
+an extra combinatorial factor. At fixed p each eigenvalue tends to
+2^{-p-1} C(p,j), which establishes the stated delta limit.
+
+5. UNIFORM CHANNEL OCCUPATION
+
+Labels: prop:channel, eq:budget.
+
+If d<16(q+1)^2, integrality gives d+1<=16(q+1)^2, and the coarse occupation
+bound suffices. If d>=16(q+1)^2, p=3q is in the permitted measurement range.
+For q>=1, factorwise lower bounds in eq:sb give the planar binomial weight
+times correction
+  (1-q/d)^q (1-3q/(2d))^{2q} >=1-4q^2/d >=3/4.
+Thus the manuscript's weaker 1/2 bound is valid. The dimension factor is
+at least 2/3. The q=0 case follows from that factor directly.
+The binomial probability with 3q trials and success probability 1/3 has
+mode q, so its mass there is >=1/(3q+1). Consequently
+b_{3q,q}^{(d)}>=1/[3(3q+1)], and positivity of the other coefficients gives
+the claimed s_q<=16(q+1)^2(1+v). For q>d, s_q=0 by definition.
+This argument has no N-dependent constant.
+
+6. UNIFORM BAND OCCUPATION
+
+Labels: lem:band, eq:band.
+
+For fixed q, summing the planar coefficients over p gives total mass 2
+and first moment 2(3q+2), as follows immediately from the negative-binomial
+generating function. With P=6(Q+1), the mass above P is at most
+  2(3q+2)/(P+1) <= (6Q+4)/(6Q+7) <1.
+Thus the retained planar mass is greater than one.
+
+For q<=Q and q<=p<=P, d>=4P^2 ensures p<=2d and positive factorwise lower
+bounds. Relative to the planar limit, the spherical coefficient is at least
+  (1-q/d)^q (1-p/(2d))^{p-q}
+times the planar coefficient. For q=0 the first product is empty, resolving
+the denominator 3d+1 exception in that product. Bernoulli gives correction
+  >=1-q^2/d-p(p-q)/(2d)
+  >=1-3P^2/(2d)>=5/8>=1/2.
+The dimension ratio is >=2/3 throughout. Therefore the summed spherical
+weight is at least 1/2 in each channel q<=Q. Summing the P+1 measurement
+inequalities and dropping nonnegative outside-channel contributions yields
+  sum_{q=0}^Q s_q <=2(P+1)(1+v).
+Finally 2(P+1)=12Q+14<=14(Q+1). This is an all-N inequality, with no hidden
+factor N-2. It is conditional on the displayed d>=4P^2, exactly as stated.
+
+CONCLUSION AND SCOPE LIMIT
+
+The inspected spherical construction, recoupling formula, coherent bounds,
+and estimates are human-checkable mathematics with sufficient proofs in
+the present manuscript. Their computational checks are reproducible
+corroboration, not an indispensable numerical certificate. The channel
+and band bounds hold even on the full auxiliary space; the missing q=1
+channel and excited-star positivity are invoked on compatible amplitudes.
+No additional assumption on N or its relation to d was needed here.
+Assessment of the final spherical theorem additionally requires the later
+coefficient-error estimates, transfer bookkeeping, and finite-flux range;
+those lie beyond this assigned segment.

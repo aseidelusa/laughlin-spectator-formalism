@@ -1,0 +1,321 @@
+\documentclass[10pt]{article}
+
+\usepackage{amsmath,amssymb,geometry,booktabs}
+\geometry{letterpaper,margin=0.88in}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\newcommand{\one}{\mathbf1}
+
+\begin{document}
+\begin{center}
+{\Large\bfseries Reconstructing the two-tag gap for planar bosons}\\[4pt]
+{\large A derivation and independent finite certificate for the $V_0$ projector Hamiltonian}
+\end{center}
+\textbf{Theorem.} On the full symmetric planar Bargmann space, for every $N\ge2$,
+\[
+ H_N^2\ge\gamma H_N,\qquad H_N\ge\gamma(I-P_{\ker H_N}),\qquad
+ \boxed{\gamma=\frac{93351712607753}{340787203407872}=0.273929630203\ldots } .
+\]
+Each unordered pair has coefficient one. The estimate holds simultaneously in all angular momenta and includes center-of-mass excitations.
+
+The proof charges the adverse exchanges of one marked pair against positive spectator contacts. Two facts make the price affordable. A physical marked state has no one-quantum triple component, and two coincident pairs are even under exchange of their centers. A coherent superposition of the two tag levels then lowers the most expensive allowed contact price from $1.13391\ldots$ after deleting its interference term to $1.0000000045585\ldots$. The excess above one is paid explicitly in the last step. The certificate uses local matrices up to dimension 1610; its extension to arbitrary particle number is analytic.
+
+\textbf{Source of the certificate.} Section 8 of \texttt{uniform\_two\_tag\_contact\_gap.pdf} specifies the sharpened record, \texttt{sharper.json}. Appendix A and Eq.~(5.2) of \texttt{Gap\_of\_gaps-7.pdf} give its rational input. We recovered these data, assembled fresh occupation matrices, checked them with integer residuals and repeated the angular price calculation with outward bounds. Both source PDFs accompany this reconstruction. The reconstructed record uses a new serialization. The historical outer ZIP filename is unconfirmed.
+
+\subsection*{How the constants enter}
+\begin{center}\begin{tabular}{ll}\toprule
+Quantity & Certified value or bound\\\midrule
+Two octagon tag charges and three triangle charges & $3045103/4194304$\\
+Heat charge on the identity & $53415/872415232$\\
+Total scalar debit $B$ & $633434839/872415232$\\
+Even contact price $c_e$ & $\le 1.000000004559$\\
+Allowance $\delta$ to restore unit pair weight & $1/10^8$\\
+Final lower bound & $(1-B-\delta)/(1+\delta)$\\\bottomrule
+\end{tabular}\end{center}
+The physical reduction below identifies which angular prices are needed. The two polygon comparisons are proved at finite particle count by 82 integer residual tests. A convexity calculation reduces every higher count to 19 scalar minima. The proof then averages the local estimates and pays for the infinite angular tail. The limiting even price is independently recomputed by a direct sum over the free oscillator at $q=4$.
+
+\textbf{What the number measures.} The zero-energy space is present at arbitrarily high angular momentum. The inequality separates all positive energies from zero, without an upper cutoff on the orbitals or a restriction to the minimal Laughlin degree.
+\clearpage
+\section{Why a marked pair gives a physical gap}
+Use Bargmann measure $e^{-|z|^2}d^2z/\pi$, so the number basis is $z^q/\sqrt{q!}$. In the symmetric $N$-boson space let $P_{ij}$ be the vacuum projection in the relative oscillator $(z_i-z_j)/\sqrt2$ and $H_N=\sum_{i<j}P_{ij}$. Put $n=N-2$ and $M=\binom N2$. With spectators $a_1,\ldots,a_n$ write $b=(y_1+y_2)/\sqrt2$ for the marked pair center. The isometry $J$ inserts the vacuum in the marked difference. With $S_N$ orthogonal symmetrization, $T=\sqrt M S_N J$ gives
+\[
+ f=T^*\Psi=\sqrt M\,\Psi(a_1,\ldots,a_n,b/\sqrt2,b/\sqrt2),\qquad TT^*=H_N.
+\]
+Indeed $J^*$ selects the constant difference coefficient, and permutation symmetry gives $\|f\|^2=M\|P_{y_1y_2}\Psi\|^2=\langle\Psi,H_N\Psi\rangle$. Write $N_z$ for a normalized mode's number operator, and define
+\begin{align*}
+ c_i&=(\sqrt2 a_i-b)/\sqrt3,&g_{ij}&=(a_i+a_j)/2-b/\sqrt2,\\
+ U&=\sum_i{\bf1}_{\{1\}}(N_{c_i}),&O&=\sum_{i<j}P_{ij}{\bf1}_{\rm odd}(N_{g_{ij}}),\\
+ K(q)&=2(-1/2)^q+{\bf1}_{\{1\}}(q),&A&=I+\sum_i K(N_{c_i}),\qquad V=\sum_{i<j}P_{ij}.
+\end{align*}
+The marked stabilizer has $M$ cosets. Its unchanged pair contributes $I$ to $T^*T$. Either of two swaps with spectator $i$ leaves the triple center fixed and sends $c_i$ into the plane spanned by $c_i$ and the marked difference. Its $c_i$ coefficient is $-1/2$ by taking the dot product of the normalized mode vectors. Compressing the difference to its vacuum therefore contributes $(-1/2)^{N_{c_i}}$. Exchanging two whole pairs interchanges their differences and reverses $g_{ij}$. Its compression contributes $P_{ij}(-1)^{N_{g_{ij}}}$. Hence, on the entire marked space,
+\[
+ T^*T=A+V-U-2O,\qquad A+I-U=2(n+1)J^*S_{n+1}J\ge0,
+\]
+where the last symmetrizer acts on the spectators and $y_1$. The second equality follows by the same $n$ single swaps, with one marked particle kept fixed.
+
+For a physical extraction $f=T^*\Psi$, the coefficient of $c_i^1$ is proportional to $(2\partial_{a_i}-\partial_{y_1}-\partial_{y_2})\Psi$ at triple coincidence. It vanishes by symmetry. On $P_{ij}f$ the two pairs may be exchanged, giving even parity in $g_{ij}$. Thus $Uf=Of=0$, and
+\[
+ \langle\Psi,H_N^2\Psi\rangle=\langle f,(A+V)f\rangle .
+\]
+These identities extend by polynomial density since the operators are bounded at fixed $N$.
+
+For example, at $N=3$ the one spectator yields $T^*T=I+2(-1/2)^{N_{c_1}}$. Its $q=1$ sector vanishes and its smallest positive value is $3/4$ at $q=3$. This elementary example checks the sign and the factor two in the exchange term.
+
+
+\clearpage
+\section{The finite polygon inequality}
+The normalized coherent orbital of amplitude $z$ is $e^{-|z|^2/2}\sum_m z^m|m\rangle/\sqrt{m!}$. Write $p_m(x)=e^{-x}x^m/m!$ and $w_r=\sum_{m\equiv r\pmod d}p_m(x)$.
+The $d$ coherent orbitals $\phi_v=|\sqrt x e^{2\pi i v/d}\rangle$ span the orthonormal residue orbitals
+$e_r=w_r^{-1/2}\sum_{m\equiv r}\sqrt{p_m(x)}|m\rangle$.
+Let $b_r$ annihilate a particle in $e_r$, $N_r=b_r^*b_r$, and $E_{ij}=|i\rangle\langle j|$ act on the tag. All residue indices are cyclic. Write
+\[
+ B_t=\sum_{r+l\equiv t}\sqrt{w_rw_l}\,b_rb_l,
+ \qquad L_{\sigma,t}=B_t\otimes\langle0|+\sigma B_{t-1}\otimes\langle1|.
+\]
+The signed one-particle operator, positive pair operator and tag charge are
+\begin{align*}
+ W&=\sum_{j,r}W_{jr}N_r E_{jj}
+       +\sum_r(o_r b_{r-1}^*b_r E_{10}+\mathrm{adjoint}),\\
+ R&=\sum_{j,t}\alpha_{jt}B_t^*B_t E_{jj}+
+       \sum_{t,\sigma=\pm1}\theta_{\sigma,t} L_{\sigma,t}^* L_{\sigma,t},\qquad
+ J=\sum_j h_jE_{jj}.
+\end{align*}
+For $(d,x,K)=(8,5,8)$ use the two tag levels shown; outside them these operators vanish. At active count $k\le K$ check
+$W+\one_{k=K}D\le R+J$, where $D=\sum_{jr}\ell_{jr}N_r E_{jj}$. On the Fock space for the orthogonal complement of the active orbitals, all terms act as the identity on that factor. A second polygon with $(d,x,K)=(3,16,5)$ has tag zero only. Its comparison is added with weight three.
+\subsection*{Rational input}
+For the octagon the first table gives the indicated numerators with common denominator $2^{26}$. Rows are cyclic residues; the same label indexes a pair sum $t$ in the last four columns.
+\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{r|rrrrrrr}\toprule
+ $r$ & $W_{0r}$&$W_{1r}$&$o_r$&$\alpha_{0r}$&$\alpha_{1r}$&$\theta_{+,r}$&$\theta_{-,r}$\\\midrule
+% BEGIN OCTAGON
+0 & 2647004 & 1638993 & -535602 & 71279605 & 113600714 & 31467916 & 81110125 \\
+1 & 184391 & -943635 & 375231 & 71279605 & 49946680 & 78434687 & 118872825 \\
+2 & -17627965 & 2079825 & 1918276 & 93818728 & 171469736 & 70032377 & 146494565 \\
+3 & 2721894 & -13513666 & -18780953 & 71279605 & 213909876 & 20972648 & 149885205 \\
+4 & 8037784 & 6133223 & -4737967 & 142340072 & 229137637 & 0 & 70677787 \\
+5 & 7583457 & 4643333 & 1783128 & 148337085 & 49946680 & 0 & 98012739 \\
+6 & 6067030 & 4702761 & 743215 & 96723757 & 116105546 & 56862024 & 121846652 \\
+7 & 5600073 & 2533599 & -112852 & 184326811 & 112415372 & 0 & 143994980 \\
+% END OCTAGON
+\bottomrule\end{tabular}\end{center}
+The offsets are $h_0=7125665/2^{24}$ and $h_1=2501917/2^{23}$. The strengthened comparison at $k=8$ uses the following numerators.
+\begin{center}\small\setlength{\tabcolsep}{3pt}\begin{tabular}{c|rrrrrrrr}\toprule
+ $r$&0&1&2&3&4&5&6&7\\\midrule
+% BEGIN COUPONS
+$2^{26}\ell_{0r}$ & 1507824 & 1573944 & 942740 & 547844 & 374888 & 379772 & 560008 & 916896 \\
+$2^{26}\ell_{1r}$ & 1058864 & 1105196 & 662064 & 384960 & 263288 & 266712 & 393484 & 643952 \\
+% END COUPONS
+\bottomrule\end{tabular}\end{center}
+The triangle uses $2^{24}u=(5754,5497,5599)$, $2^{24}a=(8824,8494,9265)$ and $2^{24}b'_0=16971$ in place of $W_{0r},\alpha_{0t},h_0$, respectively. Its coherence and top-count allowances vanish.
+
+\clearpage
+\subsection*{Finite local positivity, independently reconstructed}
+For polygon size $d$, tag $j$, and occupation vector $n$ with $\sum_i n_i=k$, decompose by $s=j+\sum_i i n_i\pmod d$. Let $F_k=R+J-W-\mathbf1_{k=K}D_{\rm loc}$, where $D_{\rm loc}$ is the diagonal high-count allowance. The diagonal part outside $R$ is $h_j-\sum_i(W_{ji}+\mathbf1_{k=K}\ell_{ji})n_i$. From tag 0 the off-diagonal entry shifting $i$ to $i-1$ in tag 1 is $-o_i\sqrt{n_i(n_{i-1}+1)}$. For each $i\le l$ the pair extraction has coefficient
+\[
+(1+\mathbf1_{i\ne l})\sqrt{w_iw_l n_i(n_l-\mathbf1_{i=l})}.
+\]
+Accumulate products when two removals yield the same residual occupation and the same $t=i+l+j\pmod d$. The multiplier for input tags $j,j'$ is $\mathbf1_{j=j'}\alpha_{j,t-j}+\theta_{+,t}+(-1)^{j+j'}\theta_{-,t}$. This construction includes interference between both removed-pair orders and both tags.
+
+Set $D'=2^{41}$. Enclose $w_r$ by summing $t_i=x^i/i!$ to 180: if $S$ is the total sum, $S_r$ its residue subtotal and $T=t_{180}x/(181-x)$, then $S_r/(S+T)\le w_r\le(S_r+T)/S$. The checker rounds these endpoints outwards on a $2^{-116}$ mesh. For a radical of radicand in $[z_-,z_+]$ it takes $b=\lfloor D'\sqrt{z_-}\rfloor$ and checks $(b+2)^2\ge (D')^2z_+$. Including the multiplicity, each pair-row entry error is at most $4/D'$. At most $d$ entries occur per row or column of any $B_t$, so $\|\delta B_t\|\le e=4d/D'$. Fourier inversion expresses $B_t$ as an average of $b(\phi_\nu)^2$ with unit-modulus factors and normalized $\phi_\nu$, hence $\|B_t\|\le\sqrt{k(k-1)}\le k$ for $k\ge1$. It vanishes at $k=0$. The two-tag extraction has bounds $2e,2k$ by the triangle inequality. A tag-changing shift has at most one entry per row or column, and its Hermitian completion has the same norm. Round its radical down on the $1/D'$ mesh. Round the resulting entire block entrywise to $2^{-38}T_b$, nearest, and let $m_0$ be its dimension. Expanding the difference of two Gram products gives
+\[
+\|F_k-2^{-38}T_b\|\le E_k=
+ {\textstyle\sum_r}|o_r|/D'+m_0/2^{39}
+ +(2ke+e^2){\textstyle\sum_{j,t}}\alpha_{jt}
+ +(8ke+4e^2){\textstyle\sum_{\sigma,t}}\theta_{\sigma,t}.
+\]
+Nonnegative Gram multipliers justify summation before bounding the signed off-diagonal entries.
+
+Any lower triangular integer $Y$ gives a certificate through $G=2^{50}T_b-YY^{\mathsf T}$:
+\[
+ F_k\ \ge\ \left[2^{-88}\min_i\left(G_{ii}-\sum_{j\ne i}|G_{ij}|\right)-E_k\right]I .
+\]
+Indeed $YY^{\mathsf T}$ is positive and the displayed row minimum bounds $G$ below. Here a numerical factor of $2^{-38}T_b-\varepsilon I$ rounded on the $2^{-44}$ mesh merely proposes $Y$; the acceptance test is integer/rational. The C loop checks $m_0\le4096$, $|(T_b)_{ij}|<2^{52}$, $|Y_{ij}|<2^{49}$, symmetry and triangularity. Every partial dot product is bounded by $2^{110}$, every residual by $2^{111}$, and every partial absolute row sum by $2^{123}$, all within signed 128-bit range.
+
+The octagon has 66 nonempty blocks for $k=0,\ldots,8$, of maximum respective dimensions 1, 2, 9, 30, 83, 198, 429, 858, and 1610. Their common verified lower bound is $149473796/10^{12}$. The triangle has 16 nonempty blocks for $k=0,\ldots,5$, with maximum dimensions $1,1,2,4,5,7$ and common lower bound $494987/10^{12}$. The exact per-block row bounds appear in \texttt{heads/local\_ledger.json}; alternative proposed factors may change the last digits. The same checker verifies the source manuscript's intermediate-count and infinite-count margins, including $k_*=39,6$ respectively. The smallest surplus, excluding the separate strict $k_*m>1$ test, is greater than $537/10^9$ for the octagon and $1013/10^9$ for the triangle. These are auxiliary local margins, distinct from the uniform physical gap.
+
+\clearpage
+\subsection*{From the finite heads to every particle count}
+Here is an independent propagation of the head comparisons, using discrete
+convexity in the particle count. For a single polygon denote by $W,R,J$
+its signed one-body operator, positive pair operator and tag offset, and put
+$D=\sum_{j,r}\ell_{jr}N_r\otimes |j\rangle\langle j|$. On the $K$-particle
+active sector the local head proves $W+D\le R+J$. For $k>K$ insert this
+inequality on every $K$-subset of $k$ spectator labels with the same tag.
+Positivity survives arbitrary exterior variables because Bose symmetry
+implies symmetry on each subset. Dividing by $\binom{k-1}{K-1}$ counts
+each one-body term once, each pair $(K-1)/(k-1)$ times, and $J$ exactly
+$k/K$ times. Consequently $W\le R+J$ follows if
+\[
+ \frac{k-1}{k-K}D+R\ \ge\ \frac{k-1}{K}J .
+\]
+The passive spectator Fock factor carries the identity.
+
+Let $w_r$ be the Poisson residue masses, $T=\sum_r w_r N_r$, and
+$a_j=\min_t\alpha_{jt}$ (a positive lower bound would also suffice).
+For the polygon orbitals $\phi_v$, write $n_v=a(\phi_v)^*a(\phi_v)$.
+Fourier orthogonality gives
+$d^{-1}\sum_v n_v=T$ and
+$\sum_t B_t^* B_t=d^{-1}\sum_v n_v(n_v-1)$.
+The identity
+$d^{-1}\sum_v n_v^2-T^2=d^{-1}\sum_v(n_v-T)^2\ge0$
+is valid for noncommuting occupations.
+Discarding the positive $\theta$ squares gives
+$R\ge\sum_j a_j(T^2-T)\otimes |j\rangle\langle j|$.
+For a common bound $m\le\min_r w_r$, use
+$(T-km)^2\ge0$. Let $w\le w_r$ be the individual lower mass at $r$.
+Since $2(K+1)m>1$, it suffices for each $j,r$ to verify, at every
+integer $k>K$,
+\[
+ F(k)=\frac{k(k-1)}{k-K}\ell_{jr}
+      +a_j\{k(2km-1)w-(km)^2\}-\frac{k-1}{K}h_j\ge0.
+\]
+Indeed summing these inequalities with occupation weights $N_r/k$,
+which add to one, proves the required bound on tag $j$.
+
+Write $a=a_j$, $l=\ell_{jr}$, $h=h_j$. Polynomial division gives
+\[
+ F(k)=A k^2+B k+C+Z/(k-K),\qquad A=am(2w-m),
+\]
+\[ B=-aw+l-h/K,\qquad C=(K-1)l+h/K,\quad Z=K(K-1)l.
+\]
+Since $A>0$ and $Z\ge0$, the difference
+$\Delta F(k)=A(2k+1)+B-Z/[(k-K)(k+1-K)]$ is strictly increasing.
+One checks $F$ only at the first allowed $k$ with $\Delta F(k)\ge0$.
+The following are the minimizing counts in residue order and a lower
+bound on the smallest value of $10^9 F$ across that row:
+\[
+\begin{array}{c|c|l|r}
+ (d,K)&j&\text{minimizing counts}&\text{lower bound}\\\hline
+ (8,8)&0&14,14,11,10,9,9,10,11&531\\
+ (8,8)&1&14,14,11,10,9,9,10,11&775\\
+ (3,5)&0&6,6,6&1013
+\end{array}
+\]
+For the lower masses use the numerator sum $S_r$ of $x^n/n!$ at
+$n\equiv r\pmod d$, $0\le n\le64$. With $S=\sum_r S_r$ and
+$U=(x^{65}/65!)/(1-x/66)$, take
+$w=10^{-9}\lfloor10^9 S_r/(S+U)\rfloor$ and set $m$ to the minimum
+of these lower masses. The discarded exponential tail is at most $U$.
+The lower masses at $d=8$, in billionths and in residue order, are
+\[
+\begin{matrix}
+72065126,&69969765,&102361140,&148617128,\\
+178901874,&176788294,&146694558,&104602111.
+\end{matrix}
+\]
+At $d=3$ they all equal $333333333$. An exact reproduction is
+\texttt{record/count\_tail.py}. The angular circle, weights and tag data used here
+are those of Appendix~A of \emph{A uniform spectral gap for the planar bosonic contact Hamiltonian}
+and the sharpened offsets of Section~8 of \emph{A quarter-unit lower bound for the positive spectrum of the bosonic contact Hamiltonian}.
+
+\clearpage
+\section{What the polygon costs after averaging}
+Rotate all occupied oscillators together and then displace each spectator by $u/\sqrt2$ and the tag by $u$, integrating $d^2u/\pi$. On a free mode moving by $\rho u$ the integral of a trace-class kernel is $\rho^{-2}$ times its free-mode partial trace, tensored with the free identity. For rank-one kernels this follows by integrating products of coherent Gaussian matrix elements; trace-norm approximation gives the general case. Rotation forces equal remaining relative degrees in that trace.
+
+Let $q,m$ be the relative and free occupations. For an oscillator rotation with fraction $\eta$ in the relative mode, coefficient extraction from the binomial expansion gives the signed ratio
+\[
+\frac{\langle q,m|\mathrm{rotation}|q+m-1,1\rangle}
+     {\langle q,m|\mathrm{rotation}|q+m,0\rangle}
+=\frac{\eta(q+m)-q}{\sqrt{(q+m)\eta(1-\eta)}}.
+\]
+Indeed if $a^*=\sqrt\eta\,c^*+\sqrt{1-\eta}\,d^*$, then $b^*=-\sqrt{1-\eta}\,c^*+\sqrt\eta\,d^*$, and the numerator replaces one of the $q+m$ factors $a^*$ by $b^*$. The coherent weights of successive ordinary occupations supply a factor $\sqrt{(q+m)/y}$ at intensity $y$. The tag-zero squared amplitude is $p_q(\eta y)p_m((1-\eta)y)$. At $q=m=0$ there is only the tag-zero term.
+For the eight-point polygon $d=8$, $x=5$, set $r=(q+m)\bmod d$, $w_r=w_r(x;d)$,
+$f=(2m-q)/\sqrt{2x}$, $g=(m-q)/\sqrt{2x}$. The singleton uses $(\eta,y)=(2/3,x)$, while the pair center uses $(1/2,2x)$. In the latter case extraction contracts two particles with squared factor $k(k-1)$ on $k$ bosons, producing a factor two per unordered pair. The free-mode trace contributes $1/2$, so the pair formula has unit prefactor. The singleton free-mode trace gives $2/3$. Accordingly
+\[
+\begin{split}
+ S(q)&=\tfrac23 p_q(2x/3)\sum_m p_m(x/3)
+ \left(\frac{W_{0r}}{w_r}+\frac{W_{1,r-1}}{w_{r-1}}f^2+
+ \frac{2o_r}{\sqrt{w_rw_{r-1}}}f\right),\\
+ C(q)&=p_q(x)\sum_m p_m(x)
+ \left(\alpha_{0r}+\alpha_{1,r-1}g^2+
+ \theta_{+,r}(1+g)^2+\theta_{-,r}(1-g)^2\right).
+\end{split}
+\]
+Each sum ranges over $m\ge0$. For the three-point polygon take $x_0=16$, $w^0_r(y)=w_r(y;3)$:
+\[
+ S_0=\tfrac23p_q(2x_0/3)\sum_r u_r w^0_{r-q}(x_0/3)/w^0_r(x_0),
+ \qquad C_0=p_q(x_0)\sum_r a_r w^0_{r-q}(x_0).
+\]
+With $v=3$, write $S_*=S+vS_0$ and $C_*=C+vC_0$. The heat parameters are
+$(s,\tau)=(37/50,707/2^{26})$, $(s',\tau')=(19/20,1/2^{26})$,
+$h(q)=\tau s^q+\tau'(s')^q$. For each of the two parameters the heat inequality costs $a(s)=3/[2(1-s)]$ on the identity and $d(s)=3/[2(2+s)]$ on spectator contact. The latter costs combine to $\kappa=3132585/542440947712$.
+
+
+Averaging the local inequality gives $\sum_i S_*(N_{c_i})\le (h_0+h_1+3b_0')I+\sum_{i<j}P_{ij} C_*(N_{g_{ij}})$.
+An elementary estimate supplies the geometric tail. For $0<s<1$ set $y=3s/(2+s)$, $\beta=3/(2+s)$. The averaged kernel $\beta y^{N_a}\otimes |0\rangle\langle0|_b$ has relative symbol $s^q$. Indeed the free trace at relative degree $q$ equals
+\[
+ (2\beta/3)\sum_m\binom{m+q}{q}(2y/3)^q(y/3)^m=s^q.
+\] The thermal state $(1-y)y^{N_a}$ is the average of coherent projectors with complex Gaussian variance $y/(1-y)$, by integrating each number coefficient. For a coherent orbital $z$, its particle count satisfies $n_z\le I+n_z(n_z-1)/2$ by integer spectrum. Tensor with the tag vacuum, integrate over that Gaussian with weight $\beta/(1-y)$, and apply the same joint translations. The factorial term counts unordered pairs. Each pair has vacuum difference, relative coherent amplitude $z$, and free coherent amplitude $z$. Its free trace contributes $1/2$ and its relative thermal average is bounded above by $(1-y)I$. Consequently
+\[
+ \sum_i s^{N_{c_i}}\le a(s)I+d(s)V,\qquad a(s)=\frac{3}{2(1-s)},\quad d(s)=\frac{3}{2(2+s)}.
+\]
+
+\clearpage
+\section{Exact angular checks and the unit-price gap}
+To verify the angular inequalities, retain the signs inside both brackets. For $m\equiv l\pmod d$, the Poisson sums of $1,m,m^2$ are $w_l(y)$, $yw_{l-1}(y)$, $y^2 w_{l-2}(y)+yw_{l-1}(y)$. Thus exactly three moments suffice. For $0\le q\le88$, evaluate them by setting $t_i=y^i/i!$, $S=\sum_{i=0}^{182}t_i$ and $R=t_{183}/(1-y/184)$. Then $e^y\in[S,S+R]$. For a residue use the numerator interval $[\sum_{i\le182,i\equiv l}t_i,\sum_{i\le182,i\equiv l}t_i+R]$ and the same denominator.
+The independent program rounds every operation outward to multiples of $2^{-256}$. Square roots use integer square roots. Define $K(q)=2(-1/2)^q+\mathbf1_{q=1}$. The enclosing decimals below were rounded outward from those integer bounds.
+\[
+\begin{array}{c|c|c}
+\text{finite quantity}& q&\text{enclosure or one-sided bound}\\\hline
+\min_{q\ne1}(K+S_*+h)&88&[1.63266643,1.63266644]\,10^{-10}\\
+(K+S_*+h)(1)&1&>-0.155580618177\\
+\max_{q\ {\rm even}}(C_*+\kappa)&4&[1.000000004558508415,1.000000004558508416]\\
+\max_{q\ {\rm odd}}(C_*+\kappa)&5&[1.006274862844866972,1.006274862844866973]
+\end{array}
+\]
+
+For completeness the following majorants handle $q\ge Q=89$.
+Use $z=x/3$ and $w=1/32\le\min_rw_r(x;8)$, verified with the same positive-term series. Write $|b|_1=\sum_r|b_r|$ for a data column. Dropping the residue restrictions in the absolute singleton and positive pair bounds gives
+\[
+\begin{split}
+ D_1(q)&=w^{-1}\left(|W_0|_1+
+ \frac{(q+2z)^2+4z}{2x}|W_1|_1+
+ \frac{2(q+2z)}{\sqrt{2x}}|o|_1\right),\\
+ D_2(q)&=|\alpha_0|_1+b_2|\alpha_1|_1+
+ (1+2b_1+b_2)(|\theta_+|_1+|\theta_-|_1),\\
+ b_1&=(q+x)/\sqrt{2x},\qquad b_2=((q+x)^2+x)/(2x).
+\end{split}
+\]
+All $u_r$ are positive. Consequently $K+S_*\ge-D(q)$ and $C_*\le E(q)$, with
+$D(q)=2^{1-q}+(2/3)p_q(2x/3)D_1(q)$ and
+$E(q)=p_q(x)D_2(q)+3p_q(x_0)\max_r a_r$.
+At $Q$, the checker proves $D(Q)<4\cdot10^{-27}<10^{-10}< h(Q)$ and $E(Q)+\kappa<6\cdot10^{-6}$.
+For a degree-at-most-two polynomial $P$ with nonnegative coefficients,
+$p_{q+1}(y)P(q+1)\le y(q+1)p_q(y)P(q)/q^2$. At $Q$ the ratio for $y=2x/3$ is below $s$, and the one for $y=x$ is below one. Also $x_0/(Q+1)<1$. The ratios decrease thereafter. Hence $D(q+1)\le sD(q)$, $h(q+1)\ge sh(q)$ and $E(q+1)\le E(q)$.
+
+
+\clearpage
+\subsection*{An independent check of the binding even contact}
+At $q=4$ the octagon price splits into a diagonal part and a signed cross term. For $r=(4+m)\bmod 8$, $z=m-4$, the factor multiplying $p_4(5)p_m(5)$ is
+\[
+ \alpha_{0r}+\theta_{+,r}+\theta_{-,r}
+ +\tfrac{z^2}{10}(\alpha_{1,r-1}+\theta_{+,r}+\theta_{-,r})
+ +\tfrac{2z}{\sqrt{10}}(\theta_{+,r}-\theta_{-,r}).
+\]
+The last term is fixed in sign for each $(r,m)$ by the reconstructed coefficients. Summing the original free occupations directly and including the triangle and both heat costs gives
+\[
+\begin{array}{l|r}
+\text{price component}&\text{floor of }10^{18}\text{ times value}\\\hline
+\text{diagonal, triangle, heat}&1133910955323684119\\
+\text{signed cross term}&-133910950765175704\\
+\text{total at }q=4&1000000004558508415
+\end{array}
+\]
+Each exact interval has width $10^{-18}$. To reproduce it, sum $x^m/m!$ through $m=128$, multiply by $e^{-2x}x^4/4!$, and bound the omitted absolute terms by the same Poisson series times $c(1+m+4)^2$. Here $c$ is the sum of the four column maxima for $\alpha_0,\alpha_1,\theta_+,\theta_-$. Starting at $m=129$ the ratio of this majorant is at most $(x/130)(135/134)^2$. The verifier uses rational bounds for the exponential and $\sqrt{10}$. This calculation shows the size of the interference used at the binding even occupancy. Deleting just this cross term in the price calculation would exceed the allowed unit contact cost.
+The total constant debit is the sum of the tag and heat debits,
+\[ B=\frac{3045103}{4194304}+\frac{53415}{872415232}=\frac{633434839}{872415232}. \]
+ On a physical marked extraction $f$, the singleton occupation one has zero weight, and a contacted spectator pair has even relative-to-tag occupation. Therefore the averaged inequality gives
+$\langle f,(A+c_e V)f\rangle\ge(1-B)\|f\|^2$, where $c_e=1.000000004559$.
+Take $\delta=10^{-8}$. Since $A+I\ge0$, $V\ge0$, $c_e\le1+\delta$, and
+$(1+\delta)(A+V)+\delta I=A+(1+\delta)V+\delta(A+I)$, the payable physical constant is
+\[
+ \gamma=\frac{1-B-\delta}{1+\delta}
+ =\frac{93351712607753}{340787203407872}
+ =0.273929630203\ldots
+\]
+The excess over $0.2739296302$ is exactly $13109797569/3328000033280000000000$.
+
+Finally, $TT^*=H_N$ and the physical extraction identity give
+$\langle\Psi,H_N^2\Psi\rangle\ge\gamma\|T^*\Psi\|^2=\gamma\langle\Psi,H_N\Psi\rangle$. The spectral theorem gives the stated bound on the orthogonal complement of the full physical kernel. The calculation certifies a lower bound and leaves the optimal gap undetermined.
+\subsection*{Reproducing the result}
+Run \texttt{python verify.py} in the extracted package. The script checks the source PDF, the displayed tables, all 82 local blocks, both particle-count extensions, all finite angular prices, their infinite tails, and the final rational ledger. It also runs finite-polynomial tests of the physical pair identity and a direct sum at $q=4$. The README specifies requirements, exact arithmetic and the separate roles of the two source PDFs. No optimizer or saved eigenvalue is an input.
+\end{document}

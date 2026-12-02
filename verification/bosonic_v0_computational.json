@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "command": "python3 -B -u verify.py",
+  "fresh_directory": true,
+  "input_archive": "bosonic_v0_two_tag_gap_rederivation.zip",
+  "input_sha256": "67d74faab4d2c016695ee9558f08bf5dc4431d83055a5fc9e48688f31425e10a",
+  "exact_gamma": "93351712607753/340787203407872",
+  "display_gamma": "0.273929630203939...",
+  "local_blocks": 82,
+  "maximum_dimension": 1610,
+  "elapsed_seconds_in_this_environment": 7.95,
+  "coverage": "finite heads, analytic continuation to all local counts and all angular channels, physical extraction identities",
+  "scope": "full plane, every N>=2, every angular momentum, above full zero-mode space",
+  "limitations": "The final bound uses the physical extraction constraints; this is not a full-auxiliary .2739 or spherical .2739 certificate."
+}

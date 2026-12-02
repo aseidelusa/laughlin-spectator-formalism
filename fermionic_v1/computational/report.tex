@@ -1,0 +1,379 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.93in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref,enumitem}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ran}{\operatorname{Ran}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\TT}{\mathfrak T}
+\newcommand{\F}{\mathcal F}
+\title{\textbf{A compact spectator certificate above the Gao bound}\\
+Fermionic \(V_1\), the plane, and sufficiently large spheres}
+\author{Research continuation}
+\date{November 19, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A general signed spectator-pair comparison, compressed to its exact four-particle effect, gives a certified planar gap of \(0.24165618931389482\ldots\). Every strictly smaller constant holds on all sufficiently large spheres, uniformly in particle number; in particular, the spherical gap is at least \(0.24\) eventually. The finite calculation uses eleven active orbitals. Its exact verification takes about 7.8 seconds here, compared with 49.8 seconds for Gao's supplied verifier and 42.6 seconds after replacing his positivity test by integer elimination. A ten-orbital certificate already gives \(0.20039190873632073\ldots\). The spherical transfer uses a new formulation of a contact-weighted finite-band allowance: small four-particle curvature errors cost only \(o(1)\) times the many-body pair energy. No new finite-flux spectral scan or polynomial-matrix list is needed. The new flux threshold is existential, not the previous explicit threshold for the weaker \(1/16\) bound.
+\end{abstract}
+
+\section{Results and comparison}
+
+Use coefficient one for each unordered-pair projector:
+\[
+H_N^{\rm pl}=\sum_{i<j}P_{ij}^{(1)},\qquad
+H_{N,Q}=\sum_{i<j}P_{ij}^{(1)}\big|_{\wedge^N V_Q},
+\quad V_Q=\operatorname{Sym}^Q\mathbb C^2.
+\]
+The integer \(Q\) is magnetic flux; a \(V_1\) pair has spin \(Q-1\).
+
+\begin{theorem}\label{thm:main}
+Let \(\gamma_{11}\) be the exact rational number recorded in
+\texttt{data/verified\_M10\_P8.json}. Its decimal value is
+\[
+\boxed{\gamma_{11}=0.24165618931389482\ldots>\frac6{25}.}
+\]
+The supplied exact certificate and the transfer argument below establish
+\begin{align*}
+H_N^{\rm pl}&\ge\gamma_{11}(I-P_{\ker H_N^{\rm pl}}),\quad\text{all }N,\\
+\forall\,0<\gamma<\gamma_{11}\quad
+\exists Q_\gamma\quad H_{N,Q}&\ge\gamma(I-P_{\ker H_{N,Q}}),
+\quad Q\ge Q_\gamma,\quad\text{all }N.
+\end{align*}
+The threshold \(Q_\gamma\) is independent of \(N\). In particular, the spherical bound \(6/25=0.24\) holds for all sufficiently large fluxes. A smaller certificate gives the same statements with
+\[\gamma_{10}=0.20039190873632073\ldots>1/5.\]
+\end{theorem}
+
+These statements concern the full physical fermionic Fock space, above its complete zero-mode space, and all planar angular momenta. At Laughlin flux they give the usual gap above the Laughlin ground state. They do not assert positivity of an unrestricted spectator auxiliary operator.
+
+Gao's main certified constant is \(0.2190037845063196\ldots\); his refined pricing gives a value near \(0.219017\) [1]. The eleven-orbital result exceeds both. No Gao witness enters our proof. The comparison of computer-assisted parts is favorable but not in every metric:
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+ & New, 10 orbitals & New, 11 orbitals & Gao, main\\
+\midrule
+Certified constant & 0.2003919 & 0.2416562 & 0.2190038\\
+Active orbital count & 10 & 11 & 19\\
+Largest PSD matrix & 20 & 32 & 27\\
+PSD matrix checks & 159 & 212 & 53\\
+Witness bytes & 127,915 & 256,858 & 688,915\\
+Exact check, seconds & 2.7 & 7.8 & 49.8\\
+Gao with integer LDL & --- & --- & 42.6\\
+\bottomrule
+\end{tabular}
+\end{center}
+The new counts combine local Fock blocks and averaged four-body blocks. There are additional scalar and source-kernel checks. Gao's 53 is the number of four-body PSD blocks in his checker. Our eleven-orbital calculation has more blocks and a slightly larger maximum matrix; it is smaller in orbital support and witness data, and faster with the measured verifiers. Timing is implementation-dependent. The LDL comparison changes only Gao's positivity test, leaving his matrix assembly intact.
+
+The new sphere threshold is not computed. The preceding explicit statement \(1/16\) for \(Q\ge16384\) remains a separate result; \(0.24\) has not been proved at that same threshold.
+
+\section{Spectator reduction and the finite seed}
+
+Let \(d_m\) annihilate a normalized planar orbital. A normalized \(V_1\) pair annihilator is
+\begin{equation}\label{eq:pair}
+D_p=\sum_{\substack{a<b\\a+b=p+1}}
+(a-b)\sqrt{\frac{p!}{2^p a!b!}}\,d_b d_a,
+\qquad H_N^{\rm pl}=\sum_{p\ge0}D_p^\dagger D_p.
+\end{equation}
+The spectator amplitude is \(f_p=D_p\Psi\). Its components are coherent pair extractions of one state, not independent auxiliary vectors.
+
+Let \(K(q)=(3q-1)(-1/2)^q\). The physical spectator Gram identity gives
+\begin{equation}\label{eq:gram}
+\langle\Psi,H^2\Psi\rangle
+=\|f\|^2+\langle f,\sum_i K(q_i)f\rangle
++\langle f,V^{\rm sp}f\rangle,
+\end{equation}
+where \(V^{\rm sp}\) is the spectator \(V_1\) interaction. The relative channels \(q=0,1,3\) vanish on physical amplitudes. The last term is the lift of a positive four-particle operator
+\begin{equation}\label{eq:F4}
+F_4=\sum_{p,\ell}(D_\ell D_p)^\dagger D_\ell D_p
+\quad\text{on }\wedge^4\mathcal H_1.
+\end{equation}
+It counts ordered disjoint pair contacts, so there is no missing factor of two.
+
+Take active orbitals \(0,\ldots,M\) and retained tags \(0,\ldots,P\), with \(M\ge P+1\). Our local seed is
+\begin{equation}\label{eq:seed}
+\boxed{
+\mathcal S=\sum_{p=0}^P h_pD_p^\dagger D_p
+-\sum_T\sum_{m+p=m'+p'=T}
+W^{(T)}_{mp,m'p'}(d_mD_p)^\dagger d_{m'}D_{p'}
++\LL_4(Y).}
+\end{equation}
+Here \(h_p\ge0\), \(W^{(T)}\) is Hermitian, and \(Y\) is a Hermitian four-particle operator supported on the active orbitals and preserving total degree. Neither \(W\) nor \(Y\) is required to be positive. For a four-body matrix \(Y\), \(\LL_4(Y)\) denotes its usual normal-ordered fermionic lift.
+
+The earlier successful ansatz restricted the spectator-pair term to a \(V_1\) pair followed by a tag kernel. The present ansatz allows every spectator-pair orbital channel, and pays for the result only after averaging on the physical four-particle space. This is the principal improvement.
+
+\subsection{Physical four-particle compression}
+
+Let \(C_{4,P}\) extract a retained pair from four active particles, producing two spectators and a tag. A general pair/tag matrix \(R\) contributes only through
+\[
+Y=C_{4,P}^\dagger R C_{4,P}.
+\]
+All components of \(R\) outside \(\Ran C_{4,P}\) are invisible, both to the local seed and to its physical four-particle comparison. Eliminating these variables reduces the eleven-orbital discovery problem to 2363 real variables.
+
+The exact certificate stores \(Y\), not a redundant \(R\). It independently checks
+\begin{equation}\label{eq:compat}
+\boxed{\ker C_{4,P}\subseteq\ker Y.}
+\end{equation}
+Conversely, any Hermitian \(Y\) satisfying \eqref{eq:compat} has a Hermitian factorization \(C_{4,P}^\dagger R C_{4,P}\): define its form on the finite image of \(C_{4,P}\), then extend it by zero. This uses only a fixed finite map, not a uniform inverse or a many-body spectral gap.
+
+The local seed is verified with a strict physical-source margin:
+\begin{equation}\label{eq:strict}
+\boxed{\mathcal S\ge\eta\sum_{p=0}^P D_p^\dagger D_p,
+\qquad\eta=2^{-21}.}
+\end{equation}
+This is checked on the entire active-orbital Fock space. All terms preserve passive Slater configurations, so positivity lifts to arbitrary particle number. Equation \eqref{eq:compat} identifies the exact kernel needed for a stable spherical deformation.
+
+\section{Raw polynomial coordinates and exact verification}
+
+A raw spectator orbital is \(x^m\), of squared norm \(m!\). A raw tag is \((\sqrt2 b)^p\), of squared norm \(2^pp!\). A raw Slater \(e_S\) has squared norm \(\prod_{m\in S}m!\). In these bases pair extraction has rational coefficient
+\begin{equation}\label{eq:rawpair}
+(C_P)_{(S\setminus\{a,b\},p),S}
+=\operatorname{sgn}(d_bd_a;S)\frac{a-b}{2^p},
+\qquad a+b=p+1.
+\end{equation}
+
+The data arrays \(QW,QY\) are raw quadratic-form matrices. For example,
+\[
+W_{mp,m'p'}=
+\frac{QW_{mp,m'p'}}{\sqrt{m!2^pp!\,m'!2^{p'}p'!}},
+\qquad
+Y_{S,T}=\frac{QY_{S,T}}{\sqrt{\prod_{m\in S}m!\prod_{m\in T}m!}}.
+\]
+In every local Fock matrix all square roots cancel. The verifier reconstructs these matrices directly, rather than trusting a numerical nullspace.
+
+For the eleven-orbital certificate the local check has 190 nonzero blocks, largest size 32, with total dimension 1948. Thirty additional blocks are identically zero. The source-kernel compatibility test has 23 nonempty four-particle degree blocks. Both ordinary rational Gaussian congruence and fraction-free integer congruence passed all PSD checks.
+
+\subsection{The averaged four-particle comparison}
+
+Normalize simultaneous planar translation averaging \(\TT\) by
+\(\TT(D_p^\dagger D_p)=H\). The certificate proves
+\begin{equation}\label{eq:fourcompare}
+\boxed{\TT(Y)\le F_4\quad\text{on four fermions}.}
+\end{equation}
+Order-preserving normal-order lift then gives the corresponding inequality for every particle number.
+
+Here is a direct rational construction of the finite matrices in \eqref{eq:fourcompare}. At total degree \(L\), take the kernel of
+\[
+a_{\rm COM}=\frac12\sum_{j=1}^4\partial_{x_j}
+\]
+in the raw Slater basis. The kernel is found by exact rational elimination; write its basis matrix as \(Z_L\). For \(T\ge L\), let
+\[
+Z_{L,T}=(a_{\rm COM}^\dagger)^{T-L}Z_L.
+\]
+The creation operator has coefficient \(1/2\) when it raises one raw orbital, including the fermionic reorder sign. Let \(\widehat Y_T\) be the raw degree-\(T\) four-body form, extended by zero outside the active window. Then the exact test matrix is
+\begin{equation}\label{eq:fourmatrix}
+\boxed{
+Z_L^\dagger F_4 Z_L
+-\frac12\sum_{T=L}^{L_{\max}}
+\frac{Z_{L,T}^\dagger\widehat Y_T Z_{L,T}}{(T-L)!}\ge0.}
+\end{equation}
+The factor \(1/2\) is the ratio of tag mass two to four-particle COM mass four. The factorial normalizes the COM descendants. The two-pair amplitudes in \(F_4\) have raw coefficients
+\[
+\operatorname{sgn}\frac{(a-b)(c-d)}{2^{p+\ell}},
+\quad p=a+b-1,\quad\ell=c+d-1,
+\]
+and output norm \(2^{p+\ell}p!\ell!\).
+
+Here \(L_{\max}=2M+P\), equal to 28 for the eleven-orbital certificate. There are 22 nonempty relative-degree matrices in \eqref{eq:fourmatrix}, largest size 16. At higher relative degree the averaged seed vanishes and \(F_4\ge0\) suffices. All zero pivots and their rows are checked exactly.
+
+\section{From the finite seed to the planar gap}
+
+For a fixed total spectator/tag degree \(T\), let \(v_{T,q}\) be the normalized beam-splitter coefficients from spectator/tag occupations to relative occupation \(q\). The relative oscillator is
+\(c=\sqrt{2/3}\,a-b/\sqrt3\). Translation averaging of the one-spectator term gives
+\[
+S(q)=\frac23\sum_{T=q}^{M+P}v_{T,q}^\dagger W^{(T)}v_{T,q}.
+\]
+The rational checker verifies
+\begin{equation}\label{eq:scalar}
+S(q)+K(q)\ge0,
+\qquad 0\le q\le M+P,\quad q\notin\{0,1,3\}.
+\end{equation}
+Combining the averaged local seed, \eqref{eq:fourcompare}, and the Gram identity \eqref{eq:gram} leaves only the omitted negative odd channels.
+
+The Pauli/product-twirl estimate is
+\[
+\sum_i\Pi_i(q)\le\kappa(q)I,\qquad
+\kappa(q)=\frac32\frac{3^q}{\binom q{p_q}2^{q-p_q}},
+\quad p_q=\left\lfloor\frac{q+1}{3}\right\rfloor.
+\]
+It follows by averaging \(d_m^\dagger d_m\le I\) against one tag level and using the largest binomial product coefficient. Thus
+\begin{equation}\label{eq:budget}
+H^2\ge\gamma H,\qquad
+\gamma=1-\sum_p h_p-\delta_{M+P},\qquad
+\delta_J\ge\sum_{\substack{q>J\\q\ {
+m odd}}}(3q-1)2^{-q}\kappa(q).
+\end{equation}
+The supplied \(\delta_J\) sums the exact rational terms through \(q=101\), then uses \(\kappa(q)\le\frac32(q+1)\) and the closed geometric sums of \(1,j,j^2\). There is no numerical extrapolation of the tail.
+
+The exact budgets are
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+\((M,P)\)&\(\sum h_p\)&\(\delta_{M+P}\)&\(\gamma\)\\
+\midrule
+\((9,7)\)&0.795512646714&0.004095444550&0.200391908736\\
+\((10,8)\)&0.757163794766&0.001180015920&0.241656189314\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are rounded displays of exact fractions. The inequality \(H^2\ge\gamma H\) is equivalent to the asserted gap above \(\ker H\), including the unrestricted planar Hilbert-space completion.
+
+\section{Spherical transfer without a new large certificate}
+
+The raw spherical metrics are
+\[
+w_m(Q)=\frac{Q^m}{\binom Qm}\longrightarrow m!,\qquad
+v_p(Q)=\frac{(4Q)^p}{\binom{2Q-2}p}\longrightarrow 2^pp!.
+\]
+Use the same raw coefficient arrays \(QW,QY,h\), converting normalized matrices with these metrics. The raw pair map \eqref{eq:rawpair} is exactly unchanged on the sphere.
+
+Consequently the finite active-orbital source kernel is independent of \(Q\). Compatibility \eqref{eq:compat} makes the quartic seed annihilate that kernel: a retained pair can be removed before or after annihilating two other spectators. The \(h\) and \(W\) terms annihilate it as well. The strict local margin \eqref{eq:strict}, continuity of the finite metric matrices, and the finite number of local Fock blocks imply
+\[
+\mathcal S_Q\ge0\quad\text{for all sufficiently large }Q.
+\]
+The threshold is independent of the global particle number, by the passive-orbital lifting argument. No nonzero singular value of a growing many-particle map is invoked.
+
+The four-particle averaged comparison needs more care: it has many exact zero eigenvalues, and mere continuity does not preserve positivity. We allow a small contact-weighted error, then pay for it uniformly in \(N\).
+
+\subsection{A uniform finite-band contact-allowance lemma}
+
+Let \(\Pi_{\le d}^{(4)}\) project four fermions onto total-spin deficits
+\(L\le d+1\), meaning total spin \(2Q-L\). Write
+\(H_{4,Q}=\sum_{i<j\le4}P_{ij}^{(1)}\).
+
+\begin{lemma}[Contact-weighted band price]\label{lem:allowance}
+For fixed \(d\) and sufficiently large \(Q\),
+\begin{equation}\label{eq:allowance}
+\boxed{
+\LL_4\!\left(H_{4,Q}\Pi_{\le d}^{(4)}\right)
+\le 3(d+1)\binom{d+1}{2}\,H_{N,Q}
+\quad\text{for every }N.}
+\end{equation}
+In particular, if a rotation-invariant four-particle error satisfies
+\(E_Q\ge-\varepsilon_QH_{4,Q}\Pi_{\le d}^{(4)}\), its many-particle lift costs at most the right side of \eqref{eq:allowance} times \(\varepsilon_Q\).
+\end{lemma}
+\begin{proof}
+Use spherical pair annihilators \(D_{Q,p}\), and form the finite positive seed
+\[
+J_d=\sum_{\substack{p+j+k\le d\\0\le j<k}}
+(d_kd_jD_{Q,p})^\dagger d_kd_jD_{Q,p}.
+\]
+Average rotations with Haar mass \(2Q-1\). In pair/tag plus two-spectator space, every highest vector of deficit \(D\le d\) occurs in the complete product weight space \(p+j+k=D\). Its averaged weight is at least
+\[
+\frac{2Q-1}{4Q-1-2D}\ge\frac13.
+\]
+Wedge multiplication intertwines rotations, and its product with its adjoint is \(H_{4,Q}\). Therefore
+\(\TT_Q(J_d)\ge\frac13H_{4,Q}\Pi_{\le d}^{(4)}\) on four particles.
+
+On arbitrary Fock space, apply the CAR occupation bound to \(D_{Q,p}\Psi\):
+\[
+\LL_4(J_d)\le\binom{d+1}{2}\sum_{p=0}^dD_{Q,p}^\dagger D_{Q,p}.
+\]
+Each summand on the right averages to \(H_{N,Q}\). Averaging and using order preservation of \(\LL_4\) proves \eqref{eq:allowance}. This uses no spectral gap of a contact operator.
+\end{proof}
+
+\subsection{Why the curvature error has the required weight}
+
+Let
+\[
+E_Q=F_{4,Q}-\TT_Q(Y_Q).
+\]
+Only deficits \(L\le L_{\max}\) require comparison; the seed is zero in higher deficits and \(F_{4,Q}\ge0\). On each of these finitely many low-deficit multiplicity spaces, the raw highest vectors satisfy \(\sum_i\partial_{x_i}p=0\), independently of \(Q\). Their spherical forms converge to the planar forms checked in \eqref{eq:fourmatrix}.
+
+The kernel of \(H_{4,Q}\) is the fermionic \(V_1\) ideal
+\[
+\Delta_4^3\,\mathbb C[x_1,x_2,x_3,x_4]^{S_4}.
+\]
+At bounded degree and \(Q\) large enough to contain all orbitals, this kernel is the same fixed polynomial space on the plane and sphere. Every \(E_Q\) annihilates it. Indeed, \(F_{4,Q}\) does, and \eqref{eq:compat} ensures that \(Y_Q\) annihilates every pair-contact zero mode. Restricting a global zero mode to an active passive-configuration block preserves its retained-pair zero condition, since those pair annihilators use only active orbitals. Rotation averaging preserves the zero-mode space.
+
+On the fixed complement of this kernel, \(H_{4,Q}\) converges to a positive definite finite matrix. Since \(E_\infty\ge0\), finite-dimensional continuity gives
+\begin{equation}\label{eq:error}
+\boxed{E_Q\ge-\varepsilon_QH_{4,Q}\Pi_{\le L_{\max}-1}^{(4)},
+\qquad\varepsilon_Q\longrightarrow0.}
+\end{equation}
+This conclusion does not require \(E_\infty\) itself to be strictly positive or to have a stable rank. It uses only the fixed four-particle zero-mode ideal. The finite-dimensional comparison here is not an assumption about the unknown many-body gap.
+
+For the eleven-orbital certificate, \(d=L_{\max}-1=27\), so Lemma~\ref{lem:allowance} prices the error by
+\[
+3\cdot28\binom{28}{2}\,\varepsilon_QH_{N,Q}
+=31752\,\varepsilon_QH_{N,Q}=o(1)H_{N,Q}.
+\]
+The constant is deliberately coarse but uniform in \(N\).
+
+\subsection{Exchange channels and completion of the transfer}
+
+The exact spherical exchange eigenvalue is
+\[
+K_Q(q)=(-1)^q\left(3q-1-\frac{q(q+1)}Q\right)
+\frac{\binom Qq}{\binom{2Q-2}q}.
+\]
+The physical holes \(q=0,1,3\) persist. For each fixed retained channel, the spherical averaged \(W_Q\) symbol converges to \(S(q)\). Any small violation of \eqref{eq:scalar} is paid by the uniform Pauli bound \(\sum_i\Pi_i(q)\le2(q+1)I\).
+
+For the tail, \(|K_Q(q)|\le(3q-1)2^{-q}\) for \(q\ge3\). This follows from the ratio
+\(\binom Q{q+1}/\binom{2Q-2}{q+1}\) divided by the corresponding ratio at \(q\), which is at most \(1/2\) once \(q\ge3\), and the exact value at \(q=3\). Spherical product-twirl Pauli constants are bounded by \(2(q+1)\), and at fixed \(q\) converge to \(\kappa(q)\). Dominated convergence therefore retains the exact planar tail budget \(\delta_{M+P}\).
+
+Combining the averaged local inequality, \eqref{eq:error}, and the source Gram identity yields
+\[
+H_{N,Q}^2\ge\bigl(1-\sum_p h_p-\delta_{M+P}-o(1)\bigr)H_{N,Q},
+\]
+with the \(o(1)\) uniform in \(N\). This proves the spherical part of Theorem~\ref{thm:main}. The argument deliberately permits vanishing curvature allowances instead of demanding an exact four-body inequality at every finite flux.
+
+\section{Discovery, exact repairs, and what mattered}
+
+The following floating results guided the investigation; they are not proofs:
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Family & Active orbitals & Numerical gap budget\\
+\midrule
+Restricted contact-pair kernel & 10 & 0.08274\\
+Restricted contact-pair kernel & 12 & 0.17526\\
+General physical pair kernel & 10 & 0.20062\\
+General physical pair kernel & 11 & 0.24661\\
+\bottomrule
+\end{tabular}
+\end{center}
+Relaxing individual scalar channel constraints at their Pauli prices gave essentially no gain: the optimizer still satisfied them. The important change was the general signed pair kernel, followed by compression to the physical four-particle image. This retains cancellations and correlations lost by a spectator-contact-only kernel.
+
+Discovery used sparse block assembly and Clarabel. The 11-orbital compressed search took about 107 seconds in one run; the 10-orbital compressed search took about 18 seconds. The solvers returned \texttt{optimal\_inaccurate}. We used their matrices only as candidates. Some initially rounded candidates failed an exact four-body test despite a favorable numerical objective, which is why the exact repair and verification step is essential.
+
+The final data use dyadic rounding of raw matrices, exact scalar repairs, and a negative pair/tag identity correction. The latter is paid in the local tag cost using
+\[
+\sum_{a<b\le M}n_an_b\le\binom{M-1}{2}
+\]
+on retained-pair amplitudes: two active particles have already been removed from at most \(M+1\). The eleven-orbital repair uses \(\delta=2^{-16}\), a deliberately generous margin. The unrounded budget \(0.24661\) is not the theorem; the verified budget is \(0.241656\).
+
+The stronger local comparison is not restricted to Gao's particular family of few-body squares. It is certified as a positive operator on the entire finite active Fock space. This is why a result above the numerical ceiling suggested for that narrower family is possible without a large orbital window. No optimality claim is made for our family.
+
+\section{Checks, efficiency, and next steps}
+
+Independent normalized-Fock assembly agreed with the rational raw local matrices in eight sectors, with largest relative discrepancy below \(8\times10^{-16}\). Eight independent normalized COM calculations checked the averaged four-body forms; the largest discrepancy was below \(4\times10^{-10}\), at high degree where the raw polynomial basis is poorly conditioned. These are floating diagnostics. The proof checks use exact arithmetic throughout.
+
+Finite-flux four-body diagnostics found contact-relative negative allowances approximately
+\[
+\varepsilon_{1000}=4.67\times10^{-4},\qquad
+\varepsilon_{10000}=1.33\times10^{-5},\qquad
+\varepsilon_{100000}=2.9\times10^{-9}.
+\]
+The last value is close to the numerical sensitivity of the diagnostic. These figures are neither uniform certificates nor a proof of an explicit threshold. The rigorous sphere argument is the finite-band contact allowance and continuity proof above.
+
+The next useful target is a certificate above \(1/4\), rather than refinement of the last digits here. The present numerical optimum is slightly below \(1/4\), so reducing rounding loss alone will not suffice. A selective extra orbital or a richer local comparison would have to improve the underlying finite seed. The current result already answers the requested efficiency question: a competitive, indeed stronger, bound is available with 11 active orbitals, a 257 kB witness, and a short exact verifier. The tradeoff in larger individual local blocks is stated explicitly.
+
+\section{Reproduction and provenance}
+
+Run
+\begin{verbatim}
+python3 verify_compact.py
+python3 verify_compact.py data/compact_M9_P7.json
+\end{verbatim}
+Only Python's standard library is needed. Add \texttt{--rational} for ordinary rational congruence instead of the default fraction-free integer elimination. The exact arrays and results are supplied in \texttt{data/}. The README includes discovery commands and optional independent normalized checks.
+
+The main verifier does not import Gao's data or code. His unchanged certificate and verifier were used only for the efficiency comparison; their hashes and the benchmark outputs are retained. The optional \texttt{benchmark\_gao\_ldl.py} accepts his separately obtained ancillary files and replaces only their PSD routine. The spherical transfer proof is mathematical; no claim is made that it has been formalized in a proof assistant.
+
+\begin{thebibliography}{1}
+\bibitem{gao} Qiang Gao, \emph{Improving the lower bound on the Laughlin gap: An SDP search}, arXiv:2610.12700 (2026), with ancillary certificates and verification code. \url{https://arxiv.org/abs/2610.12700}.
+\end{thebibliography}
+\end{document}

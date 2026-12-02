@@ -1,0 +1,165 @@
+BOSONIC SPHERICAL GAP: MATHEMATICAL AUDIT RECORD
+Review date: 1 December 2026 (America/Chicago)
+
+SOURCE AND SCOPE
+
+Source: bosonic_v0/analytic/bosonic_laughlin_gap.tex
+SHA256: cb3aa9a68fc24b9252db077fa9863ef9e4419ee40a2fe8191a07e2a3433da622
+
+This review covers the spherical zero-mode statement, Sections IV–VI,
+Appendix A, and their assembly into the spherical assertions of Theorem 1.
+The spherical construction uses the previously audited planar scalar
+certificate with gamma = 86493971/1025024000. Three separate reviews
+covered recoupling and occupation, quantitative flux thresholds, and finite
+spheres. A fourth review checked the overall transfer and limit argument.
+
+OUTCOME
+
+No unresolved mathematical gap was identified in the reviewed spherical
+argument. No manuscript correction was required by this audit. The
+positive conclusions of the component reviews close each other's stated
+dependencies, together with the previously checked planar certificate.
+
+Here “checked” means a direct mathematical review of the written argument,
+with independently derived formulas and supplementary exact arithmetic.
+This record does not claim a proof-assistant certificate or external peer
+review. The all-range estimates, rather than the finite checks, establish
+the uniform theorem.
+
+THE RESULTS CHECKED
+
+Normalization: H_(N,d) is the sum of unordered-pair projectors onto maximal
+pair spin, with unit energy for each projector. Delta is the bottom of
+the positive spectrum. When a zero-energy state exists, this is the gap
+above the entire kernel; below the zero-mode flux threshold it is the
+ground-state energy.
+
+1. For every epsilon>0, a flux threshold independent of N gives
+
+   H_(N,d)^2 >= (gamma-epsilon) H_(N,d)
+                 + (eta-epsilon) D_(N,d),
+
+   gamma = 86493971/1025024000 = 0.0843823861685...,
+   eta   = 72872120059/74973184000.
+
+   D is the sum over ordered disjoint pairs of contacts and is positive.
+   Consequently liminf_(d->infinity) inf_(N>=2) Delta(H_(N,d)) >= gamma.
+
+2. At Laughlin flux d=2(N-1), the zero mode is unique. The same estimate
+   gives liminf_(N->infinity) Delta(H_(N,2(N-1))) >= gamma for the neutral
+   excitation gap at fixed particle number and flux.
+
+3. The explicit thresholds hold for every N>=2:
+
+   d >= 10^9:  Delta >= 1/60.
+   d >= 2^37:  Delta >= gamma-1/1000 > 1/12.
+
+   The second threshold corresponds to N>=2^36+1 along Laughlin flux.
+
+4. The finite-flux completion gives one explicit c_*>0 for every N>=2
+   and every integer d>=0. With D_*=10^9, L=(2D_*)!, m=2^(2D_*),
+
+   c_* = 1 / [L^m binom(D_*,2)^(m-1)].
+
+   This constant is extremely small. Its purpose is to give a rigorous
+   common positive lower bound for the finite-flux range left below the
+   quantitative large-flux threshold.
+
+5. The direct small-sphere statements also check: the first two Laughlin
+   gaps are exactly 1 and 6/7; at N=7,d=12 the lower bound is 1781/4200;
+   at d=12 the bound 1331/4200 holds for every N>=2.
+
+WHY THE PARTICLE-NUMBER UNIFORMITY IS VALID
+
+On a normalized compatible spectator amplitude write s_q for the
+occupation of relative channel q, and v for the spectator interaction.
+Although sum_q s_q=N-2, the proof does not estimate errors using that
+sum. Its coherent measurements give
+
+   s_q <= 16(q+1)^2(1+v),
+
+and, at the stated flux threshold for a band,
+
+   sum_(q=0)^Q s_q <= 14(Q+1)(1+v).
+
+These bounds convert weighted coefficient errors into a constant times
+1+v without multiplying by N. The truncation is ordered correctly: first
+choose the auxiliary excitation cutoff, then choose the flux large
+enough for the finitely many retained coefficients. The omitted tail is
+controlled analytically. The only adverse residual channel is q=1,
+which vanishes on physical compatible amplitudes by Bose symmetry.
+
+The total error is therefore absorbed into the coefficients of H and D.
+All flux thresholds remain independent of N. This is the reason the
+conclusion applies along d=2(N-1); convergence at fixed N alone would
+not establish that conclusion.
+
+COMPONENT FINDINGS
+
+Recoupling and occupation (recoupling_audit.txt):
+Checked pair-isometry normalization, B*B=H, B*VB=D, the ordered-disjoint
+pair convention, physical exclusion of q=1, the sign and factor two in
+the exchange identity, excited-square positivity on compatible vectors,
+Racah factorial cancellation and endpoint conventions, fixed-excitation
+weighted convergence, coherent trace coefficients and pair costs, and
+both occupation estimates. The coherent and occupation inequalities
+hold on the full auxiliary space. Physical compatibility is used where
+the manuscript invokes the selection rule and excited-square positivity.
+
+Uniform transfer (transfer_audit.txt):
+Checked the weighted coefficient norm, truncation order, coefficient-error
+budget, orientation of the truncated positive-weight sum, treatment of
+zero-energy states, passage from quadratic forms to the positive spectrum,
+and deduction along the Laughlin sequence.
+
+Explicit thresholds (threshold_audit.txt):
+Checked domains in the spin–oscillator embedding; the all-range bound
+|ell^(d)_(kq)-ell_(kq)| <= 8(k+q)^2/d; auxiliary and angular-momentum
+tails; four exact moments; simultaneous cutoff hypotheses; all 22 factors
+in the coherent-ratio estimate; and the final error budgets. In particular,
+
+   eps_48(10^9) = 0.06700000000000178... < 0.0671,
+   gamma-0.0671-1/60 = 9466909/15375360000 > 0;
+
+   eps_64(2^37) = 0.0008981149137037874... < 0.001,
+   gamma-0.001-1/12 = 150841/3075072000 > 0.
+
+Finite spheres (finite_audit.txt):
+Checked the spherical zero-mode divisibility argument and uniqueness at
+Laughlin flux; small-particle and low-flux endpoints; all 24 flux-twelve
+integer table entries; the coherent high-occupation bound H>=I when
+N>=d+2; the invariant integer lattice and characteristic-polynomial
+argument; and the exhaustive case split establishing c_*.
+
+SUPPLEMENTARY EXACT CHECKS
+
+These checks help detect normalization, sign, arithmetic, and indexing
+errors; they are additional evidence for the analytic derivations:
+
+* 505 exact recoupling comparisons with Wigner 6j symbols.
+* 54 direct coupled-spin swap expectations, independently checking phase.
+* 404 coherent coefficients checked against Clebsch–Gordan projections.
+* 524 eigenvalues used in the coherent pair-cost maximum.
+* Exact small-sphere Hamiltonian spectra, including all 35 eigenvalues
+  with multiplicity for N=3,d=4.
+* All 24 integer residual numerators at flux twelve and 39 independent
+  Wigner-coefficient comparisons there.
+* Exact rational moments, cutoff comparisons, tails, and threshold margins.
+
+The accompanying evidence package contains the component notes, exact
+check outputs, and the available reproducible check scripts. The present
+proof is stated analytically; accepting it does not require an SDP output
+or a separate large numerical positivity certificate. Coherent states are
+used explicitly in the analytic occupation estimates.
+
+RELATION TO EARLIER MATERIAL
+
+This audit concerns the spherical argument in the source identified above.
+The whole_space_corollary note establishes the planar whole-space result;
+it does not itself document the spherical proof. Likewise, inspection of
+fermionic_v1_uniform_search_checkpoint.zip did not reveal a documented
+audit of this bosonic spherical argument. The present record supplies a
+separate, source-specific review and should not be read as a claim about
+what those earlier artifacts historically certified.
+
+No source file was edited during this audit.

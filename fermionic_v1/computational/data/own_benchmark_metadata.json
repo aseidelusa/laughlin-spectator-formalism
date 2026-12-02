@@ -1,0 +1,16 @@
+[
+  {
+    "M": 9,
+    "P": 7,
+    "exit_code": 0,
+    "wall_seconds": 2.6898762180062477,
+    "max_child_RSS_KiB": 12800
+  },
+  {
+    "M": 10,
+    "P": 8,
+    "exit_code": 0,
+    "wall_seconds": 7.771585074005998,
+    "max_child_RSS_KiB": 15208
+  }
+]

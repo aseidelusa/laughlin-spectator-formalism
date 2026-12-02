@@ -1,0 +1,9 @@
+{
+  "racah_formula_all_d_1_to_10_kq_0_to_d": 505,
+  "direct_CG_swap_all_d_1_to_4_kq_0_to_d": 54,
+  "spherical_coherent_all_d_1_to_8_p_0_to_2d_q_0_to_minpd": 404,
+  "delta_each_eigenvalue_all_d_1_to_8_p_0_to_2d_j_0_to_p": 524,
+  "elapsed_seconds": 5.759,
+  "sympy_version": "1.14.0",
+  "all_passed": true
+}

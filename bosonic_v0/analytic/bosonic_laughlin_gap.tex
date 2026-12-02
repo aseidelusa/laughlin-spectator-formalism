@@ -1,0 +1,1825 @@
+% !TeX program = pdflatex
+% This file is self-contained. Run pdfLaTeX twice to resolve references.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[letterpaper,top=.9in,bottom=.9in,left=1.1in,right=1.1in,
+            headheight=23pt,headsep=12pt]{geometry}
+\usepackage{microtype,booktabs,array,xcolor,fancyhdr,titlesec,tikz}
+\usepackage[font=small,labelfont=bf,labelsep=period,hypcap=false]{caption}
+\definecolor{ink}{HTML}{20333D}
+\definecolor{deep}{HTML}{165A5A}
+\definecolor{quiet}{HTML}{4B6068}
+\definecolor{linegray}{HTML}{B5C9C8}
+\definecolor{warm}{HTML}{904F32}
+\usepackage[colorlinks=true,linkcolor=deep,citecolor=deep,urlcolor=deep,
+            bookmarksnumbered=true,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={The bosonic Laughlin gap on the plane and the sphere},
+  pdfsubject={A spectator-channel proof for the two-body contact Hamiltonian},
+  pdfkeywords={Laughlin state, spectral gap, bosons, Haldane pseudopotential}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\sectionmark}[1]{\markright{#1}}
+\renewcommand{\subsectionmark}[1]{}
+\fancyhead[L]{\small\itshape\color{quiet}The bosonic Laughlin gap}
+\fancyhead[R]{\small\color{quiet}\nouppercase{\rightmark}}
+\fancyfoot[C]{\small\color{quiet}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{linegray}\leaders\hrule height\headrulewidth\hfill}}
+\fancypagestyle{opening}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+  \fancyfoot[C]{\small\color{quiet}\thepage}}
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\thesection.\Alph{subsection}}
+\titleformat{\section}{\large\bfseries\filcenter\color{ink}}{\thesection.}{.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries\filcenter\color{ink}}{\Alph{subsection}.}{.55em}{}
+\titlespacing*{\section}{0pt}{2.7ex plus .6ex minus .2ex}{1.25ex}
+\titlespacing*{\subsection}{0pt}{2ex plus .5ex minus .2ex}{.85ex}
+\newtheoremstyle{result}{8pt plus 2pt}{6pt plus 2pt}{\itshape}{}{\bfseries\color{ink}}{.}{.5em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+% Equations are numbered consecutively until the appendices.
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\fall}[2]{(#1)_{\underline{#2}}}
+\newcommand{\rise}[2]{(#1)_{\overline{#2}}}
+\newcommand{\nstar}[1]{\lVert #1\rVert_*}
+\newcommand{\sg}{\mathrm{SU}(2)}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\gapfraction}{\frac{86\,493\,971}{1\,025\,024\,000}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{0pt plus .5pt}
+\setlength{\emergencystretch}{1.5em}
+\widowpenalty=9000 \clubpenalty=9000 \raggedbottom
+\begin{document}
+\thispagestyle{opening}
+\begin{center}
+  {\fontsize{24}{29}\selectfont\bfseries\color{ink}
+   The bosonic Laughlin gap\\on the plane and the sphere\par}
+  \vspace{.5em}
+  {\large\itshape A spectator approach to the contact Hamiltonian\par}
+  \vspace{.5em}
+  {\small 1 December 2026}
+\end{center}
+\begin{abstract}
+The bosonic Laughlin state at filling \(1/2\) has zero energy for the
+contact interaction projected to the lowest Landau level. We use the
+spectator formulation to bound the energy of a neutral excitation. With
+unit coefficient on each pair projector, the positive spectrum on the
+plane is bounded below by \(0.0843823861\ldots\), uniformly in particle
+number and total angular momentum. The same bound holds for the
+large-flux lower limit on the round sphere. The calculation starts with
+the amplitude for a pair to be in contact. Exchange of one partner with
+a third boson can lower the energy estimate, while occupation of the
+same coherent orbital by two spectators produces a second contact.
+We combine these constraints into an identity whose coefficients can be
+checked by hand. We also give an explicit positive bound for every
+finite sphere. At Laughlin flux the gaps for two and three bosons are
+exactly \(1\) and \(6/7\), respectively.
+\end{abstract}
+
+\section{Introduction}\label{sec:results}
+\subsection{The gap problem and previous results}
+One question about a fractional quantum Hall liquid is how much energy
+it takes to excite the system while keeping the charge and magnetic
+flux fixed. On a sphere there is no edge, so one can ask directly
+whether the energy of the lowest neutral excitation stays positive as
+the sphere and the number of particles grow at fixed filling. For a
+Laughlin parent Hamiltonian the ground-state wave function is known
+at every particle number. The difficulty is to control all the states
+orthogonal to it in the same limit.
+
+The fractional Hall effect was first observed for electrons at filling
+\(1/3\)~\cite{tsui}. Laughlin's wave function describes their correlations
+through a third-order zero whenever two particles meet~\cite{laughlin}.
+For bosons the corresponding polynomial has a second-order zero and
+filling \(1/2\). Haldane's pseudopotentials give a Hamiltonian meaning
+to these zeros by assigning energies to the relative angular momentum
+channels of a pair~\cite{haldane}. The bosonic \(V_0\) interaction
+penalizes only relative angular momentum zero. Its ground states can
+therefore be found by imposing a condition at coincidence, as in the
+short-range models of Trugman and Kivelson~\cite{trugman}. The gap
+requires a quantitative version of this statement. A normalized state
+orthogonal to the ground space must carry a definite amount of contact
+energy, however that energy is distributed among its pairs.
+
+Several earlier approaches illuminate different aspects of this
+question. Haldane and Rezayi studied the low-energy spectrum of finite
+spherical systems~\cite{rezayi}. The collective-mode construction of
+Girvin, MacDonald and Platzman gives a variational description of a
+neutral excitation~\cite{gmp}. Such a trial state bounds the excitation
+energy from above. For bosons, rotating gases provide another route
+to the problem. Regnault and Jolicoeur studied bosonic Hall fractions
+by finite-system diagonalization~\cite{regnault}, and Lewin and
+Seiringer derived the projected contact model from a rapidly rotating
+gas at fixed particle number~\cite{lewin}. Seiringer and Yngvason
+derived the pseudopotentials in short-range scaling limits~\cite{sy}.
+The density estimates of Lieb, Rougerie and Yngvason apply to states
+that already contain a Laughlin factor~\cite{rigidity}. Rougerie's
+formulation of the spectral conjecture makes explicit the additional
+issue of a uniform bound on the orthogonal complement. It also
+distinguishes a cutoff at the angular momentum of the Laughlin droplet
+from the full planar problem~\cite[App.~A]{rougerie}.
+
+The orbital description suggests a connection with one-dimensional
+frustration-free Hamiltonians. For spin chains, finite-dimensional
+matrix product constructions give gapped parent Hamiltonians under
+suitable hypotheses~\cite{fnw}. Exact matrix product representations
+of Laughlin states on a cylinder use a conformal-field-theory auxiliary
+space of unbounded dimension~\cite{zaletelmong}. In addition, the full
+pseudopotential couples orbitals at arbitrarily large separations.
+These features place the untruncated Hamiltonian outside the direct
+scope of the finite-range spin-chain argument. Warzel and Young
+proved a bulk gap for a truncated bosonic pseudopotential in cylinder
+geometry~\cite{warzel}. A different line of work relates successive
+particle sectors and gives conditions under which the charge gap bounds
+the neutral gap~\cite{lemm}.
+
+Another approach uses positivity of the square of the Hamiltonian.
+Knabe used this principle to obtain gap estimates for quantum spin
+chains~\cite{knabe}. For the fermionic Laughlin \(V_1\) interaction,
+OpenAI derived a Fock-space inequality with finite rational checks,
+Scheer and Khalaf constructed a hierarchy of semidefinite bounds with
+exact certificates, and Gao obtained a stronger bound by optimizing
+the Fock-space comparison~\cite{openai,scheer,gao}. For bosonic
+\(V_0\), the public candidate proof curated by Xin Shen proposes
+\(H_{N,d}^2\succeq H_{N,d}/3\) in every particle sector at spherical
+flux \(d\ge3088\). The release records exact arithmetic checks and
+identifies the analytic argument as awaiting independent review~\cite{shen}.
+Our objective here is a bosonic bound whose certificate can be written
+as a scalar identity and verified directly.
+
+\subsection{Spectator formulation and main results}
+Consider \(N\ge2\) bosons in the lowest Landau level, and write
+\(M=\binom N2\) for the number of pairs. On the plane
+their Hilbert space is \(\HH_N=\Sym^N\F\), where \(\F\) is the
+one-particle Bargmann space. On the round sphere at integer flux
+\(d=N_\phi\ge0\) it is \(\Sym^N U_d\), where
+\(U_d=\Sym^d\mathbb C^2\) has spin \(d/2\)~\cite{bargmann,girvinjach,haldane}.
+Let \(P_a\) denote the orthogonal projector onto relative angular
+momentum zero for a labeled pair \(a=\{i,j\}\). We assign unit energy
+to this channel and write
+\begin{equation}
+ H=\sum_a P_a,\qquad
+ D=\sum_{\substack{a,b\\a\cap b=\varnothing}}P_aP_b .
+ \label{eq:HD}
+\end{equation}
+The labels \(a,b\) are unordered particle pairs. The sum in \(D\)
+counts both orders of the two pairs, as they occur in \(H^2\).
+Disjoint pairs commute and \(D\succeq0\). We use \(A\succeq B\) for
+positivity of \(A-B\). The individual projectors act on labeled
+tensor factors, and the sums restrict to the bosonic space. We use
+subscripts \(N\) and \(N,d\) for the plane and sphere, respectively.
+A common positive coupling rescales every energy bound by that coupling.
+
+The spectator method follows the motion of a pair after the interaction
+has fixed its internal state~\cite{seideltang}. Its center of mass is
+still a degree of freedom, as are the \(n=N-2\) bosons outside the
+pair. Let \(\mathcal A_n\) be the tensor product of the pair-center
+space with the physical \(n\)-boson space, using the same geometry and
+flux throughout. Extract a fixed pair in its contact channel and
+multiply the resulting amplitude by \(\sqrt{\binom N2}\). We denote
+this map by \(B\) and its adjoint, which reconstructs a symmetric
+\(N\)-boson state, by \(T_N=B^*\). Bose symmetry gives
+\(\|B\Psi\|^2=\sum_a\|P_a\Psi\|^2\). Consequently
+\begin{equation}
+ H=T_NT_N^*=B^*B,\qquad
+ G_n=T_N^*T_N=BB^*,\qquad
+ \mathcal W_n=\overline{\operatorname{Ran}B}=(\ker T_N)^\perp .
+ \label{eq:intro-gram}
+\end{equation}
+Here \(G_n\) is the Gram operator of reconstruction on the auxiliary
+space. In the polar decomposition \(B=UH^{1/2}\), the partial isometry
+\(U\) maps \((\ker H)^\perp\) unitarily onto \(\mathcal W_n\), where
+\(G_n=UHU^*\). Thus the two operators have the same positive spectrum.
+A physical zero mode lies in \(\ker B\). An auxiliary amplitude
+in \(\ker T_N\) reconstructs the zero vector. The gap estimate concerns
+\(\mathcal W_n\), the amplitudes compatible with a single physical wave
+function and their norm limits.
+
+For \(f=B\Psi\), the two quantities to compare are
+\(\langle f,G_nf\rangle=\|H\Psi\|^2\) and
+\(\|f\|^2=\langle\Psi,H\Psi\rangle\).
+Since \(0\preceq H\preceq MI\), one has \(\|B\|\le\sqrt M\).
+The Gram form is therefore continuous on \(\mathcal W_n\), and its
+values on \(\operatorname{Ran}B\) determine it there. For \(c>0\),
+\begin{equation}
+ G_n\big|_{\mathcal W_n}\succeq cI_{\mathcal W_n}
+ \quad\Longleftrightarrow\quad H^2\succeq cH
+ \quad\Longleftrightarrow\quad
+ \spec(H)\subset\{0\}\cup[c,\infty).
+ \label{eq:spectral-test}
+\end{equation}
+The last equivalence follows by applying the spectral theorem to
+\(x(x-c)\). We write
+\(\Delta(H)=\inf(\spec(H)\cap(0,\infty))\), with
+\(\inf\varnothing=+\infty\).
+
+On a compatible amplitude, the terms in the Gram form have a direct
+interpretation. The two contacts in \(H^2\) can involve the same pair,
+a disjoint pair, or a pair obtained by exchanging one partner with a
+spectator. The last process is the source of the difficulty. On the
+plane its matrix element at spectator relative angular momentum \(q\)
+is \((-1/2)^q\). The first odd channel vanishes by Bose symmetry, but
+the term at \(q=3\) can be negative. Estimating it separately for each
+spectator introduces a factor \(N-2\).
+
+We retain the disjoint-pair interaction \(D\) to control this exchange.
+Two spectators in the same coherent orbital are themselves in contact.
+Their interaction therefore bounds the occupation of that orbital at
+a given energy. A second
+family of inequalities comes from exciting the internal oscillator of
+the marked pair and summing the amplitudes for exchanging one partner.
+At oscillator level ten, the coherent-orbital inequality combines with
+these squared amplitudes so that the coefficient of \(q=3\) cancels.
+Every remaining coefficient on an allowed channel has the required
+sign. The resulting lower bound is as follows.
+
+\begin{theorem}[Bosonic contact gap]\label{thm:main}
+With unit energy per pair projector, the planar Hamiltonian satisfies
+\begin{equation}
+ \inf_{N\ge2}\Delta(H_N)\ \ge\ \gamma
+      :=\gapfraction=0.0843823861\ldots .
+ \label{eq:planar-gap}
+\end{equation}
+The same bound holds in every sector of total angular momentum. On
+the round sphere,
+\begin{equation}
+ \liminf_{d\to\infty}\inf_{N\ge2}\Delta(H_{N,d})\ \ge\ \gamma .
+ \label{eq:spherical-gap}
+\end{equation}
+For every \(N\ge2\) one has \(\Delta(H_{N,d})\ge1/60\) at
+\(d\ge10^9\), and \(\Delta(H_{N,d})\ge\gamma-1/1000>1/12\) at
+\(d\ge2^{37}\). For all \(N\ge2\) and all integer \(d\ge0\), one has
+\(\Delta(H_{N,d})\ge c_*>0\), where \(c_*\) is given explicitly
+in Eq.~\eqref{eq:global-c}.
+\end{theorem}
+
+For the plane, Eq.~\eqref{eq:planar-gap} applies both at the total
+degree \(N(N-1)\) of the Laughlin droplet and at arbitrarily high
+degrees. At spherical Laughlin flux \(d=2(N-1)\), there is a unique
+zero-energy state. Here \(\Delta_N^{\rm L}:=\Delta(H_{N,2(N-1)})\) is
+the energy difference between the first excited state and the Laughlin
+state at that same \(N,d\). In particular,
+\begin{equation}
+ \Delta_N^{\rm L}\ge c_*\quad(N\ge2),\qquad
+ \liminf_{N\to\infty}\Delta_N^{\rm L}\ge\gamma .
+ \label{eq:laughlin-sphere}
+\end{equation}
+The bound \(\gamma-1/1000\) applies on this sequence for
+\(N\ge2^{36}+1\). For the first spheres the direct calculation gives
+more information. For two and three bosons the respective gaps are
+\(1\) and \(6/7\), and for seven bosons at flux twelve the gap is at
+least \(1781/4200\). Above Laughlin flux the gap is measured from the
+entire zero-energy subspace. Below it the kernel is trivial and
+\(\Delta(H_{N,d})\) equals the ground-state energy.
+
+\subsection{Development of the argument and organization}
+Seidel and Tang trace their first fixed-particle spectator estimates
+to 2015~\cite{seideltang}. Even at fixed \(N\) the infinite plane has
+no upper limit on angular momentum. Passing to a bound uniform in
+\(N\) adds the problem that arbitrarily many bosons can occupy a
+single orbital. Our use of disjoint contacts addresses both questions
+through the operator inequalities
+\begin{align}
+ H_N^2 &\succeq\gamma H_N+\eta D_N, \label{eq:plane-main}\\
+ H_{N,d}^2 &\succeq(\gamma-\varepsilon)H_{N,d}
+                     +(\eta-\varepsilon)D_{N,d}, \label{eq:sphere-main}\\[-2pt]
+ w&=\frac{233\,451\,549}{1\,025\,024\,000},\qquad
+ \eta=1-\frac{63}{512}w=\frac{72\,872\,120\,059}{74\,973\,184\,000}.
+ \notag
+\end{align}
+The planar inequality holds at every particle number. For the spherical
+one, each \(\varepsilon>0\) admits a single flux threshold sufficient
+for all \(N\ge2\). Numerical exploration suggested the weights in the
+planar identity. Their signs follow from a factorization and a finite
+table of rational coefficients. The manuscript presents the derivation
+and these checks for independent mathematical review.
+
+Section~\ref{sec:zeros} describes the physical zero modes, extracts a
+pair, and derives the exchange form on compatible planar amplitudes.
+Section~\ref{sec:positive} combines exchange and coherent occupation
+to prove the planar bound. Sections~\ref{sec:sphere} and
+\ref{sec:transfer} give the spherical recoupling coefficients and bound
+the error of the planar approximation uniformly in particle number.
+Section~\ref{sec:small} treats finite flux, including arbitrarily many
+bosons at any fixed flux. Section~\ref{sec:discussion} describes the
+constraints on a state approaching the planar bound.
+Appendix~\ref{sec:effective} supplies the
+explicit large-flux thresholds. Appendix~\ref{sec:eight} gives the
+level-eight certificate for comparison.
+
+
+\section{The contact Hamiltonian and its spectator representation}\label{sec:zeros}
+\subsection{The lowest Landau level and the zero-energy sector}
+In planar Bargmann coordinates the Gaussian is absorbed into the
+measure, so the one-particle Hilbert norm is
+\[
+ \|f\|^2_{\F}=\int_{\mathbb C}|f(z)|^2e^{-|z|^2}\,\frac{\dd^2z}{\pi}.
+\]
+The holomorphic polynomial degree is then the angular momentum in
+units of \(\hbar\). On the sphere the orbitals are homogeneous
+polynomials of degree \(d\) in one spinor, and the contact projector
+selects pair spin \(d\). Both descriptions reduce the ground-state
+problem to the behavior of a wave function when two arguments coincide.
+Indeed, \(\langle\Psi,H\Psi\rangle=\sum_a\|P_a\Psi\|^2\) implies that
+a zero mode vanishes in every contact channel individually.
+
+\begin{proposition}[Zero modes]\label{prop:zeros}
+Write \(L_N(z)=\prod_{i<j}(z_i-z_j)^2\). At total planar degree \(m\)
+the kernel consists of \(L_N\) times the symmetric homogeneous
+polynomials of degree \(m-N(N-1)\), with the space understood to be
+zero when the degree is negative. Its Hilbert direct sum over \(m\)
+is the full planar kernel.
+
+On the sphere write \([ij]=u_iv_j-v_iu_j\) for two spinors
+\((u_i,v_i),(u_j,v_j)\). A zero mode is precisely
+\(\prod_{i<j}[ij]^2\) times a symmetric polynomial of degree
+\(d-2(N-1)\) in each spinor. Consequently zero modes exist exactly
+when \(d\ge2(N-1)\), and at equality the kernel is one-dimensional
+and has spin zero.
+\end{proposition}
+\begin{proof}
+In planar coordinates \(P_{ij}\) retains the term independent of
+\(z_i-z_j\) at fixed \(z_i+z_j\). Its kernel thus consists of states
+that vanish on the diagonal \(z_i=z_j\). The factor theorem supplies
+one factor of \(z_i-z_j\). Bose symmetry makes the quotient odd under
+exchange of \(i,j\), so a second application supplies another. The factors from distinct pairs are
+nonassociate irreducibles. Unique factorization now gives divisibility
+by \(L_N\). The quotient is symmetric, and every such product vanishes
+at each pair contact. Orthogonal homogeneous sectors reduce every pair
+projection, which proves the direct-sum assertion.
+
+On \(U_d\otimes U_d\), the map \(F(x,y)\mapsto F(x,x)\) is the
+equivariant multiplication into \(U_{2d}\). It vanishes on every
+summand below maximal spin and is nonzero on the highest vector of the
+maximal summand. Its kernel is therefore the kernel of \(P_{ij}\).
+Separate homogeneity extends vanishing at \(x_i=x_j\) to vanishing for
+proportional spinors. Localize the polynomial ring at \(u_i\) and set
+\(v_j=v_i u_j/u_i\). Division in \(v_j\) gives the factor \([ij]\).
+This polynomial is primitive and linear in \(v_j\), and is relatively
+prime to \(u_i\), so it divides \(\Psi\) in the original ring. The
+quotient changes sign under exchange and has equal reduced degrees in
+the two spinors. The same argument gives the second factor.
+
+Taking the product over all pairs consumes exactly \(2(N-1)\) degrees
+in each spinor. For any remaining degree \(h\ge0\), the symmetric
+factor \(\prod_i u_i^h\) supplies an example. At \(h=0\) the quotient
+is constant, and invariance of each bracket under \(\mathrm{SU}(2)\)
+gives total spin zero.
+\end{proof}
+
+\subsection{Pair extraction on the plane}\label{sec:plane}
+We now give the pair map of Eq.~\eqref{eq:intro-gram} explicitly.
+Extracting the contact leaves the center of the pair free to move
+relative to the other bosons. It is this motion that generates the
+exchange terms in \(G_n\).
+The monomials \(\ket m=z^m/\sqrt{m!}\) form an orthonormal basis of
+\(\F\). In the \(N\)-fold tensor product any real orthogonal change of
+coordinates preserves the Gaussian norm. For a pair \(i,j\) use the
+two modes
+\[
+ u_{ij}=(z_i-z_j)/\sqrt2,\qquad t_{ij}=(z_i+z_j)/\sqrt2 .
+\]
+Evaluation at \(u_{ij}=0\) keeps precisely its vacuum coefficient.
+Thus \(P_{ij}\) replaces both coordinates by their arithmetic mean.
+We work first on symmetric polynomials, a dense subspace of \(\HH_N\).
+
+Because the input is fully symmetric we may take the last two
+particles as the marked pair. With \(n=N-2\), their center \(t\)
+is the additional orbital in \(\mathcal A_n\). In these coordinates
+the extraction map is
+\begin{equation}
+ (B\Psi)(z_1,\ldots,z_n,t)=\sqrt M\,
+       \Psi(z_1,\ldots,z_n,t/\sqrt2,t/\sqrt2),
+ \qquad B:\HH_N\longrightarrow\F_t\otimes\Sym^n\F .
+ \label{eq:mark}
+\end{equation}
+On the spectator factors let \(V=\sum_{i<j\le n}P_{ij}\). For each
+spectator \(i\), \(E_{i,q}\) is the orthogonal projection onto occupation
+\(q\) in \(r_i=(\sqrt2 z_i-t)/\sqrt3\), tensored with the identity in
+the other modes. Set
+\begin{equation}
+ \begin{gathered}
+ S_q=\sum_{i=1}^n E_{i,q},\qquad C_q=B^*S_qB,\\[-1pt]
+ B^*B=H,\qquad B^*VB=D,\qquad \sum_{q\ge0} C_q=nH .
+ \end{gathered}\label{eq:mark-ids}
+\end{equation}
+For the first identity, \(\|B\Psi\|^2=M\|P_{N-1,N}\Psi\|^2\), and
+symmetry makes this the expectation of \(H\). For the second, expand
+\(\langle B\Psi,VB\Psi\rangle\). The first contact can be placed in \(M\) positions, and \(V\)
+counts each contact among the remaining particles. This reproduces
+precisely the ordered disjoint pairs in Eq.~\eqref{eq:HD}. In
+particular, \(V\) is the original contact Hamiltonian on the
+\(n\) spectators, acting as the identity on the pair center.
+Polarization gives the operator identities. The last sum converges
+strongly, since \(\sum_q E_{i,q}=I\) on the labeled space for each \(i\).
+Empty spectator sums are zero, so these conventions also cover \(N=2\).
+
+\subsection{Compatibility and the exchange of a spectator}
+An arbitrary vector of \(\mathcal A_n\) can have a term linear in
+\(r_i\). If the vector was extracted from a physical state, that
+coefficient is fixed by the derivatives of one symmetric wave
+function at a triple coincidence.
+
+\begin{lemma}[The missing linear channel]\label{lem:missing}
+$E_{i,1}B=0$ for every spectator, and $C_1=0$.
+\end{lemma}
+\begin{proof}
+Keep the triple center and all outside particles fixed. Up to the
+marking factor \(\sqrt M\), the derivative of \(B\Psi\) with respect
+to \(r_i\) at zero is
+\((2\partial_i-\partial_{N-1}-\partial_N)\Psi/\sqrt6\) at coincidence
+of the three arguments. Their three derivatives agree there by
+symmetry. This proves
+that the coefficient of $r_i^1$ vanishes identically. Polynomial density and
+boundedness extend the identity to $\HH_N$.
+\end{proof}
+
+Consider now a triple $i,j,l$ with common particle $i$, and write
+$u=(z_i-z_j)/\sqrt2$, $r=(2z_l-z_i-z_j)/\sqrt6$. The exchange of $j,l$
+fixes the triple center. On the two displayed coordinates it acts by
+\begin{equation}
+ (u,r)\longmapsto\left(\tfrac12u-\tfrac{\sqrt3}{2}r,\,
+                     -\tfrac{\sqrt3}{2}u-\tfrac12 r\right).
+ \label{eq:reflection}
+\end{equation}
+Write \(U_{jl}\) for this exchange. For a symmetric vector,
+\(\langle P_{ij}\Psi,P_{il}\Psi\rangle
+=\langle P_{ij}\Psi,U_{jl}P_{ij}\Psi\rangle\). Compress \(U_{jl}\)
+to the vacuum of \(u\). The coefficient of \(r^q\) in the image of
+\(r^q\) is \((-1/2)^q\), and preservation of total degree removes all
+off-diagonal entries. Given a first pair and a spectator, either partner
+may be the common particle. This multiplicity of two gives
+\begin{equation}
+ H^2=H+D+2\sum_{q\ge0}(-1/2)^q C_q .
+ \label{eq:overlap}
+\end{equation}
+Here \(\|C_q\|\le n\|H\|\) by \eqref{eq:mark-ids}, so the series
+converges in operator norm for each \(N\). In terms of the Gram
+operator the same calculation gives
+\begin{equation}
+ \langle f,G_n f\rangle=\|f\|^2+\langle f,Vf\rangle+
+        2\sum_{q\ge0}(-1/2)^q\langle f,S_qf\rangle ,
+ \qquad f\in\mathcal W_n .
+ \label{eq:compatible-form}
+\end{equation}
+For \(f=B\Psi\), this is Eq.~\eqref{eq:overlap} evaluated on \(\Psi\).
+It extends to the closure of the range because all the forms are
+bounded at fixed \(n\) and \(\|S_q\|\le n\). The channel operators
+here act on \(\mathcal A_n\). Compatibility is imposed on the vector
+in the quadratic form. The term at \(q=1\) drops out by
+Lemma~\ref{lem:missing}, so \(q=3\) gives the first surviving negative
+exchange contribution. The sign has the geometric origin shown in
+Fig.~\ref{fig:exchange}.
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[c]{.43\linewidth}
+\centering
+
+\begin{tikzpicture}[x=1.28cm,y=1.28cm,>=stealth,font=\small]
+ \draw[dashed,linegray] (150:1.57)--(-30:1.48);
+ \draw[->,very thick,deep] (0,0)--(0:1.43) node[right] {$u_{ij}$};
+ \draw[->,very thick,deep] (0,0)--(90:1.35) node[above] {$r_l$};
+ \draw[->,thick,warm] (0,0)--(-60:1.38) node[below] {$u_{il}$};
+ \draw[->,thick,warm] (0,0)--(210:1.36) node[left] {$r_j$};
+ \draw[thin,quiet] (90:.46) arc[start angle=90,end angle=210,radius=.46];
+ \node[color=quiet,fill=white,inner sep=1pt] at (145:.75) {$120^\circ$};
+ \fill[ink] (0,0) circle[radius=1.1pt];
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.49\linewidth}
+\caption{Exchange of a pair partner with a spectator reflects the
+relative-coordinate plane in the dashed line. The two spectator
+directions enclose \(120^\circ\), giving the factor \(-1/2\) in
+\eqref{eq:overlap}.}\label{fig:exchange}
+\end{minipage}
+\end{figure}
+
+\section{A uniform gap for the planar contact interaction}\label{sec:positive}
+The positive term \(V\) in Eq.~\eqref{eq:compatible-form} is small
+when the spectators rarely form a second contact. The exchange
+coefficients can nevertheless be negative in many odd channels.
+To control their combined contribution, we construct two families of
+observables on the same amplitudes. The first changes the internal
+occupation of the marked pair. The second counts particles in a
+coherent orbital relative to its center.
+\subsection{Exchange of an internally excited pair}
+We start with the contact component and place the pair in a prescribed
+oscillator level \(k\ge0\). Summing over the possible partners of
+particle \(i\) before taking the norm preserves their mutual
+interference. For an \emph{oriented} pair \((i,j)\) let
+\(T^{(k)}_{ij}\) act as
+$\ket k\bra0$ in $u_{ij}$ and as the identity on the orthogonal modes.
+Reversing the orientation multiplies this map by \((-1)^k\).
+For a fixed first particle all output vectors lie in the same labeled
+tensor product, even for odd \(k\). Define the bounded positive form
+\begin{equation}
+ \langle\Psi,X_k\Psi\rangle=
+   \tfrac12\sum_{i=1}^{N}
+          \left\|\sum_{j\ne i}T^{(k)}_{ij}\Psi\right\|^2 .
+ \label{eq:pk}
+\end{equation}
+\begin{lemma}[Exchange coefficients]\label{lem:stars}
+The expansion of $X_k$ and the generating function of its coefficients are
+\begin{align}
+ X_k&=H+\sum_{q\ge0}\ell_{kq}C_q,&
+ \ell_{kq}&=\frac{(-1)^q}{2^{k+q}}
+       \sum_{a=0}^{\min(k,q)}(-3)^a\binom ka\binom qa,\label{eq:ell}\\
+ L_k(s)&=\sum_{q\ge0}\ell_{kq}s^q=\frac{x(s)^k}{1+s/2},&
+ x(s)&=\frac{s+1/2}{1+s/2},\qquad |s|<1 .\label{eq:L}
+\end{align}
+One has $|\ell_{kq}|\le1$ and $0\preceq X_k\preceq(n+1)H$.
+\end{lemma}
+\begin{proof}
+In \eqref{eq:pk} the diagonal terms give $H$ since
+$(T_{ij}^{(k)})^*T_{ij}^{(k)}=P_{ij}$ and each pair occurs twice.
+For a cross term, exchanging $j,l$ carries $T_{ij}^{(k)}\Psi$ to
+$T_{il}^{(k)}\Psi$. Its compressed matrix element is the coefficient of
+$u^kr^q$ in
+\[
+ (u/2-\sqrt3\,r/2)^k(-\sqrt3\,u/2-r/2)^q .
+\]
+The monomial in the bra and ket has the same normalization. Choosing $a$
+factors to exchange from each power gives \eqref{eq:ell}. Total degree again
+eliminates off-diagonal entries. Summing the two choices of the common
+particle cancels the factor $1/2$ in \eqref{eq:pk}. As a diagonal entry of a
+unitary exchange, the coefficient has modulus at most one. The upper bound on \(X_k\) follows by applying
+\(\|\sum_{j\ne i}v_j\|^2\le(N-1)\sum_{j\ne i}\|v_j\|^2\)
+in \eqref{eq:pk}. To obtain the generating function, insert
+$\sum_{q\ge a}\binom qa(-s/2)^q=(-s/2)^a/(1+s/2)^{a+1}$ into
+\eqref{eq:ell} and sum the remaining binomial to obtain \eqref{eq:L}.
+\end{proof}
+
+\subsection{Bosonic occupation and the cost of a second contact}
+As \(N\) increases, Bose statistics permit arbitrarily many spectators
+to occupy a single orbital. A coherent orbital is particularly
+informative because two
+bosons in it have relative angular momentum zero with certainty. Shen's
+candidate proof uses the corresponding occupation estimate
+\cite[section \emph{Plane estimate}]{shen}. We resolve its contribution
+by the spectator degree \(q\) and retain the coefficient of the
+disjoint-pair operator.
+
+Let \(g_z=W(z)\ket0\) with
+\((W(z)f)(\zeta)=e^{-|z|^2/2+z\zeta}f(\zeta-\bar z)\). The number
+operator \(n_z\) is the sum of the \(n\) one-particle projections onto
+\(g_z\) among the spectators. The product \(g_z(\zeta_i)g_z(\zeta_j)\)
+depends only on the pair center and therefore lies in the range of
+\(P_{ij}\). Each term in \(\binom{n_z}{2}\) projects onto such a
+product. Applying \(m\le1+\binom m2\) to the integer spectrum of
+\(n_z\) gives
+
+\begin{equation}
+ \binom{n_z}{2}\preceq V,\qquad n_z\preceq I+\binom{n_z}{2}\preceq I+V .
+ \label{eq:occupy}
+\end{equation}
+\begin{lemma}[Coherent measurement of one spectator]\label{lem:weyl}
+On the marked space, for $p\ge0$,
+\begin{equation}
+ \begin{split}
+ R_p&=2\int_{\mathbb C}
+    W(\sqrt2z)\ket p\bra p W(\sqrt2z)^*\otimes n_z\,\frac{\dd^2 z}{\pi}
+    =\sum_{q=0}^p b_{p,q}S_q\preceq I+V,\\
+ b_{p,q}&=\frac23\binom pq\,\frac{2^{p-q}}{3^p}.
+ \end{split}\label{eq:bp}
+\end{equation}
+\end{lemma}
+\begin{proof}
+The displacement integral of $W(z)\ket j\bra k W(z)^*$ with measure
+$\dd^2z/\pi$ is $\delta_{jk}I$. For a direct verification use the
+exponential vectors $e_a(\zeta)=e^{a\zeta}$ and the inner product linear in
+the second entry. Since $W(z)e_a=e^{-|z|^2/2-a\bar z}e_{a+z}$, the integral
+of $\langle e_v,W(z)e_a\rangle\langle W(z)e_b,e_u\rangle$ equals
+\[
+ e^{\bar v a+u\bar b}\int_{\mathbb C} e^{-|z|^2+(\bar v-\bar b)z+(u-a)\bar z}
+          \frac{\dd^2z}{\pi}=e^{\bar vu+\bar b a}.
+\]
+Taking coefficients in $a,\bar b$ proves the resolution on exponential
+vectors. Gaussian domination on compact parameter sets justifies the
+coefficient extraction. Density and Cauchy--Schwarz for the diagonal
+integrals extend it weakly to all vectors. Substitution of $\sqrt2z$ then
+gives the upper bound in \eqref{eq:bp} from \eqref{eq:occupy}.
+
+For the contribution of spectator $i$ use
+$c=(\sqrt2t+z_i)/\sqrt3$ and $r=(\sqrt2z_i-t)/\sqrt3$.
+The joint displacement has size $\sqrt3z$ in $c$ and zero in $r$.
+At $z=0$ the two-mode state is $\ket p_t\ket0_i$. Since
+$t=(\sqrt2c-r)/\sqrt3$, its squared $r$-occupation amplitudes are
+$\binom pq2^{p-q}/3^p$. Integration over $c$ kills the off-diagonal
+indices and supplies the factor $2/3$. Summation over $i$ completes the proof.
+\end{proof}
+\begin{lemma}[Cost of two coherent spectators]\label{lem:two-coherent}
+For every \(p\ge0\),
+\[
+ R_p\preceq I+\delta_p V,\qquad
+ \delta_p=2^{-p-1}\max_{0\le j\le p}\binom pj .
+\]
+\end{lemma}
+\begin{proof}
+Use \(n_z\preceq I+\binom{n_z}{2}\) in \eqref{eq:bp} before taking
+the integral. The constant term integrates to \(I\).
+For each spectator pair contributing to the binomial, both spectators are
+in $g_z$. Their internal mode is in the vacuum and their center mode is
+displaced by $\sqrt2z$. The marked oscillator has the same displacement.
+Pass to the sum and difference of these two center modes, each divided by
+$\sqrt2$. Their joint displacement is $2z$ in the sum and zero in the
+difference. At $z=0$, the squared difference-mode amplitudes of the input
+$\ket p\otimes\ket0$ are $2^{-p}\binom pj$. The displacement resolution
+in Lemma~\ref{lem:weyl} eliminates the off-diagonal terms and gives the
+factor $2/4=1/2$. The operator associated with this spectator pair is
+supported on \(P_{ij}\) and has largest eigenvalue
+\(\max_j 2^{-p-1}\binom pj=\delta_p\). Summing the pair bounds gives
+\(R_p\preceq I+\delta_p V\).
+\end{proof}
+
+Use $p=10$ and write $\delta=\delta_{10}=63/512$ and $b_q=b_{10,q}$
+(extended by zero). We have the positive form
+\begin{equation}
+ Y=B^*(I+\delta V-R_{10})B=H+\delta D-\sum_q b_q C_q\succeq0,
+ \qquad b(s)=\sum_q b_qs^q=\tfrac23\left(\frac{2+s}{3}\right)^{10}.
+ \label{eq:Y}
+\end{equation}
+
+\subsection{The scalar certificate}\label{sec:certificate}
+The exchange squares \(X_k\) and the coherent measurement \(Y\)
+involve exactly the same channel occupations as \(H^2\). We can
+therefore choose their coefficients using the scalar generating
+functions \(L_k(s)\) and \(b(s)\). The remaining operator coefficients
+are then read off one relative degree at a time. In particular, a
+negative scalar coefficient at \(q=1\) has no effect on any compatible
+amplitude. We use this freedom while arranging an exact cancellation
+at \(q=3\).
+
+\begin{lemma}[The factored certificate]\label{lem:certificate}
+Let $J=\{1,7,8,12,13,32,33\}$ and define
+\begin{equation}
+ G(k)=\frac{k^3+208k^2+4560k+9600}{44\,281\,036\,800}
+             \prod_{a\in J}(k-a),\qquad
+ t_k=2{\bf1}_{\{k=0\}}+2^{-k}G(k).
+ \label{eq:tk}
+\end{equation}
+These weights are nonnegative, $t_k=O((1+k)^{10}2^{-k})$, and
+\begin{equation}
+ w=\frac{233\,451\,549}{1\,025\,024\,000},\qquad
+ \sum_{k\ge0}t_k=\frac{8\,813\,481}{12\,812\,800},\qquad
+ 1-w-\sum_{k\ge0}t_k=\gamma=\gapfraction .
+ \label{eq:cert-total}
+\end{equation}
+The polynomial $r(s)$ of degree at most ten defined by
+\begin{equation}
+ r(s)=2L_0(s)-\sum_{k\ge0}t_kL_k(s)+w b(s)=\sum_{q=0}^{10}r_qs^q
+ \label{eq:cert}
+\end{equation}
+satisfies $r_3=0$ and $r_q\ge0$ for every $q\ne1$.
+\end{lemma}
+\begin{proof}
+A numerical search suggested the following choice of roots. Its
+verification begins with the signs of the linear factors on the
+integer occupation indices.
+Indeed $G(0)=-2$, since $\prod_{a\in J}a=9\,225\,216$. For $k\ge1$,
+each of $(k-7)(k-8)$, $(k-12)(k-13)$ and $(k-32)(k-33)$ is nonnegative,
+as are $k-1$ and the cubic.
+
+For the arithmetic put $a_j=(\Delta^jG)(0)$, with
+$\Delta G(k)=G(k+1)-G(k)$. Newton expansion gives
+$G(k)=\sum_{j=0}^{10}a_j\binom kj$. For $x=x(s)$ in \eqref{eq:L},
+$y=x/(2-x)=(1+2s)/3$ and $(1-x/2)(1+s/2)=3/4$. From the binomial
+series,
+\begin{equation}
+ T(x):=\sum_{k\ge0}t_k x^k
+   =2+\frac1{1-x/2}\sum_{j=0}^{10}a_j\left(\frac{x}{2-x}\right)^j,
+ \qquad
+ r(s)=w b(s)-\tfrac43\sum_{j=0}^{10}a_j\left(\tfrac{1+2s}{3}\right)^j .
+ \label{eq:r}
+\end{equation}
+For \(|s|<1\), the map \(x(s)\) preserves the unit disk, as is seen
+from \(1-|x(s)|^2=3(1-|s|^2)/(4|1+s/2|^2)\).
+The series in \eqref{eq:cert} may be compared coefficient by
+coefficient there. Indeed, \(|\ell_{kq}|\le1\) and \(\sum_k t_k<\infty\)
+give absolute convergence on compact subdisks. Evaluation at \(x=1\)
+in \eqref{eq:r} gives \(T(1)=2+2\sum_j a_j\). Choose $w$ to make $r_3=0$. To verify its value
+and all remaining signs, use
+\[
+ a_j=\sum_{i=0}^j(-1)^{j-i}\binom jiG(i),\qquad
+ r_q=w b_q-\tfrac43\,2^q\sum_{j=q}^{10}3^{-j}\binom jq a_j .
+\]
+In particular $b_3>0$, so the equation for $w$ is linear with a unique
+solution. With $A_0=51\,251\,200$ and $A_1=30\,263\,321\,088\,000$,
+these two finite sums have the following integer values.
+\begin{center}
+\begin{minipage}{.84\linewidth}
+\captionof{table}{Newton coefficients of \(G\) and monomial coefficients of the residual polynomial \(r\). The column denominators are \(A_0\) and \(A_1\), respectively.}\label{tab:weights}
+\centering\small
+\begin{tabular}{@{}r r r@{}}
+\toprule
+$j$ & $A_0a_j$ & $A_1r_j$\\
+\midrule
+0&$-102\,502\,400$&$56\,996\,742\,375\,952$\\
+1&$102\,502\,400$&$-40\,807\,151\,949\,760$\\
+2&$-33\,023\,650$&$13\,397\,514\,916\,800$\\
+3&$-14\,659\,975$&$0$\\
+4&$25\,355\,752$&$888\,218\,880$\\
+5&$-15\,587\,510$&$1\,354\,698\,083\,712$\\
+6&$4\,472\,620$&$63\,840\,480$\\
+7&$159\,425$&$105\,110\,614\,080$\\
+8&$-406\,840$&$20\,170\,139\,340$\\
+9&$61\,740$&$5\,188\,460$\\
+10&$4\,200$&$20\,473\,183$\\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\end{center}
+As a direct check on the denominators, \(a_0=-2\),
+\(a_1=2\) and \(a_{10}=10!/44\,281\,036\,800\).
+Summing the middle column in \(T(1)=2+2\sum_j a_j\) gives
+\eqref{eq:cert-total}. The last column has a zero at \(j=3\), and
+its sole negative entry has \(j=1\).
+\end{proof}
+
+\begin{proof}[Proof of the planar assertion of Theorem~\ref{thm:main}]
+Compare the coefficients of $s^q$ in \eqref{eq:cert}. Using
+\eqref{eq:overlap}, \eqref{eq:ell} and \eqref{eq:Y}, one obtains
+\begin{equation}
+ H_N^2=\gamma H_N+(1-\delta w)D_N+\sum_{k\ge0} t_k X_k+wY
+                  +\sum_{\substack{0\le q\le10\\q\ne1}}r_q C_q .
+ \label{eq:master}
+\end{equation}
+Here \(r_q=0\) for \(q>10\), and Lemma~\ref{lem:missing} gives
+\(C_1=0\). For matrix elements between polynomials of total degree at
+most \(m\), only \(q\le m\) can occur. For fixed $N$, Lemma~\ref{lem:stars} gives
+$0\preceq X_k\preceq(n+1)H$, and \eqref{eq:cert-total} gives convergence
+in operator norm of the $k$ sum. Density proves the formula on all of
+$\HH_N$. Dropping the three positive remainders proves \eqref{eq:plane-main}.
+Total degree reduces \(H_N\), so \eqref{eq:spectral-test} also proves
+the stated bound on each homogeneous sector.
+\end{proof}
+The operator identity also quantifies how the odd channels compete
+for occupation. A convenient normalization is the contact weight
+\(h=\langle\Psi,H\Psi\rangle\). For \(h>0\) put
+$s_q=\langle\Psi,C_q\Psi\rangle/h$, $v=\langle\Psi,D\Psi\rangle/h$ and
+extend $r_q$ by zero above ten. Keeping the channel terms in
+\eqref{eq:master} and using \eqref{eq:overlap} yields
+\begin{equation}
+ \sum_{\substack{q\ge3\\q\ {\rm odd}}}(2^{1-q}+r_q)s_q
+ \ \le\ 1-\gamma+\delta w v+
+      \sum_{\substack{q\ge0\\q\ {\rm even}}}(2^{1-q}-r_q)s_q .
+ \label{eq:joint}
+\end{equation}
+At \(v=0\), Eq.~\eqref{eq:joint} bounds the total adverse exchange
+in terms of the even-channel occupations. Allowing disjoint contacts
+increases the right side by precisely \(\delta wv\). The comparison
+therefore survives even when several odd channels are occupied in the
+same physical state.
+For comparison, the level-eight choice in Appendix~\ref{sec:eight}
+gives \(3/250\). The level-ten bound satisfies
+\(\gamma-7(3/250)=78\,391/205\,004\,800>0\).
+
+
+\section{The spectator representation on the sphere}\label{sec:sphere}
+On the round sphere rotations replace the translations of the planar
+oscillators. To recover the planar exchange coefficients in the
+large-flux limit, we first identify their finite-flux analogues. They
+are matrix elements of exchanging the two possible partners of a marked
+particle in a three-spin system.
+
+\subsection{Extracting a pair of maximal spin}
+Realize \(U_d\) as homogeneous polynomials of degree \(d\) in a spinor
+\((u,v)\), with orthonormal basis
+\(\ket a_d=\sqrt{\binom da}\,u^{d-a}v^a\). For two such particles the
+contact space has spin \(d\). Let \(W:U_{2d}\to U_d\otimes U_d\)
+be the isometry onto this summand that takes the unit highest-weight
+vector to the product of the two unit highest-weight vectors. Its
+adjoint is polynomial multiplication, since multiplication is
+equivariant and has coefficient one on this product. Thus \(P_{ij}=WW^*\)
+on its two factors.
+
+Applying \(\sqrt M\,W^*\) to the marked pair gives \(B\), now valued in
+\(\mathcal A_n=U_{2d}\otimes\Sym^n U_d\). As on the plane, counting
+the possible first contacts gives \(B^*B=H\) and counting the disjoint
+second contacts gives \(B^*VB=D\). For \(d\ge1\), coupling the marked
+pair to a spectator gives the multiplicity-one decomposition
+
+\begin{equation}
+ U_{2d}\otimes U_d=\bigoplus_{q=0}^d U_{3d-2q}.
+ \label{eq:cg}
+\end{equation}
+Let $E_{i,q}$ select the displayed summand for the marked factor and
+spectator $i$, and put $S_q=\sum_i E_{i,q}$. For $h=\langle\Psi,H\Psi\rangle>0$
+set
+\begin{equation}
+ f=B\Psi/\sqrt h,\quad s_q=\langle f,S_qf\rangle,\quad
+ v=\langle f,Vf\rangle,\quad e=\langle\Psi,H^2\Psi\rangle/h .
+ \label{eq:f}
+\end{equation}
+Thus \(e=\langle f,G_n f\rangle\) for the unit compatible
+amplitude \(f\), and \(\sum_qs_q=n\). We set \(s_q=0\) above \(d\).
+The planar selection rule \(s_1=0\) also has a direct rotational
+interpretation. In
+$\Sym^3 U_d$ the magnetic weight $3d/2-1$ is one-dimensional, spanned
+by the symmetric tensor with one factor lowered once. It already belongs to
+the top spin, so there is no irreducible representation of spin $3d/2-1$.
+The map $W^*$ on any pair intertwines the triple action. Hence
+$E_{i,1}B\Psi=0$. If $h=0$ all $P_a\Psi$ vanish, including every
+contribution to $\langle\Psi,D\Psi\rangle$.
+
+\begin{lemma}[Exchange of one partner]\label{lem:ex0}
+For $p_{d,q}=\binom dq/\binom{2d}q$ one has
+\begin{equation}
+ e=1+v+2\sum_{q=0}^d(-1)^q p_{d,q}s_q .
+ \label{eq:square-sph}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Exchange the second and third factors of a triple after splitting the
+marked factor by $W$, and fuse the first two again by $W^*$. The resulting
+operator on $U_{2d}\otimes U_d$ is scalar on each summand in \eqref{eq:cg}.
+We compute this scalar directly. Write $x,z$ for the marked spinor and the
+spectator. A highest vector for the $q$th summand is
+\[
+ F_q(x,z)=[xz]^q u_x^{2d-q}u_z^{d-q},\qquad [xz]=u_xv_z-v_xu_z .
+\]
+In ordinary monomials the splitting of $u_x^{2d-a}v_x^a$ is
+\begin{equation}
+ \sum_r\frac{\binom dr\binom d{a-r}}{\binom{2d}{a}}\,
+ u_1^{d-r}v_1^r u_2^{d-a+r}v_2^{a-r}. \label{eq:split}
+\end{equation}
+It follows by lowering the fully polarized product $a$ times, or by
+adjointness to multiplication in the normalized basis. Now evaluate the
+split polynomial at $(x,z,x)$ with $x=(1,0)$. The spectator in the original
+input is at $x$, so only the term with all $q$ powers of $v$ in the
+marked variable survives in the expansion of $F_q$. The first split
+factor is also at \(x\), selecting \(r=0\) in Eq.~\eqref{eq:split}.
+The value after exchange is $(-1)^q p_{d,q}u_z^{d-q}v_z^q$. Before the exchange the
+value at the fused variables $(x,z)$ was $u_z^{d-q}v_z^q$. This proves
+the scalar. Counting equal, disjoint and overlapping pairs, including both
+choices of the common particle, now gives \eqref{eq:square-sph}.
+\end{proof}
+
+\subsection{Internal excitation and three-spin recoupling}
+On the plane one can excite the internal oscillator while retaining the
+pair center. On the sphere the analogous operation must intertwine the
+spin action. For \(0\le k\le d\) choose an isometric intertwiner
+$U_{2d}\to U_{d+2k}\otimes U_d$ onto its unique spin-$d$ copy. It exists
+because the allowed output spins range from $k$ to $d+k$. Compose with
+$W^*$ on an oriented pair $(i,j)$ to obtain $T_{ij}^{(k,d)}$, assigning
+particle $i$ the first output. For fixed $i$ all terms have exactly the same target
+space with its $i$th factor replaced by $U_{d+2k}$. With a consistent choice
+of the isometry for all pairs, define
+\begin{equation}
+ x_{k,d}=\frac1{2h}\sum_i\left\|\sum_{j\ne i}T_{ij}^{(k,d)}\Psi\right\|^2
+       =1+\sum_{q=0}^d\ell^{(d)}_{kq}s_q\ge0 . \label{eq:sph-stars}
+\end{equation}
+As in \eqref{eq:pk}, diagonal terms have initial projections $P_{ij}$.
+Exchanging the two partners at a fixed first particle turns one summand
+into the other. The compression of this exchange to the first pair in spin
+$d$ commutes with rotations, hence is scalar on \eqref{eq:cg}. More explicitly, if \(I_k:U_{2d}\to U_{d+2k}\otimes U_d\)
+denotes the chosen isometry and \(\tau\) swaps the two \(U_d\)'s in
+\(U_{d+2k}\otimes U_d\otimes U_d\), these are the eigenvalues of
+\((I_k^*\otimes I)\tau(I_k\otimes I)\). This compression is
+self-adjoint with norm at most one. Its eigenvalues
+\(\ell^{(d)}_{kq}\) are independent of the common phase of \(I_k\). Each first pair has two
+possible anchors, which accounts for the factor $1/2$. In particular
+$\ell^{(d)}_{0q}=(-1)^q p_{d,q}$ by Lemma~\ref{lem:ex0}.
+
+\begin{lemma}[Recoupling with a fixed internal channel]\label{lem:racah}
+With $\fall{x}{a}$ and $\rise{x}{a}$ denoting falling and rising factorials,
+\begin{align}
+ \ell^{(d)}_{kq}
+  &=(-1)^q p_{d,q}
+    \sum_{i=0}^{\min(k,q)}(-1)^i\binom ki\binom qi A_{d,k,q,i},
+       \label{eq:racah}\\
+ A_{d,k,q,i}
+  &=\frac{\fall{d+k}{i}\,\fall{d-q}{k-i}^{\,2}\,\rise{3d-q+2}{i}}
+          {\fall{d}{k}\,\rise{2d+2}{k}} . \label{eq:A}
+\end{align}
+An empty product is one. A falling factorial of a nonnegative integer
+vanishes if its length exceeds that integer. Extend $\ell^{(d)}_{kq}$ by zero
+for $q>d$. For each fixed $k$,
+\begin{equation}
+ \lim_{d\to\infty}\nstar{\ell^{(d)}_k-\ell_k}=0,\qquad
+ \nstar{z}=\sum_{q\ge0}(q+1)^2|z_q| . \label{eq:elllim}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the Clebsch--Gordan recoupling rule in the Condon--Shortley
+convention \cite[Ch.~VI]{edmonds} and the Racah factorial expression for
+the \(6j\) symbol \cite[\S34.4, Eq.~(34.4.2)]{dlmf}. We give the phases
+and the factorial cancellation since the odd channels determine the bound.
+For the sign, set $\sigma=d/2$, $a=\sigma+k$, $b=c=\sigma$, $j=d$ and
+$J=3\sigma-q$. The two coupling schemes are $((ab)j,c)J$ and
+$((ac)j,b)J$. Reversing $a,b$ in the first and moving $b$ to the front in
+the second gives phase exponents $a+b-j$ and $j+b-J$. Recoupling
+$((ba)j,c)J$ to $(b,(ac)j)J$ contributes $a+b+c+J$. Their sum is
+$3d+2k$, and the dimension factor is $2d+1$. Thus
+\[
+ \ell^{(d)}_{kq}=(-1)^{3d}(2d+1)
+ \left\{\begin{matrix}\sigma&\sigma+k&d\\\sigma&3\sigma-q&d\end{matrix}\right\}.
+\]
+The four triangle factors together with the dimension factor give
+\[
+ (2d+1)\frac{k!(d-k)!(d+k)!}{(2d+k+1)!}
+       \frac{(d-q)!\,q!\,(2d-q)!}{(3d-q+1)!}.
+\]
+In the factorial sum take the variable $3d-q+i$. The total sign is
+$(-1)^{q+i}$ and the unsigned summand equals
+\[
+ \frac{(3d-q+i+1)!}
+ {(d-q-k+i)!^2\,i!^2(k-i)!(q-i)!(d+k-i)!}.
+\]
+Terms with a negative factorial argument are absent. At $k=i=0$ the
+product with the triangle factors is $p_{d,q}$. Dividing the general
+product by this value gives exactly the two binomial factors and
+\eqref{eq:A}, including the stated zero convention.
+
+Two boundary values check the normalization. They are
+\(\ell^{(d)}_{0q}=(-1)^qp_{d,q}\) and
+\(\ell^{(d)}_{k0}=\fall{d}{k}/\rise{2d+2}{k}\).
+At fixed \(k,q\), the ratio \(p_{d,q}\) tends to \(2^{-q}\) and
+$A_{d,k,q,i}$ tends to $3^i/2^k$. Formula~\eqref{eq:racah} therefore
+tends to \eqref{eq:ell}. For $d\ge2k+2$, the denominator in \eqref{eq:A}
+is at least $(d/2)^k(2d)^k=d^{2k}$. Its numerator is at most
+$(3d/2)^i d^{2(k-i)}(4d)^i$, and every factor of $p_{d,q}$ is at most
+$1/2$. Since $\binom qi\le(q+1)^i$, the binomial theorem gives
+\begin{equation}
+ |\ell^{(d)}_{kq}|,\ |\ell_{kq}|\ \le\ 2^{-q}[7(q+1)]^k .
+ \label{eq:majorant}
+\end{equation}
+For fixed $k$ this majorant is summable with the weight in
+\eqref{eq:elllim}, proving the assertion by dominated convergence.
+\end{proof}
+
+\section{The uniform large-flux limit}\label{sec:transfer}
+The curvature of the sphere changes each exchange coefficient by an
+amount that tends to zero at fixed \(k,q\). The many-body question is
+whether this approximation remains accurate after summing over
+spectators. A bound by the largest coefficient error times
+\(\sum_qs_q=N-2\) would already fail to be uniform. We shall control
+the error instead in units of \(1+v\), which is the normalization and
+disjoint-contact contribution already present in the Gram form.
+
+\subsection{Angular momentum occupations from coherent states}
+Let \(n_g\) count spectators in \(g\ket0_d\), where \(g\) is integrated
+against probability Haar measure on \(\sg\). Two spectators in this
+orbital have maximal pair spin. Thus \(\binom{n_g}{2}\preceq V\) and
+\(n_g\preceq I+V\), exactly as in Eq.~\eqref{eq:occupy}. Averaging the
+one-particle projector over rotations gives \(I/(d+1)\) by Schur's
+lemma. On taking its expectation in \(f\), we first obtain the coarse
+occupation bound
+\begin{equation}
+ n\le(d+1)(1+v). \label{eq:nocc}
+\end{equation}
+To estimate a specific channel, we rotate the marked pair and the
+occupied orbital together. This resolves the occupation into definite
+total spins.
+
+\begin{lemma}[Spherical coherent measurement]\label{lem:sph-coherent}
+For $0\le p\le2d$ the operator
+\begin{equation}
+ R_p^{(d)}=(2d+1)\int (g\ket p_{2d}\bra p_{2d}g^*)\otimes n_g\dd g
+          =\sum_{q=0}^d b^{(d)}_{p,q}S_q\preceq I+V \label{eq:sr}
+\end{equation}
+has coefficients $b^{(d)}_{p,q}=0$ for $q>p$. For $q\le\min(p,d)$ they are
+\begin{equation}
+ b^{(d)}_{p,q}=\frac{2d+1}{3d-2q+1}
+        \binom pq\frac{\fall{d}{q}}{\fall{3d-q+1}{q}}
+             \frac{\fall{2d-q}{p-q}}{\fall{3d-2q}{p-q}} .
+ \label{eq:sb}
+\end{equation}
+For fixed $p$, the vector $b^{(d)}_{p,\cdot}$, extended by zero, converges
+in $\nstar{\cdot}$ to the vector in \eqref{eq:bp}.
+\end{lemma}
+\begin{proof}
+Averaging the one-particle operator on $U_{2d}$ gives $I/(2d+1)$.
+This proves the upper bound using $n_g\preceq I+V$. For each spectator the
+averaged operator commutes with rotations. On $U_{3d-2q}$ its scalar is
+$(2d+1)/(3d-2q+1)$ times the squared projection of
+$\ket p_{2d}\otimes\ket0_d$ into that summand, by taking the trace.
+
+To compute the projection, temporarily write $m,l$ for the two degrees.
+The unnormalized highest vector in the component of defect $q$ is
+$[12]^qu_1^{m-q}u_2^{l-q}$. Its squared norm is
+\[
+ \sum_{i=0}^q\frac{\binom qi^2}{\binom mi\binom l{q-i}}
+ =\frac{\binom{m+l-q+1}{q}}{\binom mq\binom lq}.
+\]
+Indeed, multiplying the $i$th summand by $\binom mq\binom lq$ produces
+$\binom{m-i}{q-i}\binom{l-q+i}{i}$. Their sum is the coefficient of $z^q$
+in \((1-z)^{-(m-q+1)}(1-z)^{-(l-q+1)}\), namely
+\(\binom{m+l-q+1}{q}\). The squared coefficient of
+$\ket q_m\otimes\ket0_l$ in the normalized highest vector is accordingly
+$\binom lq/\binom{m+l-q+1}{q}$. To reach weight $p$, lower $p-q$ times
+and divide by the norm of that lowered highest vector. Only terms that
+lower the first factor throughout can leave the second at its highest
+weight. From $J_-\ket a_s=\sqrt{(a+1)(s-a)}\ket{a+1}_s$ the additional
+squared factor is $\binom pq\fall{m-q}{p-q}/\fall{m+l-2q}{p-q}$.
+For $q>p$ the required weight is above the top. For $m=2d$, $l=d$ this
+proves \eqref{eq:sb}. At fixed $p$ its support lies in $0,\dots,p$.
+The dimension factor tends to $2/3$ and the factorial ratios tend to
+$3^{-q}(2/3)^{p-q}$. This gives the asserted convergence.
+\end{proof}
+The trace calculation also gives the spherical version of
+Lemma~\ref{lem:two-coherent}. Use \(n_g\preceq I+\binom{n_g}{2}\) in
+\eqref{eq:sr}. Each
+spectator pair in the binomial occupies the coherent highest vector
+$g\ket0_{2d}$ in its maximal-spin space. The marked factor has the same
+degree $2d$. The preceding trace calculation with $m=l=2d$ therefore gives
+\begin{equation}
+\begin{split}
+ R_p^{(d)}&\preceq I+\delta_{p,d}V,\\
+ \delta_{p,d}&=\max_{0\le j\le p}
+ \frac{2d+1}{4d-2j+1}\binom pj
+ \frac{\fall{2d}{j}}{\fall{4d-j+1}{j}}
+ \frac{\fall{2d-j}{p-j}}{\fall{4d-2j}{p-j}}
+ \ \longrightarrow\ \delta_p .
+\end{split}\label{eq:sph-two}
+\end{equation}
+Indeed each rotation average vanishes outside the maximal spin of that
+spectator pair and is bounded above by $\delta_{p,d}$ times its projector.
+Summing gives the stated multiple of $V$. At fixed $p$ the maximum is over
+a finite set, and its $j$th entry tends to $2^{-p-1}\binom pj$.
+A coherent measurement with \(p\) near \(3q\) has appreciable
+weight in the channel \(q\). Choosing a separate measurement for each
+channel gives a bound whose constant is independent of particle number
+and flux.
+
+\begin{proposition}[Cost of occupying one channel]\label{prop:channel}
+For all $d\ge1$, all $N\ge2$ and all $q\ge0$,
+\begin{equation}
+ s_q\le16(q+1)^2(1+v). \label{eq:budget}
+\end{equation}
+\end{proposition}
+\begin{proof}
+For $d<16(q+1)^2$, use $s_q\le n$ and \eqref{eq:nocc}. The integrality of
+$d$ gives $d+1\le16(q+1)^2$. For $d\ge16(q+1)^2$ use $p=3q$ in
+\eqref{eq:sb}, a valid choice since $p\le2d$. For $q\ge1$ the dimension ratio is at least
+$2/3$. Each of the $q$ factors in the first factorial ratio is at least
+$(1-q/d)/3$. Each of the $2q$ in the second ratio is at least
+$(2/3)(1-3q/(2d))$, by bounding the two numerators from below by $d-q$
+and $2d-3q$, and the denominators from above by $3d$. Their product of
+correction factors satisfies
+\[
+ (1-q/d)^q(1-3q/(2d))^{2q}
+ \ \ge\ 1-q^2/d-3q^2/d\ \ge\ \tfrac12
+\]
+by Bernoulli's inequality. At $q=0$ the dimension ratio alone suffices.
+It follows that
+\[
+ b^{(d)}_{3q,q}\ge
+ \tfrac13\binom{3q}{q}(1/3)^q(2/3)^{2q}\ge\frac1{3(3q+1)}.
+\]
+The consecutive probability ratio of a binomial law with $3q$ trials
+and probability $1/3$ is $(3q-j)/(2(j+1))$. Its modal index is $q$,
+so the mass there is at least the reciprocal of the number of indices.
+Taking the expectation of \eqref{eq:sr} and using positivity of all its
+coefficients gives $s_q\le3(3q+1)(1+v)\le16(q+1)^2(1+v)$.
+\end{proof}
+
+For a finite-flux error estimate it is more efficient to control a
+whole interval of channels with one sum of measurements. The next
+bound grows linearly with the interval length.
+
+\begin{lemma}[Total occupation of a range of spectator channels]\label{lem:band}
+For an integer $Q\ge0$, put $P=6(Q+1)$. If $d\ge4P^2$, then
+\begin{equation}
+ \sum_{q=0}^Q s_q\le2(P+1)(1+v)\le14(Q+1)(1+v).
+ \label{eq:band}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix $q\le Q$ and first sum the planar weights in \eqref{eq:bp} over the
+measurement index $p$. From $\sum_{j\ge0}\binom{j+q}{q}z^j=(1-z)^{-q-1}$
+at $z=2/3$, and its derivative there, one obtains
+\[
+ \sum_{p\ge q}b_{p,q}=2,\qquad
+ \sum_{p\ge q}p\,b_{p,q}=2(3q+2).
+\]
+The part with $p>P$ has mass at most $2(3q+2)/(P+1)<1$. In the spherical
+coefficient \eqref{eq:sb}, the dimension factor is at least $2/3$. For
+$q\le p\le P$ the other factors are at least their planar limiting values
+times $(1-q/d)^q(1-p/(2d))^{p-q}$. Indeed the numerator factors are at
+least $d-q$ and $2d-p$, respectively, and the denominator factors are at
+most $3d$ (the first product is empty at $q=0$). Bernoulli's inequality
+bounds the correction below by $1-3P^2/(2d)\ge1/2$. Thus
+$\sum_{p=0}^P b^{(d)}_{p,q}\ge1/2$ for every $q\le Q$. Sum
+$\sum_q b^{(d)}_{p,q}s_q\le1+v$ from \eqref{eq:sr} over $0\le p\le P$
+and use $s_q\ge0$ to obtain \eqref{eq:band}.
+\end{proof}
+
+
+\subsection{Passing the planar certificate to the sphere}
+The spherical construction realizes each fixed excitation \(k\) at
+sufficiently large \(d\), whereas the planar identity uses all \(k\).
+We retain \(k\le K\) and use the decay of \(t_k\) for the rest. For
+this purpose the planar exchange coefficients satisfy
+\begin{equation}
+ \nstar{\ell_k}\le4096(k+1)^3 . \label{eq:knorm}
+\end{equation}
+The rational expression in \eqref{eq:L} is analytic for \(|s|<2\).
+On \(|s|=3/2\), its denominator has modulus at least \(1/4\) and
+\(|x(s)|\le8\), so \(|L_k(s)|\le4\cdot8^k\).
+Cauchy's estimate thus gives $|\ell_{kq}|\le4\cdot8^k(2/3)^q$. For
+$q\ge12(k+1)$ this is at most $4(5/6)^q$, because
+$8(2/3)^6<1$ and $\sqrt{2/3}<5/6$. Below this cutoff use
+$|\ell_{kq}|\le1$, which costs at most $12^3(k+1)^3$ in the weighted sum.
+The other indices cost less than
+$4\sum_{q\ge0}(q+1)^2(5/6)^q=1584$. This proves \eqref{eq:knorm}.
+
+\begin{proof}[Proof of the large-flux assertion of Theorem~\ref{thm:main}]
+Fix $K$ and take $d\ge\max(K,5)$ so that \eqref{eq:sph-stars} is available
+for $0\le k\le K$ and \eqref{eq:sr} for $p=10$. Regard $r$ as the coefficient
+vector of \eqref{eq:r}, and put
+\[
+ a^{(d,K)}=2\ell^{(d)}_0-\sum_{k=0}^Kt_k\ell^{(d)}_k+w b^{(d)}_{10,\cdot}.
+\]
+Subtracting the nonnegative quantities $t_kx_{k,d}$ and
+$w(1+\delta_{10,d}v-\sum_q b^{(d)}_{10,q}s_q)$, using
+\eqref{eq:sph-two} in \eqref{eq:square-sph}, gives
+\begin{equation}
+ e\ge1-w-\sum_{k=0}^Kt_k+(1-w\delta_{10,d})v+\sum_{q\ge0}a^{(d,K)}_q s_q .
+ \label{eq:margin}
+\end{equation}
+By \eqref{eq:cert} and the triangle inequality,
+\begin{align}
+ \nstar{a^{(d,K)}-r}\le{}&
+  \sum_{k>K}t_k\nstar{\ell_k}
+  +2\nstar{\ell^{(d)}_0-\ell_0} \notag\\
+ &+\sum_{k=0}^Kt_k\nstar{\ell^{(d)}_k-\ell_k}
+    +w\nstar{b^{(d)}_{10,\cdot}-b}. \label{eq:error}
+\end{align}
+First choose $K$ so the first term is less than $\varepsilon/64$, using
+\eqref{eq:tk} and \eqref{eq:knorm}. Keep $K$ fixed and use
+Lemmas~\ref{lem:racah} and \ref{lem:sph-coherent} to make the other three
+terms together less than $\varepsilon/64$ for every sufficiently large $d$.
+Enlarge $d$ until also $w|\delta_{10,d}-\delta|\le\varepsilon/2$ by
+\eqref{eq:sph-two}. Neither choice depends on $N$. By \eqref{eq:budget}
+the error in the last sum of \eqref{eq:margin} is at most
+$\varepsilon(1+v)/2$. In particular the
+coefficient error is bounded relative to \(1+v\) independently of
+\(\sum s_q\). The sole negative coefficient of \(r\) is at \(q=1\),
+where \(s_1=0\). Hence
+\[
+ e\ge 1-w-\sum_{k\ge0}t_k+(1-w\delta)v-\varepsilon(1+v)
+   =(\gamma-\varepsilon)+(\eta-\varepsilon)v .
+\]
+Multiplying by \(h\) restores the physical energy normalization.
+Vectors with \(h=0\) are covered by the observation following
+Eq.~\eqref{eq:f}. This proves Eq.~\eqref{eq:sphere-main} with one
+threshold for all particle numbers. Taking \(0<\varepsilon<
+\min(\gamma,\eta)\), dropping the positive disjoint-contact term and
+then letting \(\varepsilon\) tend to zero gives
+$\liminf_{d\to\infty}\inf_{N\ge2}\Delta(H_{N,d})\ge\gamma$.
+Appendix~\ref{sec:effective} gives an explicit sufficient threshold.
+\end{proof}
+
+\section{Finite spheres and the all-flux bound}\label{sec:small}
+There are two useful regimes at finite flux. Along the Laughlin
+sequence, the first few excitation energies can be studied directly in
+total spin sectors. At fixed flux and arbitrarily high particle number,
+the number of available orbitals stays fixed, and a coherent-orbital
+occupation estimate forces positive energy. Together these observations
+and a finite-dimensional bound cover the sizes below the thresholds in
+Theorem~\ref{thm:main}.
+
+\subsection{The first Laughlin spheres}
+When \(N\) is small one can already make use of the alternating signs
+in the exchange of a single partner. Dropping the positive even
+channels leaves an explicit lower bound on the three-particle
+contribution in the full \(N\)-boson problem.
+
+\begin{proposition}[Three-particle comparison]\label{prop:triple}
+Take $\rho_d=0$ for $d<3$ and
+$\rho_d=(d-2)/(4(2d-1))$ for $d\ge3$. At every $N\ge2$ and $d\ge0$,
+\begin{equation}
+ H_{N,d}^2\succeq\bigl(1-2(N-2)\rho_d\bigr)H_{N,d}+D_{N,d}.
+ \label{eq:triple}
+\end{equation}
+At Laughlin flux the resulting positive lower bounds through $N=6$ are
+\begin{equation}
+ \begin{array}{c|ccccc}
+ N&2&3&4&5&6\\
+ d=2(N-1)&2&4&6&8&10\\ \hline
+ \Delta(H_{N,d})\ \ge&1&6/7&7/11&2/5&3/19
+ \end{array} \label{eq:table}
+\end{equation}
+The first two entries equal the respective gaps.
+\end{proposition}
+\begin{proof}
+For \(0\le q<d\), \(p_{d,q+1}/p_{d,q}=(d-q)/(2d-q)\). Thus for
+every allowed odd \(q\ge3\), \(p_{d,q}\le p_{d,3}=
+(d-2)/[4(2d-1)]\). The terms at even \(q\) in
+\eqref{eq:square-sph} are positive, and \(s_1=0\). Since
+\(\sum_qs_q=N-2\), that identity gives
+\[
+ e\ge1+v-2\rho_d(N-2)
+\]
+whenever \(h>0\). For \(h=0\) both sides of the operator inequality
+have zero expectation. At \(d=1,2\) there are no odd indices above one.
+At \(d=0\), every \(P_a=I\), so the same inequality follows directly
+from the expansion of \(H^2\). This proves \eqref{eq:triple}. At
+\(d=2(N-1)\ge2\) its coefficient becomes
+\(1-(d-2)^2/[4(2d-1)]\), giving \eqref{eq:table}.
+
+For \(N=2\), \(H=P_{12}\) has positive eigenvalue one. For \(N=3,d=4\)
+one can find the entire spectrum. At defects \(h=0,\ldots,6\) below
+the maximal magnetic weight six, the weight multiplicities in
+\(\Sym^3 U_4\) are \(1,1,2,3,4,4,5\). Indeed a basis is indexed by
+triples \(0\le a\le b\le c\le4\) with \(a+b+c=h\). Consecutive
+differences, starting from zero, give one copy each of spins
+\(6,4,3,2,0\). The Hamiltonian commutes with rotations, so it is scalar
+on each copy. The spin-zero copy is precisely the kernel by
+Proposition~\ref{prop:zeros}.
+
+For a unit eigenvector of positive energy \(E\), one has \(e=E\) and
+\(v=0\). The marked vector retains spin \(J\) and there is only one
+spectator. Thus all its weight lies at \(q=6-J\) in \eqref{eq:cg}, and
+\eqref{eq:square-sph} gives \(E=1+2(-1)^q\binom4q/\binom8q\).
+The result, in increasing order of spin, is
+\[
+ \begin{array}{c|ccccc}
+ J&0&2&3&4&6\\ \hline
+ E_J&0&36/35&6/7&10/7&3
+ \end{array}\,.
+\]
+The smallest positive entry is \(6/7\).
+\end{proof}
+
+\begin{corollary}[Two spectator squares at flux twelve]\label{cor:twelve}
+For $N=7$ at Laughlin flux, $\Delta(H_{7,12})\ge1781/4200>5/12$.
+For every $N\ge2$ at the same flux, $\Delta(H_{N,12})\ge1331/4200>3/10$.
+\end{corollary}
+\begin{proof}
+Write $\lambda_{kq}=\ell^{(12)}_{kq}$. Subtract first $(7/24)x_{2,12}$,
+or alternatively $(8/25)x_{2,12}+(1/6)x_{3,12}$, from the right side
+of \eqref{eq:square-sph}. These are positive forms by \eqref{eq:sph-stars}.
+The two residual coefficient sequences are
+\[
+ c_q=2\lambda_{0q}-(7/24)\lambda_{2q},\qquad
+ c'_q=2\lambda_{0q}-(8/25)\lambda_{2q}-(1/6)\lambda_{3q}.
+\]
+For \(q\ne1\) it suffices to check \(c_q+1/16\ge0\) and
+\(c'_q+1/56\ge0\). An exact integer check uses the following common denominators.
+\[
+ A_q=12\,850\,149\,312\,(c_q+1/16),\qquad
+ B_q=40\,156\,716\,600\,(c'_q+1/56).
+\]
+The entries below are obtained from the same formula for \(k=0,2,3\),
+\[
+ \lambda_{kq}=(-1)^q\frac{\binom{12}q}{\binom{24}q}
+ \sum_{i=0}^{\min(k,q)}
+ \frac{(-1)^i\binom ki\binom qi\fall{12+k}{i}\,
+       \fall{12-q}{k-i}^{\,2}\rise{38-q}{i}}
+      {\fall{12}{k}\rise{26}{k}} ,
+\]
+which is \eqref{eq:racah} at \(d=12\). For instance the entries at
+\(q=3\) amount to \(c_3+1/16=67/86\,112\) and
+\(c'_3+1/56=113/753\,480\).
+\begin{center}
+\begin{minipage}{\linewidth}
+\captionof{table}{Integer numerators for the two residuals at flux twelve. Bose symmetry excludes \(q=1\).}\label{tab:twelve}
+\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}r rr @{\hspace{1.25em}} r rr@{}}
+\toprule
+\(q\)&\(A_q\)&\(B_q\)&\(q\)&\(A_q\)&\(B_q\)\\
+\midrule
+0&25\,798\,688\,300&78\,164\,795\,533& 7&1\,081\,218\,768&33\,394\,341\\
+2&6\,475\,662\,270&14\,710\,667\,103& 8&694\,340\,892&1\,083\,407\,085\\
+3&9\,998\,142&6\,022\,335& 9&837\,155\,942&574\,296\,010\\
+4&5\,201\,592&9\,220\,035& 10&794\,990\,105&757\,373\,488\\
+5&1\,693\,978\,668&365\,883\,741& 11&804\,480\,633&709\,523\,496\\
+6&232\,575\,504&1\,556\,361\,237& 12&803\,017\,710&717\,807\,618\\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\end{center}
+
+Every listed numerator is positive. Since $s_1=0$ and $\sum_qs_q=N-2$, we get
+\[
+ H_{N,12}^2\succeq \alpha H_{N,12}+D_{N,12},\quad
+ \alpha=\frac{17}{24}-\frac{N-2}{16}
+ \quad\text{or}\quad
+ \alpha=\frac{77}{150}-\frac{N-2}{56}.
+\]
+At $N=7$ one square gives $19/48$ and two give $1781/4200$.
+For $2\le N\le13$ the second coefficient is at least $1331/4200$.
+For $N\ge14$, Lemma~\ref{lem:finite} below gives $H_{N,12}\succeq I$.
+\end{proof}
+
+At $d=0,1$ one has $H=MI$ because every symmetric pair has maximal spin.
+At $d=2$ the particles
+have spin one. The symmetric pair spins are $0,2$, with
+$\mathbf S_i\cdot\mathbf S_j$ equal to $-2,1$, respectively. Thus its
+maximal-spin projection on a symmetric pair is
+$(\mathbf S_i\cdot\mathbf S_j+2I)/3$. Summing and using
+$\mathbf J=\sum_i\mathbf S_i$ gives the all-particle identity
+\begin{equation}
+ H_{N,2}=\bigl(\mathbf J^2+2N(N-2)I\bigr)/6 .
+ \label{eq:flux2}
+\end{equation}
+
+\subsection{Arbitrary occupation at fixed flux}
+There are \(d+1\) one-particle orbitals at flux \(d\). The average
+number of bosons in a rotated coherent orbital therefore exceeds one
+as soon as \(N>d+1\). Its second factorial moment measures contact.
+For the remaining sectors we use the rational coefficients of the
+pair projection in a monomial basis.
+
+\begin{lemma}[Coherent occupation and the integral lattice]\label{lem:finite}
+At all $d\ge0$ one has $H_{N,d}\succeq I$ for $N\ge d+2$.
+For every $N\ge2$, put
+\[
+ L_d=\operatorname{lcm}_{0\le a\le2d}\binom{2d}{a},\qquad
+ m_{N,d}=\binom{N+d}{N}.
+\]
+Then
+\begin{equation}
+ \Delta(H_{N,d})\ge\frac1{L_d\bigl(L_d\binom N2\bigr)^{m_{N,d}-1}} .
+ \label{eq:det}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $\nu_g$ for the occupation of $g\ket0_d$ among \emph{all} $N$
+particles. Averaging a pair of coherent states gives $P_{ij}/(2d+1)$,
+since the pair vector has norm one in $U_{2d}$ and its rotation orbit
+averages to a scalar on that irreducible space. Hence
+\[
+ H=(2d+1)\int\binom{\nu_g}{2}\dd g,\qquad
+ \int\nu_g\dd g=\mu I,\qquad \mu=N/(d+1).
+\]
+Integrating \((\nu_g-\mu I)^2\succeq0\) gives
+\(\int\nu_g^2\dd g\succeq\mu^2I\). Subtraction of the first moment in
+the pair-count identity yields \(H\succeq(2d+1)\mu(\mu-1)I/2\). At $N=d+2$ this is at least $I$, since
+$(2d+1)(d+2)-2(d+1)^2=d$. The scalar increases with $N$ thereafter.
+
+Next work in the unnormalized monomial tensor basis.
+Multiplication takes an input pair with indices $(a,b)$ to the monomial
+of index $j=a+b$ with coefficient one. Formula~\eqref{eq:split} sends
+it back to indices $(r,j-r)$ with coefficient
+$\binom dr\binom d{j-r}/\binom{2d}{j}$. Consequently $L_dH$ maps the
+integer span of the labeled monomials to itself. It commutes with all
+particle permutations, so it also maps the invariant integer lattice to
+itself. Sums over \emph{distinct} basis vectors in each permutation orbit
+form a $\mathbb Z$-basis there, since the coordinates of an invariant
+integer vector are constant on each orbit. These sums form a basis of the bosonic space after
+complexification. Their number is $m_{N,d}$ by counting occupations of
+$d+1$ orbitals with total $N$.
+
+Let \(\lambda_1,\ldots,\lambda_r>0\) be the positive eigenvalues
+of \(L_dH\), with multiplicities. Its matrix in the orbit-sum basis is
+integral, and it is self-adjoint in the physical inner product.
+Consequently \(t^{m_{N,d}-r}\prod_{j=1}^r(t-\lambda_j)\in\mathbb Z[t]\).
+The coefficient of \(t^{m_{N,d}-r}\) shows that
+\(\prod_{j=1}^r\lambda_j\) is a positive integer. Also
+\(\lambda_j\le L_dM\). There is a positive eigenvalue,
+for instance on the fully polarized product state. Bounding all other
+positive factors by $L_d M\ge1$ and dividing by $L_d$ proves \eqref{eq:det}.
+\end{proof}
+\begin{corollary}[A bound at every flux]\label{cor:c}
+Set \(D_*=10^9\), \(L=(2D_*)!\), and \(m=2^{2D_*}\). Then
+\begin{equation}
+ \inf_{\substack{N\ge2\\d\ge0}}\Delta(H_{N,d})
+   \ \ge\ c_*:=\frac1{L^m\binom{D_*}{2}^{m-1}}>0 .
+ \label{eq:global-c}
+\end{equation}
+\end{corollary}
+\begin{proof}
+Write \(A=L\binom{D_*}{2}\), so \(c_*=1/(LA^{m-1})\).
+Since $L\ge5!=120$ and $A\ge1$, one has $c_*\le1/120<1/60$.
+For $d\ge D_*$, Appendix~\ref{sec:effective} gives a gap of at least $1/60$.
+If $d<D_*$ and $N\ge d+2$, use Lemma~\ref{lem:finite}.
+Otherwise $N\le d+1\le D_*$. Each $\binom{2d}{a}$ divides $(2d)!$,
+so $L_d\le (2d)!\le L$, and
+$m_{N,d}=\binom{N+d}{N}\le2^{N+d}\le m$. Substitute into
+\eqref{eq:det}. This proves the all-size assertion of Theorem~\ref{thm:main}.
+Together with Proposition~\ref{prop:zeros} it gives \eqref{eq:laughlin-sphere}.
+\end{proof}
+The factorial expression in Eq.~\eqref{eq:global-c} covers all of
+the intermediate fluxes at once. Its magnitude reflects the
+determinant estimate. For an individual small sphere,
+Eq.~\eqref{eq:triple}, Eq.~\eqref{eq:flux2}, or
+Corollary~\ref{cor:twelve} retains more of the angular momentum
+structure.
+
+\section{Discussion}\label{sec:discussion}
+The planar identity also describes what it would take for the bound
+to be sharp. Consider any sequence of states with positive contact
+weight \(h=\langle H\rangle\) and with
+\(\langle H^2\rangle/h\to\gamma\). By Eq.~\eqref{eq:master}, the
+normalized disjoint contact \(\langle D\rangle/h\) must tend to zero.
+So must \(\langle C_q\rangle/h\) for each allowed \(q\) with \(r_q>0\).
+At \(q=3\), where \(r_3=0\), the remaining constraints enter through
+the exchange squares and the coherent-orbital form. Whether any
+sequence of physical states approaches this lower bound remains open
+within this argument.
+
+On the sphere the role of disjoint contact goes beyond the positive
+term it contributes to the planar bound. It controls how much weight
+spectators can place in the channels where the spin matrix elements
+still differ from the oscillator values. This control is what allows
+the flux threshold to be chosen before fixing the number of particles.
+The bounds concern the bottom of the positive spectrum. Determining
+its thermodynamic value would require a corresponding upper estimate.
+
+\appendix
+\numberwithin{equation}{section}
+\renewcommand{\theequation}{\thesection\arabic{equation}}
+\renewcommand*{\theHequation}{appendix.\Alph{section}.\arabic{equation}}
+
+\section{Explicit large-flux thresholds}\label{sec:effective}
+The argument in Sec.~\ref{sec:transfer} orders its cutoffs so as to
+give a threshold independent of \(N\). To obtain a numerical flux we
+also need an explicit error at low spectator degree. We derive it by
+embedding the three spins into oscillator spaces. The occupation bound
+\eqref{eq:band} then lets us sum the error over a whole interval of
+degrees. This gives \(1/60\) for \(d\ge10^9\) and allows
+\(\varepsilon=1/1000\) in Eq.~\eqref{eq:sphere-main} at \(d\ge2^{37}\).
+
+\begin{lemma}[Spin and oscillator exchange]\label{lem:spin-error}
+If $0\le k,q\le d$ and $l=k+q\le d$ with $d\ge1$, then
+\begin{equation}
+ |\ell^{(d)}_{kq}-\ell_{kq}|\le 8l^2/d .
+ \label{eq:spin-error}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Embed each degree-$d_i$ spin into an oscillator by
+$\ket j_{d_i}\mapsto\ket j$ for $0\le j\le d_i$. For the triple after the
+pair map $T_{ij}^{(k,d)}$, the degrees at the three sites $A,B,C$ are
+$d+2k,d,d$. Couple $A,B$ to spin $d$, then couple with $C$ to spin
+$3d/2-q$. Choose its unit highest vector $z$. Its total oscillator
+occupation is $l$. The exchange of $B,C$ on this vector has expectation
+$\ell^{(d)}_{kq}$ by \eqref{eq:sph-stars} and the definition following it.
+The embedded exchange is the ordinary oscillator permutation, since the
+two partners have equal spin.
+
+For either the pair $I=\{A,B\}$ or the triple $I=\{A,B,C\}$, write
+$R_I=\sum_{i\in I}J_{i,+}/\sqrt{|I|d}$ and
+$a_I=\sum_{i\in I}a_i/\sqrt{|I|}$, where $a_i$ is oscillator annihilation.
+On total occupation $l$, the spin-raising matrix element is
+$\sqrt{j(d_i-j+1)}$ on the $j$th site occupation. Relative to
+$\sqrt d\,a_i$, the nonzero entries have the extra factor
+$\sqrt{(d_i-j+1)/d}$, at distance at most $l/d$ from one. For a positive
+offset use $\sqrt{1+x}-1=x/(\sqrt{1+x}+1)\le x/2$ and $d_i-d\le2k$.
+For a negative offset use its modulus at most $(j-1)/d\le l/d$. Thus,
+by Cauchy--Schwarz in the sum of at most $|I|$ site vectors and
+$\sum_i a_i^*a_i=l$ on this sector,
+\[
+ \|R_I-a_I\|\le l^{3/2}/d,\qquad
+ \|R_I^*R_I-a_I^*a_I\|\le(2+l/d)\,l^2/d\le3l^2/d .
+\]
+For the second estimate use
+\(\|R^*R-a^*a\|\le(\|R\|+\|a\|)\|R-a\|\), with
+\(\|a_I\|\le\sqrt l\). The first norm is from the \(l\) sector to
+the \(l-1\) sector and the second is on the \(l\) sector. All site levels through
+$l$ exist. The assertion at $l=0$ also follows immediately.
+
+Let $n_u$ be the number in the pair difference mode and $n_c$ the number
+in the triple center, with the coordinates of \eqref{eq:reflection}. On
+$z$, the pair occupation $j$ is at least $k$. Its component of occupation
+$j$ has pair magnetic weight $d-(j-k)$ in spin $d$. The eigenvalue of
+$R_{AB}^*R_{AB}$ there is $(j-k)(2d-j+k+1)/(2d)$, differing from $j-k$
+by at most $l^2/(2d)$. Since $n_u$ is the total pair occupation minus
+$a_{AB}^*a_{AB}$, it follows that $\|(n_u-k)z\|\le7l^2/(2d)$.
+Also $R_{ABC}z=0$, so $\langle z,n_cz\rangle=\|a_{ABC}z\|^2\le l^3/d^2$.
+
+The number operators $n_u,n_c$ commute. In total degree $l$ their joint
+eigenspace $n_u=k,n_c=0$ is the single planar vector $z_0$ with the
+remaining relative occupation $q$. An orthogonal joint basis gives
+\[
+ 1-|\langle z,z_0\rangle|^2
+ \le\|(n_u-k)z\|^2+\langle z,n_cz\rangle .
+\]
+The exchange on $z_0$ has expectation $\ell_{kq}$ by \eqref{eq:ell}.
+The trace norm of the difference of the two rank-one projectors is
+$2\sqrt{1-|\langle z,z_0\rangle|^2}$, as follows on their two-dimensional
+span. The exchange has operator norm one. For $l\ge1$ the resulting bound
+is $\sqrt{53}\,l^2/d<8l^2/d$.
+\end{proof}
+
+\subsection{Auxiliary weights and their moments}
+Take $K=128$ and $Q_k=a+8k$, with $a=48$ or $a=64$. For $k>128$, the factors in \eqref{eq:tk}
+give $0\le 2^kt_k\le2^{-32}k^{10}$. In fact the seven linear factors
+are at most $k$, the cubic is at most $3k^3$ for $k\ge128$, and
+$3\cdot2^{32}<44\,281\,036\,800$. By \eqref{eq:budget} and
+\eqref{eq:knorm}, the auxiliary tail $\sum_{k>K}t_k\sum_q|\ell_{kq}|s_q$
+divided by $1+v$ is at most
+\[
+ 16\cdot4096\sum_{k>K}t_k(k+1)^3
+ \le2^{-13}\sum_{k>128} k^{13}2^{-k}<2^{-49}.
+\]
+Indeed the term at $128$ of the last series is $2^{-37}$, and the
+successive ratio is at most $(1-13/128)^{-1}/2=64/115<3/5$.
+
+The estimates for $k\le K$ will use four moments $M_i=T^{(i)}(1)$ of
+\eqref{eq:r}. For explicit verification the binomial formula gives
+\[
+ M_i=2{\bf1}_{\{i=0\}}+
+       2\sum_{j=0}^{10} a_j\sum_{b=0}^i\binom ib
+                    \fall{j}{b}\,\rise{j+1}{i-b}.
+\]
+Inserting the Newton coefficients of Table~\ref{tab:weights} gives
+\[
+ (M_0,M_1,M_2,M_3)=
+ \left(\frac{8813481}{12812800},\frac{24443149}{12812800},
+       \frac{27124781}{6406400},\frac{11375181}{915200}\right).
+\]
+In particular $M_0<7/10$, $M_1<2$, $M_2<5$ and $M_3<13$.
+
+\subsection{The tail in relative angular momentum}
+For $d\ge2k+2$, the estimates in the proof of Lemma~\ref{lem:racah} give
+$A_{d,k,q,i}\le6^i$ and $p_{d,q}\le2^{-q}$. Thus both the spherical and
+the planar absolute coefficients have majorant
+$2^{-q}\sum_i6^i\binom ki\binom qi$. Its generating series evaluated
+at $3/2$ equals $4\cdot19^k$, since
+$\sum_{q\ge i}\binom qi(3/4)^q=4\cdot3^i$. Each coefficient is
+therefore bounded by $4\cdot19^k(2/3)^q$.
+
+Expand the last sum of \eqref{eq:margin} around its planar value
+$\sum_q r_qs_q$. In the two exchange differences, the total weight of
+indices $k\le K$ is $2+\sum_{k\le K}t_k<3$. For $q>Q_k$ use
+\eqref{eq:budget} and $\sum_{q>Q}(q+1)^2(2/3)^q
+\le3(Q+5)^2(2/3)^{Q+1}$, obtained by summing a geometric series and
+its first two derivatives. The expression
+$19^k(Q_k+5)^2(2/3)^{Q_k}$ decreases with $k$, since the ratio of
+consecutive terms is at most $19(2/3)^8(61/53)^2<1$ for both choices of $a$.
+The total error from these channels, divided by $1+v$, is consequently
+less than $1152(a+5)^2(2/3)^{a+1}$. This is less than $1/125$ for $a=48$
+and less than $1/40000$ for $a=64$. For the first comparison use
+$(2/3)^{12}<1/129$ and $1152\cdot53^2\cdot125\cdot(2/3)<129^4$.
+For the second use $(2/3)^{12}<1/128$ and $(2/3)^5<1/7$.
+
+\subsection{The remaining channels and the thresholds}
+For $k\le128$, $Q_k\le1088$ and $k+Q_k\le1216$. The hypotheses of
+Lemmas~\ref{lem:band} and \ref{lem:spin-error} hold when $d\ge2^{28}$,
+since $4[6(1088+1)]^2<2^{28}$. For each such $k$,
+\[
+ \sum_{q\le Q_k}|\ell^{(d)}_{kq}-\ell_{kq}|s_q
+ \le\frac{112}{d}(a+9k)^2(a+1+8k)(1+v).
+\]
+Write $F_a(k)=(a+9k)^2(a+1+8k)$. The coefficients in the expansion
+$F_a(k)=\sum_{i=0}^3f_i\fall{k}{i}$ and a bound obtained by extending the
+nonnegative weighted sum to infinity are
+\[
+ \begin{array}{c|rrrr|r}
+ a& f_0&f_1&f_2&f_3&112\bigl(2F_a(0)+\sum_{k\ge0}t_k F_a(k)\bigr)
+ \\ \hline
+ 48&112896&72297&12825&648&<58\,460\,000\\
+ 64&266240&122777&16425&648&<118\,154\,513
+ \end{array}
+\]
+The last column uses \(\sum_k t_k\fall{k}{i}=M_i\). Inserting
+\((7/10,2,5,13)\) in place of \((M_0,M_1,M_2,M_3)\) gives
+\(292\,298\,832/5\) and \(118\,154\,512\), respectively.
+
+The coherent term in \eqref{eq:margin} is supported on \(q\le10\).
+Here is an explicit bound on the factorial ratios used for both
+coherent terms. Take degrees \(Ad,Bd\) with \(A=2\) and \(B=1\) or
+\(2\), and let \(p=10\). Divide the corresponding trace coefficient
+from Lemma~\ref{lem:sph-coherent} by its planar limit
+\[
+ \frac{A}{A+B}\binom pq
+ \left(\frac B{A+B}\right)^q
+ \left(\frac A{A+B}\right)^{p-q}.
+\]
+Writing \(S=A+B\), the quotient is
+\begin{equation*}
+ \frac{1+1/(Ad)}{1+(1-2q)/(Sd)}
+ \prod_{j=0}^{q-1}\frac{1-j/(Bd)}{1+(1-q-j)/(Sd)}
+ \prod_{j=0}^{p-q-1}\frac{1-(q+j)/(Ad)}{1-(2q+j)/(Sd)} .
+\end{equation*}
+There are \(2+2p=22\) factors or inverse factors \(1+\theta/d\),
+all with \(|\theta|\le10\). At \(d\ge2^{28}\),
+\(|\log(1+x)|\le2|x|\) bounds the absolute logarithm by \(440/d\).
+Using \(e^x-1\le2x\) for \(0\le x\le1/2\) gives relative error at
+most \(880/d\).
+
+For \(B=1\) it follows that
+\(\lvert b^{(d)}_{10,q}-b_q\rvert\le880b_q/d\). Since \(w,b_q\le1\),
+\eqref{eq:band} at \(Q=10\) bounds the weighted sum of these errors
+by \(135\,520(1+v)/d\). For \(B=2\), the limiting entries are
+\(2^{-11}\binom{10}{q}\). Taking a maximum is 1-Lipschitz in the
+supremum norm on these eleven entries, so
+\(w|\delta_{10,d}-\delta|v\le880v/d\).
+
+Together these estimates bound
+$\bigl(|\sum_q(a^{(d,K)}_q-r_q)s_q|+
+w|\delta_{10,d}-\delta|v\bigr)/(1+v)$ by $\varepsilon_a$, where
+\[
+ \varepsilon_{48}=2^{-49}+\frac1{125}+\frac{59\,000\,000}{d},
+ \qquad
+ \varepsilon_{64}=2^{-49}+\frac1{40000}+\frac{120\,000\,000}{d}.
+\]
+In \eqref{eq:margin} the truncated weight sum is at most $T(1)$ and
+$\sum_q r_qs_q\ge0$. This gives \eqref{eq:sphere-main} with either error
+for $d\ge2^{28}$. For $d\ge10^9$ one has $\varepsilon_{48}<671/10000$,
+$\eta>\varepsilon_{48}$ and $\gamma-671/10000>1/60$.
+For $d\ge2^{37}$ one has $\varepsilon_{64}<1/1000$ since
+$120\,000\,000\cdot1100<2^{37}$. The latter spectral bound is therefore
+$\gamma-1/1000=85\,468\,947/1\,025\,024\,000>1/12$, uniformly in $N$.
+\hfill$\square$
+
+
+\clearpage
+\section{The level-eight comparison}\label{sec:eight}
+The coherent excitation \(p\) controls which spectator channels
+enter the occupation measurement. At \(p=8\) the same construction
+already gives a uniform gap. We give its weights explicitly so that
+the gain at level ten can be compared in the same energy units.
+Take \(p=8\) in
+Lemma~\ref{lem:weyl}, set \(w_8=131/500\), and write
+\[
+ b_8(s)=\frac23\left(\frac{2+s}{3}\right)^8,\qquad
+ r_8(s)=\frac{236}{125}-\frac43s+\frac{304}{675}s^2+\frac{64}{3375}s^5 .
+\]
+To realize \(r_8=2L_0-\sum_k t^{(8)}_k L_k+w_8 b_8\), invert the
+change of variable in \eqref{eq:L}. It gives
+\[
+ s=\frac{x-1/2}{1-x/2},\qquad
+ T_8(x):=\sum_{k\ge0}t^{(8)}_kx^k
+  =2+\frac{w_8}{2^9(1-x/2)^9}
+       -\frac{3}{4(1-x/2)}r_8\!\left(\frac{x-1/2}{1-x/2}\right).
+\]
+For \(y=x/(2-x)\), substitution gives
+\[
+ r_8(s)=\frac{8}{3\cdot500}\sum_{j=0}^5 f_j y^j,\qquad
+ (f_0,\ldots,f_5)=(500,-500,180,30,-45,27).
+\]
+Expanding \(T_8\) by the binomial series yields \(t^{(8)}_0=w_8/512\)
+and, for \(k\ge1\),
+\[
+ t^{(8)}_k=\frac{2^{1-k}}{512\,000}G_8(k),\qquad
+ G_8(k)=131\binom{k+8}{8}-1024\sum_{j=0}^5 f_j\binom kj .
+\]
+The values of \(G_8\) at \(1,\ldots,6\) are
+\(1179,333575,461935,418125,268949,99505\).
+At \(k=7\) its successive forward differences of orders \(0,\ldots,8\)
+are
+\[
+ 1257,\quad64745,\quad256295,\quad104625,\quad31359,\quad
+ 31957,\quad13755,\quad1965,\quad131 .
+\]
+Each entry follows from \(\Delta\binom{k}{j}=\binom{k}{j-1}\), with
+out-of-range binomial coefficients set equal to zero. Newton expansion
+at \(7\) proves \(G_8(k)\ge0\) for every \(k\ge7\).
+Finally \(r_8(1)=128/125\), whence \(T_8(1)=363/500\) and
+\[
+ 1-w_8-T_8(1)=3/250 .
+\]
+The only negative coefficient of \(r_8\) is again linear. Equations
+\eqref{eq:overlap} and \eqref{eq:ell}, together with
+\(R_8\preceq I+V\), therefore give
+\(H_N^2\succeq (3/250)H_N+(369/500)D_N\).
+Since \(t^{(8)}_k=O((1+k)^8 2^{-k})\), the truncation and weighted
+convergence argument of Section~\ref{sec:transfer} also gives \(3/250\)
+for the spherical large-flux lower limit.
+
+\clearpage
+\begin{thebibliography}{99}
+\fontsize{9.6}{11.6}\selectfont
+\setlength{\itemsep}{2.0pt plus .4pt minus .2pt}
+\setlength{\parsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{tsui}
+D.~C. Tsui, H.~L. St\"ormer and A.~C. Gossard,
+Two-dimensional magnetotransport in the extreme quantum limit.
+\emph{Phys. Rev. Lett.} \textbf{48} (1982), 1559--1562.
+\doi{10.1103/PhysRevLett.48.1559}.
+
+\bibitem{laughlin}
+R.~B. Laughlin, Anomalous quantum Hall effect: an incompressible quantum
+fluid with fractionally charged excitations.
+\emph{Phys. Rev. Lett.} \textbf{50} (1983), 1395--1398.
+\doi{10.1103/PhysRevLett.50.1395}.
+
+\bibitem{haldane}
+F.~D.~M. Haldane, Fractional quantization of the Hall effect: a hierarchy
+of incompressible quantum fluid states.
+\emph{Phys. Rev. Lett.} \textbf{51} (1983), 605--608.
+\doi{10.1103/PhysRevLett.51.605}.
+
+\bibitem{trugman}
+S.~A. Trugman and S. Kivelson, Exact results for the fractional quantum
+Hall effect with general interactions. \emph{Phys. Rev. B}
+\textbf{31} (1985), 5280--5284. \doi{10.1103/PhysRevB.31.5280}.
+
+\bibitem{rezayi}
+F.~D.~M. Haldane and E.~H. Rezayi, Finite-size studies of the incompressible
+state of the fractionally quantized Hall effect and its excitations.
+\emph{Phys. Rev. Lett.} \textbf{54} (1985), 237--240.
+\doi{10.1103/PhysRevLett.54.237}.
+
+\bibitem{gmp}
+S.~M. Girvin, A.~H. MacDonald and P.~M. Platzman,
+Magneto-roton theory of collective excitations in the fractional quantum
+Hall effect. \emph{Phys. Rev. B} \textbf{33} (1986), 2481--2494.
+\doi{10.1103/PhysRevB.33.2481}.
+
+\bibitem{regnault}
+N. Regnault and Th. Jolicoeur, Quantum Hall fractions in rotating
+Bose--Einstein condensates. \emph{Phys. Rev. Lett.} \textbf{91} (2003),
+030402. \doi{10.1103/PhysRevLett.91.030402}.
+
+\bibitem{lewin}
+M. Lewin and R. Seiringer, Strongly correlated phases in rapidly rotating
+Bose gases. \emph{J. Stat. Phys.} \textbf{137} (2009), 1040--1062.
+\doi{10.1007/s10955-009-9833-y}.
+
+\bibitem{sy}
+R. Seiringer and J. Yngvason, Emergence of Haldane pseudo-potentials in
+systems with short-range interactions. \emph{J. Stat. Phys.}
+\textbf{181} (2020), 448--464. \doi{10.1007/s10955-020-02586-0}.
+
+\bibitem{rigidity}
+E.~H. Lieb, N. Rougerie and J. Yngvason, Rigidity of the Laughlin liquid.
+\emph{J. Stat. Phys.} \textbf{172} (2018), 544--554.
+\doi{10.1007/s10955-018-2082-1}.
+
+\bibitem{rougerie}
+N. Rougerie, On the Laughlin function and its perturbations.
+\emph{S\'eminaire Laurent Schwartz, EDP et applications} (2018--2019),
+Expos\'e II, 1--17, esp.\ Appendix A. \doi{10.5802/slsedp.131}.
+
+\bibitem{fnw}
+M. Fannes, B. Nachtergaele and R.~F. Werner, Finitely correlated states
+on quantum spin chains. \emph{Commun. Math. Phys.} \textbf{144}
+(1992), 443--490. \doi{10.1007/BF02099178}.
+
+\bibitem{zaletelmong}
+M.~P. Zaletel and R.~S.~K. Mong, Exact matrix product states for quantum
+Hall wave functions. \emph{Phys. Rev. B} \textbf{86} (2012), 245305.
+\doi{10.1103/PhysRevB.86.245305}.
+
+\bibitem{warzel}
+S. Warzel and A. Young, A bulk spectral gap in the presence of edge states
+for a truncated pseudopotential. \emph{Ann. Henri Poincar\'e}
+\textbf{24} (2023), 133--178. \doi{10.1007/s00023-022-01210-z}.
+
+\bibitem{lemm}
+M. Lemm, B. Nachtergaele, S. Warzel and A. Young, Recursive spectral
+relations and the charge vs neutral gap in fractional quantum Hall systems.
+\emph{J. Math. Phys.} \textbf{67} (2026), 011901.
+\doi{10.1063/5.0292975}.
+
+\bibitem{knabe}
+S. Knabe, Energy gaps and elementary excitations for certain
+VBS-quantum antiferromagnets. \emph{J. Stat. Phys.} \textbf{52}
+(1988), 627--638. \doi{10.1007/BF01019721}.
+
+\bibitem{openai}
+OpenAI, A Fock-space inequality and the Laughlin spectral gap. Preprint,
+24 September 2026.
+\href{https://github.com/openai/math/tree/main/preprints/A-Fock-space-inequality-and-the-Laughlin-spectral-gap-September-24-2026}{Manuscript and verification materials}.
+
+\bibitem{scheer}
+M.~G. Scheer and E. Khalaf, A hierarchy of exact lower bounds on the
+Laughlin spectral gap. Preprint, revised 27 October 2026.
+\arxiv{2610.18854v2}.
+
+\bibitem{gao}
+Q. Gao, Improving the lower bound on the Laughlin gap: an SDP search.
+Preprint (2026). \arxiv{2610.12700}.
+
+\bibitem{shen}
+X. Shen (curator), The bosonic Laughlin spectral gap: a candidate proof.
+Public research note and verification materials, 7 October 2026.
+\href{https://github.com/Shencongli/bosonic-laughlin-spectral-gap/releases/tag/v0.1}{Release v0.1}.
+
+\bibitem{bargmann}
+V. Bargmann, On a Hilbert space of analytic functions and an associated
+integral transform, part I. \emph{Comm. Pure Appl. Math.} \textbf{14}
+(1961), 187--214. \doi{10.1002/cpa.3160140303}.
+
+\bibitem{girvinjach}
+S.~M. Girvin and T. Jach, Formalism for the quantum Hall effect:
+Hilbert space of analytic functions.
+\emph{Phys. Rev. B} \textbf{29} (1984), 5617--5625.
+\doi{10.1103/PhysRevB.29.5617}.
+
+\bibitem{seideltang}
+A. Seidel and X. Tang, \emph{Spectator methods for spectral gaps of
+Laughlin parent Hamiltonians}. Unpublished working manuscript,
+Introduction.
+
+\bibitem{edmonds}
+A.~R. Edmonds, \emph{Angular Momentum in Quantum Mechanics}, 2nd ed.,
+Princeton University Press, 1960, Ch.~VI.
+\href{https://press.princeton.edu/books/paperback/9780691025896/angular-momentum-in-quantum-mechanics}{Publisher's edition}.
+
+\bibitem{dlmf}
+L.~C. Maximon, \(3j\), \(6j\), \(9j\) symbols.
+In \emph{NIST Digital Library of Mathematical Functions}, Ch.~34,
+\S34.4, finite factorial formula for the \(6j\) symbol.
+\href{https://dlmf.nist.gov/34.4.E2}{Equation 34.4.2}.
+\end{thebibliography}
+\end{document}
+

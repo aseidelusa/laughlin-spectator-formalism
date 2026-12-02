@@ -1,0 +1,118 @@
+APPENDIX A: INDEPENDENT AUDIT OF EXPLICIT LARGE-FLUX THRESHOLDS
+Source: bosonic_v0/analytic/bosonic_laughlin_gap.tex, Appendix A, lines 1434–1633
+Source SHA256: cb3aa9a68fc24b9252db077fa9863ef9e4419ee40a2fe8191a07e2a3433da622
+
+VERDICT
+PASS for the substantive argument in Appendix A. No incorrect inequality, operator-domain defect, missing index range, or hidden particle-number dependence was found. The stated d >= 10^9 and d >= 2^37 thresholds follow from the displayed estimates. This is an audit of Appendix A; it relies on the preceding recoupling identification, coherent trace formula, channel budget, band lemma, planar scalar certificate, and the reduction to eq:margin. Those preceding lemmas require their own audit. A code-assisted exact-arithmetic cross-check was performed; the proof below does not rely on numerical sampling for infinite ranges.
+
+1. LEMMA lem:spin-error / eq:spin-error
+Claim: |ell^(d)_{kq} - ell_{kq}| <= 8(k+q)^2/d whenever 0 <= k,q <= d and l=k+q <= d.
+
+Operator domains: Embed spin degree d_i into oscillator levels 0,...,d_i, with d_A=d+2k and d_B=d_C=d. Every site level through l exists because l<=d. Consequently the entire oscillator l-sector (and l-1 sector) is available; R_I and a_I are genuinely maps between the same sector spaces. Their adjoints back to the l-sector have no truncation-boundary discrepancy. The product comparison R_I^*R_I-a_I^*a_I is therefore legitimate on the l-sector.
+
+Coefficient bound: At occupation j>=1 the multiplier relative to sqrt(d) a_i is sqrt((d_i-j+1)/d). For a positive offset, sqrt(1+x)-1<=x/2 and d_i-d<=2k give deviation <=k/d<=l/d. For a negative offset, 1-sqrt(1-s)<=s and s<=(j-1)/d<=l/d suffice. Thus, using Cauchy–Schwarz over sites and sum n_i=l,
+  ||R_I-a_I|| <= l^(3/2)/d,
+  ||R_I^*R_I-a_I^*a_I|| <= (2+l/d)l^2/d <= 3l^2/d.
+This also covers the pair I={A,B}, since its occupation is at most l.
+
+Spin eigenvalue: On the pair-spin-d vector component of pair occupation j, m=d-(j-k), j>=k. The standard ladder matrix gives
+  R_AB^*R_AB = (j-k)(2d-j+k+1)/(2d).
+Its difference from j-k has modulus <=l^2/(2d). Because the total pair occupation minus a_AB^*a_AB is n_u, this proves
+  ||(n_u-k)z|| <= 7l^2/(2d).
+The triple highest-weight equation R_ABC z=0 gives
+  <n_c>_z <= l^3/d^2.
+
+Vector comparison: The modes u and c are orthogonal oscillator modes, so n_u and n_c commute. In total degree l, their joint eigenspace n_u=k, n_c=0 has dimension one, with remaining relative occupation q. For all other integer joint eigenvalues, (n_u-k)^2+n_c>=1. Therefore
+  1-|<z,z0>|^2 <= ||(n_u-k)z||^2+<n_c>_z.
+The trace distance of the two pure states is twice the square root of the left-hand side. Since exchange of the equal-degree B,C factors is the oscillator permutation, norm 1, the coefficient difference is bounded by
+  2 sqrt(49l^4/(4d^2)+l^3/d^2) <= sqrt(53)l^2/d <8l^2/d
+for l>=1. For l=0 both states are vacuum, so equality of the coefficients is exact. No unproved eigenvalue separation or perturbation theorem is being invoked.
+
+2. AUXILIARY-WEIGHT TAIL
+For integer k>128, all seven positive-root linear factors in eq:tk lie between 0 and k. The normalized cubic 1+208/k+4560/k^2+9600/k^3 decreases for positive k and is less than 3 at k=128. Since 3*2^32<44281036800,
+  0<=t_k<=2^-32 k^10 2^-k.
+Combining eq:budget and eq:knorm, and (k+1)^3<=8k^3,
+  sum_{k>128}t_k sum_q |ell_{kq}|s_q/(1+v)
+  <=2^-13 sum_{k>128}k^13 2^-k.
+The term at k=128 is 2^-37. For k>=128,
+  next/current = (1+1/k)^13/2 <= (1-13/128)^-1/2 =64/115.
+The binomial expansion proves (1+x)^13 <=(1-13x)^-1 when 0<=13x<1. Therefore the tail starting at 129 is at most 2^-50*(64/51) =1/897201488265216 <2^-49. This is an all-k geometric estimate, not an empirical truncation.
+
+3. MOMENTS
+Differentiate the finite Newton generating expression for T(x). Leibniz's rule at x=1 gives exactly
+ M_i=2*1_{i=0}+2 sum_{j=0}^{10}a_j sum_{b=0}^i C(i,b) (j)_fall_b (j+1)_rise_{i-b}.
+The factor 2 is correct. Recomputing the Newton coefficients directly from the factored polynomial F, without entering the manuscript's moment numbers, gives
+ M0=8813481/12812800,
+ M1=24443149/12812800,
+ M2=27124781/6406400,
+ M3=11375181/915200.
+Thus the four upper bounds (7/10,2,5,13) are valid.
+
+4. LARGE RELATIVE ANGULAR MOMENTA
+For d>=2k+2 the stated preceding factorial bounds imply both spherical and planar coefficients are bounded by
+  2^-q sum_i 6^i C(k,i)C(q,i).
+For q>d the spherical coefficient is defined to be zero, so this remains a valid majorant there. Summing the nonnegative majorant with weight (3/2)^q yields 4*19^k. Thus each absolute coefficient is at most 4*19^k(2/3)^q, and the absolute difference at most twice that.
+
+The exact elementary tail is
+ sum_{q>Q}(q+1)^2(2/3)^q
+ = (2/3)^(Q+1)(3Q^2+24Q+66)
+ <=3(Q+5)^2(2/3)^(Q+1).
+Together with budget factor 16 and difference factor 8, this gives 384 per weighted k. The total exchange weight is 2+sum_{k<=128}t_k<3, giving factor 1152. For Q_k=a+8k, the ratio of consecutive values of
+ 19^k(Q_k+5)^2(2/3)^Q_k
+is bounded by 19(2/3)^8(61/53)^2<1 for both a=48 and a=64. Hence the errors are bounded by
+ 1152(a+5)^2(2/3)^(a+1).
+Exact values are about 0.00761259148 for a=48, below 1/125; and 0.00001964349777 for a=64, below 1/40000. The manuscript's shorter integer/geometric comparisons also check exactly. These estimates cover every q beyond each cutoff.
+
+5. SMALL RELATIVE ANGULAR MOMENTA AND COMPATIBILITY OF CUTOFFS
+For k<=128, Q_k<=1088 and l=k+q<=1216. The strongest band condition is
+ 4[6(1089)]^2=170772624<2^28.
+Thus d>=2^28 also guarantees l<=d, k,q<=d, and d>=2k+2. All lemmas used in both parts of the split apply simultaneously.
+
+Combining spin error 8(k+Q_k)^2/d with band bound 14(Q_k+1)(1+v) gives precisely
+ (112/d)(a+9k)^2(a+1+8k)(1+v).
+Writing F_a(k)=(a+9k)^2(a+1+8k) in falling factorials gives
+ f0=a^2(a+1),
+ f1=26a^2+243a+729,
+ f2=225a+2025,
+ f3=648.
+For a=48 this is (112896,72297,12825,648); for a=64 it is (266240,122777,16425,648). All coefficients are positive. Substituting the four moment upper bounds into 112(2F_a(0)+sum_i f_i M_i) gives, respectively,
+ 292298832/5=58459766.4<58460000,
+ 118154512<118154513.
+Extending the k sum to infinity is justified by positivity. The extra 2F_a(0) is the weight of the separate 2 ell_0 exchange term; it correctly coexists with t_0 in the auxiliary sum.
+
+6. COHERENT RATIOS, p=10
+Dividing the preceding general trace formula for degrees Ad,Bd by its plane limit gives exactly the displayed three products with S=A+B. There are 2+2q+2(p-q)=22 numerator/denominator factors. For A=2 and B=1 or 2, every offset theta satisfies |theta|<=10 for all q=0,...,10. The count includes empty products at q=0 and q=10.
+
+At d>=2^28 all factors are positive and |theta/d|<1/2. The elementary logarithm estimate bounds the absolute logarithm of their ratio by 440/d. The exponential estimate then gives relative error <=880/d for every such d and each q. Exact Fraction substitution for all eleven q at d=2^28 confirms the ratio formula and inequalities; the logarithmic proof, not this finite substitution, establishes all larger d.
+
+For B=1, |b^(d)_{10,q}-b_q|<=880b_q/d. With w,b_q<=1 and the band lemma at Q=10, total error <=880*14*11 (1+v)/d=135520(1+v)/d.
+For B=2, limiting entries are 2^-11 C(10,q), with maximum delta=63/512. A maximum is 1-Lipschitz in the sup norm. Since each entry and w are <=1,
+ w|delta_{10,d}-delta|v<=880v/d.
+There is no need to assume the maximizing q stays fixed with d.
+
+7. FINAL ERRORS AND SPECTRAL THRESHOLDS
+The aggregate 1/d coefficients satisfy
+ 58460000+135520+880=58596400<59000000,
+ 118154513+135520+880=118290913<120000000.
+This proves the two stated errors, for d>=2^28:
+ eps48=2^-49+1/125+59000000/d,
+ eps64=2^-49+1/40000+120000000/d.
+Together with nonnegative sum r_q s_q and the truncated weight sum <=T(1), this yields the stated quadratic-form inequality.
+
+At d=10^9, eps48=0.06700000000000178...<671/10000. Using the exact gamma and eta,
+ gamma=86493971/1025024000,
+ eta=72872120059/74973184000,
+ eta>eps48,
+ gamma-671/10000-1/60=9466909/15375360000>0.
+Hence the spectral gap is greater than 1/60 for every integer d>=10^9 and every N in the theorem's scope.
+
+At d=2^37, eps64=0.0008981149137037874...<1/1000. The manuscript's auxiliary comparison 120000000*1100<2^37 is true, and 1/1100+1/40000+2^-49<1/1000. Moreover
+ gamma-1/1000=85468947/1025024000,
+ gamma-1/1000-1/12=150841/3075072000>0.
+Also eta>eps64. Thus the claimed >1/12 bound follows uniformly in N.
+
+UNIFORMITY AND SCOPE
+Every estimate in this appendix is independent of N once the preceding occupation bounds are available: all channel errors are charged to 1+v, and the same eps is subtracted from the coefficients of H and D. No fixed-particle compactness argument, exchange of uncontrolled limits, unvalidated SDP output, or finite numerical grid is used here. The explicit flux thresholds are large but mathematically sufficient. This audit does not establish the preceding scalar certificate or channel estimates by itself, and does not certify the manuscript merely because this appendix passes.
+
+ARITHMETIC EVIDENCE
+The independent exact Fraction calculations are recorded in threshold_arithmetic.json in the same directory, status PASS. They recompute the weights' moments, gamma/eta, falling-factorial coefficients, cutoff integer comparisons, both geometric tails, coherent product identities at the common cutoff, and final rational margins. Floating decimals in this note are explanatory only; all decisive comparisons were exact.

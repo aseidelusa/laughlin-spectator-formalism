@@ -1,0 +1,28 @@
+Scalar inequalities and four-body source kernels PASS
+Strict local comparison PASS: 190 nonzero blocks, max 32
+Averaged four-body comparison PASS: 22 blocks, max 16
+{
+  "status": "PASS",
+  "certificate": "data/compact_M10_P8.json",
+  "elimination": "fraction-free integer",
+  "M": 10,
+  "P": 8,
+  "active_orbitals": 11,
+  "tag_levels": 9,
+  "nonzero_local_blocks": 190,
+  "identically_zero_local_blocks": 30,
+  "local_maximum_size": 32,
+  "local_total_dimension": 1948,
+  "local_total_rank": 1760,
+  "four_blocks": 22,
+  "four_maximum_size": 16,
+  "four_total_dimension": 136,
+  "four_total_rank": 83,
+  "source_kernel_blocks": 23,
+  "local_margin": "1/2097152",
+  "h_cost_decimal": 0.7571637947664915,
+  "tail_decimal": 0.0011800159196136883,
+  "gamma_decimal": 0.24165618931389482,
+  "certificate_bytes": 256858,
+  "seconds": 7.870615720748901
+}

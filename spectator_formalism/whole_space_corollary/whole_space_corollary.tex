@@ -1,0 +1,429 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A whole-space bound for the bosonic spectator operator},
+  pdfsubject={An analytic lower bound on the entire symmetric spectator space}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\F}{\mathcal F}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Id}{I}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Ran}{\operatorname{Ran}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\setlength{\emergencystretch}{1.5em}
+\widowpenalty=10000
+\clubpenalty=10000
+\title{A whole-space bound for the bosonic spectator operator\\[.35em]
+  \large $G_n(1,1)>\tfrac1{16}I$}
+\author{Companion research note}
+\date{1 December 2026}
+\begin{document}
+\maketitle
+\vspace{-1em}
+
+This note derives a whole-space consequence of the level-ten scalar construction in
+\emph{The bosonic Laughlin gap on the plane and the sphere}, archived as
+\texttt{bosonic\_laughlin\_gap.pdf}~\cite{draft}.  The manuscript presents its final
+inequality on physical bosonic states.  Here the same positive forms are
+lifted to arbitrary amplitudes on the symmetric spectator space.  Combining
+that lift with the tagged-pair Gram identity proves a uniform lower bound
+for the original completed operator $G_n(1,1)$.  This corollary is not
+stated explicitly in the manuscript.  The proof and finite scalar data
+are reproduced here for direct verification; no SDP or matrix certificate
+is an input to the argument.
+
+\section{Spaces, operators, and the result}
+Let $\F$ be the one-variable Bargmann space with measure
+$e^{-|z|^2}d^2z/\pi$ and orthonormal basis
+$\ket q=z^q/\sqrt{q!}$.  For $n\ge0$ let
+\[
+ \K_n=\Sym^n\F\otimes\F_t
+ \subset\widehat\K_n=\F^{\otimes n}\otimes\F_t.
+\]
+The variables $z_1,\ldots,z_n$ label spectators, and $t$ is the center
+coordinate of a tagged pair.  For normalized relative coordinates put
+\[
+ r_i=\frac{\sqrt2z_i-t}{\sqrt3},\qquad
+ v_{ij}=\frac{z_i-z_j}{\sqrt2},\qquad
+ g_{ij}=\frac{z_i+z_j}{2}-\frac{t}{\sqrt2}.
+\]
+For any such coordinate $r$, $N_r$ is its oscillator number operator, with
+the identity on orthogonal modes.  Define on the labelled ambient space
+\begin{align*}
+ E_{i,q}&=\one_{\{q\}}(N_{r_i}),&
+ \Gamma_i&=(-1/2)^{N_{r_i}},&
+ P_{ij}&=\one_{\{0\}}(N_{v_{ij}}),&
+ \mathsf R_{ij}&=(-1)^{N_{g_{ij}}},\\
+ S_q&=\sum_iE_{i,q},&
+ V&=\sum_{i<j}P_{ij},&&&
+ G_n(\lambda,1)&=\Id+2\sum_i\Gamma_i+\lambda S_1+V.
+\end{align*}
+Individual labelled terms need not preserve $\K_n$.  Each permutation-invariant
+sum displayed here does preserve it; from now on such sums denote their
+restrictions to $\K_n$.  All these operators are bounded at fixed $n$.
+Empty sums are zero.
+
+\textbf{Notation.} In the main manuscript the unadorned $G_n=BB^*$ is
+the raw reconstruction Gram operator.  We denote that operator by
+$\bar H_n$ below.  The two-parameter notation $G_n(\lambda,1)$ here
+denotes its completed family; the two objects are distinct.
+
+Set
+\begin{equation}\label{eq:constants}
+ \begin{split}
+ w&=\frac{233451549}{1025024000},\qquad
+ \delta=\frac{63}{512},\qquad
+ \gamma=\frac{86493971}{1025024000},\\
+ \eta&=1-\delta w=\frac{72872120059}{74973184000},\qquad
+ a=\frac{18217478549}{13510411200}>1.
+ \end{split}
+\end{equation}
+
+\begin{theorem}\label{thm:main}
+For every $n\ge0$, on the entire space $\K_n$,
+\begin{equation}\label{eq:main-a}
+ G_n(a,1)\ge\gamma\Id+\eta V.
+\end{equation}
+The original completion consequently satisfies
+\begin{equation}\label{eq:main-one}
+ G_n(1,1)\ge\frac{\gamma}{a}\Id+\frac{\eta}{a}V
+ >\frac1{16}\Id,
+ \qquad
+ \frac{\gamma}{a}
+ =\frac{5107382493579}{81614303899520}
+ =0.0625795019935\ldots .
+\end{equation}
+\end{theorem}
+
+The strict inequality has a uniform positive margin: for every $f\in\K_n$,
+\[
+ \langle f,(G_n(1,1)-\tfrac1{16}\Id)f\rangle
+ \ge\frac{6488499859}{81614303899520}\,\|f\|^2.
+\]
+The proof has two parts.  Positive exchange and coherent-occupation
+forms give \eqref{eq:main-a}.  The raw Gram identity then gives
+$G_n(1,1)\ge S_1$, allowing the larger penalty $aS_1$ to be compared
+with the original one.
+
+\section{Positive forms from a partial symmetrizer}
+Introduce tagged-pair variables $y_a,y_b$ with
+$u=(y_a-y_b)/\sqrt2$ and $t=(y_a+y_b)/\sqrt2$.
+For $k\ge0$ the isometry
+\[
+ J_k:\K_n\longrightarrow\F^{\otimes(n+2)},\qquad
+ (J_kf)(z,y_a,y_b)=\frac{u^k}{\sqrt{k!}}f(z,t)
+\]
+inserts the pair's internal state $\ket k$.  Let $\mathsf P$ be the
+orthogonal symmetrizer of the labels $\{1,\ldots,n,b\}$, leaving the
+anchor $a$ fixed.  Let $U_{(ib)}$ exchange spectator $i$ with $b$.
+
+\begin{lemma}\label{lem:squares}
+With
+\begin{equation}\label{eq:ell}
+ \ell_{kq}=\frac{(-1)^q}{2^{k+q}}
+ \sum_{j=0}^{\min(k,q)}(-3)^j\binom kj\binom qj,
+ \qquad
+ A_k=\Id+\sum_{q\ge0}\ell_{kq}S_q,
+\end{equation}
+one has
+\begin{equation}\label{eq:symmetry}
+ A_k=(n+1)J_k^*\mathsf P J_k,
+ \qquad 0\le A_k\le(n+1)\Id
+\end{equation}
+on all of $\K_n$.
+\end{lemma}
+\begin{proof}
+Let $\mathsf P_n$ symmetrize the original $n$ spectators.  The permutations
+of $n+1$ labels have cosets of the spectator permutation group
+represented by the identity and the $n$ transpositions $(ib)$.  Therefore
+\[
+ \mathsf P=\frac1{n+1}
+ \left(\Id+\sum_iU_{(ib)}\right)\mathsf P_n.
+\]
+Since $\mathsf P_nJ_k=J_k$, it remains to compute the compressed exchanges.
+The transposition $(ib)$ fixes the triple center and acts on $(u,r_i)$ by
+\[
+ (u,r_i)\longmapsto
+ \left(\tfrac12u-\tfrac{\sqrt3}{2}r_i,
+       -\tfrac{\sqrt3}{2}u-\tfrac12r_i\right).
+\]
+Compression to occupation $k$ in $u$ is diagonal in occupation $q$ in
+$r_i$, since the exchange preserves total degree in these two modes.
+The diagonal coefficient is the coefficient of $u^kr_i^q$ in
+\[
+ (u/2-\sqrt3r_i/2)^k(-\sqrt3u/2-r_i/2)^q,
+\]
+which is exactly \eqref{eq:ell}.  Normalizations cancel between the identical
+input and output monomials.  Thus for $f,h\in\K_n$,
+$\langle J_kf,U_{(ib)}J_kh\rangle
+=\langle f,\ell_k(N_{r_i})h\rangle$ in the labelled ambient space.
+Summing over $i$ gives \eqref{eq:symmetry}.  The fixed anchor avoids any
+orientation ambiguity for odd $k$.  Finally $0\le\mathsf P\le\Id$ proves
+both bounds.
+Each $\ell_{kq}$ is a diagonal matrix element of a unitary exchange,
+so $|\ell_{kq}|\le1$ as well.
+\end{proof}
+
+No physical-extraction condition has been used in this lemma.  The operators
+$A_k$ are the unrestricted auxiliary forms whose physical pullbacks are
+the $X_k$ of the source draft.
+
+\section{The coherent-occupation form}
+Let $W(z)$ denote the oscillator displacement,
+\[
+ (W(z)h)(\zeta)=e^{-|z|^2/2+z\zeta}h(\zeta-\bar z),
+ \qquad g_z=W(z)\ket0.
+\]
+On the spectators define
+$n_z=\sum_i\ket{g_z}\bra{g_z}_i$.  Its integer spectrum gives
+$n_z\le\Id+\binom{n_z}{2}$.  The product of two identical coherent
+orbitals has zero relative occupation, so
+$\ket{g_z}\bra{g_z}_i\otimes\ket{g_z}\bra{g_z}_j\le P_{ij}$.
+Define the weak operator integral
+\[
+ \mathcal R_p=2\int_{\mathbb C}
+ n_z\otimes W(\sqrt2z)\ket p\bra pW(\sqrt2z)^*\,
+ \frac{d^2z}{\pi}.
+\]
+The displacement resolution is
+\begin{equation}\label{eq:weyl}
+ \int_{\mathbb C}W(z)\ket j\bra lW(z)^*\,\frac{d^2z}{\pi}
+ =\delta_{jl}\Id .
+\end{equation}
+For a direct check, use $e_\alpha(\zeta)=e^{\alpha\zeta}$ and the inner
+product linear in the second entry.  Gaussian integration gives
+\[
+ \int_{\mathbb C}\langle e_v,W(z)e_\alpha\rangle
+     \langle W(z)e_\beta,e_u\rangle\,\frac{d^2z}{\pi}
+ =e^{\bar vu+\bar\beta\alpha}.
+\]
+Taking coefficients in $\alpha,\bar\beta$ proves \eqref{eq:weyl}.
+Gaussian domination justifies coefficient extraction; density and
+Cauchy--Schwarz extend the weak identity to all vectors.  The pointwise
+bound $n_z\le\Id+V$ and \eqref{eq:weyl} already make $\mathcal R_p$
+a bounded positive operator.  Resolving the one- and two-spectator
+contributions gives the sharper formulas
+\begin{equation}\label{eq:coherent}
+ \mathcal R_p=\sum_{q=0}^p b_{p,q}S_q,
+ \qquad
+ b_{p,q}=\frac23\binom pq\frac{2^{p-q}}{3^p},
+ \qquad
+ \mathcal R_p\le\Id+\delta_pV,
+ \quad
+ \delta_p=2^{-p-1}\max_{0\le j\le p}\binom pj.
+\end{equation}
+For clarity, the two normalizations in this calculation can be checked
+directly.  For one spectator, the common displacement has size $\sqrt3z$
+in the joint center and zero in $r_i$.  The input $\ket p_t\ket0_i$
+has squared relative amplitudes $\binom pq2^{p-q}/3^p$; the free-mode
+trace contributes $2/3$.  For a pair in $\binom{n_z}{2}$, its internal
+relative mode is vacuum and its center is displaced by $\sqrt2z$, just
+like the tag.  The sum of the two centers is displaced by $2z$, while
+their normalized difference is fixed.  Its squared amplitudes are
+$2^{-p}\binom pj$, and the free-mode trace contributes $2/4=1/2$.
+This pair's averaged contribution is bounded by $\delta_pP_{ij}$.
+The identity contribution integrates to $\Id$.
+These calculations also justify the weak integrals by positive forms.
+
+For $p=10$ write $b_q=b_{10,q}$, $\mathcal R=\mathcal R_{10}$, and
+\[
+ b(s)=\sum_qb_qs^q=\frac23\left(\frac{2+s}{3}\right)^{10}.
+\]
+Then $\delta_{10}=63/512=\delta$, and
+$\Id+\delta V-\mathcal R\ge0$ on the whole spectator space.
+
+\section{Scalar data and their whole-space consequence}
+The scalar construction is Lemma 7, Section III.C, of~\cite{draft}.  We denote its
+polynomial by $F$, to distinguish it from the operator $G_n$:
+\begin{equation}\label{eq:weights}
+ \begin{split}
+ \mathcal J&=\{1,7,8,12,13,32,33\},\\
+ F(k)&=\frac{k^3+208k^2+4560k+9600}{44281036800}
+          \prod_{j\in\mathcal J}(k-j),\qquad
+ t_k=2\one_{\{0\}}(k)+2^{-k}F(k).
+ \end{split}
+\end{equation}
+Here $F(0)=-2$, so $t_0=0$.  For integer $k\ge1$, the adjacent-root pairs
+$(k-7)(k-8)$, $(k-12)(k-13)$, $(k-32)(k-33)$ are nonnegative, as are
+$k-1$ and the cubic.  Hence $t_k\ge0$ and
+$t_k=O((k+1)^{10}2^{-k})$.
+
+Summing \eqref{eq:ell} in $q$ gives
+\[
+ L_k(s)=\sum_{q\ge0}\ell_{kq}s^q
+       =\frac{x(s)^k}{1+s/2},\qquad
+ x(s)=\frac{s+1/2}{1+s/2}.
+\]
+Let $a_j=\Delta^jF(0)$ for $0\le j\le10$, where
+$\Delta F(k)=F(k+1)-F(k)$.  The finite formulas
+\begin{align*}
+ a_j&=\sum_{i=0}^j(-1)^{j-i}\binom jiF(i),\\
+ T(x):=\sum_{k\ge0}t_kx^k
+ &=2+\frac1{1-x/2}\sum_{j=0}^{10}a_j
+                \left(\frac{x}{2-x}\right)^j
+\end{align*}
+imply, using $x/(2-x)=(1+2s)/3$,
+\begin{equation}\label{eq:scalar}
+ r(s):=2L_0(s)-\sum_{k\ge0}t_kL_k(s)+wb(s)
+ =wb(s)-\frac43\sum_{j=0}^{10}a_j
+            \left(\frac{1+2s}{3}\right)^j
+ =\sum_{q=0}^{10}r_qs^q.
+\end{equation}
+In particular, all needed scalar checks are finite rational operations.
+They give
+\[
+ T(1)=\frac{8813481}{12812800},\qquad
+ 1-w-T(1)=\gamma,
+ \qquad r_1=-a.
+\]
+For an explicit record, put $D_a=51251200$ and $D_r=30263321088000$.
+The Newton coefficients and residual coefficients have the following
+integer numerators:
+\begin{center}
+\begin{tabular}{r r r}
+\toprule
+$j$&$D_aa_j$&$D_rr_j$\\\midrule
+0&-102502400&56996742375952\\
+1&102502400&-40807151949760\\
+2&-33023650&13397514916800\\
+3&-14659975&0\\
+4&25355752&888218880\\
+5&-15587510&1354698083712\\
+6&4472620&63840480\\
+7&159425&105110614080\\
+8&-406840&20170139340\\
+9&61740&5188460\\
+10&4200&20473183\\\bottomrule
+\end{tabular}
+\end{center}
+Thus $r_q\ge0$ for every $q\ne1$.  The formula for $T$ is analytic for
+$|x|<2$.  For $|s|<1$ the identity
+\[
+ 1-|x(s)|^2=\frac{3(1-|s|^2)}{4|1+s/2|^2}
+\]
+keeps $x(s)$ in the unit disk.  Since $|\ell_{kq}|\le1$ and
+$\sum_kt_k<\infty$, the series in \eqref{eq:scalar} converges
+absolutely on compact subdisks, justifying coefficient comparison.
+
+Read its coefficients as coefficients of the positive operators $S_q$.
+Since $r_1=-a$, elementary collection of the identity, $V$, and $S_q$
+terms gives
+\begin{equation}\label{eq:positive-identity}
+ \boxed{
+ \begin{aligned}
+ G_n(a,1)
+ ={}&\gamma\Id+\eta V+\sum_{k\ge0}t_kA_k
+       +w(\Id+\delta V-\mathcal R)\\
+    &+\sum_{\substack{0\le q\le10\\q\ne1}}r_qS_q .
+ \end{aligned}}
+\end{equation}
+Every term on the right is positive.  At fixed $n$ the series converges in
+operator norm, since $0\le A_k\le(n+1)\Id$ and $\sum_kt_k<\infty$.
+One may first compare coefficients on polynomials, where only finitely
+many $S_q$ act, and then extend by density.  The scalar constants do not
+depend on $n$; norm convergence uniform in $n$ is not required.
+This proves \eqref{eq:main-a}.
+
+\section{The raw Gram operator and the original completion}
+Let $N=n+2$, $M=\binom N2$, and let $\mathsf P_N$ symmetrize all $N$
+particle labels.  Define the reconstruction map
+$T_N=\sqrt M\,\mathsf P_NJ_0:\K_n\to\Sym^N\F$ and its Gram operator
+\[
+ \bar H_n=T_N^*T_N=MJ_0^*\mathsf P_NJ_0\ge0.
+\]
+The subgroup fixing the tagged unordered pair has $M$ cosets.  After
+compression by $J_0$, its coset sum has one unchanged pair, $2n$ pairs
+sharing one label with it, and $\binom n2$ disjoint pairs.  The first gives
+$\Id$.  Each single-label exchange compresses to $\Gamma_i$, as in
+Lemma~\ref{lem:squares} with $k=0$.  A whole-pair exchange acts on the
+relative modes as
+$(u,v_{ij},g_{ij})\mapsto(v_{ij},u,-g_{ij})$ and fixes the common
+center.  Compression to the vacuum in $u$ therefore projects $v_{ij}$
+onto its vacuum and reverses $g_{ij}$, giving
+$P_{ij}\mathsf R_{ij}$.  Consequently
+\begin{equation}\label{eq:raw-gram}
+ \bar H_n=\Id+2\sum_i\Gamma_i+\sum_{i<j}P_{ij}\mathsf R_{ij}.
+\end{equation}
+The coordinates $v_{ij}$ and $g_{ij}$ are orthogonal.  Hence their
+number operators commute, and
+\[
+ Q_n:=\sum_{i<j}P_{ij}(\Id-\mathsf R_{ij})
+ =2\sum_{i<j}P_{ij}\one_{\rm odd}(N_{g_{ij}})\ge0.
+\]
+It follows that
+\begin{equation}\label{eq:completion}
+ G_n(1,1)=\bar H_n+S_1+Q_n\ge S_1.
+\end{equation}
+Since $a>1$, the comparison can be written as an explicit positive difference:
+\[
+ \begin{aligned}
+ aG_n(1,1)-G_n(a,1)
+   &=(a-1)(G_n(1,1)-S_1)\\
+   &=(a-1)(\bar H_n+Q_n)\ge0.
+ \end{aligned}
+\]
+Combining with \eqref{eq:main-a} proves \eqref{eq:main-one}; the margin
+above $1/16$ is the positive rational number
+\[
+ \frac{\gamma}{a}-\frac1{16}
+ =\frac{6488499859}{81614303899520}.
+\]
+No commutation between $S_1$ and $G_n(1,1)$ is assumed in this comparison.
+The retained coefficient of $V$ is also explicit:
+\[
+ \frac{\eta}{a}=\frac{4303025817363891}{5969503370936320}
+ =0.7208348081875\ldots .
+\]
+
+\section{Relation to the physical Hamiltonian}
+For completeness, let
+$H_N=\sum_{i<j}\one_{\{0\}}(N_{(z_i-z_j)/\sqrt2})$ on $\Sym^N\F$,
+with one unit of energy per unordered pair.  Pair counting gives
+$T_NT_N^*=H_N$.  The physical extraction subspace is
+\[
+ \mathcal W_n=\overline{\Ran T_N^*}=(\ker T_N)^\perp.
+\]
+The closure is included without assuming a gap or closed range.
+For $f=T_N^*\Psi$, symmetry at triple coincidence makes the coefficient
+of $r_i^1$ vanish: its derivative is proportional to
+$2\partial_{z_i}-\partial_{y_a}-\partial_{y_b}$, whose three derivatives
+are equal there.  Thus $S_1f=0$.  On a contacted spectator pair, exchanging
+its center with the tagged pair center leaves the physical wave function
+unchanged and reverses $g_{ij}$, so $Q_nf=0$.  Boundedness extends both
+identities to $\mathcal W_n$.
+Therefore $G_n(a,1)=\bar H_n$ on $\mathcal W_n$, and
+\[
+ \langle\Psi,H_N^2\Psi\rangle
+ =\langle f,\bar H_nf\rangle
+ \ge\gamma\|f\|^2
+ =\gamma\langle\Psi,H_N\Psi\rangle.
+\]
+The spectral theorem gives the physical gap $\gamma>1/12$ above
+$\ker H_N$.  Nullvectors of the raw auxiliary Gram operator belong to
+$\ker T_N$, whereas physical zero modes belong to $\ker T_N^*$;
+these are different spaces.  The completed operator $G_n(1,1)$ has no
+nullvectors by Theorem~\ref{thm:main}.
+
+\textbf{Scope.}
+The whole-space result is planar, uniform in the number of spectators,
+and includes all angular momentum and center-of-mass sectors.  It is a
+corollary of the analytic level-ten construction.  The proposed half-gap
+$G_n(1,1)\ge\tfrac12\Id$ remains open.  The separate computational
+$0.2739296\ldots$ result concerns the physical planar gap; no claim
+of that strength on the whole auxiliary space or sphere is made here.
+
+\begin{thebibliography}{1}
+\bibitem{draft}
+\emph{The bosonic Laughlin gap on the plane and the sphere:
+A spectator approach to the contact Hamiltonian}, research draft,
+1 December 2026, archived filename \texttt{bosonic\_laughlin\_gap.pdf},
+Sections II--III, especially Lemmas 4--7.
+\end{thebibliography}
+\end{document}

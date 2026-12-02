@@ -1,0 +1,64 @@
+{
+  "snapshot_version": "0.2-draft",
+  "snapshot_date": "2026-12-01",
+  "date_timezone": "America/Chicago",
+  "source_package_preservation": [
+    {
+      "component": "bosonic_v0/computational",
+      "source_archive": "bosonic_v0_two_tag_gap_rederivation.zip",
+      "source_archive_sha256": "67d74faab4d2c016695ee9558f08bf5dc4431d83055a5fc9e48688f31425e10a",
+      "source_archive_bytes": 992536,
+      "source_top_directory": "bosonic_v0_two_tag_gap_rederivation",
+      "files_compared": 18,
+      "status": "BYTE_IDENTICAL",
+      "checked_after_verification": true
+    },
+    {
+      "component": "fermionic_v1/computational",
+      "source_archive": "fermionic_v1_compact_bound.zip",
+      "source_archive_sha256": "71ab03693e40465532803428f4e2fa4e41e8858a757ce7360dafc2ed5cdd8305",
+      "source_archive_bytes": 551099,
+      "source_top_directory": "fermionic_v1_compact_bound",
+      "files_compared": 39,
+      "status": "BYTE_IDENTICAL",
+      "checked_after_verification": true
+    }
+  ],
+  "status": "PASS",
+  "verified_utc": "2026-12-02T01:49:20.560573+00:00",
+  "elapsed_seconds": 41.10955457000091,
+  "command": "python3 scripts/verify_all.py",
+  "wrapper_exit_code": 0,
+  "wrapper_log": "verification/all_verification.txt",
+  "wrapper_log_sha256": "4c9308ce7fe81daa3ba1bb0f5c17ebd3d370531b88103c047d1653ddeb0bc907",
+  "component_pass_markers": {
+    "boson": true,
+    "fermion10": true,
+    "fermion11": true
+  },
+  "canonical_package_files_mutated": false,
+  "individual_records_origin": "Retained from prior fresh component runs used in v0.1-draft; this v0.2-draft reruns the full wrapper and records fresh output in all_verification.txt.",
+  "result_constants": [
+    {
+      "component": "boson",
+      "exact_gamma": "93351712607753/340787203407872",
+      "decimal_display": "0.273929630203939",
+      "result_index_and_fresh_log_agree": true,
+      "exact_rational_record": "verification/bosonic_v0_computational.json"
+    },
+    {
+      "component": "fermion10",
+      "exact_gamma": "203688047831250856284223365783615201536037032104490278458917992099200074396038389059935461/1016448463990965028715354394881467681640626781598865948740923545201694922067277001418342400",
+      "decimal_display": "0.20039190873632073",
+      "result_index_and_fresh_log_agree": true,
+      "exact_rational_record": "verification/fermionic_v1_10_orbitals.json"
+    },
+    {
+      "component": "fermion11",
+      "exact_gamma": "5551146202284447291653469132724395266029559236172221183281973983045852935474459396467689775549948129/22971256056156249508730095752607842865102963749622516116221689494629831269607078562630294527016960000",
+      "decimal_display": "0.24165618931389482",
+      "result_index_and_fresh_log_agree": true,
+      "exact_rational_record": "verification/fermionic_v1_11_orbitals.json"
+    }
+  ]
+}

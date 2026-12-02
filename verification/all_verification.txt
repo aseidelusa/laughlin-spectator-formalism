@@ -1,0 +1,96 @@
+Verifying boson in a temporary copy
+Appendix A matches all angular/local table entries.
+Reconstructed data SHA-256: 74e884169ee265fdd896af53b63f896b9b2646b9ddf0c36a211f0da216ff7462
+Historical input digest: e9b171fea65a78beaddb47e4fa77d5fdec3280c4773ca83557d77481b250d109 (different serialization)
+Main report matches the rational polygon rows, charges and heat amounts.
+119 symmetric raw monomial basis cases at N=2,3,4 and L=0,...,8 agree.
+B, gamma = 633434839/872415232 93351712607753/340787203407872
+d=8, K=8 lower mass billionths: 72065126 69969765 102361140 148617128 178901874 176788294 146694558 104602111
+d=8,tag=0, minimizing counts: 14 14 11 10 9 9 10 11 min residual billionths >= 531
+d=8,tag=1, minimizing counts: 14 14 11 10 9 9 10 11 min residual billionths >= 775
+d=3, K=5 lower mass billionths: 333333333 333333333 333333333
+d=3,tag=0, minimizing counts: 6 6 6 min residual billionths >= 1013
+Direct q=4 pair prices, inclusive endpoints in units 10^-18:
+complete   1000000004558508415 .. 1000000004558508416
+dephased   1133910955323684119 .. 1133910955323684120
+cross      -133910950765175704 .. -133910950765175703
+Certified angular inequalities for q=0..88 and q>=89, including the physical parity restrictions.
+d=8 k=0: 2 blocks, maximum dimension 1, certified floor(10^12 g)=149499997
+d=8 k=1: 8 blocks, maximum dimension 2, certified floor(10^12 g)=149497094
+d=8 k=2: 8 blocks, maximum dimension 9, certified floor(10^12 g)=149494180
+d=8 k=3: 8 blocks, maximum dimension 30, certified floor(10^12 g)=149491239
+d=8 k=4: 8 blocks, maximum dimension 83, certified floor(10^12 g)=149488240
+d=8 k=5: 8 blocks, maximum dimension 198, certified floor(10^12 g)=149485126
+d=8 k=6: 8 blocks, maximum dimension 429, certified floor(10^12 g)=149481797
+d=8 k=7: 8 blocks, maximum dimension 858, certified floor(10^12 g)=149478098
+d=8 k=8: 8 blocks, maximum dimension 1610, certified floor(10^12 g)=149473796
+d=3 k=0: 1 blocks, maximum dimension 1, certified floor(10^12 g)=494998
+d=3 k=1: 3 blocks, maximum dimension 1, certified floor(10^12 g)=494998
+d=3 k=2: 3 blocks, maximum dimension 2, certified floor(10^12 g)=494996
+d=3 k=3: 3 blocks, maximum dimension 4, certified floor(10^12 g)=494992
+d=3 k=4: 3 blocks, maximum dimension 5, certified floor(10^12 g)=494990
+d=3 k=5: 3 blocks, maximum dimension 7, certified floor(10^12 g)=494987
+PASS: all 82 nonempty local blocks; arbitrary local counts; infinite angular tail.
+Physical bound for every N >= 2: 93351712607753/340787203407872 = 0.273929630203939...
+boson: PASS
+Verifying fermion10 in a temporary copy
+Scalar inequalities and four-body source kernels PASS
+Strict local comparison PASS: 140 nonzero blocks, max 20
+Averaged four-body comparison PASS: 19 blocks, max 12
+{
+  "status": "PASS",
+  "certificate": "data/compact_M9_P7.json",
+  "elimination": "fraction-free integer",
+  "M": 9,
+  "P": 7,
+  "active_orbitals": 10,
+  "tag_levels": 8,
+  "nonzero_local_blocks": 140,
+  "identically_zero_local_blocks": 25,
+  "local_maximum_size": 20,
+  "local_total_dimension": 948,
+  "local_total_rank": 846,
+  "four_blocks": 19,
+  "four_maximum_size": 12,
+  "four_total_dimension": 94,
+  "four_total_rank": 62,
+  "source_kernel_blocks": 20,
+  "local_margin": "1/2097152",
+  "h_cost_decimal": 0.7955126467138598,
+  "tail_decimal": 0.004095444549819471,
+  "gamma_decimal": 0.20039190873632073,
+  "certificate_bytes": 127915,
+  "seconds": 4.597996234893799
+}
+fermion10: PASS
+Verifying fermion11 in a temporary copy
+Scalar inequalities and four-body source kernels PASS
+Strict local comparison PASS: 190 nonzero blocks, max 32
+Averaged four-body comparison PASS: 22 blocks, max 16
+{
+  "status": "PASS",
+  "certificate": "data/compact_M10_P8.json",
+  "elimination": "fraction-free integer",
+  "M": 10,
+  "P": 8,
+  "active_orbitals": 11,
+  "tag_levels": 9,
+  "nonzero_local_blocks": 190,
+  "identically_zero_local_blocks": 30,
+  "local_maximum_size": 32,
+  "local_total_dimension": 1948,
+  "local_total_rank": 1760,
+  "four_blocks": 22,
+  "four_maximum_size": 16,
+  "four_total_dimension": 136,
+  "four_total_rank": 83,
+  "source_kernel_blocks": 23,
+  "local_margin": "1/2097152",
+  "h_cost_decimal": 0.7571637947664915,
+  "tail_decimal": 0.0011800159196136883,
+  "gamma_decimal": 0.24165618931389482,
+  "certificate_bytes": 256858,
+  "seconds": 14.556517839431763
+}
+fermion11: PASS
+All requested computational certificates passed.

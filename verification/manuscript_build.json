@@ -1,0 +1,63 @@
+{
+  "source": "bosonic_v0/analytic/bosonic_laughlin_gap.tex",
+  "source_original_name": "Bosonic-Laughlin-gap-improved-1.tex",
+  "source_sha256": "cb3aa9a68fc24b9252db077fa9863ef9e4419ee40a2fe8191a07e2a3433da622",
+  "source_content_changed": false,
+  "pdf": "bosonic_v0/analytic/bosonic_laughlin_gap.pdf",
+  "pdf_sha256": "eff4b3c065de57881af48a8b214564a8e377e03f48848c02b0ac948c69a6bd00",
+  "pdf_pages": 23,
+  "pdf_bytes": 286801,
+  "compiler": "pdfTeX 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian)",
+  "standard_build_commands": [
+    "pdflatex -interaction=nonstopmode -halt-on-error bosonic_laughlin_gap.tex",
+    "pdflatex -interaction=nonstopmode -halt-on-error bosonic_laughlin_gap.tex"
+  ],
+  "build_status": "PASS",
+  "references_resolved": true,
+  "overfull_or_underfull_boxes": 0,
+  "missing_character_warnings": 0,
+  "fonts": {
+    "count": 12,
+    "all_embedded": true,
+    "all_subset": true,
+    "all_unicode_mapped": true
+  },
+  "visual_review": {
+    "status": "PASS",
+    "pages_reviewed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "findings": "No clipping, overlapping headers, missing mathematical glyphs, table alignment defects, or problematic page breaks found."
+  },
+  "environment_notes": "The build environment required a locally generated pdfLaTeX format and standard installed Computer Modern, AMS, Pazo and URW font maps. No manuscript changes were made. A harmless epstopdf warning records that shell escape was disabled; the self-contained source requires no external EPS conversion.",
+  "companion_note": {
+    "source": "spectator_formalism/whole_space_corollary/whole_space_corollary.tex",
+    "source_sha256": "b4dd700b29a6da83f20de748ac9a7ab3d08e4f7dfb46e3ea06149f0e59d3610c",
+    "pdf": "spectator_formalism/whole_space_corollary/whole_space_corollary.pdf",
+    "pdf_sha256": "3c833f4c387308404abe0e4cb0dd746da69c3db16b542e16840e8850d56c50dc",
+    "pdf_pages": 6,
+    "status": "Retained unchanged from the completed and visually checked companion-note deliverable."
+  }
+}

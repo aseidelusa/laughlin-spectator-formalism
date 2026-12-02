@@ -1,0 +1,50 @@
+README.md: OK
+analytic/check_spectator.py: OK
+angle/angular.py: OK
+angle/angular_checks.json: OK
+bosonic_v0_two_tag_gap_rederivation.pdf: OK
+bosonic_v0_two_tag_gap_rederivation.tex: OK
+direct_price.py: OK
+heads/check_heads.py: OK
+heads/gram_residual.c: OK
+heads/local_ledger.json: OK
+input/Gap_of_gaps-7.pdf: OK
+input/uniform_two_tag_contact_gap.pdf: OK
+record/count_tail.py: OK
+record/record.py: OK
+record/recover_record.py: OK
+record/sharper_reconstructed.json: OK
+verify.py: OK
+Appendix A matches all angular/local table entries.
+Reconstructed data SHA-256: 74e884169ee265fdd896af53b63f896b9b2646b9ddf0c36a211f0da216ff7462
+Historical input digest: e9b171fea65a78beaddb47e4fa77d5fdec3280c4773ca83557d77481b250d109 (different serialization)
+Main report matches the rational polygon rows, charges and heat amounts.
+119 symmetric raw monomial basis cases at N=2,3,4 and L=0,...,8 agree.
+B, gamma = 633434839/872415232 93351712607753/340787203407872
+d=8, K=8 lower mass billionths: 72065126 69969765 102361140 148617128 178901874 176788294 146694558 104602111
+d=8,tag=0, minimizing counts: 14 14 11 10 9 9 10 11 min residual billionths >= 531
+d=8,tag=1, minimizing counts: 14 14 11 10 9 9 10 11 min residual billionths >= 775
+d=3, K=5 lower mass billionths: 333333333 333333333 333333333
+d=3,tag=0, minimizing counts: 6 6 6 min residual billionths >= 1013
+Direct q=4 pair prices, inclusive endpoints in units 10^-18:
+complete   1000000004558508415 .. 1000000004558508416
+dephased   1133910955323684119 .. 1133910955323684120
+cross      -133910950765175704 .. -133910950765175703
+Certified angular inequalities for q=0..88 and q>=89, including the physical parity restrictions.
+d=8 k=0: 2 blocks, maximum dimension 1, certified floor(10^12 g)=149499997
+d=8 k=1: 8 blocks, maximum dimension 2, certified floor(10^12 g)=149497094
+d=8 k=2: 8 blocks, maximum dimension 9, certified floor(10^12 g)=149494180
+d=8 k=3: 8 blocks, maximum dimension 30, certified floor(10^12 g)=149491239
+d=8 k=4: 8 blocks, maximum dimension 83, certified floor(10^12 g)=149488240
+d=8 k=5: 8 blocks, maximum dimension 198, certified floor(10^12 g)=149485126
+d=8 k=6: 8 blocks, maximum dimension 429, certified floor(10^12 g)=149481797
+d=8 k=7: 8 blocks, maximum dimension 858, certified floor(10^12 g)=149478098
+d=8 k=8: 8 blocks, maximum dimension 1610, certified floor(10^12 g)=149473796
+d=3 k=0: 1 blocks, maximum dimension 1, certified floor(10^12 g)=494998
+d=3 k=1: 3 blocks, maximum dimension 1, certified floor(10^12 g)=494998
+d=3 k=2: 3 blocks, maximum dimension 2, certified floor(10^12 g)=494996
+d=3 k=3: 3 blocks, maximum dimension 4, certified floor(10^12 g)=494992
+d=3 k=4: 3 blocks, maximum dimension 5, certified floor(10^12 g)=494990
+d=3 k=5: 3 blocks, maximum dimension 7, certified floor(10^12 g)=494987
+PASS: all 82 nonempty local blocks; arbitrary local counts; infinite angular tail.
+Physical bound for every N >= 2: 93351712607753/340787203407872 = 0.273929630203939...
