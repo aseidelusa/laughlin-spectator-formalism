@@ -3,11 +3,13 @@
 **Alexander Seidel and Xiang Tang**  
 Research snapshot **0.2-draft** · Manuscript in preparation
 
+[GitHub repository](https://github.com/aseidelusa/laughlin-spectator-formalism)
+
 This repository presents spectral-gap bounds for bosonic and fermionic Laughlin parent Hamiltonians, obtained using the **spectator formalism**. Its central result is an analytic proof of a uniform gap for the bosonic $V_0$ pseudopotential on the plane, together with a spherical extension. The proof is presented for direct human verification. Stronger bosonic and fermionic bounds, supported by exact computational certificates, are included as companion results.
 
 The spectator formalism organizes contact constraints through tagged clusters and Gram operators on spaces of spectator amplitudes. It makes the distinction between the physical amplitudes, the larger auxiliary spaces, and their null modes explicit. The approach grew out of finite-particle analytic work begun in 2015; the present uniform-gap results combine its later development with AI-assisted analysis and, for the stronger computational bounds, semidefinite programming. The [provenance record](PROVENANCE.md) describes the history and sources of the included materials.
 
-**Start with the [analytic bosonic manuscript](bosonic_v0/analytic/bosonic_laughlin_gap.pdf).** The planar proof uses explicit analytic inequalities and finite rational arithmetic; checking it does not require an SDP solver or a computer-assisted positivity certificate.
+**Start with the [analytic bosonic proof manuscript](bosonic_v0/analytic/bosonic_laughlin_gap.pdf).** The planar proof uses explicit analytic inequalities and finite rational arithmetic; checking it does not require an SDP solver or a computer-assisted positivity certificate.
 
 ## Main results
 
@@ -32,7 +34,7 @@ on the entire symmetric planar spectator space, uniformly in $n$. Here $G_n(1,1)
 
 ## Reading guide
 
-1. **Analytic bosonic proof:** [manuscript PDF](bosonic_v0/analytic/bosonic_laughlin_gap.pdf), [matching LaTeX source](bosonic_v0/analytic/bosonic_laughlin_gap.tex), and [reading and build guide](bosonic_v0/analytic/README.md). This is the main mathematical account of the planar and spherical results.
+1. **Analytic bosonic proof:** [proof manuscript PDF](bosonic_v0/analytic/bosonic_laughlin_gap.pdf), [matching LaTeX source](bosonic_v0/analytic/bosonic_laughlin_gap.tex), and [reading and build guide](bosonic_v0/analytic/README.md). This is the main mathematical account of the planar and spherical results.
 2. **Whole-space spectator bound:** [six-page note](spectator_formalism/whole_space_corollary/whole_space_corollary.pdf), [source](spectator_formalism/whole_space_corollary/whole_space_corollary.tex), and [guide](spectator_formalism/whole_space_corollary/README.md).
 3. **Stronger bosonic bound:** [report](bosonic_v0/computational/bosonic_v0_two_tag_gap_rederivation.pdf) and [computational package guide](bosonic_v0/computational/README.md).
 4. **Fermionic bounds:** [two-certificate overview](fermionic_v1/overview/Fermionic_V1_Two_Certificate_Memorandum.pdf), [source report](fermionic_v1/computational/fermionic_v1_compact_bound_report.pdf), and [computational package guide](fermionic_v1/computational/README.md).
@@ -64,14 +66,12 @@ Please cite the specific archived release used in your work. Author and version 
 
 A version-specific Zenodo DOI will be added after the first archival release. Subsequent releases will record later developments, while earlier releases preserve the materials supporting the results at that stage.
 
-## Proposed licensing
+## Licensing
 
-For author review, the proposed licensing of the public release is:
+- **Project software and verification scripts:** [MIT License](LICENSE-MIT).
+- **Original research documents and supporting data:** [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE-CC-BY-4.0), including the current bosonic proof manuscript PDF and LaTeX source, notes, numerical certificate records, and verification outputs.
 
-- **Software and verification scripts:** [MIT License](https://opensource.org/license/mit).
-- **Original research documentation, notes, and the current manuscript PDF and LaTeX source:** [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
-
-The final license files and their scope will be included before public release. Existing third-party notices and licenses will be preserved. This paragraph records the proposed terms and does not itself apply a new license.
+[LICENSE.md](LICENSE.md) defines the scope of each license and the treatment of separately licensed material. Existing third-party notices and terms remain in force. Citation metadata are provided in [CITATION.cff](CITATION.cff).
 
 ## Provenance and archive integrity
 

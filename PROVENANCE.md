@@ -41,4 +41,10 @@ The root README, result index, change log, citation metadata, manifest, checksum
 
 The standalone earlier `0.012` bosonic draft, the sequence of fermionic cusp/fusion and uniform-search checkpoints, Moore-Read searches, and separate half-gap explorations are outside the core snapshot. Historical inputs required by an included verifier and the level-eight comparison within the current manuscript remain included. This selection keeps the archive focused on the results in `RESULTS.md`.
 
-The original version 0.2-draft package was prepared before a public GitHub release, DOI, or new license had been assigned. Its preparation date is distinct from a public release date. The revised README provides the proposed licensing terms for author review. `CITATION.cff` records the authors and preparation version; the repository URL, release date, and DOI are to be added when available.
+The original version 0.2-draft package was prepared before a public GitHub release, DOI, or new license had been assigned. Its preparation date is distinct from a public release date. The repository URL is now recorded in `CITATION.cff`; the public release date and DOI remain to be added when available.
+
+## Licensing
+
+[LICENSE.md](LICENSE.md) specifies the division of scope: project software is under the MIT License, and original research documents and supporting data are under CC BY 4.0, including the current bosonic proof manuscript PDF and LaTeX source. Existing third-party terms are preserved. The root notices cover the imported project packages without changing their files or internal checksum manifests.
+
+The standard license texts were obtained from the SPDX license-list-data repository: [MIT](https://raw.githubusercontent.com/spdx/license-list-data/main/text/MIT.txt) and [CC BY 4.0](https://raw.githubusercontent.com/spdx/license-list-data/main/text/CC-BY-4.0.txt). The MIT copyright placeholder was filled with the project authors and year; the remaining license text and the complete CC BY 4.0 text were retained unchanged. The official terms are also available from the [Open Source Initiative](https://opensource.org/license/mit) and [Creative Commons](https://creativecommons.org/licenses/by/4.0/legalcode.en).

@@ -9,4 +9,7 @@ authors:
     given-names: Xiang
 version: 0.2-draft
 url: "https://github.com/aseidelusa/laughlin-spectator-formalism"
+# Licensing is specified by material in LICENSE.md:
+# project software: MIT; original research documents and data: CC-BY-4.0.
+# The optional license key is omitted because a CFF license list denotes alternatives.
 abstract: 'Research snapshot containing the analytic bosonic Laughlin gap proof on the plane and sphere, a whole-space spectator corollary, mathematical audit records, and reproducible computational certificates for bosonic V0 and fermionic V1 gaps.'

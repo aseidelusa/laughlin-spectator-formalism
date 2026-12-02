@@ -1,8 +1,10 @@
 # Changes between research snapshots
 
-## Pending public release — documentation update
+## Pending public release — licensing and documentation
 
-- Reworked the root README as a research overview, with a compact results table, a reading guide, citation guidance, and the proposed MIT / CC BY 4.0 licensing split for author review.
+- Reworked the root README as a research overview, with a compact results table, a reading guide, and citation guidance.
+- Added `LICENSE.md`, `LICENSE-MIT`, and `LICENSE-CC-BY-4.0`, defining MIT terms for project software and CC BY 4.0 terms for original research documents and supporting data, including the current proof manuscript PDF and source.
+- Added the repository URL to the README and `CITATION.cff`. Kept the optional CFF license field unset because a license list would describe alternative licenses, rather than the division by material in this archive.
 - Described the original preparation status in historical terms, so it remains distinct from any later public release.
 - Updated the source inventory and root checksums for these documentation changes. The mathematical manuscripts, computational packages, and verification records retain their original contents.
 

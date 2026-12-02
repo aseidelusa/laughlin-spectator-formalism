@@ -91,6 +91,10 @@
     {
       "path": "README.md, RESULTS.md, PROVENANCE.md, CHANGELOG.md, CITATION.cff",
       "method": "Updated archive documentation and citation metadata."
+    },
+    {
+      "path": "LICENSE.md, LICENSE-MIT, LICENSE-CC-BY-4.0",
+      "method": "Prepared explicit license scope and standard MIT / CC BY 4.0 texts; see PROVENANCE.md for sources. Original computational package files are unchanged."
     }
   ],
   "pending_original_source": [],
@@ -109,7 +113,7 @@
   },
   "current_results_index": "RESULTS.md",
   "change_log": "CHANGELOG.md",
-  "files_including_manifest_and_checksums": 102,
+  "files_including_manifest_and_checksums": 105,
   "file_inventory_excludes": [
     "MANIFEST.json",
     "SHA256SUMS"
@@ -123,23 +127,38 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 2577,
-      "sha256": "b868058e49f1bb15364cefa58584c73e0f9d96be790c9b750d59d1726cf504f1"
+      "bytes": 2967,
+      "sha256": "39b3f8e7a2823fadef1d4de9e829fc66168f1b1411d35154f35c657314b7d3f8"
     },
     {
       "path": "CITATION.cff",
-      "bytes": 583,
-      "sha256": "1f61fc677ddca510ee8412083144e81d0df4fa36980af03a119861c4ff170879"
+      "bytes": 862,
+      "sha256": "a737739a1e9e1c06d988fbf64a417c657af3c7b3f2061e56a330b4453055d42f"
+    },
+    {
+      "path": "LICENSE-CC-BY-4.0",
+      "bytes": 17023,
+      "sha256": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744"
+    },
+    {
+      "path": "LICENSE-MIT",
+      "bytes": 1088,
+      "sha256": "9862648fae112282c6aaf988551d25377f37312d6c4ff0691a34a39585c620f9"
+    },
+    {
+      "path": "LICENSE.md",
+      "bytes": 3081,
+      "sha256": "d99994862e38361b749836c0d3a89c838a45bb99d5a05dff8bb8799db01b4be4"
     },
     {
       "path": "PROVENANCE.md",
-      "bytes": 5552,
-      "sha256": "3509c0b9cb9dc6217f4d2db8d510d2f8a25a1e9a69b773f3b961f3e7fde472c1"
+      "bytes": 6494,
+      "sha256": "7a90aef1605cd0df74d12906c2b739f2f103f6378833fef9c1357123ab1bb594"
     },
     {
       "path": "README.md",
-      "bytes": 7584,
-      "sha256": "5532c3d34029c4ace671e455611f6252f6f718dbd9d3691a0473e36e222aaac1"
+      "bytes": 7656,
+      "sha256": "69b62999996c21906a49d25870e803d1fa6b7bbc227a7d8ca671ae5a29777d4e"
     },
     {
       "path": "RESULTS.md",
@@ -617,5 +636,19 @@
       "sha256": "c4bda07f1318117b727a2b80471c21ca0781e03034125012de5df9e67a40c281"
     }
   ],
-  "documentation_revision": "README and release guidance updated for author review; licensing is proposed"
+  "documentation_revision": "Material-specific licensing prepared; repository URL added; public release date and DOI pending",
+  "repository_url": "https://github.com/aseidelusa/laughlin-spectator-formalism",
+  "licensing": {
+    "scope_document": "LICENSE.md",
+    "software": {
+      "license": "MIT",
+      "text": "LICENSE-MIT"
+    },
+    "original_research_documents_and_supporting_data": {
+      "license": "CC-BY-4.0",
+      "text": "LICENSE-CC-BY-4.0"
+    },
+    "separately_licensed_materials": "Retain their existing terms",
+    "note": "The designated licenses apply to different categories of material; they are not alternatives for every file."
+  }
 }
