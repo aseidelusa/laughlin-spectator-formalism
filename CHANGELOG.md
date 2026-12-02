@@ -1,0 +1,19 @@
+# Changes between research snapshots
+
+## 0.2-draft — 1 December 2026
+
+- Replaced the standalone `Gap_of_gaps-13.pdf` with the current self-contained manuscript source and a PDF compiled from it, under the stable names `bosonic_v0/analytic/bosonic_laughlin_gap.tex` and `.pdf`.
+- Removed the superseded missing-source notice and added a reading and compilation guide.
+- Included the completed six-page whole-space note with matching source. The note proves the strict bound `G_n(1,1) > I/16`, with an explicit uniform margin, and explains the raw Gram/completed-operator notation.
+- Added the dedicated spherical audit, component review notes, and supplementary exact checks. The audit covers the large-flux transfer uniformly in particle number, explicit thresholds, small spheres, and the common all-flux bound.
+- Updated the result index to distinguish the asymptotic spherical constant, explicit finite-flux estimates, and all-flux positivity.
+- Updated provenance, citation version, source inventory, and archive checksums.
+- Retained the two original computational packages and their three certificates unchanged: bosonic `0.2739296...`, fermionic `0.2003919...`, and fermionic `0.2416561...`.
+- Re-ran all three computational verifiers successfully from the rebuilt archive and checked both source packages against their original ZIPs. The updated verification records distinguish this run from the retained earlier component records.
+- Made the optional spherical arithmetic scripts portable and checked their output against the retained evidence. They print results by default and preserve archived evidence files.
+
+## 0.1-draft — 1 December 2026
+
+Initial curated preparation snapshot: the improved bosonic analytic PDF, a preliminary whole-space note, the reconstructed bosonic computational package, both compact fermionic certificates, background memoranda, exact verification records, and a common verification wrapper.
+
+These are preparation dates and versions. Neither entry denotes a public GitHub release.

@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: 'Please cite the manuscript and the specific public release used when one is available.'
+title: 'Spectator methods for Laughlin spectral gaps: research materials'
+type: software
+authors:
+  - family-names: Seidel
+    given-names: Alexander
+  - family-names: Tang
+    given-names: Xiang
+version: 0.2-draft
+abstract: 'Research snapshot containing the analytic bosonic Laughlin gap proof on the plane and sphere, a whole-space spectator corollary, mathematical audit records, and reproducible computational certificates for bosonic V0 and fermionic V1 gaps.'
