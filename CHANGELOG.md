@@ -3,7 +3,7 @@
 ## 0.2-draft — release edition dated 1 December 2026
 
 - Consolidated the analytic manuscripts, computational packages, AI disclosures, and material-specific licensing for the first public research snapshot, identified by GitHub tag `v0.2-draft`.
-- Added `AI_ASSISTANCE.md`, explicitly acknowledging ChatGPT (OpenAI) and substantive AI roles in mathematics, code, verification, drafting, literature synthesis, and archive preparation. The model used for Xiang Tang's bosonic draft is recorded as Astra 6.2 Ultra, as confirmed by Alexander Seidel.
+- Added `AI_ASSISTANCE.md`, explicitly acknowledging ChatGPT (OpenAI) and substantive AI roles in mathematics, code, verification, drafting, literature synthesis, and archive preparation. The model used for the bosonic draft is recorded as Astra 6.2 Ultra, as confirmed by Alexander Seidel.
 - Added a visible summary to the README and fuller provenance information, separating the authors' 2015 framework from the later AI-assisted uniform-gap developments.
 - Added disclosure-only covers to the main bosonic manuscript, whole-space note, fermionic overview, and background memorandum. The original scientific text and printed page numbering are retained; the PDFs now have one additional cover page each.
 - Updated the associated reading and verification guides, added parent guides for the bosonic and fermionic materials, and clarified that the mathematical review records are AI-assisted.
