@@ -41,4 +41,4 @@ The root README, result index, change log, citation metadata, manifest, checksum
 
 The standalone earlier `0.012` bosonic draft, the sequence of fermionic cusp/fusion and uniform-search checkpoints, Moore-Read searches, and separate half-gap explorations are outside the core snapshot. Historical inputs required by an included verifier and the level-eight comparison within the current manuscript remain included. This selection keeps the archive focused on the results in `RESULTS.md`.
 
-This snapshot has not been pushed to GitHub or assigned a public release date, repository URL, DOI, or new license. `CITATION.cff` records the authors and preparation version for completion at public release.
+The original version 0.2-draft package was prepared before a public GitHub release, DOI, or new license had been assigned. Its preparation date is distinct from a public release date. The revised README provides the proposed licensing terms for author review. `CITATION.cff` records the authors and preparation version; the repository URL, release date, and DOI are to be added when available.

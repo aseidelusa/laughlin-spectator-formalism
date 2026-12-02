@@ -1,5 +1,11 @@
 # Changes between research snapshots
 
+## Pending public release — documentation update
+
+- Reworked the root README as a research overview, with a compact results table, a reading guide, citation guidance, and the proposed MIT / CC BY 4.0 licensing split for author review.
+- Described the original preparation status in historical terms, so it remains distinct from any later public release.
+- Updated the source inventory and root checksums for these documentation changes. The mathematical manuscripts, computational packages, and verification records retain their original contents.
+
 ## 0.2-draft — 1 December 2026
 
 - Replaced the standalone `Gap_of_gaps-13.pdf` with the current self-contained manuscript source and a PDF compiled from it, under the stable names `bosonic_v0/analytic/bosonic_laughlin_gap.tex` and `.pdf`.

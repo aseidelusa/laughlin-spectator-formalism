@@ -2,7 +2,7 @@
   "version": "0.2-draft",
   "snapshot_date": "2026-12-01",
   "date_timezone": "America/Chicago",
-  "publication_status": "preparation snapshot; no GitHub publication performed",
+  "publication_status": "preparation snapshot; public release metadata pending",
   "supersedes": "laughlin_spectator_research_snapshot_v0.1-draft.zip",
   "source_materials": [
     {
@@ -123,8 +123,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 2026,
-      "sha256": "2f2c3f94d284dff7e1831c763f673c9ab1537075fcd915e5827114beadd21d2c"
+      "bytes": 2577,
+      "sha256": "b868058e49f1bb15364cefa58584c73e0f9d96be790c9b750d59d1726cf504f1"
     },
     {
       "path": "CITATION.cff",
@@ -133,13 +133,13 @@
     },
     {
       "path": "PROVENANCE.md",
-      "bytes": 5367,
-      "sha256": "409b942659589d03bc70504e2a7b9d7a11c3c674f657a33abf23222641abba3d"
+      "bytes": 5552,
+      "sha256": "3509c0b9cb9dc6217f4d2db8d510d2f8a25a1e9a69b773f3b961f3e7fde472c1"
     },
     {
       "path": "README.md",
-      "bytes": 4919,
-      "sha256": "a7a1921588abe07a9a7c1e43d3e37ad8de428e4281e4305e902d571e2297570b"
+      "bytes": 7584,
+      "sha256": "5532c3d34029c4ace671e455611f6252f6f718dbd9d3691a0473e36e222aaac1"
     },
     {
       "path": "RESULTS.md",
@@ -616,5 +616,6 @@
       "bytes": 2826,
       "sha256": "c4bda07f1318117b727a2b80471c21ca0781e03034125012de5df9e67a40c281"
     }
-  ]
+  ],
+  "documentation_revision": "README and release guidance updated for author review; licensing is proposed"
 }

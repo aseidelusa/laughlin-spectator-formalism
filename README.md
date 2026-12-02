@@ -1,28 +1,52 @@
 # Spectator methods for Laughlin spectral gaps
 
-Research materials for Alexander Seidel and Xiang Tang.
-Prepared 1 December 2026 (America/Chicago). Version: **0.2-draft**.
+**Alexander Seidel and Xiang Tang**  
+Research snapshot **0.2-draft** · Manuscript in preparation
 
-This archive supports a paper centered on the analytic bosonic V0 gap proof, with stronger computational bosonic and fermionic bounds as companion results. It includes the current manuscript and its matching source, a complete whole-space spectator note, mathematical audit records, and reproducible exact certificates. The normalization is one unit per unordered-pair pseudopotential projector. [RESULTS.md](RESULTS.md) records the precise scope of each bound.
+This repository presents spectral-gap bounds for bosonic and fermionic Laughlin parent Hamiltonians, obtained using the **spectator formalism**. Its central result is an analytic proof of a uniform gap for the bosonic $V_0$ pseudopotential on the plane, together with a spherical extension. The proof is presented for direct human verification. Stronger bosonic and fermionic bounds, supported by exact computational certificates, are included as companion results.
 
-## Start here
+The spectator formalism organizes contact constraints through tagged clusters and Gram operators on spaces of spectator amplitudes. It makes the distinction between the physical amplitudes, the larger auxiliary spaces, and their null modes explicit. The approach grew out of finite-particle analytic work begun in 2015; the present uniform-gap results combine its later development with AI-assisted analysis and, for the stronger computational bounds, semidefinite programming. The [provenance record](PROVENANCE.md) describes the history and sources of the included materials.
 
-1. **Analytic bosonic proof:** [manuscript PDF](bosonic_v0/analytic/bosonic_laughlin_gap.pdf), [LaTeX source](bosonic_v0/analytic/bosonic_laughlin_gap.tex), and [reading and build guide](bosonic_v0/analytic/README.md). The planar lower bound is `86493971/1025024000 = 0.0843823861... > 1/12`. The spherical argument gives the same lower bound in the thermodynamic lower limit at Laughlin flux, explicit large-flux estimates, and a common positive bound at every flux.
-2. **Whole spectator-space bound:** [six-page note](spectator_formalism/whole_space_corollary/whole_space_corollary.pdf), [source](spectator_formalism/whole_space_corollary/whole_space_corollary.tex), and [guide](spectator_formalism/whole_space_corollary/README.md). This additional deduction proves `G_n(1,1) >= (5107382493579/81614303899520) I > I/16` on the entire symmetric planar spectator space.
-3. **Spherical mathematical audit:** [review record](verification/analytic/bosonic_sphere/bosonic_spherical_audit.txt) and its supporting notes. The review checked the spherical construction, recoupling and occupation estimates, uniform transfer, explicit thresholds, and finite-flux completion; no unresolved mathematical gap was identified.
-4. **Stronger bosonic computational bound:** [report](bosonic_v0/computational/bosonic_v0_two_tag_gap_rederivation.pdf) and [verification instructions](bosonic_v0/computational/README.md). The exact physical planar bound is `93351712607753/340787203407872 = 0.273929630203939...`.
-5. **Two fermionic computational bounds:** [overview memorandum](fermionic_v1/overview/Fermionic_V1_Two_Certificate_Memorandum.pdf), [source report](fermionic_v1/computational/fermionic_v1_compact_bound_report.pdf), and [verification instructions](fermionic_v1/computational/README.md). Ten and eleven active orbitals give `0.20039190873632073...` and `0.24165618931389482...`, respectively.
-6. **Background on the formalism:** [expanded memorandum](spectator_formalism/background/Laughlin_Gap_Memorandum_Expanded.pdf). This November working document explains the framework and earlier research directions. The current result status is in RESULTS.md.
+**Start with the [analytic bosonic manuscript](bosonic_v0/analytic/bosonic_laughlin_gap.pdf).** The planar proof uses explicit analytic inequalities and finite rational arithmetic; checking it does not require an SDP solver or a computer-assisted positivity certificate.
 
-## Reproduce the computational results
+## Main results
 
-Run from the root of an extracted copy:
+The normalization is one unit per unordered-pair pseudopotential projector. The gap denotes the bottom of the positive spectrum, above the full zero-mode space when zero modes are present.
+
+| Result | Lower bound | Scope and supporting argument |
+| --- | --- | --- |
+| Bosonic $V_0$: analytic proof | $\gamma=86493971/1025024000=0.0843823861\ldots>1/12$ | Full plane, uniformly in particle number and angular momentum; the same constant in the spherical thermodynamic lower limit |
+| Bosonic $V_0$: computational certificate | $0.273929630203939\ldots$ | Physical planar Hamiltonian; analytic reduction and exact certificate |
+| Fermionic $V_1$: smaller certificate | $0.20039190873632073\ldots>1/5$ | Full plane; ten active orbitals and eight tag levels |
+| Fermionic $V_1$: stronger bound | $0.24165618931389482\ldots>6/25$ | Full plane; eleven active orbitals and nine tag levels |
+
+All planar bounds hold for every particle number $N\geq2$ and all angular momentum sectors. The spherical analytic argument also supplies explicit large-flux estimates and a common positive lower bound for every flux and every $N\geq2$. The [result index](RESULTS.md) gives the precise statements, exact constants, spherical qualifications, and supporting files.
+
+A separate [whole-space note](spectator_formalism/whole_space_corollary/whole_space_corollary.pdf) proves
+
+$$
+G_n(1,1)\geq\frac{5107382493579}{81614303899520}I>\frac{1}{16}I
+$$
+
+on the entire symmetric planar spectator space, uniformly in $n$. Here $G_n(1,1)$ is the completed operator defined in that note. This is an additional deduction from the analytic construction.
+
+## Reading guide
+
+1. **Analytic bosonic proof:** [manuscript PDF](bosonic_v0/analytic/bosonic_laughlin_gap.pdf), [matching LaTeX source](bosonic_v0/analytic/bosonic_laughlin_gap.tex), and [reading and build guide](bosonic_v0/analytic/README.md). This is the main mathematical account of the planar and spherical results.
+2. **Whole-space spectator bound:** [six-page note](spectator_formalism/whole_space_corollary/whole_space_corollary.pdf), [source](spectator_formalism/whole_space_corollary/whole_space_corollary.tex), and [guide](spectator_formalism/whole_space_corollary/README.md).
+3. **Stronger bosonic bound:** [report](bosonic_v0/computational/bosonic_v0_two_tag_gap_rederivation.pdf) and [computational package guide](bosonic_v0/computational/README.md).
+4. **Fermionic bounds:** [two-certificate overview](fermionic_v1/overview/Fermionic_V1_Two_Certificate_Memorandum.pdf), [source report](fermionic_v1/computational/fermionic_v1_compact_bound_report.pdf), and [computational package guide](fermionic_v1/computational/README.md).
+5. **Background on the formalism:** [expanded memorandum](spectator_formalism/background/Laughlin_Gap_Memorandum_Expanded.pdf). This earlier working document provides context; [RESULTS.md](RESULTS.md) records the current status of the results in this snapshot.
+
+## Reproduce the computational certificates
+
+From the repository root, run:
 
 ```sh
 python3 scripts/verify_all.py
 ```
 
-The wrapper checks the original package checksums and runs all three certificates in temporary working copies. To select one result:
+The wrapper checks the original package checksums and runs all three certificates in temporary working copies. Individual checks can be selected with:
 
 ```sh
 python3 scripts/verify_all.py boson
@@ -30,16 +54,39 @@ python3 scripts/verify_all.py fermion10
 python3 scripts/verify_all.py fermion11
 ```
 
-The fermionic checks use Python's standard library. The bosonic check requires Python 3.10 or newer, NumPy, SciPy, Poppler's `pdftotext`, and a C11 compiler supporting signed `__int128`. Set `CC` to select another compiler. Certificate verification runs without an optimizer or network access.
+Use Python 3.10 or newer. The fermionic checks otherwise use only Python's standard library. The bosonic check additionally requires NumPy, SciPy, Poppler's `pdftotext`, and a C11 compiler supporting signed `__int128`; set `CC` to select another compiler. Once these dependencies are installed, certificate verification requires neither an SDP optimizer nor network access.
 
-The [verification records](verification/README.md) give the successful checks, exact results, and environment information. The analytic manuscript and whole-space note contain proofs for direct mathematical verification; their supplementary arithmetic checks are documented separately from the computational certificates.
+The [verification guide](verification/README.md) links the successful certificate checks, exact outputs, and environment information. The analytic reductions and tail estimates establish uniformity in particle number and angular momentum. The archive also includes AI-assisted mathematical review records and supplementary exact arithmetic checks, including a [dedicated spherical review](verification/analytic/bosonic_sphere/bosonic_spherical_audit.txt). Their scope is described in [PROVENANCE.md](PROVENANCE.md).
 
-## Contents, provenance, and release status
+## Citation and versions
 
-The two computational source packages are preserved with their internal checksum manifests. Their discovery scripts, diagnostics, and historical comparison logs retain their original context. The two older PDFs in the bosonic computational package are inputs to reconstruction of its certificate record. The current analytic reading copy is the matching `bosonic_laughlin_gap.tex`/`.pdf` pair.
+Please cite the specific archived release used in your work. Author and version metadata are provided in [CITATION.cff](CITATION.cff). The associated manuscript is in preparation; its citation will be added when available.
 
-See [CHANGELOG.md](CHANGELOG.md) for the changes since version 0.1, [PROVENANCE.md](PROVENANCE.md) for source identities and audit scope, `MANIFEST.json` for the source inventory, and `SHA256SUMS` for the archive checksums.
+A version-specific Zenodo DOI will be added after the first archival release. Subsequent releases will record later developments, while earlier releases preserve the materials supporting the results at that stage.
 
-To check every archived file, run `sha256sum --check SHA256SUMS` on Linux or `shasum -a 256 --check SHA256SUMS` on macOS from the extracted archive root.
+## Proposed licensing
 
-This is a preparation snapshot for review and eventual publication. It has not been published to GitHub. `CITATION.cff` supplies the authors and version; a repository URL, release identifier, and license can be added when the authors make a public release. No new license is selected by this archive.
+For author review, the proposed licensing of the public release is:
+
+- **Software and verification scripts:** [MIT License](https://opensource.org/license/mit).
+- **Original research documentation, notes, and the current manuscript PDF and LaTeX source:** [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
+
+The final license files and their scope will be included before public release. Existing third-party notices and licenses will be preserved. This paragraph records the proposed terms and does not itself apply a new license.
+
+## Provenance and archive integrity
+
+The two computational source packages are preserved with their internal checksum manifests. Their original reports, discovery records, and historical inputs are documented in [PROVENANCE.md](PROVENANCE.md). The current analytic manuscript is the matching PDF and LaTeX pair linked above.
+
+See [CHANGELOG.md](CHANGELOG.md) for version changes, [MANIFEST.json](MANIFEST.json) for the file inventory and source identities, and [SHA256SUMS](SHA256SUMS) for the snapshot checksums.
+
+To check the files against the accompanying checksum manifest, run from the repository root:
+
+```sh
+# Linux
+sha256sum --check SHA256SUMS
+
+# macOS
+shasum -a 256 --check SHA256SUMS
+```
+
+Checksums describe the particular snapshot they accompany and are refreshed when a new snapshot is prepared.
