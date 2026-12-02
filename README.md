@@ -16,7 +16,7 @@ The spectator formalism organizes contact constraints through tagged clusters an
 
 This is a research snapshot of an ongoing project; the associated author-edited paper is in preparation. The collection includes substantial AI-assisted mathematical exploration and proof development, code development and verification, drafting, and literature synthesis.
 
-**ChatGPT (OpenAI)** assisted in the collaboration with Alexander Seidel and in preparing and reviewing the research materials and archive. Xiang Tang supplied AI-assisted bosonic proof developments and manuscript drafts using **Astra 6.2 Ultra**. The model used for Tang's draft is recorded separately from the known ChatGPT collaboration. The spectator framework and initial finite-particle results originate in the authors' work beginning in 2015.
+**ChatGPT (OpenAI)** assisted in the collaboration with Alexander Seidel and Xiang Tang and in preparing and reviewing the research materials and archive. We supplied the AI-assisted bosonic proof developments and manuscript drafts using **Astra 6.2 Ultra**. The model used for the draft is recorded separately from the known ChatGPT collaboration. The spectator framework and initial finite-particle results originate in the authors' work beginning in 2015.
 
 The authors are responsible for the research claims, attribution, and presentation. **Human-checkable** describes the form of an argument and what is needed to verify it; it does not imply discovery without AI or completion of independent human review. The accompanying records describe the AI-assisted mathematical reviews and exact computational checks performed. They do not claim formal proof-assistant certification or completed external peer review.
 
