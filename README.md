@@ -1,4 +1,5 @@
 # Spectator methods for Laughlin spectral gaps
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24739419.svg)](https://doi.org/10.5281/zenodo.24739419)
 
 **Alexander Seidel and Xiang Tang**  
 Research snapshot **0.2-draft** · Manuscript in preparation
