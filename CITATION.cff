@@ -8,4 +8,5 @@ authors:
   - family-names: Tang
     given-names: Xiang
 version: 0.2-draft
+url: "https://github.com/aseidelusa/laughlin-spectator-formalism"
 abstract: 'Research snapshot containing the analytic bosonic Laughlin gap proof on the plane and sphere, a whole-space spectator corollary, mathematical audit records, and reproducible computational certificates for bosonic V0 and fermionic V1 gaps.'
