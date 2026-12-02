@@ -2,7 +2,7 @@
 
 ## Current analytic proof
 
-Start with [analytic/bosonic_laughlin_gap.pdf](analytic/bosonic_laughlin_gap.pdf) and its [guide](analytic/README.md). The current source/PDF pair includes a disclosure cover followed by the original scientific text. The draft supplied by Xiang Tang was developed with substantial AI assistance; his precise tool/model is **Astra 6.2 Ultra**. ChatGPT (OpenAI) separately assisted the associated research, reviews, companion derivation, and archive preparation.
+Start with [analytic/bosonic_laughlin_gap.pdf](analytic/bosonic_laughlin_gap.pdf) and its [guide](analytic/README.md). The current source/PDF pair includes a disclosure cover followed by the original scientific text. The draft supplied was developed with substantial AI assistance; his precise tool/model is **Astra 6.2 Ultra**. ChatGPT (OpenAI) separately assisted the associated research, reviews, companion derivation, and archive preparation.
 
 ## Preserved computational package
 
@@ -16,7 +16,7 @@ The following PDFs are preserved historical research materials:
 
 The two input PDFs contain the tables used to reconstruct the certificate record. All 18 original files in `computational/`, including these PDFs, are retained byte for byte with their internal checksum manifest. A missing AI notice in an imported PDF is not a claim that it was produced without AI. Read or redistribute these historical files with this guide and the root disclosure.
 
-The exact tools/models used for every historical document are not fully reconstructed. The component-level record does not assign all of them to Xiang's model or to a single ChatGPT model.
+The exact tools/models used for every historical document are not fully reconstructed. The component-level record does not assign all of them to  a single ChatGPT model.
 
 ## Scope of the evidence
 
