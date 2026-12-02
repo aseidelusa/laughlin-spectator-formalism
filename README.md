@@ -74,7 +74,7 @@ The [verification guide](verification/README.md) links the successful certificat
 
 Please cite the specific archived release used in your work. Author and version metadata are provided in [CITATION.cff](CITATION.cff). The associated manuscript is in preparation; its citation will be added when available.
 
-A version-specific Zenodo DOI will be added after the first archival release. Subsequent releases will record later developments, while earlier releases preserve the materials supporting the results at that stage.
+This is the release edition for **`v0.2-draft`**, dated **1 December 2026**. The version-specific Zenodo DOI will be added after archival publication. Subsequent releases will record later developments, while earlier releases preserve the materials supporting the results at that stage. The word “draft” describes the research documents' maturity; the associated manuscript remains in preparation.
 
 ## Licensing
 

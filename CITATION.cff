@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: 'Please cite the manuscript and the specific public release used when one is available.'
+message: 'Please cite the specific archived version of this research snapshot used in your work. The associated manuscript is in preparation.'
 title: 'Spectator methods for Laughlin spectral gaps: research materials'
 type: software
 authors:
@@ -8,6 +8,7 @@ authors:
   - family-names: Tang
     given-names: Xiang
 version: 0.2-draft
+date-released: '2026-12-01'
 url: "https://github.com/aseidelusa/laughlin-spectator-formalism"
 # Licensing is specified by material in LICENSE.md:
 # project software: MIT; original research documents and data: CC-BY-4.0.

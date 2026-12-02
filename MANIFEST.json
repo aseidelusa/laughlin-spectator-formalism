@@ -2,7 +2,7 @@
   "version": "0.2-draft",
   "snapshot_date": "2026-12-01",
   "date_timezone": "America/Chicago",
-  "publication_status": "preparation snapshot; disclosure revision proposed for author review; public release metadata pending",
+  "publication_status": "release edition prepared for publication as v0.2-draft",
   "supersedes": "laughlin_spectator_research_snapshot_v0.1-draft.zip",
   "source_materials": [
     {
@@ -121,6 +121,10 @@
     {
       "path": "AI_ASSISTANCE.md, bosonic_v0/README.md, fermionic_v1/README.md, and revised root/component guides",
       "method": "Added explicit tool and role disclosures, including proof development and writing, with Astra 6.2 Ultra recorded as the model used by Xiang Tang."
+    },
+    {
+      "path": "README.md, CITATION.cff, CHANGELOG.md, PROVENANCE.md, MANIFEST.json, SHA256SUMS",
+      "method": "Release metadata, inventory, and checksums updated for v0.2-draft dated 1 December 2026. All other files preserve the preceding confirmed-model disclosure edition."
     }
   ],
   "pending_original_source": [],
@@ -160,13 +164,13 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 4500,
-      "sha256": "a870696de2939a1a7021e287934f006de4a3bf36764a9fdd0634af3ffe278dc1"
+      "bytes": 4938,
+      "sha256": "3ad8a0d335491e32fecb79ff5955b3a8a6b4e931c2b2f55084f68e7873506ffd"
     },
     {
       "path": "CITATION.cff",
-      "bytes": 962,
-      "sha256": "6f98e3c417c4ca4c458346ae29f44159815d12254cc015dbfb0dbe557d650f04"
+      "bytes": 1035,
+      "sha256": "f173c13b12cb374a55abea89782f7e1264edfe46d9aa16d31e64804b283a0e34"
     },
     {
       "path": "LICENSE-CC-BY-4.0",
@@ -185,13 +189,13 @@
     },
     {
       "path": "PROVENANCE.md",
-      "bytes": 10254,
-      "sha256": "940419c5bbe94fab56940f3bf8bbe1add6bce560a38e7d20ee46d1986b00071f"
+      "bytes": 11431,
+      "sha256": "eca21ea2ab7884adae3a681d6673f479bea8146eb8334eaed7709a7a91bcf599"
     },
     {
       "path": "README.md",
-      "bytes": 9505,
-      "sha256": "f9a669c473eea5df76d4537558d27c3509c51cdbc4c8192de506017a80dd97a6"
+      "bytes": 9693,
+      "sha256": "811a76ede259fbb06c2f02a858b307a26fa14584df68ba27445c413cfb636418"
     },
     {
       "path": "RESULTS.md",
@@ -684,7 +688,7 @@
       "sha256": "c4bda07f1318117b727a2b80471c21ca0781e03034125012de5df9e67a40c281"
     }
   ],
-  "documentation_revision": "AI-assistance disclosures and covered reading editions prepared; includes prior README/licensing proposals; Xiang model confirmed as Astra 6.2 Ultra; public release date and DOI pending",
+  "documentation_revision": "Release metadata prepared for v0.2-draft dated 1 December 2026; AI disclosures and licensing incorporated; Xiang model recorded as Astra 6.2 Ultra; Zenodo DOI to be added once assigned.",
   "repository_url": "https://github.com/aseidelusa/laughlin-spectator-formalism",
   "licensing": {
     "scope_document": "LICENSE.md",
@@ -705,5 +709,11 @@
     "xiang_tool_model": "Astra 6.2 Ultra",
     "xiang_model_confirmation": "Supplied by Alexander Seidel",
     "review_status": "AI-assisted mathematical audits and exact checks; no completed independent human or formal proof-assistant certification asserted"
-  }
+  },
+  "release_tag": "v0.2-draft",
+  "release_date": "2026-12-01",
+  "release_date_timezone": "America/Chicago",
+  "release_date_status": "intended publication date; actual publication is recorded by GitHub and Zenodo",
+  "release_url": "https://github.com/aseidelusa/laughlin-spectator-formalism/releases/tag/v0.2-draft",
+  "doi_status": "to be assigned by Zenodo after the release is published and processed"
 }

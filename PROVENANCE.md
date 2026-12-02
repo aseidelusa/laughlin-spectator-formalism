@@ -1,6 +1,6 @@
 # Provenance and version relationships
 
-Version 0.2-draft, prepared 1 December 2026 (America/Chicago).
+Version 0.2-draft. Original preparation: 1 December 2026 (America/Chicago). Release edition: `v0.2-draft`, dated 1 December 2026.
 
 ## Current analytic manuscript
 
@@ -57,7 +57,13 @@ The root README, result index, change log, citation metadata, manifest, checksum
 
 The standalone earlier `0.012` bosonic draft, the sequence of fermionic cusp/fusion and uniform-search checkpoints, Moore-Read searches, and separate half-gap explorations are outside the core snapshot. Historical inputs required by an included verifier and the level-eight comparison within the current manuscript remain included. This selection keeps the archive focused on the results in `RESULTS.md`.
 
-The original version 0.2-draft package was prepared before a public GitHub release, DOI, or new license had been assigned. Its preparation date is distinct from a public release date. The repository URL is now recorded in `CITATION.cff`; the public release date and DOI remain to be added when available.
+The original version 0.2-draft package was prepared before a public GitHub release, DOI, or new license had been assigned. Its preparation date is distinct from a public release date. The repository URL and release metadata are recorded in `CITATION.cff`. This is the release edition for `v0.2-draft`, with an intended publication date of 1 December 2026 (America/Chicago). Actual public availability is recorded by the GitHub release and subsequent Zenodo record; preparation of these files does not itself perform those publication steps. The Zenodo DOI will be added once assigned.
+
+## Release metadata and integrity
+
+The release edition incorporates the confirmed identification of Astra 6.2 Ultra for Xiang Tang's bosonic proof development and manuscript drafting. The final metadata update changes only `README.md`, `CITATION.cff`, `CHANGELOG.md`, `PROVENANCE.md`, `MANIFEST.json`, and the root `SHA256SUMS`. The mathematical manuscripts, result index, licenses, computational packages, and historical verification records retain the bytes of the preceding disclosure edition. The manifest inventory and root checksums have been regenerated for this release edition.
+
+The internal preparation dates, source hashes, and review records remain evidence of the stages they actually describe. A later DOI addition to the live repository should retain that history and refresh the affected inventory and checksums.
 
 ## Licensing
 
