@@ -13,10 +13,16 @@ Here `V` is the spectator contact interaction. The uniform margin above `I/16` i
 
 ## Files
 
-- [whole_space_corollary.pdf](whole_space_corollary.pdf): six-page reading copy.
+- [whole_space_corollary.pdf](whole_space_corollary.pdf): one disclosure cover followed by the original six mathematical pages.
 - [whole_space_corollary.tex](whole_space_corollary.tex): matching, self-contained LaTeX source.
 
 The intended location of these files and this README is `spectator_formalism/whole_space_corollary/` in the research archive.
+
+## AI assistance and editorial provenance
+
+This note was developed and reviewed in the ChatGPT (OpenAI) collaboration, with substantial AI assistance in the additional derivation and its drafting. The bosonic construction on which it builds came from Xiang Tang's AI-assisted proof draft; his model is recorded as Astra 6.2 Ultra in [AI_ASSISTANCE.md](../../AI_ASSISTANCE.md). Human-checkable refers to the written verification method, not to discovery without AI or completed independent human review.
+
+Only a marked disclosure cover has been added to the original source. Removing that block restores the original bytes. The [editorial-preservation record](../../verification/disclosure_update.json) gives the source/PDF hashes and build checks. The original text and printed page numbers are retained; the earlier scalar-audit evidence remains unchanged.
 
 ## Relation to the manuscript
 

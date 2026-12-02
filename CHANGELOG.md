@@ -1,12 +1,21 @@
 # Changes between research snapshots
 
-## Pending public release — licensing and documentation
+## Pending public release — AI disclosure revision
+
+- Added `AI_ASSISTANCE.md`, explicitly acknowledging ChatGPT (OpenAI) and substantive AI roles in mathematics, code, verification, drafting, literature synthesis, and archive preparation. The model used for Xiang Tang's bosonic draft is recorded as Astra 6.2 Ultra, as confirmed by Alexander Seidel.
+- Added a visible summary to the README and fuller provenance information, separating the authors' 2015 framework from the later AI-assisted uniform-gap developments.
+- Added disclosure-only covers to the main bosonic manuscript, whole-space note, fermionic overview, and background memorandum. The original scientific text and printed page numbering are retained; the PDFs now have one additional cover page each.
+- Updated the associated reading and verification guides, added parent guides for the bosonic and fermionic materials, and clarified that the mathematical review records are AI-assisted.
+- Added a new editorial-preservation and build record, while retaining the original source-specific audit/build evidence and all 57 files in the two computational packages unchanged.
+- Updated the descriptive citation metadata, source/current-version relationships, inventory, and root checksums. Human authorship and the proposed material-specific licensing are unchanged. No public release date or DOI has been assigned by this update.
+
+## Earlier pending changes — licensing and documentation
 
 - Reworked the root README as a research overview, with a compact results table, a reading guide, and citation guidance.
 - Added `LICENSE.md`, `LICENSE-MIT`, and `LICENSE-CC-BY-4.0`, defining MIT terms for project software and CC BY 4.0 terms for original research documents and supporting data, including the current proof manuscript PDF and source.
 - Added the repository URL to the README and `CITATION.cff`. Kept the optional CFF license field unset because a license list would describe alternative licenses, rather than the division by material in this archive.
 - Described the original preparation status in historical terms, so it remains distinct from any later public release.
-- Updated the source inventory and root checksums for these documentation changes. The mathematical manuscripts, computational packages, and verification records retain their original contents.
+- Updated the source inventory and root checksums for these documentation changes. At this earlier licensing/documentation step, the mathematical manuscripts, computational packages, and verification records retained their original contents. The separate disclosure revision above adds only front matter to four reading documents.
 
 ## 0.2-draft — 1 December 2026
 

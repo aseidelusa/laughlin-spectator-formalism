@@ -2,7 +2,7 @@
 
 The [audit record](bosonic_spherical_audit.txt) summarizes the mathematical review of the spherical zero-mode statement, Sections IV–VI, Appendix A, and their assembly into Theorem 1. No unresolved mathematical gap was found in that review. The spherical argument uses the previously checked planar scalar certificate.
 
-The source under review is now archived as [bosonic_laughlin_gap.tex](../../../bosonic_v0/analytic/bosonic_laughlin_gap.tex). It is byte-identical to the originally supplied `Bosonic-Laughlin-gap-improved-1.tex`. Source paths in the audit notes have been relocated to the archive path; the original filename remains in the retained JSON record. Its SHA256 is:
+The review concerns the original `Bosonic-Laughlin-gap-improved-1.tex`, before the disclosure cover was added. The current [bosonic_laughlin_gap.tex](../../../bosonic_v0/analytic/bosonic_laughlin_gap.tex) retains that exact scientific text with marked disclosure front matter. Removing the marked block restores the original source bytes; the [editorial-preservation record](../../disclosure_update.json) connects the two versions. Source paths in the audit notes refer to the audited pre-disclosure version; the original filename remains in the retained JSON record. The original audited SHA256 is:
 
 ```text
 cb3aa9a68fc24b9252db077fa9863ef9e4419ee40a2fe8191a07e2a3433da622
@@ -39,3 +39,5 @@ Run without Python optimization (`-O`), since the checks use assertions. The scr
 ### Packaging changes
 
 The mathematics and parameter ranges are unchanged. During archive preparation, the fixed output path in `check_recoupling.py` and the automatic overwrite in `finite_checks.py` were replaced with stdout-only defaults and an optional new-file output argument. An execution guard prevents assertion checks from being disabled. Both scripts were replayed from a separate working directory; all exact results matched the archived evidence, and existing output paths were rejected. The original JSON evidence is unchanged. The only edits to the five audit notes replace their source-file references with `bosonic_v0/analytic/bosonic_laughlin_gap.tex`.
+
+The later AI-disclosure revision does not edit those audit notes or exact outputs. The ChatGPT-assisted review is one part of the broader provenance described in [AI_ASSISTANCE.md](../../../AI_ASSISTANCE.md); it does not establish completed independent human checking.

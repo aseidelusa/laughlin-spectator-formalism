@@ -11,6 +11,16 @@ The spectator formalism organizes contact constraints through tagged clusters an
 
 **Start with the [analytic bosonic proof manuscript](bosonic_v0/analytic/bosonic_laughlin_gap.pdf).** The planar proof uses explicit analytic inequalities and finite rational arithmetic; checking it does not require an SDP solver or a computer-assisted positivity certificate.
 
+## Research status and AI assistance
+
+This is a research snapshot of an ongoing project; the associated author-edited paper is in preparation. The collection includes substantial AI-assisted mathematical exploration and proof development, code development and verification, drafting, and literature synthesis.
+
+**ChatGPT (OpenAI)** assisted in the collaboration with Alexander Seidel and in preparing and reviewing the research materials and archive. Xiang Tang supplied AI-assisted bosonic proof developments and manuscript drafts using **Astra 6.2 Ultra**. The model used for Tang's draft is recorded separately from the known ChatGPT collaboration. The spectator framework and initial finite-particle results originate in the authors' work beginning in 2015.
+
+The authors are responsible for the research claims, attribution, and presentation. **Human-checkable** describes the form of an argument and what is needed to verify it; it does not imply discovery without AI or completion of independent human review. The accompanying records describe the AI-assisted mathematical reviews and exact computational checks performed. They do not claim formal proof-assistant certification or completed external peer review.
+
+See [AI_ASSISTANCE.md](AI_ASSISTANCE.md) for the division of roles and known limits of the provenance record. The four principal reading documents carry their own disclosure covers. The original computational packages and their historical inputs retain their exact bytes; their [bosonic](bosonic_v0/README.md) and [fermionic](fermionic_v1/README.md) reading guides provide the corresponding notices.
+
 ## Main results
 
 The normalization is one unit per unordered-pair pseudopotential projector. The gap denotes the bottom of the positive spectrum, above the full zero-mode space when zero modes are present.
@@ -35,7 +45,7 @@ on the entire symmetric planar spectator space, uniformly in $n$. Here $G_n(1,1)
 ## Reading guide
 
 1. **Analytic bosonic proof:** [proof manuscript PDF](bosonic_v0/analytic/bosonic_laughlin_gap.pdf), [matching LaTeX source](bosonic_v0/analytic/bosonic_laughlin_gap.tex), and [reading and build guide](bosonic_v0/analytic/README.md). This is the main mathematical account of the planar and spherical results.
-2. **Whole-space spectator bound:** [six-page note](spectator_formalism/whole_space_corollary/whole_space_corollary.pdf), [source](spectator_formalism/whole_space_corollary/whole_space_corollary.tex), and [guide](spectator_formalism/whole_space_corollary/README.md).
+2. **Whole-space spectator bound:** [companion note](spectator_formalism/whole_space_corollary/whole_space_corollary.pdf), [source](spectator_formalism/whole_space_corollary/whole_space_corollary.tex), and [guide](spectator_formalism/whole_space_corollary/README.md).
 3. **Stronger bosonic bound:** [report](bosonic_v0/computational/bosonic_v0_two_tag_gap_rederivation.pdf) and [computational package guide](bosonic_v0/computational/README.md).
 4. **Fermionic bounds:** [two-certificate overview](fermionic_v1/overview/Fermionic_V1_Two_Certificate_Memorandum.pdf), [source report](fermionic_v1/computational/fermionic_v1_compact_bound_report.pdf), and [computational package guide](fermionic_v1/computational/README.md).
 5. **Background on the formalism:** [expanded memorandum](spectator_formalism/background/Laughlin_Gap_Memorandum_Expanded.pdf). This earlier working document provides context; [RESULTS.md](RESULTS.md) records the current status of the results in this snapshot.
@@ -75,7 +85,7 @@ A version-specific Zenodo DOI will be added after the first archival release. Su
 
 ## Provenance and archive integrity
 
-The two computational source packages are preserved with their internal checksum manifests. Their original reports, discovery records, and historical inputs are documented in [PROVENANCE.md](PROVENANCE.md). The current analytic manuscript is the matching PDF and LaTeX pair linked above.
+The two computational source packages are preserved with their internal checksum manifests. Their original reports, discovery records, and historical inputs are documented in [PROVENANCE.md](PROVENANCE.md). The current analytic manuscript is the matching PDF and LaTeX pair linked above. Its new disclosure cover preserves the original mathematical text and printed page numbering. The [disclosure revision record](verification/disclosure_update.json) connects the original audited sources to the current editions.
 
 See [CHANGELOG.md](CHANGELOG.md) for version changes, [MANIFEST.json](MANIFEST.json) for the file inventory and source identities, and [SHA256SUMS](SHA256SUMS) for the snapshot checksums.
 

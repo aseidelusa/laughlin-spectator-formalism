@@ -1,0 +1,378 @@
+{
+  "revision": "AI-assistance disclosure proposal for research snapshot 0.2-draft",
+  "status": "PASS: editorial preservation and PDF builds",
+  "scope": "Disclosure front matter and repository documentation only; no new mathematical audit or new computational certificate run is claimed.",
+  "baseline": "The prepared v0.2-draft candidate including the prior README and material-specific licensing proposal.",
+  "marker_start": "% BEGIN ARCHIVE AI DISCLOSURE COVER",
+  "marker_end": "% END ARCHIVE AI DISCLOSURE COVER",
+  "source_recovery": "Delete the inclusive marked block, including the newline after the end marker. The remaining bytes reproduce the original source hash recorded for each document.",
+  "documents": [
+    {
+      "id": "bosonic_analytic",
+      "source": "bosonic_v0/analytic/bosonic_laughlin_gap.tex",
+      "pdf": "bosonic_v0/analytic/bosonic_laughlin_gap.pdf",
+      "original_source_sha256": "cb3aa9a68fc24b9252db077fa9863ef9e4419ee40a2fe8191a07e2a3433da622",
+      "current_source_sha256": "f62ef38a8913c5c969869805f852e06ec481861fb901f6f1b53ff936f39fd879",
+      "original_pdf_sha256": "eff4b3c065de57881af48a8b214564a8e377e03f48848c02b0ac948c69a6bd00",
+      "current_pdf_sha256": "651d459ead0408cb79b245441914d5fe8cf2464040eec83ee29c20b37832934c",
+      "original_pages": 23,
+      "current_pages": 24,
+      "removing_marked_cover_restores_original_source": true,
+      "build_status": "PASS",
+      "build_passes": 3,
+      "all_original_page_text_identical": true,
+      "all_original_page_renders_identical_at_72dpi": true,
+      "warnings": [
+        "Package epstopdf Warning: Shell escape feature is not enabled."
+      ],
+      "fonts": {
+        "count": 13,
+        "all_embedded": true,
+        "all_subset": true,
+        "all_unicode_mapped": true
+      },
+      "visual_review": {
+        "status": "PASS",
+        "pages_reviewed": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24
+        ],
+        "method": "Rendered all pages at 72 dpi; inspected the disclosure cover at full size and the entire document on a contact sheet. All original pages additionally compare pixel-identically to the baseline at that resolution.",
+        "findings": "No clipping, overlapping text, missing glyphs, malformed tables, or problematic page transitions observed. Original printed page numbering retained.",
+        "all_original_page_text_identical": true,
+        "all_original_page_renders_identical_at_72dpi": true
+      }
+    },
+    {
+      "id": "whole_space",
+      "source": "spectator_formalism/whole_space_corollary/whole_space_corollary.tex",
+      "pdf": "spectator_formalism/whole_space_corollary/whole_space_corollary.pdf",
+      "original_source_sha256": "b4dd700b29a6da83f20de748ac9a7ab3d08e4f7dfb46e3ea06149f0e59d3610c",
+      "current_source_sha256": "28081678dedc889563c0646dedf1262834655c17add66e16cb8a40f915c0d5c1",
+      "original_pdf_sha256": "3c833f4c387308404abe0e4cb0dd746da69c3db16b542e16840e8850d56c50dc",
+      "current_pdf_sha256": "0ff3d1e55249c0357f6ea2c89b2efb644de7810bf9c570bd6ef85d786befeff6",
+      "original_pages": 6,
+      "current_pages": 7,
+      "removing_marked_cover_restores_original_source": true,
+      "build_status": "PASS",
+      "build_passes": 3,
+      "all_original_page_text_identical": true,
+      "all_original_page_renders_identical_at_72dpi": true,
+      "warnings": [],
+      "fonts": {
+        "count": 18,
+        "all_embedded": true,
+        "all_subset": true,
+        "all_unicode_mapped": true
+      },
+      "visual_review": {
+        "status": "PASS",
+        "pages_reviewed": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "method": "Rendered all pages at 72 dpi; inspected the disclosure cover at full size and the entire document on a contact sheet. All original pages additionally compare pixel-identically to the baseline at that resolution.",
+        "findings": "No clipping, overlapping text, missing glyphs, malformed tables, or problematic page transitions observed. Original printed page numbering retained.",
+        "all_original_page_text_identical": true,
+        "all_original_page_renders_identical_at_72dpi": true
+      }
+    },
+    {
+      "id": "fermionic_overview",
+      "source": "fermionic_v1/overview/Fermionic_V1_Two_Certificate_Memorandum.tex",
+      "pdf": "fermionic_v1/overview/Fermionic_V1_Two_Certificate_Memorandum.pdf",
+      "original_source_sha256": "8f0ee7f71b018546879285c602b8ab5f9da20ec71e8324c8215c1f3892ba4d49",
+      "current_source_sha256": "6690c04bbd53ac21720e1bf78842ffaf3c23023e9b109a1869c6eb2abe7e4a4d",
+      "original_pdf_sha256": "413b550e00cb4515072a95abc5233f47a506186cb348a6d8f6770d48a8097d65",
+      "current_pdf_sha256": "a8ead6d21c46dcef90e059598904efcba9f7641c32325829eed18dbb33c0e9c5",
+      "original_pages": 13,
+      "current_pages": 14,
+      "removing_marked_cover_restores_original_source": true,
+      "build_status": "PASS",
+      "build_passes": 3,
+      "all_original_page_text_identical": true,
+      "all_original_page_renders_identical_at_72dpi": false,
+      "warnings": [
+        "Package epstopdf Warning: Shell escape feature is not enabled."
+      ],
+      "fonts": {
+        "count": 25,
+        "all_embedded": true,
+        "all_subset": true,
+        "all_unicode_mapped": true
+      },
+      "visual_review": {
+        "status": "PASS",
+        "pdf_sha256": "a8ead6d21c46dcef90e059598904efcba9f7641c32325829eed18dbb33c0e9c5",
+        "pages_reviewed": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "method": "Rendered every page at72dpi; inspected all14pages on contact sheets, disclosure cover at full page size, and original opening page in side-by-side comparison. Compared extracted text page by page and word positions.",
+        "findings": "Disclosure cover and all mathematical pages are legible; no clipping, overlap, missing glyphs, malformed tables, or broken page transitions observed. Original per-page text, page breaks and printed numbering1/13 through13/13 are retained. Rendered pages are not byte-identical because of small rendering/font-metric differences, with matched word bounding-box coordinates differing by at most0.1pt. All mathematical source bytes are retained.",
+        "source_preservation": "Removing marked cover restores original TeX bytes exactly.",
+        "all_original_page_text_identical": true,
+        "all_original_page_renders_identical_at_72dpi": false,
+        "max_word_bbox_coordinate_difference_points": 0.1,
+        "overfull_or_underfull_warnings": 0,
+        "undefined_reference_warnings_after_final_pass": 0,
+        "missing_character_warnings": 0,
+        "remaining_warning": "Harmless epstopdf shell-escape-disabled message.",
+        "build_environment_note": "Used installed Latin Modern, RSFS and AMS Euler font maps in addition to prior main-proof map. No mathematical source edits."
+      }
+    },
+    {
+      "id": "spectator_background",
+      "source": "spectator_formalism/background/Laughlin_Gap_Memorandum_Expanded.tex",
+      "pdf": "spectator_formalism/background/Laughlin_Gap_Memorandum_Expanded.pdf",
+      "original_source_sha256": "864063bcd4dfb8ef48c6d7df542b5e3667845b7d404a70acce4a9bc3a9456c30",
+      "current_source_sha256": "312240f96b07225994ac0f4ca858bee38c033621a635a06efddd139659f8c25f",
+      "original_pdf_sha256": "84e5463bcc9093e3aeb95fb1de40787b5b155ec02a927be3462c498f99cc1fbf",
+      "current_pdf_sha256": "3653745c99b3cb0a5f1daf72d7174bcffd3aaf222732caa8eefd1362bd22c5bd",
+      "original_pages": 27,
+      "current_pages": 28,
+      "removing_marked_cover_restores_original_source": true,
+      "build_status": "PASS",
+      "build_passes": 3,
+      "all_original_page_text_identical": true,
+      "all_original_page_renders_identical_at_72dpi": false,
+      "warnings": [
+        "Package epstopdf Warning: Shell escape feature is not enabled."
+      ],
+      "fonts": {
+        "count": 31,
+        "all_embedded": true,
+        "all_subset": true,
+        "all_unicode_mapped": true
+      },
+      "visual_review": {
+        "status": "PASS",
+        "pdf_sha256": "3653745c99b3cb0a5f1daf72d7174bcffd3aaf222732caa8eefd1362bd22c5bd",
+        "pages_reviewed": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "method": "Rendered every page at72dpi; inspected all pages on contact sheets, the disclosure cover at full page size, and the original titlepage in side-by-side comparison.",
+        "findings": "Disclosure cover is readable and well spaced. No clipping, overlapping content, missing glyphs, or broken page transitions observed. Original pages2-27 render pixel-identically to baseline; original titlepage shifts upward approximately1.937pt but retains all text, diagram and layout without defects. Printed body numbering is retained.",
+        "source_preservation": "Removing marked cover restores original TeX bytes exactly.",
+        "all_original_page_text_identical": true,
+        "all_original_page_renders_identical_at_72dpi": false,
+        "original_pages_with_identical_renders": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27
+        ],
+        "original_pages_with_render_differences": [
+          1
+        ],
+        "overfull_or_underfull_warnings": 0,
+        "undefined_reference_warnings_after_final_pass": 0,
+        "missing_character_warnings": 0,
+        "remaining_warning": "Harmless epstopdf shell-escape-disabled message."
+      }
+    }
+  ],
+  "original_computational_packages": [
+    {
+      "directory": "bosonic_v0/computational",
+      "files_checked": 18,
+      "all_original_bytes_preserved": true,
+      "internal_checksums": "PASS"
+    },
+    {
+      "directory": "fermionic_v1/computational",
+      "files_checked": 39,
+      "all_original_bytes_preserved": true,
+      "internal_checksums": "PASS"
+    }
+  ],
+  "historical_verification_files": [
+    {
+      "path": "verification/all_verification.txt",
+      "sha256": "4c9308ce7fe81daa3ba1bb0f5c17ebd3d370531b88103c047d1653ddeb0bc907"
+    },
+    {
+      "path": "verification/analytic/bosonic_sphere/bosonic_spherical_audit.txt",
+      "sha256": "15b76d4b261c5743e98cb70faed09a1ae9afff27aa11adf4e0b087e69cbe5e5b"
+    },
+    {
+      "path": "verification/analytic/bosonic_sphere/check_recoupling.py",
+      "sha256": "165f7396783f395aa296518ec26bbbb3e73272bfdcb4a2a568f98c3d0e430a13"
+    },
+    {
+      "path": "verification/analytic/bosonic_sphere/finite_audit.txt",
+      "sha256": "91cf6bf6bae04e3fc130b170a00133e26067818414414757f9c3016232fd2585"
+    },
+    {
+      "path": "verification/analytic/bosonic_sphere/finite_checks.json",
+      "sha256": "f1d89384c3a88ef455985d15068457ffd0ecf560804e14e8ce59aa0fc68d4dd9"
+    },
+    {
+      "path": "verification/analytic/bosonic_sphere/finite_checks.py",
+      "sha256": "dbd8db87498e60d950bca3ed8a6364cb8edcbfe42c6c281a0bef38516582b023"
+    },
+    {
+      "path": "verification/analytic/bosonic_sphere/recoupling_audit.txt",
+      "sha256": "dd57793349aece96e7996005ce3b8543f10da45c4db381867d8f4bd830fdc6d3"
+    },
+    {
+      "path": "verification/analytic/bosonic_sphere/recoupling_exact_checks.json",
+      "sha256": "dad59de5d8b60b6d379a85a3c5d58061d1e67f0ccdfefeee44b7c3deda4ffb45"
+    },
+    {
+      "path": "verification/analytic/bosonic_sphere/threshold_arithmetic.json",
+      "sha256": "22e629b34cb60447374412cd07b3671a408d59e48bbf6f52a41630b9c2e4069f"
+    },
+    {
+      "path": "verification/analytic/bosonic_sphere/threshold_audit.txt",
+      "sha256": "7ee576575d9c5985e80778cb39403a3d97f6c23ced2974b1caf257c2736c7b57"
+    },
+    {
+      "path": "verification/analytic/bosonic_sphere/transfer_audit.txt",
+      "sha256": "0a66ad315619cf5059349c5c56b701d0d16d78c04c2eadba20c9d77542f66ed4"
+    },
+    {
+      "path": "verification/analytic/bosonic_sphere/transfer_exact_checks.json",
+      "sha256": "7a70172116ba27051667c823aad38ee47f6031549c416e8fe456840770030224"
+    },
+    {
+      "path": "verification/analytic/whole_space/exact_audit.json",
+      "sha256": "d0f270fb37c2129a2b6de5db16791500cecb4e8741a974d2f028ea427e697b01"
+    },
+    {
+      "path": "verification/bosonic_v0_computational.json",
+      "sha256": "5f353dc11c1516c1f290cf43f16c2e3071f83c585e7883dd5e45c71ecb13110b"
+    },
+    {
+      "path": "verification/bosonic_v0_computational.txt",
+      "sha256": "ca6789ebd08a64a89f908e17f08640fefd2e4f278f037e2338bfa66a6e7d3baa"
+    },
+    {
+      "path": "verification/environment.json",
+      "sha256": "78f21ef7fc189af71286981772d4871274815f00cacc6ead4aa1f5411f3d3512"
+    },
+    {
+      "path": "verification/fermionic_v1_10_orbitals.json",
+      "sha256": "fba4398bfb434b79d3937cd51aefa3c464645b4dfbd8ae049cce3f3eccd789b4"
+    },
+    {
+      "path": "verification/fermionic_v1_10_orbitals.txt",
+      "sha256": "fd43fda97dd979be17541ea57daecde1276a6ae5d1662843133e007936c77d36"
+    },
+    {
+      "path": "verification/fermionic_v1_11_orbitals.json",
+      "sha256": "5b129f280efdb2372359af20a108bb02e085103ae6f3798396530a8b85961c12"
+    },
+    {
+      "path": "verification/fermionic_v1_11_orbitals.txt",
+      "sha256": "42f72b220a3888376c9f9a06ea826a0f4741f9911a52894124497b1ef8b41e42"
+    },
+    {
+      "path": "verification/manuscript_build.json",
+      "sha256": "dd3543c961da0ab09cb2167564d4fa95bca3f8991aadaa6cc68851f0c51c6461"
+    },
+    {
+      "path": "verification/release_verification.json",
+      "sha256": "c4bda07f1318117b727a2b80471c21ca0781e03034125012de5df9e67a40c281"
+    }
+  ],
+  "historical_verification_files_all_unchanged": true,
+  "computational_verifiers_rerun_for_this_editorial_update": false,
+  "reason_no_new_certificate_run": "Verifiers, certificates, analytic source text, historical inputs, and all 57 original package files are unchanged; internal package checksums and byte preservation were checked.",
+  "compiler": "pdfTeX 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian)",
+  "standard_build": "Run pdfLaTeX on the adjacent self-contained source until cross-references settle (three passes used here).",
+  "environment_note": "This execution environment uses a local pdfLaTeX format and installed standard Computer Modern, AMS, Pazo, URW, Latin Modern, RSFS, and Euler font maps. No mathematical source edits were made to accommodate the build. A harmless epstopdf warning records disabled shell escape for three documents.",
+  "authorship_and_review": "This record and its visual/documentation review were prepared with ChatGPT assistance. It does not assert independent human review or formal proof-assistant certification.",
+  "confirmed_model_information": {
+    "xiang_model": "Astra 6.2 Ultra",
+    "source": "Confirmed by Alexander Seidel in the accompanying conversation"
+  }
+}

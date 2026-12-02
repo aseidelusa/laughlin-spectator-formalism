@@ -15,8 +15,11 @@ The run logs document finite arithmetic checks and the scalar inputs to analytic
 
 ## Analytic proofs
 
-- [Manuscript build record](manuscript_build.json): source and PDF hashes, successful compilation, embedded-font check, and visual review of all 23 pages. The source is unchanged from the version identified in the spherical audit.
+- [Original manuscript build record](manuscript_build.json): historical source and PDF hashes, successful compilation, embedded-font check, and visual review of the original 23-page edition. Its source hash is the one identified in the spherical audit. This record has not been rewritten to describe the new disclosure edition.
+- [Disclosure revision record](disclosure_update.json): original/current hashes and build checks for the four covered reading documents, exact recovery of their original sources by removing the marked cover blocks, and preservation of computational packages and historical evidence. This is an editorial-preservation check, not a new mathematical audit.
 - [Spherical bosonic audit](analytic/bosonic_sphere/README.md): the source-specific review, component findings, and supplementary exact checks for the spherical argument in the current bosonic manuscript. The review covers the recoupling formulas, occupation estimates uniform in particle number, large-flux transfer and thresholds, and finite-flux completion. No unresolved mathematical gap was identified.
 - [Whole-space scalar audit](analytic/whole_space/README.md): retained exact coefficients and constants from review of the completed whole-space companion note. The note supplies the full operator proof.
 
 The analytic arguments are presented in the [bosonic manuscript](../bosonic_v0/analytic/bosonic_laughlin_gap.pdf) and [whole-space note](../spectator_formalism/whole_space_corollary/whole_space_corollary.pdf). The exact checks corroborate their formulas and arithmetic. The mathematical proofs of the full parameter ranges appear in those texts; the optional audit scripts are not additional proof inputs. The reviews are AI-assisted mathematical audits and do not claim formal proof-assistant verification or completed external peer review.
+
+The reviews and preparation of these records formed part of the ChatGPT (OpenAI) collaboration. [AI_ASSISTANCE.md](../AI_ASSISTANCE.md) distinguishes the research, writing, and review roles and records Astra 6.2 Ultra as the model used for Xiang Tang's proof draft. The historical run logs retain their actual dates and scope; the disclosure revision does not present them as new runs.
