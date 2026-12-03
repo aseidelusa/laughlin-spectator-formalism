@@ -2,7 +2,7 @@
   "version": "0.3-draft",
   "snapshot_date": "2026-12-02",
   "date_timezone": "America/Chicago",
-  "publication_status": "Prepared cumulative update for v0.3-draft; includes the earlier unapplied package; no release published by this preparation",
+  "publication_status": "v0.3-draft published and archived; current branch adds publication metadata after the archived tag",
   "supersedes": "v0.2-draft (DOI 10.5281/zenodo.24739419)",
   "source_materials": [
     {
@@ -247,13 +247,13 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 8074,
-      "sha256": "eb04b6e7595f160205a8711e5eddc581ba17688b2bb33ba06c5a28163d00a355"
+      "bytes": 9267,
+      "sha256": "db9b16a3fb61f8bb76544f38d4b5016d4ff4e073be61d29d210ad35e7313b334"
     },
     {
       "path": "CITATION.cff",
-      "bytes": 1819,
-      "sha256": "f52df0d1edaeaaa1d3f222c0d1ced07bbe09ca04eeda0d24af003d37453c6f49"
+      "bytes": 2021,
+      "sha256": "83fbbcfc39438cfa168e131a72af6866a5c2d5d14eb08281d7f2d7bdca0f4771"
     },
     {
       "path": "LICENSE-CC-BY-4.0",
@@ -272,13 +272,13 @@
     },
     {
       "path": "PROVENANCE.md",
-      "bytes": 17437,
-      "sha256": "96c645d21fd1b342cd5ec0cf33313e5f01e4ad848e4417e40c42aa4eca4f6502"
+      "bytes": 18611,
+      "sha256": "a439933824ee42fceb7020510cf542ba6a01223950fc0f66f99d6d0120968ac7"
     },
     {
       "path": "README.md",
-      "bytes": 14747,
-      "sha256": "11ec42a2770683c0a660b7da562094553c4ce1e21bf9dbb9f08c60acc8ffd81b"
+      "bytes": 15287,
+      "sha256": "e9e1c2bd703feebdbefc87be315649480ca709d6a481b0f9440c182b4769739d"
     },
     {
       "path": "RESULTS.md",
@@ -1056,7 +1056,7 @@
       "sha256": "3f8ed64ac5e0fbb2649efb2150c0f9012518f802b91586c51bb4223c2095e6f5"
     }
   ],
-  "documentation_revision": "Cumulative v0.3-draft: original slim fermionic proofs and all prior corrections retained; new compact rational plane-and-sphere PDF added with partial-review status, pending companion source/verifier, limited exact scalar checks, and refreshed inventory/checksums.",
+  "documentation_revision": "Publication metadata follow-up on main: assigned DOI, publication dates, preserved archived tag, and current-tree inventory/checksums; scientific contents and verification evidence unchanged.",
   "repository_url": "https://github.com/aseidelusa/laughlin-spectator-formalism",
   "licensing": {
     "scope_document": "LICENSE.md",
@@ -1081,15 +1081,15 @@
     "compact_rational_fermionic_scope": "The supplied PDF acknowledges ChatGPT. This revision adds AI-assisted structural review and limited exact scalar checks; no exact model/settings attribution for this specific PDF is inferred."
   },
   "release_tag": "v0.3-draft",
-  "release_date": null,
-  "release_date_timezone": "America/Chicago",
-  "release_date_status": "Actual public release date is not set; snapshot_date records preparation only",
+  "release_date": "2026-12-03",
+  "release_date_timezone": "UTC",
+  "release_date_status": "Canonical citation date follows Zenodo publication_date; the local publication timestamp is recorded separately",
   "release_url": "https://github.com/aseidelusa/laughlin-spectator-formalism/releases/tag/v0.3-draft",
-  "doi_status": "Not assigned to this prepared version; previous_release records the existing DOI",
+  "doi_status": "Assigned version-specific Zenodo DOI for the published v0.3-draft tag",
   "upstream_base_commit": "d852ea8d7a94266a73bff382ca599c412dfba36d",
   "upstream_base_url": "https://github.com/aseidelusa/laughlin-spectator-formalism/commit/d852ea8d7a94266a73bff382ca599c412dfba36d",
-  "release_url_status": "Intended release URL; publication is a later action",
-  "doi": null,
+  "release_url_status": "Published GitHub release",
+  "doi": "10.5281/zenodo.24770781",
   "previous_release": {
     "version": "0.2-draft",
     "tag": "v0.2-draft",
@@ -1164,7 +1164,7 @@
     },
     "review_classification": "Exact finite arithmetic and targeted AI-assisted review; no formal proof-assistant certification or completed external peer review."
   },
-  "preparation_revision": "cumulative",
+  "preparation_revision": "post-publication-metadata",
   "new_compact_rational_fermionic_results": {
     "status": "PARTIAL_REVIEW; reported manuscript claims, full finite-certificate replay pending",
     "source": "fermionic_v1/compact_rational/Spectator_Estimates_Plane_and_Sphere.pdf",
@@ -1192,5 +1192,52 @@
     "full_matrix_certificate_replayed": false,
     "practical_hand_checkability": "Larger explicit pivot calculation; not classified as an equally slim hand worksheet",
     "original_hand_checkable_proofs_retained": true
+  },
+  "concept_doi": "10.5281/zenodo.24739418",
+  "release_date_local": "2026-12-02",
+  "release_date_local_timezone": "America/Chicago",
+  "release_commit": "c9c9e1f050f41d10ef787ac5c6f0c2bf7f5bbafb",
+  "publication_record": {
+    "github_release_url": "https://github.com/aseidelusa/laughlin-spectator-formalism/releases/tag/v0.3-draft",
+    "github_metadata_source": "https://api.github.com/repos/aseidelusa/laughlin-spectator-formalism/releases/tags/v0.3-draft",
+    "github_published_at_utc": "2026-12-03T05:54:14Z",
+    "github_published_at_local": "2026-12-02T23:54:14-06:00",
+    "local_timezone": "America/Chicago",
+    "release_tag": "v0.3-draft",
+    "release_commit": "c9c9e1f050f41d10ef787ac5c6f0c2bf7f5bbafb",
+    "commit_verification": "Resolved refs/tags/v0.3-draft from the fetched public Git repository",
+    "version_doi": "10.5281/zenodo.24770781",
+    "concept_doi": "10.5281/zenodo.24739418",
+    "zenodo_record_id": 24770781,
+    "zenodo_metadata_source": "https://zenodo.org/api/records/24770781",
+    "zenodo_publication_date": "2026-12-03",
+    "zenodo_created_at_utc": "2026-12-03T05:54:20.296712+00:00",
+    "zenodo_archive": {
+      "name": "aseidelusa/laughlin-spectator-formalism-v0.3-draft.zip",
+      "download_url": "https://zenodo.org/api/records/24770781/files/aseidelusa/laughlin-spectator-formalism-v0.3-draft.zip/content",
+      "bytes": 4630403,
+      "advertised_checksum": "md5:92c0deb8bf00b8bb6f6ba3ef64687702",
+      "independently_computed_sha256": "a5453db76e79766290cc6bfd39187c667c04d68847f866057b19b71db10339c7",
+      "file_count": 165,
+      "advertised_checksum_verified": true,
+      "contents_match_release_tag": true,
+      "contents_match_prepared_cumulative_snapshot": true,
+      "internal_checksums_verified": true,
+      "extra_files_wrapper_present": false
+    },
+    "post_publication_update_scope": {
+      "changed_files": [
+        "README.md",
+        "CITATION.cff",
+        "CHANGELOG.md",
+        "PROVENANCE.md",
+        "MANIFEST.json",
+        "SHA256SUMS"
+      ],
+      "research_contents_changed": false,
+      "archived_tag_changed": false,
+      "current_inventory_scope": "Current branch after publication-metadata changes; not the identical archived ZIP",
+      "mathematical_verification_scope": "No new theorem audit or certificate replay; source/archive integrity and metadata only"
+    }
   }
 }

@@ -1,5 +1,14 @@
 # Changes between research snapshots
 
+## Publication metadata for v0.3-draft
+
+- Recorded version DOI [10.5281/zenodo.24770781](https://doi.org/10.5281/zenodo.24770781) and all-versions DOI [10.5281/zenodo.24739418](https://doi.org/10.5281/zenodo.24739418).
+- Recorded the published GitHub tag `v0.3-draft` at commit `c9c9e1f050f41d10ef787ac5c6f0c2bf7f5bbafb`. Publication was at `2026-12-03T05:54:14Z`, or 23:54 on 2 December in America/Chicago. The CFF citation date follows Zenodo's publication date, `2026-12-03`.
+- Checked the downloaded Zenodo ZIP against its advertised checksum, the GitHub tag, and the prepared cumulative snapshot. All 165 file contents match, the internal checksums pass, and the accidental upload wrapper is absent.
+- Updated only README, citation metadata, provenance, this change log, the manifest, and root checksums. The research files, verification records, and archived release tag are retained. The refreshed inventory describes the current branch after this publication-metadata follow-up, rather than claiming byte identity for its six updated root files with the archived ZIP.
+
+This is a documentation follow-up to the published release; it is not a new research version or a new DOI deposit.
+
 ## 0.3-draft — cumulative preparation, 2 December 2026 (America/Chicago)
 
 This cumulative package includes the earlier unapplied v0.3 preparation. There is no intervening public v0.3 release.

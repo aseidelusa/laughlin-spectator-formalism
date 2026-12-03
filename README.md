@@ -1,8 +1,8 @@
 # Spectator methods for Laughlin spectral gaps
-**Previous archived release (`v0.2-draft`):** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24739419.svg)](https://doi.org/10.5281/zenodo.24739419)
+**Archived release (`v0.3-draft`):** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24770781.svg)](https://doi.org/10.5281/zenodo.24770781)
 
 **Alexander Seidel and Xiang Tang**  
-Research snapshot **0.3-draft** · Cumulative update · Prepared 2 December 2026 (America/Chicago) · Manuscript in preparation
+Research snapshot **0.3-draft** · Released 2 December 2026 (America/Chicago) · Manuscript in preparation
 
 [GitHub repository](https://github.com/aseidelusa/laughlin-spectator-formalism)
 
@@ -90,7 +90,11 @@ The [verification guide](verification/README.md) links the successful checks, ex
 
 Please cite the specific archived release used in your work. Author and version metadata are provided in [CITATION.cff](CITATION.cff). The associated manuscript is in preparation; its citation will be added when available.
 
-This cumulative snapshot is prepared for **`v0.3-draft`** and replaces the earlier unapplied preparation package. It includes all of that package's additions and corrections. Its preparation date is **2 December 2026 (America/Chicago)**; the public release date will be recorded by GitHub and Zenodo when it is published. The preceding archived release, `v0.2-draft`, is [DOI 10.5281/zenodo.24739419](https://doi.org/10.5281/zenodo.24739419). That DOI identifies the preceding version, not the new proofs added here. The new version-specific DOI can be added after archival publication. The word “draft” describes the research documents' maturity; the associated manuscript remains in preparation.
+The published release is **`v0.3-draft`**, archived at [DOI 10.5281/zenodo.24770781](https://doi.org/10.5281/zenodo.24770781). It was published on GitHub at **23:54 on 2 December 2026 (America/Chicago)**. Zenodo records the publication date as **3 December 2026**, which is the citation date used in `CITATION.cff`.
+
+The version DOI identifies [tag `v0.3-draft`](https://github.com/aseidelusa/laughlin-spectator-formalism/tree/v0.3-draft), at commit `c9c9e1f050f41d10ef787ac5c6f0c2bf7f5bbafb`. The [all-versions DOI](https://doi.org/10.5281/zenodo.24739418) groups the project's archived versions; cite the version-specific DOI when referring to these exact research materials. The preceding `v0.2-draft` release remains available at [DOI 10.5281/zenodo.24739419](https://doi.org/10.5281/zenodo.24739419).
+
+The current branch includes a publication-metadata follow-up made after archiving. It records the assigned DOI and dates and refreshes the current inventory and checksums. The research files and verification evidence are unchanged from the archived release. The published tag is retained; this follow-up does not constitute another research release. The word “draft” describes the research documents' maturity; the associated manuscript remains in preparation.
 
 ## Licensing
 

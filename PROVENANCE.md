@@ -1,6 +1,12 @@
 # Provenance and version relationships
 
-Version 0.3-draft, cumulative update prepared 2 December 2026 (America/Chicago). This update is based on public main commit `d852ea8d7a94266a73bff382ca599c412dfba36d`, including Xiang's documentation edits. The preceding `v0.2-draft` release is archived at [DOI 10.5281/zenodo.24739419](https://doi.org/10.5281/zenodo.24739419). The preparation date is distinct from the new version's eventual publication date.
+Version **0.3-draft** was prepared on 2 December 2026 (America/Chicago) and published at **23:54:14 that evening**, corresponding to `2026-12-03T05:54:14Z`. Zenodo records the publication date as **2026-12-03** and assigns [DOI 10.5281/zenodo.24770781](https://doi.org/10.5281/zenodo.24770781). The release tag identifies commit `c9c9e1f050f41d10ef787ac5c6f0c2bf7f5bbafb`.
+
+The cumulative preparation was based on public main commit `d852ea8d7a94266a73bff382ca599c412dfba36d`, including Xiang's documentation edits. The preceding `v0.2-draft` release remains archived at [DOI 10.5281/zenodo.24739419](https://doi.org/10.5281/zenodo.24739419). Both releases belong to the version group [10.5281/zenodo.24739418](https://doi.org/10.5281/zenodo.24739418).
+
+The Zenodo ZIP was downloaded and checked against its advertised MD5 and the GitHub tag. Its 165 file contents match the prepared cumulative snapshot exactly, and its internal checksums pass. The extra upload wrapper is absent. Source URLs, the published tag, archive identity, and the scope of this check are recorded in the `publication_record` field of `MANIFEST.json`.
+
+The current branch adds publication metadata after that archived release. Only six root documentation/integrity files change: `README.md`, `CITATION.cff`, `CHANGELOG.md`, `PROVENANCE.md`, `MANIFEST.json`, and `SHA256SUMS`. All research documents, coefficient data, programs, and verification evidence remain as archived. The refreshed root inventory covers this current tree; the version DOI continues to identify the preserved `v0.3-draft` tag.
 
 ## Existing bosonic analytic manuscript
 
@@ -95,7 +101,7 @@ This cumulative update includes the earlier unapplied preparation: the two selec
 
 The earlier preparation compared the source trees against the upstream base and supplied planar packages and ran the short exact checks from packaged copies. Its record remains `verification/v0.3_update.json`, with detailed transcripts in `verification/analytic/fermionic_v1_planar/`. The cumulative revision preserves those records and source files, checks the new scalar budget, and records its current preservation checks in `verification/v0.3_cumulative_update.json`. It does not relabel prior computational runs as fresh runs. The file inventory and root checksums are regenerated after all content changes.
 
-The intended new tag is `v0.3-draft`. `CITATION.cff` describes this version and lists `v0.2-draft` as a previous reference. Its own DOI and actual publication date are deliberately unset until publication; this prevents reuse of the preceding version's identifier. GitHub and Zenodo will record the publication date. Preparing these files does not publish the release. A later update to citation metadata should refresh the inventory and checksums.
+The published tag is `v0.3-draft`. `CITATION.cff` now records its assigned DOI and Zenodo publication date and retains `v0.2-draft` as a previous reference. The original archive contains the preparation-stage metadata that existed when the release was made. This later documentation update records the publication facts on the current branch and regenerates its inventory and checksums. It does not move the published tag or change the archived research files.
 
 ## Licensing
 
