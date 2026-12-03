@@ -7,7 +7,7 @@ The original source was supplied as `Bosonic-Laughlin-gap-improved-1.tex`, with 
 
 ## AI assistance and status
 
-The proof draft supplied was developed with substantial AI assistance, including proof development and writing. His tool/model is **Astra 6.2 Ultra**. ChatGPT (OpenAI) separately assisted the associated research, mathematical review, companion materials, and archive preparation. [AI_ASSISTANCE.md](../../AI_ASSISTANCE.md) describes the known division of roles and the limits of the record.
+The proof draft supplied was developed with substantial AI assistance, including proof development and writing. The model used was **Astra 6.2 Ultra**. ChatGPT (OpenAI) separately assisted the associated research, mathematical review, companion materials, and archive preparation. [AI_ASSISTANCE.md](../../AI_ASSISTANCE.md) describes the known division of roles and the limits of the record.
 
 This is the current bosonic proof manuscript within a research snapshot, not the final author-edited joint paper. Its analytic form is intended for direct human checking; this does not assert discovery without AI or completion of an independent human review.
 

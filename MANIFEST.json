@@ -1,9 +1,9 @@
 {
-  "version": "0.2-draft",
-  "snapshot_date": "2026-12-01",
+  "version": "0.3-draft",
+  "snapshot_date": "2026-12-02",
   "date_timezone": "America/Chicago",
-  "publication_status": "release edition prepared for publication as v0.2-draft",
-  "supersedes": "laughlin_spectator_research_snapshot_v0.1-draft.zip",
+  "publication_status": "Prepared cumulative update for v0.3-draft; includes the earlier unapplied package; no release published by this preparation",
+  "supersedes": "v0.2-draft (DOI 10.5281/zenodo.24739419)",
   "source_materials": [
     {
       "source_name": "bosonic_v0_two_tag_gap_rederivation.zip",
@@ -77,6 +77,42 @@
       "source_sha256": "d0f270fb37c2129a2b6de5db16791500cecb4e8741a974d2f028ea427e697b01",
       "source_bytes": 1166,
       "destination": "verification/analytic/whole_space/exact_audit.json"
+    },
+    {
+      "source_name": "V1_two_field_proof.zip",
+      "source_sha256": "dfa250c17d2958e82f29155028b1ca64b894aafa57229684ef4b713fd0593ee2",
+      "source_bytes": 585515,
+      "destination": "fermionic_v1/analytic/two_field/",
+      "current_edition_relation": "All original package files preserved byte for byte, including internal checksums and historical evidence."
+    },
+    {
+      "source_name": "V1_seven_field_proof.zip",
+      "source_sha256": "1c1582254c81053972e4d2b6171c5024ee6f1cf1d6e7b9003684276fdab25e4e",
+      "source_bytes": 316412,
+      "destination": "fermionic_v1/analytic/seven_field/",
+      "current_edition_relation": "All original package files preserved byte for byte, including internal checksums and historical evidence."
+    },
+    {
+      "source_name": "Fermionic_V1_Human_Checkable_Proofs.tex",
+      "source_sha256": "5c96542e3dad1e872749e63e1c53232730581c9a5a1aa1be632a426263088f4e",
+      "source_bytes": 45947,
+      "destination": "fermionic_v1/analytic/Fermionic_V1_Human_Checkable_Proofs.tex",
+      "current_edition_relation": "Reviewed self-contained merged reading copy, copied unchanged into this snapshot."
+    },
+    {
+      "source_name": "Fermionic_V1_Human_Checkable_Proofs.pdf",
+      "source_sha256": "9ce68b4dd6b56fa93b520550ef38c0da5dd6a77b14d90ca63919ec53af7de851",
+      "source_bytes": 170707,
+      "destination": "fermionic_v1/analytic/Fermionic_V1_Human_Checkable_Proofs.pdf",
+      "current_edition_relation": "Reviewed self-contained merged reading copy, copied unchanged into this snapshot."
+    },
+    {
+      "source_name": "New_Fermionic_HandCheck(1).pdf",
+      "source_sha256": "e524329ba6347707adc67c59ad539c24d7e4729ac088081f45a583c3b4ff164b",
+      "source_bytes": 237747,
+      "destination": "fermionic_v1/compact_rational/Spectator_Estimates_Plane_and_Sphere.pdf",
+      "current_edition_relation": "Supplied PDF preserved byte for byte under a stable filename; source and full verifier are pending.",
+      "review_status": "PARTIAL_REVIEW"
     }
   ],
   "generated_materials": [
@@ -125,9 +161,47 @@
     {
       "path": "README.md, CITATION.cff, CHANGELOG.md, PROVENANCE.md, MANIFEST.json, SHA256SUMS",
       "method": "Release metadata, inventory, and checksums updated for v0.2-draft dated 1 December 2026. All other files preserve the preceding confirmed-model disclosure edition."
+    },
+    {
+      "path": "fermionic_v1/analytic/README.md",
+      "method": "Added reading guide, precise normalization and bounds, reproduction commands, and the distinction between included checks and historical audit references."
+    },
+    {
+      "path": "verification/analytic/fermionic_v1_planar/",
+      "method": "Fresh direct runs of all seven included short exact programs and both imported checksum checks; preserves the original packages.",
+      "record": "verification/analytic/fermionic_v1_planar/verification.json"
+    },
+    {
+      "path": "scripts/verify_all.py",
+      "method": "Added checksum-checked temporary-copy replay of the two new planar packages; existing computational jobs retained."
+    },
+    {
+      "path": "scripts/refresh_inventory.py",
+      "method": "Added deterministic inventory and checksum refresh, with read-only consistency check; does not modify release dates or source-package manifests."
+    },
+    {
+      "path": "README.md, RESULTS.md, PROVENANCE.md, CHANGELOG.md, CITATION.cff, AI_ASSISTANCE.md, component guides, MANIFEST.json, SHA256SUMS",
+      "method": "Prepared v0.3-draft documentation and metadata, preserving joint attribution, correcting dangling possessives, and identifying the preceding version DOI accurately.",
+      "record": "verification/v0.3_update.json"
+    },
+    {
+      "path": "fermionic_v1/compact_rational/README.md, fermionic_v1/compact_rational/REVIEW.md, verification/compact_rational/fermionic_v1/",
+      "method": "Bounded AI-assisted review and separately prepared exact scalar/tail check; no reconstruction or replay of the full matrix certificate.",
+      "record": "verification/v0.3_cumulative_update.json"
     }
   ],
-  "pending_original_source": [],
+  "pending_original_source": [
+    {
+      "component": "fermionic_v1/compact_rational/",
+      "source_name": "Fermionic-Laughlin-hand-bound.tex",
+      "status": "Not supplied; named in the PDF reproduction instructions"
+    },
+    {
+      "component": "fermionic_v1/compact_rational/",
+      "source_name": "verify_fermionic_hand_bound.py",
+      "status": "Not supplied; named in the PDF reproduction instructions"
+    }
+  ],
   "source_packages_preserved": true,
   "verification": {
     "computational_status": "PASS",
@@ -141,11 +215,25 @@
     "whole_space_scalar_audit": "verification/analytic/whole_space/exact_audit.json",
     "manuscript_build": "verification/disclosure_update.json",
     "original_manuscript_build": "verification/manuscript_build.json",
-    "editorial_revision": "verification/disclosure_update.json"
+    "editorial_revision": "verification/disclosure_update.json",
+    "computational_replay_in_this_update": false,
+    "computational_evidence_note": "Earlier successful runs are retained; exact byte preservation and package checksums were checked in this update.",
+    "planar_fermionic_status": "PASS",
+    "planar_fermionic_checks": "verification/analytic/fermionic_v1_planar/verification.json",
+    "planar_fermionic_script_count": 7,
+    "update_record": "verification/v0.3_cumulative_update.json",
+    "inventory_refresh_command": "python3 scripts/refresh_inventory.py",
+    "inventory_check_command": "python3 scripts/refresh_inventory.py --check",
+    "earlier_v03_preparation_record": "verification/v0.3_update.json",
+    "planar_fermionic_scope": "The PASS status refers only to the retained original F-AN2/F-AN7 packages, not the new compact rational manuscript.",
+    "planar_fermionic_replay_in_this_cumulative_revision": false,
+    "compact_rational_fermionic_status": "PARTIAL_REVIEW",
+    "compact_rational_fermionic_scalar_record": "verification/compact_rational/fermionic_v1/scalar_budget_checks.json",
+    "compact_rational_fermionic_full_certificate_replayed": false
   },
   "current_results_index": "RESULTS.md",
   "change_log": "CHANGELOG.md",
-  "files_including_manifest_and_checksums": 109,
+  "files_including_manifest_and_checksums": 165,
   "file_inventory_excludes": [
     "MANIFEST.json",
     "SHA256SUMS"
@@ -153,24 +241,19 @@
   "checksum_manifest": "SHA256SUMS (covers all files except itself, including MANIFEST.json)",
   "file_inventory": [
     {
-      "path": ".gitignore",
-      "bytes": 67,
-      "sha256": "9da17c696b5765c8d0e1b425fc8ef8a32d027476eb53136ac5f2b116adb0f0ef"
-    },
-    {
       "path": "AI_ASSISTANCE.md",
-      "bytes": 7609,
-      "sha256": "c0258541611eaaa2ce07e1ddd2cc51eb521a3c452f31ba8bec8b50c0196ad2c7"
+      "bytes": 8795,
+      "sha256": "37a16ff84efa1eef403cc61f366b7cca46bbe4b41d06cb6eea74fe71d7c7ad10"
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 4938,
-      "sha256": "3ad8a0d335491e32fecb79ff5955b3a8a6b4e931c2b2f55084f68e7873506ffd"
+      "bytes": 8074,
+      "sha256": "eb04b6e7595f160205a8711e5eddc581ba17688b2bb33ba06c5a28163d00a355"
     },
     {
       "path": "CITATION.cff",
-      "bytes": 1035,
-      "sha256": "f173c13b12cb374a55abea89782f7e1264edfe46d9aa16d31e64804b283a0e34"
+      "bytes": 1819,
+      "sha256": "f52df0d1edaeaaa1d3f222c0d1ced07bbe09ca04eeda0d24af003d37453c6f49"
     },
     {
       "path": "LICENSE-CC-BY-4.0",
@@ -189,28 +272,28 @@
     },
     {
       "path": "PROVENANCE.md",
-      "bytes": 11431,
-      "sha256": "eca21ea2ab7884adae3a681d6673f479bea8146eb8334eaed7709a7a91bcf599"
+      "bytes": 17437,
+      "sha256": "96c645d21fd1b342cd5ec0cf33313e5f01e4ad848e4417e40c42aa4eca4f6502"
     },
     {
       "path": "README.md",
-      "bytes": 9693,
-      "sha256": "811a76ede259fbb06c2f02a858b307a26fa14584df68ba27445c413cfb636418"
+      "bytes": 14747,
+      "sha256": "11ec42a2770683c0a660b7da562094553c4ce1e21bf9dbb9f08c60acc8ffd81b"
     },
     {
       "path": "RESULTS.md",
-      "bytes": 5974,
-      "sha256": "8af1ac363bc6bfd338b618ef159fe1418e642204ca7ddac6814d320866d58cf7"
+      "bytes": 9793,
+      "sha256": "35730287c988d5b7562c843bf6a1868ac3ca24d57339ab64abe0a2bd221c3bec"
     },
     {
       "path": "bosonic_v0/README.md",
-      "bytes": 2348,
-      "sha256": "a9c7189bcc839e84cb36ca376b68114ebf15b2b39d4e42ef5ce6258b8af9087d"
+      "bytes": 2307,
+      "sha256": "083ceed54135faf42909affbc1477650a2a4b445de3754f89db7d7b2e0005868"
     },
     {
       "path": "bosonic_v0/analytic/README.md",
-      "bytes": 4115,
-      "sha256": "a3e369796b69612db73f61c581b8cd96614b84ea93a8d81e1c0f7deea2d7e041"
+      "bytes": 4102,
+      "sha256": "1e8b82eaaabcf5ab3db98788e5e369800c6c094b5c1dd225d0d2c12c614a3426"
     },
     {
       "path": "bosonic_v0/analytic/bosonic_laughlin_gap.pdf",
@@ -314,8 +397,163 @@
     },
     {
       "path": "fermionic_v1/README.md",
-      "bytes": 2470,
-      "sha256": "0529e8ff69e0ceacd34cb93698e831f2594c4b28eda15474daedfe99bf591f44"
+      "bytes": 4702,
+      "sha256": "ede1e6893d1ea69e712e029e9b8d4b62bddc8d7611bfc7c25bbfea4b2f1b4946"
+    },
+    {
+      "path": "fermionic_v1/analytic/Fermionic_V1_Human_Checkable_Proofs.pdf",
+      "bytes": 170707,
+      "sha256": "9ce68b4dd6b56fa93b520550ef38c0da5dd6a77b14d90ca63919ec53af7de851"
+    },
+    {
+      "path": "fermionic_v1/analytic/Fermionic_V1_Human_Checkable_Proofs.tex",
+      "bytes": 45947,
+      "sha256": "5c96542e3dad1e872749e63e1c53232730581c9a5a1aa1be632a426263088f4e"
+    },
+    {
+      "path": "fermionic_v1/analytic/README.md",
+      "bytes": 8123,
+      "sha256": "08f6afe3f1d1fb9a8e55e427c9f45d18ad8a54b7d31a8ec0e0f2adc3682d6bf0"
+    },
+    {
+      "path": "fermionic_v1/analytic/seven_field/README.md",
+      "bytes": 2695,
+      "sha256": "ae03bd964f53b096b11f882b24f9941365f2b92897db16f6aa5b1a80942ecad6"
+    },
+    {
+      "path": "fermionic_v1/analytic/seven_field/SHA256SUMS",
+      "bytes": 840,
+      "sha256": "af6227f500531b27b49f8c1bf1dd937de9e0f6baef22c78869e2e19f8da4764c"
+    },
+    {
+      "path": "fermionic_v1/analytic/seven_field/audit_hermite.py",
+      "bytes": 5698,
+      "sha256": "427f02cb8ad99dc6d5a9c89f05daa7b50b6c30702285438d4da05961c1e7509f"
+    },
+    {
+      "path": "fermionic_v1/analytic/seven_field/audit_slater.py",
+      "bytes": 9046,
+      "sha256": "9930556bbd87050b8dc697230623089815a4e3f3bbb759ee0b0697dd5bbc7364"
+    },
+    {
+      "path": "fermionic_v1/analytic/seven_field/certificate.json",
+      "bytes": 4358,
+      "sha256": "54a5877d5a94d1a7fbcd7c17e886aab484ae450020da114729fe4c44fcac3dd5"
+    },
+    {
+      "path": "fermionic_v1/analytic/seven_field/hermite-transcript.txt",
+      "bytes": 505,
+      "sha256": "62a9f4720b5d21ae1adff9d06fa80c59fcef96c692408ec5f7137e9e99648c48"
+    },
+    {
+      "path": "fermionic_v1/analytic/seven_field/seven_field_gap.pdf",
+      "bytes": 295845,
+      "sha256": "0cedeae471cf71baf3d0848cc99daff43f5e233293fa85d8f05353ee9f0a02d2"
+    },
+    {
+      "path": "fermionic_v1/analytic/seven_field/seven_field_gap.tex",
+      "bytes": 18320,
+      "sha256": "c1f15fc9ef3754b13dcc268c5a9c6936513d946ee84eba82b3d6af71dc4b8f7f"
+    },
+    {
+      "path": "fermionic_v1/analytic/seven_field/slater-transcript.txt",
+      "bytes": 657,
+      "sha256": "5a255b82a30ced6bda3043f40b7a3cb3a804351eec8f0151feae15c7d9669dc4"
+    },
+    {
+      "path": "fermionic_v1/analytic/seven_field/verify.py",
+      "bytes": 6168,
+      "sha256": "59fe330a45db64f50e0b6e064b36a9181e15d74254e9519b3523898f348f5d95"
+    },
+    {
+      "path": "fermionic_v1/analytic/seven_field/worksheet-transcript.txt",
+      "bytes": 1011,
+      "sha256": "8455701f554d1d90d673b8a61de143672dbf8a6e7cf68500e1147131bad85327"
+    },
+    {
+      "path": "fermionic_v1/analytic/two_field/AUDIT.md",
+      "bytes": 7516,
+      "sha256": "5de26497af904fa8b52c82534561271c02107fd61179133685d8acb59b2e3e9e"
+    },
+    {
+      "path": "fermionic_v1/analytic/two_field/README.md",
+      "bytes": 788,
+      "sha256": "c91c6f54c27c527188a2fae6a100c6571e5b7beda9a29f9cd09dd2a297aedfae"
+    },
+    {
+      "path": "fermionic_v1/analytic/two_field/SHA256SUMS",
+      "bytes": 1087,
+      "sha256": "a0f3292387d490300a25887110aa150eada2513693ecd4e89168e57605720af1"
+    },
+    {
+      "path": "fermionic_v1/analytic/two_field/contact_reserve.py",
+      "bytes": 1382,
+      "sha256": "7acdce59f2d660ddd12c29ce31d2484227ccc7e3472e5c2615aa3c6506c0da39"
+    },
+    {
+      "path": "fermionic_v1/analytic/two_field/grid128-boxes.log",
+      "bytes": 547,
+      "sha256": "8b47885cb2c9c49056befdfea04bf2c7c1da9b6797f47a0a1e02f8f38b36517b"
+    },
+    {
+      "path": "fermionic_v1/analytic/two_field/grid128_boxes.py",
+      "bytes": 1829,
+      "sha256": "772fd0fcd3728819a3b2d22f6ed1616d981a7b6cf5575b435195bf3ba9c0e943"
+    },
+    {
+      "path": "fermionic_v1/analytic/two_field/grid128_worksheet.pdf",
+      "bytes": 146427,
+      "sha256": "48c00bc7ab5ff3ee00a31b1740995b3d4a7e1c62fc902e4eeea73425e33a4d88"
+    },
+    {
+      "path": "fermionic_v1/analytic/two_field/grid128_worksheet.tex",
+      "bytes": 2450,
+      "sha256": "a6c6602e8377b9f3485b218bf0b41bb43e0130549cd78874f1453e00ad30712d"
+    },
+    {
+      "path": "fermionic_v1/analytic/two_field/jet_bound.py",
+      "bytes": 1641,
+      "sha256": "473a0d67b00d43fd4c5d78decb43d3af1734263f43fa6b7c0a37d61592dbdde0"
+    },
+    {
+      "path": "fermionic_v1/analytic/two_field/two_field_addendum.pdf",
+      "bytes": 189902,
+      "sha256": "35ae06f5ea6f6cd03890229eaad4b9025ff1e282cd07fc7404adf1dc13dab8ca"
+    },
+    {
+      "path": "fermionic_v1/analytic/two_field/two_field_addendum.tex",
+      "bytes": 3166,
+      "sha256": "dd6b8f3fb79a9c4400e8be242f5a6a34ce57a1f3f1074c12e1f6a8e2ebd829d8"
+    },
+    {
+      "path": "fermionic_v1/analytic/two_field/two_field_proof.pdf",
+      "bytes": 231386,
+      "sha256": "de0006008afc7ba969d8670fc35fda628be41bca5b7a5d913c0c17ba566c15d9"
+    },
+    {
+      "path": "fermionic_v1/analytic/two_field/two_field_proof.tex",
+      "bytes": 13420,
+      "sha256": "3422c85ca2d8879d591a87d460cc27cea607c65c368cf91653b7f3bf15629bb0"
+    },
+    {
+      "path": "fermionic_v1/analytic/two_field/worksheet.py",
+      "bytes": 6154,
+      "sha256": "b86ff842c484f7e03d5c8894a45dd3e7af55a3e3752d38cc0a939524feffaff3"
+    },
+    {
+      "path": "fermionic_v1/compact_rational/README.md",
+      "bytes": 4060,
+      "sha256": "8fba9da7373411a004017749bcd6dc5ee23099a6cddf686225a354e8d8bf1a2e"
+    },
+    {
+      "path": "fermionic_v1/compact_rational/REVIEW.md",
+      "bytes": 5989,
+      "sha256": "c63aaa91632c74734e367e3404ba7d7acf71b6fa6224553314eb097efbcd145a"
+    },
+    {
+      "path": "fermionic_v1/compact_rational/Spectator_Estimates_Plane_and_Sphere.pdf",
+      "bytes": 237747,
+      "sha256": "e524329ba6347707adc67c59ad539c24d7e4729ac088081f45a583c3b4ff164b"
     },
     {
       "path": "fermionic_v1/computational/README.md",
@@ -523,9 +761,14 @@
       "sha256": "6690c04bbd53ac21720e1bf78842ffaf3c23023e9b109a1869c6eb2abe7e4a4d"
     },
     {
+      "path": "scripts/refresh_inventory.py",
+      "bytes": 3134,
+      "sha256": "75918672437a27d69bca3c056a581e489071bc3e6d948d33ab225bbec58f0730"
+    },
+    {
       "path": "scripts/verify_all.py",
-      "bytes": 2069,
-      "sha256": "b79cb0e9a3aeb469124562005426433775a310fcf157dc53b64ad7b521d072dd"
+      "bytes": 2590,
+      "sha256": "04bc3c0e09e42a22fc0bbfd6a039e580389c0013c3b7066811d36254425d2167"
     },
     {
       "path": "spectator_formalism/background/Laughlin_Gap_Memorandum_Expanded.pdf",
@@ -559,8 +802,8 @@
     },
     {
       "path": "verification/README.md",
-      "bytes": 3764,
-      "sha256": "8cf45a3d3be1707bfd534ef2ecff7339ff3b66c9ee641144e5e0db7cfa9232d7"
+      "bytes": 5891,
+      "sha256": "85fb95da05f7d625535f904bef6572cd053e8a33bffdca1dcc643cd4eb4d444b"
     },
     {
       "path": "verification/all_verification.txt",
@@ -628,6 +871,106 @@
       "sha256": "7a70172116ba27051667c823aad38ee47f6031549c416e8fe456840770030224"
     },
     {
+      "path": "verification/analytic/fermionic_v1_planar/README.md",
+      "bytes": 5292,
+      "sha256": "3eac526784767f0f9519028024114182bc0114eb09bd3a6c1701ced25ea9545b"
+    },
+    {
+      "path": "verification/analytic/fermionic_v1_planar/seven_field_audit_hermite.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/analytic/fermionic_v1_planar/seven_field_audit_hermite.stdout.txt",
+      "bytes": 505,
+      "sha256": "62a9f4720b5d21ae1adff9d06fa80c59fcef96c692408ec5f7137e9e99648c48"
+    },
+    {
+      "path": "verification/analytic/fermionic_v1_planar/seven_field_audit_slater.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/analytic/fermionic_v1_planar/seven_field_audit_slater.stdout.txt",
+      "bytes": 657,
+      "sha256": "5a255b82a30ced6bda3043f40b7a3cb3a804351eec8f0151feae15c7d9669dc4"
+    },
+    {
+      "path": "verification/analytic/fermionic_v1_planar/seven_field_sha256sum.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/analytic/fermionic_v1_planar/seven_field_sha256sum.stdout.txt",
+      "bytes": 220,
+      "sha256": "7310d75042c7ca8d068d0a4441568e0ddd640e4438d0f027140558e3ff18911f"
+    },
+    {
+      "path": "verification/analytic/fermionic_v1_planar/seven_field_verify.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/analytic/fermionic_v1_planar/seven_field_verify.stdout.txt",
+      "bytes": 1011,
+      "sha256": "8455701f554d1d90d673b8a61de143672dbf8a6e7cf68500e1147131bad85327"
+    },
+    {
+      "path": "verification/analytic/fermionic_v1_planar/two_field_contact_reserve.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/analytic/fermionic_v1_planar/two_field_contact_reserve.stdout.txt",
+      "bytes": 702,
+      "sha256": "a8e0ca57d0d6f35f0c961b7434c106283877b3bf2ebe99b6b2996a14926ea3c6"
+    },
+    {
+      "path": "verification/analytic/fermionic_v1_planar/two_field_grid128_boxes.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/analytic/fermionic_v1_planar/two_field_grid128_boxes.stdout.txt",
+      "bytes": 568,
+      "sha256": "e503263ba684622dcce2fe6d0c57a697d779b14ae4a57a4d58266a2c36fa5030"
+    },
+    {
+      "path": "verification/analytic/fermionic_v1_planar/two_field_jet_bound.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/analytic/fermionic_v1_planar/two_field_jet_bound.stdout.txt",
+      "bytes": 603,
+      "sha256": "78f5e249e65f302dd68ef77de2895c28cb03dbd6261747c9c98890e78e9b908c"
+    },
+    {
+      "path": "verification/analytic/fermionic_v1_planar/two_field_sha256sum.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/analytic/fermionic_v1_planar/two_field_sha256sum.stdout.txt",
+      "bytes": 281,
+      "sha256": "e2f8939545bb663146dfafe1b125f084520ba2c6f4ddcb7456e7a2eabab62809"
+    },
+    {
+      "path": "verification/analytic/fermionic_v1_planar/two_field_worksheet.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/analytic/fermionic_v1_planar/two_field_worksheet.stdout.txt",
+      "bytes": 362,
+      "sha256": "a7262a71f978acee176a1fa759e3081cc8b29434e43f11537543c6fdc3da4cda"
+    },
+    {
+      "path": "verification/analytic/fermionic_v1_planar/verification.json",
+      "bytes": 32366,
+      "sha256": "6b6f47359307ee0b3d8312cbceae1088d4941f3c21c14dad4c083db22a85dfaf"
+    },
+    {
       "path": "verification/analytic/whole_space/README.md",
       "bytes": 1287,
       "sha256": "394fa4efd8b1ae2dbdc78918f5bae22d1d67670f38f0fcc9c594b051b128aece"
@@ -646,6 +989,21 @@
       "path": "verification/bosonic_v0_computational.txt",
       "bytes": 2963,
       "sha256": "ca6789ebd08a64a89f908e17f08640fefd2e4f278f037e2338bfa66a6e7d3baa"
+    },
+    {
+      "path": "verification/compact_rational/fermionic_v1/README.md",
+      "bytes": 2387,
+      "sha256": "154f27b017b6fb9c5ada18698b921d00bd68d7bc91bb5108a94bca48e00d38de"
+    },
+    {
+      "path": "verification/compact_rational/fermionic_v1/check_scalar_budget.py",
+      "bytes": 5467,
+      "sha256": "f9eb31b22825f8fc1dc55f84d05690d9fd0c7779f1363c4ecd2370d3851ed6de"
+    },
+    {
+      "path": "verification/compact_rational/fermionic_v1/scalar_budget_checks.json",
+      "bytes": 2798,
+      "sha256": "9963361c40257bc3942d41cd1d5fe144c900594cf884fe53c22bb0d36acf5e9f"
     },
     {
       "path": "verification/disclosure_update.json",
@@ -686,9 +1044,19 @@
       "path": "verification/release_verification.json",
       "bytes": 2826,
       "sha256": "c4bda07f1318117b727a2b80471c21ca0781e03034125012de5df9e67a40c281"
+    },
+    {
+      "path": "verification/v0.3_cumulative_update.json",
+      "bytes": 30508,
+      "sha256": "a077420c89ac3b05ed9967e6c0f8a5d2edbc98d039c8ce43b161f580c6371dc1"
+    },
+    {
+      "path": "verification/v0.3_update.json",
+      "bytes": 12654,
+      "sha256": "3f8ed64ac5e0fbb2649efb2150c0f9012518f802b91586c51bb4223c2095e6f5"
     }
   ],
-  "documentation_revision": "Release metadata prepared for v0.2-draft dated 1 December 2026; AI disclosures and licensing incorporated; Xiang model recorded as Astra 6.2 Ultra; Zenodo DOI to be added once assigned.",
+  "documentation_revision": "Cumulative v0.3-draft: original slim fermionic proofs and all prior corrections retained; new compact rational plane-and-sphere PDF added with partial-review status, pending companion source/verifier, limited exact scalar checks, and refreshed inventory/checksums.",
   "repository_url": "https://github.com/aseidelusa/laughlin-spectator-formalism",
   "licensing": {
     "scope_document": "LICENSE.md",
@@ -705,15 +1073,124 @@
   },
   "ai_assistance": {
     "statement": "AI_ASSISTANCE.md",
-    "known_tool": "ChatGPT (OpenAI), in the collaboration with Alexander Seidel",
+    "known_tool": "ChatGPT (OpenAI), in the collaboration with Alexander Seidel and Xiang Tang",
     "xiang_tool_model": "Astra 6.2 Ultra",
     "xiang_model_confirmation": "Supplied by Alexander Seidel",
-    "review_status": "AI-assisted mathematical audits and exact checks; no completed independent human or formal proof-assistant certification asserted"
+    "review_status": "AI-assisted mathematical audits and exact checks; no completed independent human or formal proof-assistant certification asserted",
+    "new_fermionic_planar_scope": "AI-assisted proof development, recovery, finite checking, targeted mathematical review, and reading-copy preparation; full earlier model/settings history not reconstructed.",
+    "compact_rational_fermionic_scope": "The supplied PDF acknowledges ChatGPT. This revision adds AI-assisted structural review and limited exact scalar checks; no exact model/settings attribution for this specific PDF is inferred."
   },
-  "release_tag": "v0.2-draft",
-  "release_date": "2026-12-01",
+  "release_tag": "v0.3-draft",
+  "release_date": null,
   "release_date_timezone": "America/Chicago",
-  "release_date_status": "intended publication date; actual publication is recorded by GitHub and Zenodo",
-  "release_url": "https://github.com/aseidelusa/laughlin-spectator-formalism/releases/tag/v0.2-draft",
-  "doi_status": "to be assigned by Zenodo after the release is published and processed"
+  "release_date_status": "Actual public release date is not set; snapshot_date records preparation only",
+  "release_url": "https://github.com/aseidelusa/laughlin-spectator-formalism/releases/tag/v0.3-draft",
+  "doi_status": "Not assigned to this prepared version; previous_release records the existing DOI",
+  "upstream_base_commit": "d852ea8d7a94266a73bff382ca599c412dfba36d",
+  "upstream_base_url": "https://github.com/aseidelusa/laughlin-spectator-formalism/commit/d852ea8d7a94266a73bff382ca599c412dfba36d",
+  "release_url_status": "Intended release URL; publication is a later action",
+  "doi": null,
+  "previous_release": {
+    "version": "0.2-draft",
+    "tag": "v0.2-draft",
+    "commit": "f494a470bda0531d7d484ea4a9f4f18c0df89bf7",
+    "doi": "10.5281/zenodo.24739419",
+    "concept_doi": "10.5281/zenodo.24739418",
+    "zenodo_publication_date": "2026-12-02",
+    "zenodo_record_created_utc": "2026-12-02T05:57:00.605693+00:00",
+    "metadata_source": "https://zenodo.org/api/records/24739419",
+    "note": "The historical local preparation date was 2026-12-01; the Zenodo publication date is recorded separately."
+  },
+  "new_planar_fermionic_results": {
+    "normalization": "H_N is the sum of unit unordered-pair relative-degree-one projectors on antisymmetric planar Bargmann space; monomial norm squared j!.",
+    "double_contact": "D_N is the sum of projector products over ordered choices of disjoint unordered pairs.",
+    "domain": "Plane; all N >= 2 and all angular-momentum sectors; positive spectrum above the full zero-mode space.",
+    "two_field": {
+      "gap": "8292073/774918144",
+      "gap_decimal": "0.01070057923434039505468076897",
+      "strict_lower_bound": "1/94",
+      "optional_retained_double_contact": "1/14",
+      "rational_entry_enclosures": 32,
+      "strict_row_tests": 18,
+      "largest_lower_worksheet_matrix_order": 4,
+      "terminal_trace_dimension": 5,
+      "terminal_residual_rank": 4,
+      "terminal_cauchy_schwarz_slack": "59555/4194304",
+      "minimum_contact_reserve": "15519460529594516111729265871305/211370164071128191101609471115264",
+      "minimum_contact_degree": 13
+    },
+    "seven_field": {
+      "gap": "20013628367827/995365404633600",
+      "gap_decimal": "0.02010681532094651926705731214",
+      "strict_lower_bound": "1/50",
+      "retained_double_contact": "3/20",
+      "rational_entry_enclosures": 47,
+      "strict_row_tests": 23,
+      "largest_worksheet_matrix_order": 5,
+      "two_hole_maximal_double_contact_coefficient": "1300075/16777216",
+      "remaining_quartet_budget": "926012559/1090519040",
+      "slater_intrinsic_degrees": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "slater_ranks": [
+        1,
+        0,
+        1,
+        1,
+        2,
+        1,
+        3,
+        2,
+        4,
+        3,
+        5,
+        4
+      ],
+      "hermite_positive_pivot_comparisons": {
+        "degree_15": "M > 2^-21 G",
+        "degree_16": "M > 2^-23 G"
+      }
+    },
+    "review_classification": "Exact finite arithmetic and targeted AI-assisted review; no formal proof-assistant certification or completed external peer review."
+  },
+  "preparation_revision": "cumulative",
+  "new_compact_rational_fermionic_results": {
+    "status": "PARTIAL_REVIEW; reported manuscript claims, full finite-certificate replay pending",
+    "source": "fermionic_v1/compact_rational/Spectator_Estimates_Plane_and_Sphere.pdf",
+    "normalization": "Same unit unordered-pair V1 projectors and ordered-disjoint-pair D_N convention as the retained planar proofs.",
+    "operator_inequality": "H_N^2 >= gamma H_N + D_N/3",
+    "plane_scope": "Every N >= 2 and every angular-momentum sector",
+    "sphere_scope": "Every c < gamma at sufficiently large flux Q, uniformly for N <= Q+1; no explicit flux threshold",
+    "short": {
+      "gap": "4938467967877907/78998944088064000",
+      "gap_decimal": "0.06251308830625324",
+      "strict_lower_bound": "1/16",
+      "four_particle_blocks": 12,
+      "schur_pivots": 33,
+      "largest_matrix_order": 6
+    },
+    "extended": {
+      "gap": "23614731517051289/123695058124800000",
+      "gap_decimal": "0.19091087287598515",
+      "strict_lower_bound": "19/100",
+      "four_particle_blocks": 24,
+      "schur_pivots": 135,
+      "largest_matrix_order": 12
+    },
+    "finite_checks_completed": "Scalar budgets, closed-form odd tail, and five special occupation-test margins only",
+    "full_matrix_certificate_replayed": false,
+    "practical_hand_checkability": "Larger explicit pivot calculation; not classified as an equally slim hand worksheet",
+    "original_hand_checkable_proofs_retained": true
+  }
 }

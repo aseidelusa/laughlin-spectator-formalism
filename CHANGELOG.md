@@ -1,5 +1,29 @@
 # Changes between research snapshots
 
+## 0.3-draft — cumulative preparation, 2 December 2026 (America/Chicago)
+
+This cumulative package includes the earlier unapplied v0.3 preparation. There is no intervening public v0.3 release.
+
+- Added the supplied 15-page compact rational fermionic plane-and-sphere PDF, preserving its exact bytes, with a reading guide and bounded review. It reports coefficients `0.062513088306253... > 1/16` and `0.190910872875985... > 19/100`, retaining `D_N/3`.
+- Marked that manuscript **partial review** throughout the guides, result index, and manifest. The scalar budgets and five tail margins were checked exactly; the 33/135 pivot calculations were not replayed. Its named LaTeX source and verifier are pending.
+- Added a small reproducible scalar-budget check and exact output, explicitly separate from the completed-certificate wrapper.
+- Retained the original two-field and seven-field proofs as the recommended path for slim hand arithmetic. Their mathematical documents, worksheets, code, and prior check records retain their exact bytes.
+
+- Added two complete human-checkable planar fermionic V1 proofs: the two-field bound `8292073/774918144 > 1/94`, with an optional retained `D_N/14`, and the seven-field bound `20013628367827/995365404633600 > 1/50`, with retained `3 D_N/20`.
+- Added a self-contained merged LaTeX reading copy and its 13-page PDF, with an overview, both arguments, finite worksheets, and verification/provenance notes.
+- Preserved both original planar proof packages, their source/PDF pairs, exact-check programs, and internal checksum manifests. Added fresh finite arithmetic transcripts and a source-preservation record.
+- Extended the common verification wrapper with `fermion_two_field`, `fermion_seven_field`, and the combined `fermion_planar` target. The existing computational jobs are retained.
+- Updated the reading guides, result index, AI-assistance component map, citation metadata, provenance, inventory, and root checksums. Preserved Xiang's collaborative attribution edits and repaired the two dangling possessives in the bosonic guides.
+- Added `scripts/refresh_inventory.py` to regenerate the root inventory and checksums after later documentation or citation changes, with a read-only `--check` mode.
+- Retained the existing bosonic manuscript, including its introduction, and both older computational packages byte for byte. Earlier verification evidence remains historical; it is not relabeled as a new run.
+- Recorded the assigned DOI for the preceding `v0.2-draft` release and separated it from this prepared version. This update does not itself publish a GitHub release or assign a DOI to `v0.3-draft`.
+
+## Post-release documentation on main — 2 December 2026
+
+- Added the public DOI `10.5281/zenodo.24739419` to the README and citation file for `v0.2-draft`.
+- Incorporated Xiang's collaborative attribution and disclosure wording changes. The current update is based on commit `d852ea8d7a94266a73bff382ca599c412dfba36d`, which includes those edits.
+- Those documentation changes did not alter the existing release tag or mathematical source packages. Version 0.3 refreshes the root inventory and checksums to incorporate them.
+
 ## 0.2-draft — release edition dated 1 December 2026
 
 - Consolidated the analytic manuscripts, computational packages, AI disclosures, and material-specific licensing for the first public research snapshot, identified by GitHub tag `v0.2-draft`.
