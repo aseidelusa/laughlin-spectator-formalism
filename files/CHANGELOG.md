@@ -1,0 +1,61 @@
+# Changes between research snapshots
+
+## 0.3-draft — cumulative preparation, 2 December 2026 (America/Chicago)
+
+This cumulative package includes the earlier unapplied v0.3 preparation. There is no intervening public v0.3 release.
+
+- Added the supplied 15-page compact rational fermionic plane-and-sphere PDF, preserving its exact bytes, with a reading guide and bounded review. It reports coefficients `0.062513088306253... > 1/16` and `0.190910872875985... > 19/100`, retaining `D_N/3`.
+- Marked that manuscript **partial review** throughout the guides, result index, and manifest. The scalar budgets and five tail margins were checked exactly; the 33/135 pivot calculations were not replayed. Its named LaTeX source and verifier are pending.
+- Added a small reproducible scalar-budget check and exact output, explicitly separate from the completed-certificate wrapper.
+- Retained the original two-field and seven-field proofs as the recommended path for slim hand arithmetic. Their mathematical documents, worksheets, code, and prior check records retain their exact bytes.
+
+- Added two complete human-checkable planar fermionic V1 proofs: the two-field bound `8292073/774918144 > 1/94`, with an optional retained `D_N/14`, and the seven-field bound `20013628367827/995365404633600 > 1/50`, with retained `3 D_N/20`.
+- Added a self-contained merged LaTeX reading copy and its 13-page PDF, with an overview, both arguments, finite worksheets, and verification/provenance notes.
+- Preserved both original planar proof packages, their source/PDF pairs, exact-check programs, and internal checksum manifests. Added fresh finite arithmetic transcripts and a source-preservation record.
+- Extended the common verification wrapper with `fermion_two_field`, `fermion_seven_field`, and the combined `fermion_planar` target. The existing computational jobs are retained.
+- Updated the reading guides, result index, AI-assistance component map, citation metadata, provenance, inventory, and root checksums. Preserved Xiang's collaborative attribution edits and repaired the two dangling possessives in the bosonic guides.
+- Added `scripts/refresh_inventory.py` to regenerate the root inventory and checksums after later documentation or citation changes, with a read-only `--check` mode.
+- Retained the existing bosonic manuscript, including its introduction, and both older computational packages byte for byte. Earlier verification evidence remains historical; it is not relabeled as a new run.
+- Recorded the assigned DOI for the preceding `v0.2-draft` release and separated it from this prepared version. This update does not itself publish a GitHub release or assign a DOI to `v0.3-draft`.
+
+## Post-release documentation on main — 2 December 2026
+
+- Added the public DOI `10.5281/zenodo.24739419` to the README and citation file for `v0.2-draft`.
+- Incorporated Xiang's collaborative attribution and disclosure wording changes. The current update is based on commit `d852ea8d7a94266a73bff382ca599c412dfba36d`, which includes those edits.
+- Those documentation changes did not alter the existing release tag or mathematical source packages. Version 0.3 refreshes the root inventory and checksums to incorporate them.
+
+## 0.2-draft — release edition dated 1 December 2026
+
+- Consolidated the analytic manuscripts, computational packages, AI disclosures, and material-specific licensing for the first public research snapshot, identified by GitHub tag `v0.2-draft`.
+- Added `AI_ASSISTANCE.md`, explicitly acknowledging ChatGPT (OpenAI) and substantive AI roles in mathematics, code, verification, drafting, literature synthesis, and archive preparation. The model used for the bosonic draft is recorded as Astra 6.2 Ultra.
+- Added a visible summary to the README and fuller provenance information, separating the authors' 2015 framework from the later AI-assisted uniform-gap developments.
+- Added disclosure-only covers to the main bosonic manuscript, whole-space note, fermionic overview, and background memorandum. The original scientific text and printed page numbering are retained; the PDFs now have one additional cover page each.
+- Updated the associated reading and verification guides, added parent guides for the bosonic and fermionic materials, and clarified that the mathematical review records are AI-assisted.
+- Added a new editorial-preservation and build record, while retaining the original source-specific audit/build evidence and all 57 files in the two computational packages unchanged.
+- Updated the descriptive citation metadata, source/current-version relationships, inventory, and root checksums. Human authorship and the material-specific licensing are unchanged. Release metadata specifies 1 December 2026 (America/Chicago); the Zenodo DOI will be recorded once assigned. Preparing this edition does not itself publish a GitHub release.
+
+## Earlier preparation — licensing and documentation
+
+- Reworked the root README as a research overview, with a compact results table, a reading guide, and citation guidance.
+- Added `LICENSE.md`, `LICENSE-MIT`, and `LICENSE-CC-BY-4.0`, defining MIT terms for project software and CC BY 4.0 terms for original research documents and supporting data, including the current proof manuscript PDF and source.
+- Added the repository URL to the README and `CITATION.cff`. Kept the optional CFF license field unset because a license list would describe alternative licenses, rather than the division by material in this archive.
+- Described the original preparation status in historical terms, so it remains distinct from any later public release.
+- Updated the source inventory and root checksums for these documentation changes. At this earlier licensing/documentation step, the mathematical manuscripts, computational packages, and verification records retained their original contents. The separate disclosure revision above adds only front matter to four reading documents.
+
+## 0.2-draft — original preparation, 1 December 2026
+
+- Replaced the standalone `Gap_of_gaps-13.pdf` with the current self-contained manuscript source and a PDF compiled from it, under the stable names `bosonic_v0/analytic/bosonic_laughlin_gap.tex` and `.pdf`.
+- Removed the superseded missing-source notice and added a reading and compilation guide.
+- Included the completed six-page whole-space note with matching source. The note proves the strict bound `G_n(1,1) > I/16`, with an explicit uniform margin, and explains the raw Gram/completed-operator notation.
+- Added the dedicated spherical audit, component review notes, and supplementary exact checks. The audit covers the large-flux transfer uniformly in particle number, explicit thresholds, small spheres, and the common all-flux bound.
+- Updated the result index to distinguish the asymptotic spherical constant, explicit finite-flux estimates, and all-flux positivity.
+- Updated provenance, citation version, source inventory, and archive checksums.
+- Retained the two original computational packages and their three certificates unchanged: bosonic `0.2739296...`, fermionic `0.2003919...`, and fermionic `0.2416561...`.
+- Re-ran all three computational verifiers successfully from the rebuilt archive and checked both source packages against their original ZIPs. The updated verification records distinguish this run from the retained earlier component records.
+- Made the optional spherical arithmetic scripts portable and checked their output against the retained evidence. They print results by default and preserve archived evidence files.
+
+## 0.1-draft — original preparation, 1 December 2026
+
+Initial curated preparation snapshot: the improved bosonic analytic PDF, a preliminary whole-space note, the reconstructed bosonic computational package, both compact fermionic certificates, background memoranda, exact verification records, and a common verification wrapper.
+
+The two original preparation entries above describe assembly stages and do not denote public GitHub releases. The release edition is identified separately at the beginning of this change log.

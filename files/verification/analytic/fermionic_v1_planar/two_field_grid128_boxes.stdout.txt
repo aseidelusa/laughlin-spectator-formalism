@@ -1,0 +1,10 @@
+degree 5 upper triangle [1] row margins [1]
+degree 7 upper triangle [4] row margins [7]
+degree 8 upper triangle [2] row margins [3]
+degree 9 upper triangle [3, -1, 3] row margins [2, 2]
+degree 10 upper triangle [2] row margins [3]
+degree 11 upper triangle [4, 2, 0, 7, -1, 4] row margins [1, 5, 3]
+degree 12 upper triangle [11, -5, 7] row margins [10, 2]
+degree 13 upper triangle [8, -2, -1, -2, 11, 0, 6, 18, 5, 14] row margins [7, 5, 5, 7]
+degree 14 upper triangle [3, -1, 0, 3, 0, 3] row margins [1, 1, 3]
+All enclosures and strict weighted row comparisons passed.

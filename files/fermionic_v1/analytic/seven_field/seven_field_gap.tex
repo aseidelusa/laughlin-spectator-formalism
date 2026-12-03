@@ -1,0 +1,235 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,geometry}
+\geometry{margin=0.85in}
+\newtheorem*{theorem}{Theorem}
+\newcommand{\tw}{\mathcal T}
+\newcommand{\rn}{\operatorname{round}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\C}{\mathbb C}
+\usepackage{array}
+\begin{document}
+\begin{center}
+{\LARGE A planar fermionic $V_1$ gap with retained double contact}\\[4pt]
+{\large Seven positive fields and an integer worksheet}
+\end{center}
+\begin{theorem}
+Let $\mathcal F$ be the one-variable Bargmann space, normalized by $\|z^m\|^2=m!$. On $\bigwedge^N\mathcal F$ let $H=\sum_{i<j}P_{ij}^{(1)}$, where $P_{ij}^{(1)}$ projects onto pair relative degree one and acts identically on the other oscillators. Let $D$ be the sum of $P_{ij}^{(1)}P_{k\ell}^{(1)}$ over ordered choices of disjoint unordered pairs. In every particle and angular-momentum sector,
+\[
+ H^2\ge cH+\frac3{20}D,\qquad
+ c=\frac{20013628367827}{995365404633600}>\frac1{50}.
+\]
+\end{theorem}
+Disjoint pair projections commute, so $D\ge0$. The spectral theorem excludes $(0,c)$ from the spectrum of $H$. The polynomial zero modes are the symmetric polynomials times $\prod_{i<j}(z_i-z_j)^3$. Indeed an alternating polynomial has odd pair-relative degree. Its relative-one component vanishes precisely when the cube of the pair difference divides it. Unique factorization gives simultaneous divisibility.
+
+The proof uses six fields that remove two fermions in total and a seventh field that fills orbitals 0 and 1 after pair extraction. The last field gives positive trimer coefficients and consumes a computed fraction of double contact. The remaining four-body comparison uses 47 half-unit entry enclosures across ten degrees. Twenty-three integer row sums prove positivity.
+
+\section{Pair extraction and positive exchange forms}
+Write $d_j$ for the fermion annihilator of $z^j/\sqrt{j!}$. Expanding a normalized relative-one pair of center degree $p$ in Slater orbitals gives
+\[
+ D_p=\sum_{i<j,\ i+j=p+1}(j-i)\sqrt{\frac{p!}{2^p i!j!}}\,d_jd_i,
+ \qquad H=\sum_{p\ge0}D_p^\dagger D_p .
+\]
+We suppress $N$ on operators restricted to a fixed particle sector. For a cluster of mass $M$ and one particle let
+\begin{align}
+ K_M(p,j;a)&=[z^a](1-z)^p(1+Mz)^j, \nonumber\\
+ U_M(p,j;a)&=\sqrt{\binom{p+j}p/\binom{p+j}a}\,(1+M)^{-(p+j)/2}M^{(p-a)/2}K_M(p,j;a).
+ \label{eq:rotation}
+\end{align}
+Set $U_M=0$ for inadmissible occupations and take binomial coefficients outside their usual range to be zero. This orthogonal oscillator rotation follows by expanding $(\sqrt M C-r)^p(C+\sqrt M r)^j$ in normalized center and relative monomials. Pair extraction followed by a spectator extraction defines
+\[
+ T_{a,k}=\sum_{p+j=a+k}U_2(p,j;a)d_jD_p,\qquad J_a=\sum_{k\ge0}T_{a,k}^\dagger T_{a,k}.
+\]
+On a trimer of intrinsic degree $a+1$, $T$ selects the pair degree one and relative spectator degree $a$. The trimer Vandermonde has degree three and the ring of centered symmetric trimer polynomials has generators of degree two and three. It follows that $J_0=J_1=J_3=0$. Orthogonality of the rotation and the particle number remaining after pair extraction give $\sum_a J_a=(N-2)H$.
+
+On the directed oscillator $(z_i-z_j)/\sqrt2$ let $A_{ij}^{(k)}=|k\rangle\langle1|$, acting identically on its complement. Define $X_k$ by its nonnegative quadratic form. Then
+\begin{align}
+ \langle X_k\rangle_\Psi
+ &=\tfrac12\sum_i\Big\|\sum_{j\ne i} A_{ij}^{(k)}\Psi\Big\|^2
+ =\Big\langle H-\sum_a\ell_{ka} J_a\Big\rangle_\Psi,\nonumber\\
+ \ell_{ka}&=\frac{(-1)^a}{2^{k+a}}\sum_j(-3)^j\binom kj\binom aj .
+ \label{eq:exchange}
+\end{align}
+The diagonal counts each unordered pair once. For a cross term, swapping the two neighbors of the common particle changes the sign of $\Psi$. For example, writing $S_{23}$ for the swap, $A_{13}^{(k)}\Psi=-S_{23}A_{12}^{(k)}\Psi$. The swap on the outgoing pair and spectator oscillators has diagonal $1/2,-1/2$ and off-diagonal $-\sqrt3/2$ with the choice of relative axes in \eqref{eq:rotation}. Equal total degree and fixed outgoing pair occupation $k$ force equal spectator occupation $a$ in the swap matrix element. Expanding the rotated monomials gives the diagonal overlap $\ell_{ka}$ and $|\ell_{ka}|\le1$. The half sum of oriented cross terms gives three marked contacts per triple. Annihilating a pair from an alternating triple gives $\sqrt3$ times the trace on a single marked pair, fixing the coefficient of $J_a$ in \eqref{eq:exchange}. Expanding the ordered square of $H$, the identical pairs contribute $H$, the overlapping pairs give twice the cross terms of $X_1$, and the six ordered disjoint choices per four-set give
+\begin{equation}
+ H^2=H-2\sum_a\ell_{1a}J_a+D,\qquad D=\sum_{p,r}(D_rD_p)^\dagger(D_rD_p).
+ \label{eq:hsq}
+\end{equation}
+
+\section{Six fields that remove two particles}
+For a finite normally ordered kernel use the simultaneous magnetic translation average
+\[
+ \tw(O)=2\int_{\C}W(z)OW(z)^\dagger\,d^2z/\pi .
+\]
+On the $k$-body kernel this equals $\frac{2}{k}\tr_{\rm center}(O)\otimes I_{\rm center}$. The center is displaced by $\sqrt{k}z$, and Gaussian integration on exponential vectors gives $\int W(z)|i\rangle\langle j|W(z)^\dagger\,d^2z/\pi=\delta_{ij}I$ for one oscillator. Averaging applies separately at each body order. The resulting forms are bounded at fixed $N$, and the average of a positive form is positive.
+
+Put $n=64$. A field $Q$ with weight $\rho_Q>0$ has the form
+\[
+ Q=bD_t+\sum_jd_j^\dagger F_j,\qquad F_j=\sum_a v_{ja}T_{a,t+j-a} .
+\]
+The first two fields have $t=0,2$, $0\le j\le (16-t)/2$, and $a\le t+j$. Their entries are
+\[
+ b=c_t\sqrt{2^t/t!},\quad v_{ja}=\frac1n\sqrt{t!/2^t}\,U_2(t,j;a)p_{ja},\qquad
+ p_{ja}=A_{ta}+B_{ta}\big(j-\max(0,a-t)\big).
+\]
+The table lists $(A_{ta},B_{ta})$. A missing component is zero.
+\[
+\begin{array}{c|c|c|rrrrrr}
+t&c_t&\rho_Q&a=2&5&6&7&8&9\\\hline
+0&158/207&73/74&(-33,0)&(-54,13)&(-1,21)&(-100,52)&(93,0)&\\
+2&-45/112&43/44&(-21,14)&(50,-8)&(53,-16)&(33,-13)&(49,-57)&(16,0)
+\end{array}
+\]
+The other four fields each have just one creation orbital $j$. Their bare term is absent, $t=T-j$, and $v_{ja}=(c_a/n)\sqrt{\binom Ta/2^a}$. Their full weights are
+\[
+\begin{array}{cc|c|rrr}
+ T&j&\rho_Q&c_2&c_4&c_6\\\hline
+ 2&10&98/125&147&&\\3&11&441/550&37&&\\6&10&147/230&18&-44&46\\4&12&833/594&-48&189&
+\end{array}
+\]
+Set $S=\sum_Q\rho_Q\tw(Q^\dagger Q)$. Before averaging, the three-body terms of each square are
+\[
+ \sum_j\left[F_j^\dagger F_j+\bar b(d_jD_t)^\dagger F_j+bF_j^\dagger d_jD_t\right].
+\]
+At fixed $j$, different $a$ have different center occupations and their cross terms have zero center trace. The four-body term from the fermionic anticommutation relations is $-\sum_{j,k}(d_kF_j)^\dagger(d_jF_k)$. Write $R$ for its weighted average over the six fields. Thus
+\begin{align}
+ S&=hH-\sum_a\sigma_aJ_a+R,\qquad h=\sum_Q\rho_Q|b|^2=\frac{389508015023}{437523254784},\label{eq:source}\\
+ \sigma_a&=-\frac23\sum_{Q,j}\rho_Q\big(v_{ja}^2+2bU_2(t,j;a)v_{ja}\big).\nonumber
+\end{align}
+The term containing $b$ is present only in the first two fields.
+
+\section{The double vacancy and the scalar filter}
+Let $Q_*=D_0^\dagger D_{25}$ and $\theta=1/91$. Since $D_0=d_1d_0$, with $n_j=d_j^\dagger d_j$ one has
+\[
+ Q_*^\dagger Q_*=D_{25}^\dagger(1-n_0)(1-n_1)D_{25}.
+\]
+For two marked pairs define $G_{e,k}=\sum_{p+r=e+k}U_1(p,r;e)D_rD_p$ and $D_e=\sum_{k\ge0}G_{e,k}^\dagger G_{e,k}$. Orthogonality gives $D=\sum_eD_e$. Interchanging the annihilated pairs fixes the amplitude and reverses their relative center oscillator, so odd $e$ have $D_e=0$.
+
+The constant and linear terms in the vacancy product average to $H$ and $-\sum_a V_aJ_a$. The term with both occupations is $(D_0D_{25})^\dagger D_0D_{25}$. Projecting its two equal-mass centers onto relative degree $e$ leaves center degree $25-e$. Distinct center labels have zero averaged cross term. With the factors $2/2$, $2/3$, $2/4$ from the translation average, this gives
+\begin{align}
+ \tw(Q_*^\dagger Q_*)&=H-\sum_aV_aJ_a+\sum_e\beta_e D_e,\label{eq:vac}\\
+ V_a&=\frac23\big(U_2(25,0;a)^2+U_2(25,1;a)^2\big),\qquad
+ \beta_e=\frac12 U_1(25,0;e)^2=2^{-26}\binom{25}e.\nonumber
+\end{align}
+In particular $V_a\ge0$ and $V_a=0$ for $a>26$. The binomial maximum gives
+\[
+ \beta_e\le\beta_* =\frac{1300075}{16777216},\qquad
+ \eta=\frac3{20},\qquad \zeta=1-\eta-\theta\beta_* =\frac{926012559}{1090519040}.
+\]
+
+For the exchange forms in \eqref{eq:exchange} take
+\begin{gather*}
+ \mathcal R=(-7/2,0,2,4,5,7,8,12,13,21,22,26,27,36,37),\\
+ G(k)=-4\prod_{r\in\mathcal R}\frac{k-r}{1-r},\qquad t_k=2\mathbf1_{\{k=1\}}+2^{-k}G(k).
+\end{gather*}
+At $k=1$ the weight vanishes. For all other nonnegative integers, $k(k-2)(k+7/2)$ and the six products from adjacent pairs of roots are nonnegative. The overall leading coefficient is positive. Write $G(k)=\sum_{j=0}^{15}g_j\binom kj$, where $g_j=\Delta^jG(0)$. From \eqref{eq:exchange}, $\sum_a\ell_{ka}z^a=(z+1/2)^k/(1+z/2)^{k+1}$. Multiplication by $2^{-k}\binom kj$ followed by the binomial series in $k$ gives $(4/3)(1+2z)^j/3^j$. Hence
+\begin{equation}
+ B=\sum_k t_k=2+2\sum_jg_j=\frac{2603866}{33108075},\qquad
+ e_a=\sum_k2^{-k}G(k)\ell_{ka}=\frac43\sum_jg_j\binom ja\frac{2^a}{3^j} .\label{eq:price}
+\end{equation}
+For $a=2,4,5,\ldots,15$ in increasing order, substitution into \eqref{eq:source}, \eqref{eq:vac}, and \eqref{eq:price} gives the integers $\lfloor10^6(e_a+\sigma_a+\theta V_a)\rfloor$ as
+\[
+ 139460,\quad1437,\quad32,\quad144,\quad32,\quad19,\quad650,\quad10193,\quad156,\quad35,\quad2160,\quad75,\quad500 .
+\]
+For example, $U_2(t,j;a)^2=\binom{t+j}t2^{t-a}K_2(t,j;a)^2/[\binom{t+j}a3^{t+j}]$. The minimum of the thirteen coefficients is $1394556735403324721/72753775843657002494400$ at $a=8$. At $a>15$ only $\theta V_a\ge0$ remains.
+
+The series converge on each particle sector since $\sum_k t_k<\infty$, $|\ell_{ka}|\le1$, and $\sum_aJ_a=(N-2)H$. Set $c=1-h-B-\theta$. Combining the identities gives
+\begin{align}
+ H^2-cH-\eta D
+  ={}& S+\theta\tw(Q_*^\dagger Q_*)+\sum_k t_kX_k+\sum_a(e_a+\sigma_a+\theta V_a)J_a \nonumber\\
+     &+(\zeta D-R)+\theta\sum_e(\beta_*-\beta_e)D_e .\label{eq:main}
+\end{align}
+It remains to prove $\zeta D-R\ge0$. This operator is the lift of a normally ordered four-body kernel. Positivity on four particles gives positivity on every particle sector by summing over four-element subsets.
+
+\section{The marked quartet trace}
+Work at fixed four-body center degree and intrinsic degree $L$. Let $\chi$ be the degree-one coefficient in the normalized relative oscillator of pair 12, and put $d=L-1$. Write $w$ for the common physical position of this pair on its diagonal and $x_3,x_4$ for the spectator positions. Set
+\[
+ g=w-(x_3+x_4)/2,\qquad s=(x_4-x_3)/\sqrt2,\qquad X=s^2/g^2 .
+\]
+An alternating polynomial is its Vandermonde times a symmetric polynomial. Taking the pair trace of the Vandermonde gives a scalar times $s(g^2-s^2/2)^2$. On the centered arguments $(w,w,x_3,x_4)$ the elementary generators $e_2,e_3,e_2^2-4e_4$ are proportional to $g^2(1+X),g^3X,g^4X(4+X)$, respectively. Each $g^j A(X)$ in this list satisfies $6A'(2)=jA(2)$, and multiplication preserves the condition. The symmetric residual degree is $r=d-5$. An odd residual degree requires a factor of $g^3X$. With $\epsilon=r\bmod2$ and $m=(r-3\epsilon)/2$ this proves the necessary form
+\begin{equation}
+ \chi=s^{1+2\epsilon}g^{d-1-2\epsilon}(X-2)^2F(X),\qquad
+ \deg F\le m,\quad 3F'(2)=mF(2).
+ \label{eq:trace}
+\end{equation}
+There are no physical traces for $d<5$ or $d=6$. The quotients in \eqref{eq:trace} cancel as polynomials. Positivity on this space proves the comparison on every physical trace. In the largest tested shell $d=15$, the actual trace dimension is five. Indeed the symmetric multiplier of the four-fermion Vandermonde has degree ten, with five monomials in the generators of degrees two, three, and four. The trace map is injective there because zero trace on one pair implies zero contact on all pairs by antisymmetry and hence Vandermonde-cubed divisibility, which requires degree at least 18.
+
+Define the orthonormal Jacobi oscillators
+\[
+ b=(\sqrt2w-\sqrt2 x_3)/\sqrt3,\qquad q=(2w+x_3-3x_4)/\sqrt{12},\qquad u=\sqrt2 b/q .
+\]
+Then $g=(\sqrt2b+q)/\sqrt3$, $s=(b-\sqrt2q)/\sqrt3$. For $\chi=q^d f(u)$ put $n_a=2^aa!(d-a)!$, $y_a=n_a[u^a]f(u)$. Its normalized coefficient in the $(b,q)$ monomials is $y_a/\sqrt{n_a}$. The double contact on the trace is the squared overlap with $sg^{d-1}/\sqrt{(d-1)!}$, which is
+\begin{equation}
+ M_D(y)=\frac{|b_d(y)|^2}{2\,3^d(d-1)!},\qquad
+ b_d(y)=\sum_a y_a\left[\binom{d-1}{a-1}-2\binom{d-1}a\right].
+ \label{eq:dc}
+\end{equation}
+When $d$ is even, \eqref{eq:trace} contains at least $s^3$, so \eqref{eq:dc} vanishes. A field contributes to the remainder through
+\begin{align}
+ M_Q(y)&=\lambda\!\sum_{j,h:\,v=t+j+h\ge d}
+ \frac{(v-d)!\,\overline{L_{jh}(y)}L_{hj}(y)}{3^d4^v j!h!},\qquad
+ L_{jh}(y)=\sum_{a\le d} y_a R_{ja}K_3(t+j-a,h;d-a).
+ \label{eq:quart}
+\end{align}
+For the two fields with a bare component take $R_{ja}=p_{ja}K_2(t,j;a)$ and $\lambda=\rho_Q/n^2$. For each of the four single-orbital fields put $R_{ja}=c_a\binom Ta$ and $\lambda=\rho_Q 3^T j!/(n^2 T!)$. The supports are the field tables above.
+
+To verify \eqref{eq:quart}, the field definitions give
+$\sqrt\lambda R_{ja}=\sqrt{\rho_Q}\,v_{ja}\sqrt{2^a3^{t+j}j!/[a!(t+j-a)!]}$.
+Coupling the fourth particle in $d_hF_j$ multiplies each normalized coefficient $y_a/\sqrt{n_a}$ by $U_3(t+j-a,h;d-a)$. Substituting \eqref{eq:rotation} gives $\sqrt\lambda L_{jh}(y)$ times the square root of the prefactor in \eqref{eq:quart}. Both relative oscillators here are reversed from \eqref{eq:rotation}, producing one common phase $(-1)^d$. On four particles $D_p\Psi$ is $\sqrt6$ times the center-$p$ coefficient of the marked trace. The next spectator annihilation contributes $\sqrt2$, whose square cancels the center-average factor $2/4$. For $D$ the remaining pair undergoes its normalized relative-one projection. Consequently
+\begin{equation}
+ \langle \zeta D-R\rangle_\Psi/6=\zeta M_D(y)+\sum_Q M_Q(y) .
+ \label{eq:resid}
+\end{equation}
+At $d>16$ each of the six fields in $R$ has $v\le16$ and contributes zero. At $d=16$ every surviving term has $j=h$ and is an absolute square. It remains to check ten degrees from 5 to 15.
+
+\section{The integer worksheet}
+Use $x=-(X-2)/[2(X+1)]$ and $F(X)=(X+1)^mP(x)$. The condition on $F$ in \eqref{eq:trace} is exactly $P'(0)=0$, so the monomials $1,x^2,\ldots,x^m$ span the test space. Use just 1 when $m<2$. Replace each monomial except the last by its difference with the next. This triangular change of basis has determinant one. In terms of $u$ one has $X=(u-2)^2/[2(1+u)^2]$ and $x=u(u+4)/[2(u^2+2)]$. For the monomial $x^i$ the trace coefficients, in a common shell normalization, are
+\begin{equation}
+ Y^{[i]}_a=\frac{n_a}{2^i}[u^a](u-2)^{1+2\epsilon}
+            [u(u+4)]^{2+i}(1+u)^\epsilon(u^2+2)^{m-i}.
+ \label{eq:rows}
+\end{equation}
+Apply the same successive differences to the rows of \eqref{eq:rows}. Let $M$ be the matrix of \eqref{eq:resid} on these difference columns. For each degree, let $E=\operatorname{diag}(2^{e_i})$, $W=\operatorname{diag}(w_i)$, and take $Z,k$ from the tables below. Define
+\begin{equation}
+ A=\frac{k}{d!}\,W^{-1}ZE^{-1}ME^{-1}Z^\mathsf{T}W^{-1}.
+ \label{eq:box}
+\end{equation}
+The arithmetic assertion is $|A_{ij}-C_{ij}|\le1/2$ for each printed entry of the symmetric integer matrix $C$. Each entry follows from \eqref{eq:dc}--\eqref{eq:rows} and \eqref{eq:box}. For example the $d=5$ row polynomial is $u^5+6u^4-32u^2$. Its normalized entry $A_{11}=4077496108532099892671/2032131065631473664000$ rounds to 2. The $d=15$ upper triangle is continued on a second line, in row-major order.
+\begin{center}\small
+\begin{tabular}{rrlll}
+\toprule
+$d$&$k$&$(e_i)$&$(w_i)$&upper triangle of $C$\\\midrule
+5&1&3&1&2\\
+7&1&4&1&3\\
+8&1&4&1&4\\
+9&6&$3,5$&$1,1$&$4,2,5$\\
+10&1&5&1&2\\
+11&8&$4,3,6$&$1,4/3,8/3$&$4,1,1,4,1,4$\\
+12&4&$4,5$&$1,4/3$&$2,0,2$\\
+13&48&$5,5,2,7$&$1,3,4/3,8/3$&$12,-2,5,2,11,0,-6,11,1,12$\\
+14&3&$5,5,3$&$1,4/3,4/3$&$4,1,-1,4,1,4$\\
+15&160&$5,5,1,2,8$&$1,1,4/3,4/3,3/2$&$39,-16,-3,1,12,40,-4,-5,-5,$\\
+&&&&$32,-4,-13,31,-7,40$\\\bottomrule
+\end{tabular}
+\end{center}
+For scalar degrees $Z=(1)$. The higher-dimensional transformations are
+\begin{gather*}
+ Z_9=Z_{12}=\begin{pmatrix}-1&1\\1&0\end{pmatrix},\qquad
+ Z_{11}=\begin{pmatrix}1&0&0\\-1&0&1\\1&1&0\end{pmatrix},\qquad
+ Z_{14}=\begin{pmatrix}1&1&0\\1&0&0\\0&0&1\end{pmatrix},\\[3pt]
+ Z_{13}=\begin{pmatrix}-1&1&1&1\\-2&4&1&1\\3&-4&-2&-3\\1&-1&-3&-4\end{pmatrix},\qquad
+ Z_{15}=\begin{pmatrix}0&1&-1&-1&-2\\2&-2&5&1&7\\-1&0&-1&1&0\\-3&3&-7&-1&-10\\-1&2&-4&-1&-6\end{pmatrix}.
+\end{gather*}
+Writing $s=\dim C$, the enclosure gives $2A\succeq2C-s I$ because $2|v^*(A-C)v|\le(\sum_i|v_i|)^2\le s\|v\|^2$. Row $i$ of $2C-s I$ has diagonal surplus $m_i=2C_{ii}-s-2\sum_{j\ne i}|C_{ij}|$. The ten surplus vectors, in degree order, are
+\begin{gather*}
+ (3),\ (5),\ (7),\ (2,4),\ (3),\ (1,1,1),\ (2,2),\ (2,2,6,2),\ (1,1,1),\ (9,15,11,23,1).
+\end{gather*}
+All are positive. The basis changes have determinant of absolute value one, except $|\det Z_{13}|=5$. Diagonal dominance therefore proves $M>0$ on every listed trace space. Together with the automatic shells this proves $\zeta D-R\ge0$. Equation \eqref{eq:main} yields the theorem, with
+\[
+ c-\frac1{50}=\frac{21264055031}{199073080926720}>0 .
+\]
+The finite polynomial calculations extend by density and boundedness to the full Bargmann space at fixed $N$.\hfill$\square$
+
+\paragraph{Independent arithmetic checks.}
+The accompanying \texttt{verify.py} implements the scalar and integer worksheets. Two separate programs implement the checks in other coordinates. The first uses intrinsic four-particle Slater determinants, formed as the nullspace of the center lowering operator. The ranks at $L=6,\ldots,17$ are $1,0,1,1,2,1,3,2,4,3,5,4$. The second uses Hermite-coordinate trace monomials constrained by spectator interchange, the three forbidden trimer channels, and vanishing spectator contact at even $d$. Its positive-pivot check on that space gives $M>2^{-21}G$ at $d=15$ and $M>2^{-23}G$ at $d=16$, where $G$ is the corresponding oscillator norm matrix. The three programs run with the Python standard library.
+\end{document}

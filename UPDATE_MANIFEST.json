@@ -1,0 +1,502 @@
+{
+  "version": "0.3-draft",
+  "preparation_revision": "cumulative",
+  "upstream_base_commit": "d852ea8d7a94266a73bff382ca599c412dfba36d",
+  "repository_url": "https://github.com/aseidelusa/laughlin-spectator-formalism",
+  "replaces_unapplied_delivery": "laughlin_spectator_v0.3-draft_update.zip",
+  "files_added": 57,
+  "files_replaced": 13,
+  "files_deleted": [],
+  "files": [
+    {
+      "path": "AI_ASSISTANCE.md",
+      "action": "replace",
+      "base_sha256": "c0258541611eaaa2ce07e1ddd2cc51eb521a3c452f31ba8bec8b50c0196ad2c7",
+      "sha256": "37a16ff84efa1eef403cc61f366b7cca46bbe4b41d06cb6eea74fe71d7c7ad10",
+      "bytes": 8795
+    },
+    {
+      "path": "CHANGELOG.md",
+      "action": "replace",
+      "base_sha256": "c0f9ea48c1a6b7dee1d3e518b63b8f2f17898d99d030babffb344d7ce11b680f",
+      "sha256": "eb04b6e7595f160205a8711e5eddc581ba17688b2bb33ba06c5a28163d00a355",
+      "bytes": 8074
+    },
+    {
+      "path": "CITATION.cff",
+      "action": "replace",
+      "base_sha256": "563f2c7582b00d283e602e6c6ab5e3a5217c40faa36776a3da20e25ff684676a",
+      "sha256": "f52df0d1edaeaaa1d3f222c0d1ced07bbe09ca04eeda0d24af003d37453c6f49",
+      "bytes": 1819
+    },
+    {
+      "path": "MANIFEST.json",
+      "action": "replace",
+      "base_sha256": "8aca03549a9fb538e361f33ff1c7fb3586b04b405abd8cebb9bb6bbff7486940",
+      "sha256": "d572d8752a32a93427cf139b1d3e80b6a253a61b4c46dc5a5ecda738142a9543",
+      "bytes": 50516
+    },
+    {
+      "path": "PROVENANCE.md",
+      "action": "replace",
+      "base_sha256": "fa3759ae0330d1af62573b04094b050d0fad5cae118a74c0a7baed1d3d9a6e08",
+      "sha256": "96c645d21fd1b342cd5ec0cf33313e5f01e4ad848e4417e40c42aa4eca4f6502",
+      "bytes": 17437
+    },
+    {
+      "path": "README.md",
+      "action": "replace",
+      "base_sha256": "7195155b5e9ecddaf257a3595ad54de6a8737b08cdc32918001cfcc6c1085fc5",
+      "sha256": "11ec42a2770683c0a660b7da562094553c4ce1e21bf9dbb9f08c60acc8ffd81b",
+      "bytes": 14747
+    },
+    {
+      "path": "RESULTS.md",
+      "action": "replace",
+      "base_sha256": "8af1ac363bc6bfd338b618ef159fe1418e642204ca7ddac6814d320866d58cf7",
+      "sha256": "35730287c988d5b7562c843bf6a1868ac3ca24d57339ab64abe0a2bd221c3bec",
+      "bytes": 9793
+    },
+    {
+      "path": "SHA256SUMS",
+      "action": "replace",
+      "base_sha256": "e31a163f6aee9c80ee6289c52d1fbde986812290e04259d4e766ff75dbdcf96f",
+      "sha256": "c7ab425267a58b7d4a94083a5df56887a23ed32cb3cdcdd8d88704498262ed1e",
+      "bytes": 19134
+    },
+    {
+      "path": "bosonic_v0/README.md",
+      "action": "replace",
+      "base_sha256": "ab8f5c77e776ba7872256260d8f841b649f9420ccc1af4da92d9a7a6e197c803",
+      "sha256": "083ceed54135faf42909affbc1477650a2a4b445de3754f89db7d7b2e0005868",
+      "bytes": 2307
+    },
+    {
+      "path": "bosonic_v0/analytic/README.md",
+      "action": "replace",
+      "base_sha256": "bdab3f9e0bddaf23bbb6a9ff0915fd8862a49f4d109efc922cd4c1da95a8b69a",
+      "sha256": "1e8b82eaaabcf5ab3db98788e5e369800c6c094b5c1dd225d0d2c12c614a3426",
+      "bytes": 4102
+    },
+    {
+      "path": "fermionic_v1/README.md",
+      "action": "replace",
+      "base_sha256": "b65baafe25bf221569c69be80449895c86ba944dabc6e4a50d6a3e0b7ba39366",
+      "sha256": "ede1e6893d1ea69e712e029e9b8d4b62bddc8d7611bfc7c25bbfea4b2f1b4946",
+      "bytes": 4702
+    },
+    {
+      "path": "fermionic_v1/analytic/Fermionic_V1_Human_Checkable_Proofs.pdf",
+      "action": "add",
+      "base_sha256": null,
+      "sha256": "9ce68b4dd6b56fa93b520550ef38c0da5dd6a77b14d90ca63919ec53af7de851",
+      "bytes": 170707
+    },
+    {
+      "path": "fermionic_v1/analytic/Fermionic_V1_Human_Checkable_Proofs.tex",
+      "action": "add",
+      "base_sha256": null,
+      "sha256": "5c96542e3dad1e872749e63e1c53232730581c9a5a1aa1be632a426263088f4e",
+      "bytes": 45947
+    },
+    {
+      "path": "fermionic_v1/analytic/README.md",
+      "action": "add",
+      "base_sha256": null,
+      "sha256": "08f6afe3f1d1fb9a8e55e427c9f45d18ad8a54b7d31a8ec0e0f2adc3682d6bf0",
+      "bytes": 8123
+    },
+    {
+      "path": "fermionic_v1/analytic/seven_field/README.md",
+      "action": "add",
+      "base_sha256": null,
+      "sha256": "ae03bd964f53b096b11f882b24f9941365f2b92897db16f6aa5b1a80942ecad6",
+      "bytes": 2695
+    },
+    {
+      "path": "fermionic_v1/analytic/seven_field/SHA256SUMS",
+      "action": "add",
+      "base_sha256": null,
+      "sha256": "af6227f500531b27b49f8c1bf1dd937de9e0f6baef22c78869e2e19f8da4764c",
+      "bytes": 840
+    },
+    {
+      "path": "fermionic_v1/analytic/seven_field/audit_hermite.py",
+      "action": "add",
+      "base_sha256": null,
+      "sha256": "427f02cb8ad99dc6d5a9c89f05daa7b50b6c30702285438d4da05961c1e7509f",
+      "bytes": 5698
+    },
+    {
+      "path": "fermionic_v1/analytic/seven_field/audit_slater.py",
+      "action": "add",
+      "base_sha256": null,
+      "sha256": "9930556bbd87050b8dc697230623089815a4e3f3bbb759ee0b0697dd5bbc7364",
+      "bytes": 9046
+    },
+    {
+      "path": "fermionic_v1/analytic/seven_field/certificate.json",
+      "action": "add",
+      "base_sha256": null,
+      "sha256": "54a5877d5a94d1a7fbcd7c17e886aab484ae450020da114729fe4c44fcac3dd5",
+      "bytes": 4358
+    },
+    {
+      "path": "fermionic_v1/analytic/seven_field/hermite-transcript.txt",
+      "action": "add",
+      "base_sha256": null,
+      "sha256": "62a9f4720b5d21ae1adff9d06fa80c59fcef96c692408ec5f7137e9e99648c48",
+      "bytes": 505
+    },
+    {
+      "path": "fermionic_v1/analytic/seven_field/seven_field_gap.pdf",
+      "action": "add",
+      "base_sha256": null,
+      "sha256": "0cedeae471cf71baf3d0848cc99daff43f5e233293fa85d8f05353ee9f0a02d2",
+      "bytes": 295845
+    },
+    {
+      "path": "fermionic_v1/analytic/seven_field/seven_field_gap.tex",
+      "action": "add",
+      "base_sha256": null,
+      "sha256": "c1f15fc9ef3754b13dcc268c5a9c6936513d946ee84eba82b3d6af71dc4b8f7f",
+      "bytes": 18320
+    },
+    {
+      "path": "fermionic_v1/analytic/seven_field/slater-transcript.txt",
+      "action": "add",
+      "base_sha256": null,
+      "sha256": "5a255b82a30ced6bda3043f40b7a3cb3a804351eec8f0151feae15c7d9669dc4",
+      "bytes": 657
+    },
+    {
+      "path": "fermionic_v1/analytic/seven_field/verify.py",
+      "action": "add",
+      "base_sha256": null,
+      "sha256": "59fe330a45db64f50e0b6e064b36a9181e15d74254e9519b3523898f348f5d95",
+      "bytes": 6168
+    },
+    {
+      "path": "fermionic_v1/analytic/seven_field/worksheet-transcript.txt",
+      "action": "add",
+      "base_sha256": null,
+      "sha256": "8455701f554d1d90d673b8a61de143672dbf8a6e7cf68500e1147131bad85327",
+      "bytes": 1011
+    },
+    {
+      "path": "fermionic_v1/analytic/two_field/AUDIT.md",
+      "action": "add",
+      "base_sha256": null,
+      "sha256": "5de26497af904fa8b52c82534561271c02107fd61179133685d8acb59b2e3e9e",
+      "bytes": 7516
+    },
+    {
+      "path": "fermionic_v1/analytic/two_field/README.md",
+      "action": "add",
+      "base_sha256": null,
+      "sha256": "c91c6f54c27c527188a2fae6a100c6571e5b7beda9a29f9cd09dd2a297aedfae",
+      "bytes": 788
+    },
+    {
+      "path": "fermionic_v1/analytic/two_field/SHA256SUMS",
+      "action": "add",
+      "base_sha256": null,
+      "sha256": "a0f3292387d490300a25887110aa150eada2513693ecd4e89168e57605720af1",
+      "bytes": 1087
+    },
+    {
+      "path": "fermionic_v1/analytic/two_field/contact_reserve.py",
+      "action": "add",
+      "base_sha256": null,
+      "sha256": "7acdce59f2d660ddd12c29ce31d2484227ccc7e3472e5c2615aa3c6506c0da39",
+      "bytes": 1382
+    },
+    {
+      "path": "fermionic_v1/analytic/two_field/grid128-boxes.log",
+      "action": "add",
+      "base_sha256": null,
+      "sha256": "8b47885cb2c9c49056befdfea04bf2c7c1da9b6797f47a0a1e02f8f38b36517b",
+      "bytes": 547
+    },
+    {
+      "path": "fermionic_v1/analytic/two_field/grid128_boxes.py",
+      "action": "add",
+      "base_sha256": null,
+      "sha256": "772fd0fcd3728819a3b2d22f6ed1616d981a7b6cf5575b435195bf3ba9c0e943",
+      "bytes": 1829
+    },
+    {
+      "path": "fermionic_v1/analytic/two_field/grid128_worksheet.pdf",
+      "action": "add",
+      "base_sha256": null,
+      "sha256": "48c00bc7ab5ff3ee00a31b1740995b3d4a7e1c62fc902e4eeea73425e33a4d88",
+      "bytes": 146427
+    },
+    {
+      "path": "fermionic_v1/analytic/two_field/grid128_worksheet.tex",
+      "action": "add",
+      "base_sha256": null,
+      "sha256": "a6c6602e8377b9f3485b218bf0b41bb43e0130549cd78874f1453e00ad30712d",
+      "bytes": 2450
+    },
+    {
+      "path": "fermionic_v1/analytic/two_field/jet_bound.py",
+      "action": "add",
+      "base_sha256": null,
+      "sha256": "473a0d67b00d43fd4c5d78decb43d3af1734263f43fa6b7c0a37d61592dbdde0",
+      "bytes": 1641
+    },
+    {
+      "path": "fermionic_v1/analytic/two_field/two_field_addendum.pdf",
+      "action": "add",
+      "base_sha256": null,
+      "sha256": "35ae06f5ea6f6cd03890229eaad4b9025ff1e282cd07fc7404adf1dc13dab8ca",
+      "bytes": 189902
+    },
+    {
+      "path": "fermionic_v1/analytic/two_field/two_field_addendum.tex",
+      "action": "add",
+      "base_sha256": null,
+      "sha256": "dd6b8f3fb79a9c4400e8be242f5a6a34ce57a1f3f1074c12e1f6a8e2ebd829d8",
+      "bytes": 3166
+    },
+    {
+      "path": "fermionic_v1/analytic/two_field/two_field_proof.pdf",
+      "action": "add",
+      "base_sha256": null,
+      "sha256": "de0006008afc7ba969d8670fc35fda628be41bca5b7a5d913c0c17ba566c15d9",
+      "bytes": 231386
+    },
+    {
+      "path": "fermionic_v1/analytic/two_field/two_field_proof.tex",
+      "action": "add",
+      "base_sha256": null,
+      "sha256": "3422c85ca2d8879d591a87d460cc27cea607c65c368cf91653b7f3bf15629bb0",
+      "bytes": 13420
+    },
+    {
+      "path": "fermionic_v1/analytic/two_field/worksheet.py",
+      "action": "add",
+      "base_sha256": null,
+      "sha256": "b86ff842c484f7e03d5c8894a45dd3e7af55a3e3752d38cc0a939524feffaff3",
+      "bytes": 6154
+    },
+    {
+      "path": "fermionic_v1/compact_rational/README.md",
+      "action": "add",
+      "base_sha256": null,
+      "sha256": "8fba9da7373411a004017749bcd6dc5ee23099a6cddf686225a354e8d8bf1a2e",
+      "bytes": 4060
+    },
+    {
+      "path": "fermionic_v1/compact_rational/REVIEW.md",
+      "action": "add",
+      "base_sha256": null,
+      "sha256": "c63aaa91632c74734e367e3404ba7d7acf71b6fa6224553314eb097efbcd145a",
+      "bytes": 5989
+    },
+    {
+      "path": "fermionic_v1/compact_rational/Spectator_Estimates_Plane_and_Sphere.pdf",
+      "action": "add",
+      "base_sha256": null,
+      "sha256": "e524329ba6347707adc67c59ad539c24d7e4729ac088081f45a583c3b4ff164b",
+      "bytes": 237747
+    },
+    {
+      "path": "scripts/refresh_inventory.py",
+      "action": "add",
+      "base_sha256": null,
+      "sha256": "75918672437a27d69bca3c056a581e489071bc3e6d948d33ab225bbec58f0730",
+      "bytes": 3134
+    },
+    {
+      "path": "scripts/verify_all.py",
+      "action": "replace",
+      "base_sha256": "b79cb0e9a3aeb469124562005426433775a310fcf157dc53b64ad7b521d072dd",
+      "sha256": "04bc3c0e09e42a22fc0bbfd6a039e580389c0013c3b7066811d36254425d2167",
+      "bytes": 2590
+    },
+    {
+      "path": "verification/README.md",
+      "action": "replace",
+      "base_sha256": "07ea4c7b5a82d00179526de17782e8a2ef6203fa0835f30317aeec5a2f952edc",
+      "sha256": "85fb95da05f7d625535f904bef6572cd053e8a33bffdca1dcc643cd4eb4d444b",
+      "bytes": 5891
+    },
+    {
+      "path": "verification/analytic/fermionic_v1_planar/README.md",
+      "action": "add",
+      "base_sha256": null,
+      "sha256": "3eac526784767f0f9519028024114182bc0114eb09bd3a6c1701ced25ea9545b",
+      "bytes": 5292
+    },
+    {
+      "path": "verification/analytic/fermionic_v1_planar/seven_field_audit_hermite.stderr.txt",
+      "action": "add",
+      "base_sha256": null,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "verification/analytic/fermionic_v1_planar/seven_field_audit_hermite.stdout.txt",
+      "action": "add",
+      "base_sha256": null,
+      "sha256": "62a9f4720b5d21ae1adff9d06fa80c59fcef96c692408ec5f7137e9e99648c48",
+      "bytes": 505
+    },
+    {
+      "path": "verification/analytic/fermionic_v1_planar/seven_field_audit_slater.stderr.txt",
+      "action": "add",
+      "base_sha256": null,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "verification/analytic/fermionic_v1_planar/seven_field_audit_slater.stdout.txt",
+      "action": "add",
+      "base_sha256": null,
+      "sha256": "5a255b82a30ced6bda3043f40b7a3cb3a804351eec8f0151feae15c7d9669dc4",
+      "bytes": 657
+    },
+    {
+      "path": "verification/analytic/fermionic_v1_planar/seven_field_sha256sum.stderr.txt",
+      "action": "add",
+      "base_sha256": null,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "verification/analytic/fermionic_v1_planar/seven_field_sha256sum.stdout.txt",
+      "action": "add",
+      "base_sha256": null,
+      "sha256": "7310d75042c7ca8d068d0a4441568e0ddd640e4438d0f027140558e3ff18911f",
+      "bytes": 220
+    },
+    {
+      "path": "verification/analytic/fermionic_v1_planar/seven_field_verify.stderr.txt",
+      "action": "add",
+      "base_sha256": null,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "verification/analytic/fermionic_v1_planar/seven_field_verify.stdout.txt",
+      "action": "add",
+      "base_sha256": null,
+      "sha256": "8455701f554d1d90d673b8a61de143672dbf8a6e7cf68500e1147131bad85327",
+      "bytes": 1011
+    },
+    {
+      "path": "verification/analytic/fermionic_v1_planar/two_field_contact_reserve.stderr.txt",
+      "action": "add",
+      "base_sha256": null,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "verification/analytic/fermionic_v1_planar/two_field_contact_reserve.stdout.txt",
+      "action": "add",
+      "base_sha256": null,
+      "sha256": "a8e0ca57d0d6f35f0c961b7434c106283877b3bf2ebe99b6b2996a14926ea3c6",
+      "bytes": 702
+    },
+    {
+      "path": "verification/analytic/fermionic_v1_planar/two_field_grid128_boxes.stderr.txt",
+      "action": "add",
+      "base_sha256": null,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "verification/analytic/fermionic_v1_planar/two_field_grid128_boxes.stdout.txt",
+      "action": "add",
+      "base_sha256": null,
+      "sha256": "e503263ba684622dcce2fe6d0c57a697d779b14ae4a57a4d58266a2c36fa5030",
+      "bytes": 568
+    },
+    {
+      "path": "verification/analytic/fermionic_v1_planar/two_field_jet_bound.stderr.txt",
+      "action": "add",
+      "base_sha256": null,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "verification/analytic/fermionic_v1_planar/two_field_jet_bound.stdout.txt",
+      "action": "add",
+      "base_sha256": null,
+      "sha256": "78f5e249e65f302dd68ef77de2895c28cb03dbd6261747c9c98890e78e9b908c",
+      "bytes": 603
+    },
+    {
+      "path": "verification/analytic/fermionic_v1_planar/two_field_sha256sum.stderr.txt",
+      "action": "add",
+      "base_sha256": null,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "verification/analytic/fermionic_v1_planar/two_field_sha256sum.stdout.txt",
+      "action": "add",
+      "base_sha256": null,
+      "sha256": "e2f8939545bb663146dfafe1b125f084520ba2c6f4ddcb7456e7a2eabab62809",
+      "bytes": 281
+    },
+    {
+      "path": "verification/analytic/fermionic_v1_planar/two_field_worksheet.stderr.txt",
+      "action": "add",
+      "base_sha256": null,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "verification/analytic/fermionic_v1_planar/two_field_worksheet.stdout.txt",
+      "action": "add",
+      "base_sha256": null,
+      "sha256": "a7262a71f978acee176a1fa759e3081cc8b29434e43f11537543c6fdc3da4cda",
+      "bytes": 362
+    },
+    {
+      "path": "verification/analytic/fermionic_v1_planar/verification.json",
+      "action": "add",
+      "base_sha256": null,
+      "sha256": "6b6f47359307ee0b3d8312cbceae1088d4941f3c21c14dad4c083db22a85dfaf",
+      "bytes": 32366
+    },
+    {
+      "path": "verification/compact_rational/fermionic_v1/README.md",
+      "action": "add",
+      "base_sha256": null,
+      "sha256": "154f27b017b6fb9c5ada18698b921d00bd68d7bc91bb5108a94bca48e00d38de",
+      "bytes": 2387
+    },
+    {
+      "path": "verification/compact_rational/fermionic_v1/check_scalar_budget.py",
+      "action": "add",
+      "base_sha256": null,
+      "sha256": "f9eb31b22825f8fc1dc55f84d05690d9fd0c7779f1363c4ecd2370d3851ed6de",
+      "bytes": 5467
+    },
+    {
+      "path": "verification/compact_rational/fermionic_v1/scalar_budget_checks.json",
+      "action": "add",
+      "base_sha256": null,
+      "sha256": "9963361c40257bc3942d41cd1d5fe144c900594cf884fe53c22bb0d36acf5e9f",
+      "bytes": 2798
+    },
+    {
+      "path": "verification/v0.3_cumulative_update.json",
+      "action": "add",
+      "base_sha256": null,
+      "sha256": "a077420c89ac3b05ed9967e6c0f8a5d2edbc98d039c8ce43b161f580c6371dc1",
+      "bytes": 30508
+    },
+    {
+      "path": "verification/v0.3_update.json",
+      "action": "add",
+      "base_sha256": null,
+      "sha256": "3f8ed64ac5e0fbb2649efb2150c0f9012518f802b91586c51bb4223c2095e6f5",
+      "bytes": 12654
+    }
+  ]
+}

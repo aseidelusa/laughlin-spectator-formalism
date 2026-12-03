@@ -1,0 +1,4 @@
+profile {'0': ['mod0/0'], '2': ['mod0/0']} T 25 source p ['158/207', '-45/112', '73/74', '43/44', '4/5', '1', '17/12', '15/23', '1/91'] retention 3/20 effective quartet budget 926012559/1090519040
+exchange nonnegative for k=0..38 and beyond final root; price 2603866/33108075 scalar gap 20013628367827/995365404633600 0.02010681532094652 gap−1/50 21264055031/199073080926720
+trimer coefficient minimum below exchange support 1394556735403324721/72753775843657002494400 at 8 positive high-shell packet 26
+exact direct Slater ranks at intrinsic L=6..17 [1, 0, 1, 1, 2, 1, 3, 2, 4, 3, 5, 4] largest 5 uniform bound on two-hole quartet price 1300075/16777216
