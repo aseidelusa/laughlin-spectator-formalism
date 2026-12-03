@@ -12,7 +12,7 @@ Use the [computational guide](computational/README.md) for the original reports,
 
 All 39 original files in `computational/`, including the report, source, internal checksums, discovery records, and historical verification outputs, retain their exact bytes. A missing AI notice in an imported report or source is not a claim that it was produced without AI. Read or redistribute the historical report with this guide and the root disclosure.
 
-The exact tools/models used for every calculation or passage are not consistently established. This guide does not infer precise versions from informal model names or assign all fermionic work to Astra 6.2 Ultra solely because that model was used for Xiang Tang's bosonic draft.
+The exact tools/models used for every calculation or passage are not consistently established. This guide does not infer precise versions from informal model names or assign all fermionic work to Astra 6.2 Ultra.
 
 ## Verification status
 
