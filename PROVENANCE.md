@@ -1,6 +1,12 @@
 # Provenance and version relationships
 
-## Prepared v0.4-draft
+## Archived v0.4-draft
+
+GitHub published v0.4-draft at `2026-12-06T05:30:36Z` (5 December 2026, 23:30:36 in Chicago). The Zenodo record names Alexander Seidel and Xiang Tang, gives the citation date as 6 December 2026, and links to the GitHub tag at commit `afc33c6c4d227f8c2449b8162c6236e098516cda`. [DOI 10.5281/zenodo.24886288](https://doi.org/10.5281/zenodo.24886288)
+
+The tagged GitHub tree passed its inventory and checksum check across all 180 files. Zenodo's reported archive size and checksum are recorded in `MANIFEST.json` as catalog metadata. Verification covered the public records, the tag, and the GitHub tree. This follow-up supplies citation metadata for the default branch.
+
+### Preparation
 
 The base is public main commit `b052e4c283b24bbffbeb87e14c1fda838ea21214`. The new physical package is selected from the archive supplied for this update, `bosonic_two_inequality_sdp.zip` (11,092,142 bytes, SHA-256 `2a4d57b5e0470cb452efc5aa93badca1390b7a6d8c32655c90581ad6de5f386b`). All 915 entries in the source archive's internal checksum file passed. The manifest records the identity of the supplied ZIP under its supplied filename.
 
@@ -111,7 +117,7 @@ This cumulative update includes the earlier unapplied preparation: the two selec
 
 The earlier preparation compared the source trees against the upstream base and supplied planar packages and ran the short exact checks from packaged copies. Its record remains `verification/v0.3_update.json`, with detailed transcripts in `verification/analytic/fermionic_v1_planar/`. The cumulative revision preserves those records and source files, checks the new scalar budget, and records its current preservation checks in `verification/v0.3_cumulative_update.json`. It does not relabel prior computational runs as fresh runs. The file inventory and root checksums are regenerated after all content changes.
 
-The published tag is `v0.3-draft`. `CITATION.cff` now records its assigned DOI and Zenodo publication date and retains `v0.2-draft` as a previous reference. The original archive contains the preparation-stage metadata that existed when the release was made. This later documentation update records the publication facts on the current branch and regenerates its inventory and checksums. It does not move the published tag or change the archived research files.
+The v0.3-draft publication follow-up recorded that release’s DOI and dates on the branch after archiving. The current citation file includes v0.3-draft and v0.2-draft as previous references.
 
 ## Licensing
 

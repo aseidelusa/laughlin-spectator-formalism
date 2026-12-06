@@ -1,8 +1,8 @@
 # Spectator methods for Laughlin spectral gaps
-**Archived release (`v0.3-draft`):** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24770781.svg)](https://doi.org/10.5281/zenodo.24770781)
+**Archived release (`v0.4-draft`):** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24886288.svg)](https://doi.org/10.5281/zenodo.24886288)
 
 **Alexander Seidel and Xiang Tang**  
-Prepared snapshot **0.4-draft** · 5 December 2026 (America/Chicago) · Manuscript in preparation
+Published research snapshot **v0.4-draft** · 5 December 2026 (America/Chicago) · Manuscript in preparation
 
 [GitHub repository](https://github.com/aseidelusa/laughlin-spectator-formalism)
 
@@ -94,11 +94,11 @@ The [verification guide](verification/README.md) links the successful checks, ex
 
 Please cite the specific archived release used in your work. Author and version metadata are provided in [CITATION.cff](CITATION.cff). The associated manuscript is in preparation; its citation will be added when available.
 
-The published release is **`v0.3-draft`**, archived at [DOI 10.5281/zenodo.24770781](https://doi.org/10.5281/zenodo.24770781). It was published on GitHub at **23:54 on 2 December 2026 (America/Chicago)**. Zenodo records the publication date as **3 December 2026**, which is the archived release date recorded in `CITATION.cff`.
+Seidel, Alexander, and Xiang Tang (2026). *Spectator methods for Laughlin spectral gaps: research materials*, v0.4-draft. Zenodo. [DOI 10.5281/zenodo.24886288](https://doi.org/10.5281/zenodo.24886288).
 
-The version DOI identifies [tag `v0.3-draft`](https://github.com/aseidelusa/laughlin-spectator-formalism/tree/v0.3-draft), at commit `c9c9e1f050f41d10ef787ac5c6f0c2bf7f5bbafb`. The [all-versions DOI](https://doi.org/10.5281/zenodo.24739418) groups the project's archived versions; cite the version-specific DOI when referring to these exact research materials. The preceding `v0.2-draft` release remains available at [DOI 10.5281/zenodo.24739419](https://doi.org/10.5281/zenodo.24739419).
+GitHub published the release at 23:30:36 on 5 December 2026 in Chicago. The Zenodo citation date is 6 December 2026. The archived tag identifies commit `afc33c6c4d227f8c2449b8162c6236e098516cda`. [GitHub release](https://github.com/aseidelusa/laughlin-spectator-formalism/releases/tag/v0.4-draft)
 
-The base of this draft includes a publication-metadata follow-up made after archiving. It records the assigned DOI and dates and refreshes the current inventory and checksums. That follow-up preserved the archived research files and verification evidence. The v0.4-draft adds the planar half-gap package. The published tag is retained; this follow-up does not constitute another research release. The word “draft” describes the research documents' maturity; the associated manuscript remains in preparation.
+Earlier snapshots are available at [v0.3-draft](https://doi.org/10.5281/zenodo.24770781) and [v0.2-draft](https://doi.org/10.5281/zenodo.24739419). The [all-versions DOI](https://doi.org/10.5281/zenodo.24739418) groups the archived versions.
 
 ## Licensing
 

@@ -1,5 +1,9 @@
 # Changes between research snapshots
 
+## Publication metadata for v0.4-draft
+
+Recorded the assigned Zenodo version DOI and citation date, the published tag and its commit, and the release time on GitHub. Refreshed the branch inventory and checksums. [DOI 10.5281/zenodo.24886288](https://doi.org/10.5281/zenodo.24886288)
+
 ## 0.4-draft — prepared 5 December 2026 (America/Chicago)
 
 - Added the uniform planar bosonic physical half-gap proof, with exact lower bounds of `0.534341161156462585...` from one Gram witness and `0.534751907789950963953...` from two.

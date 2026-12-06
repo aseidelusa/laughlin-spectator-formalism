@@ -2,7 +2,7 @@
   "version": "0.4-draft",
   "snapshot_date": "2026-12-05",
   "date_timezone": "America/Chicago",
-  "publication_status": "Prepared draft",
+  "publication_status": "Published and archived on Zenodo. This branch snapshot includes the subsequent publication metadata.",
   "supersedes": "v0.3-draft (DOI 10.5281/zenodo.24770781)",
   "source_materials": [
     {
@@ -254,13 +254,13 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 9853,
-      "sha256": "fb7caa548f3aee09009bb5fd6ca855cab14543c0d53c03bbe48835cafc1b1358"
+      "bytes": 10137,
+      "sha256": "04575775c958c3908d2ae5057d9349dbc6590492a88540875a917e4cf89efc49"
     },
     {
       "path": "CITATION.cff",
-      "bytes": 2376,
-      "sha256": "6bb82e268242c4ee4b9237fd96166e99dd189c572fc238cbd5e093aa1d28ef73"
+      "bytes": 2406,
+      "sha256": "079ebca48dcf1cf21520943def8c8ac94f398e25a11a2ef0675a2763b0030c15"
     },
     {
       "path": "LICENSE-CC-BY-4.0",
@@ -279,13 +279,13 @@
     },
     {
       "path": "PROVENANCE.md",
-      "bytes": 19950,
-      "sha256": "bc170930028d960d09162c762a93f67ba2c1688f7a4e3362ef0662369b92271e"
+      "bytes": 20368,
+      "sha256": "525c313feaad7c559704f64359611ae763663dc2ec74b981ad04c7aa35d720ad"
     },
     {
       "path": "README.md",
-      "bytes": 16180,
-      "sha256": "bf3bc4a7864c5e74a7f025e921cf688183a8efe8c3aec0fa2a78037ea9f6f1a3"
+      "bytes": 15603,
+      "sha256": "dd7fbeb06ebbe5b3eacc9f4f8116c580b2f7ada8c33eb7ad0d1360dde017088e"
     },
     {
       "path": "RESULTS.md",
@@ -1138,7 +1138,7 @@
       "sha256": "3f8ed64ac5e0fbb2649efb2150c0f9012518f802b91586c51bb4223c2095e6f5"
     }
   ],
-  "documentation_revision": "Physical half-gap proof and verification, with historical result and provenance records retained.",
+  "documentation_revision": "v0.4-draft publication metadata and refreshed branch checksums.",
   "repository_url": "https://github.com/aseidelusa/laughlin-spectator-formalism",
   "licensing": {
     "scope_document": "LICENSE.md",
@@ -1329,5 +1329,35 @@
     "two_inequality": "9672673393811621593703786856741139517110727/18088151258379465809011639049600472000000000",
     "scope": "Physical planar V0 for every N >= 2 and angular momentum, including center-of-mass descendants",
     "verification": "verification/bosonic_v0_physical_half_gap.txt"
+  },
+  "release_tag": "v0.4-draft",
+  "release_commit": "afc33c6c4d227f8c2449b8162c6236e098516cda",
+  "release_url": "https://github.com/aseidelusa/laughlin-spectator-formalism/releases/tag/v0.4-draft",
+  "release_date": "2026-12-06",
+  "release_date_status": "Zenodo publication date",
+  "release_date_local": "2026-12-05",
+  "release_date_local_timezone": "America/Chicago",
+  "doi": "10.5281/zenodo.24886288",
+  "publication_record": {
+    "github_release_url": "https://github.com/aseidelusa/laughlin-spectator-formalism/releases/tag/v0.4-draft",
+    "github_metadata_source": "https://api.github.com/repos/aseidelusa/laughlin-spectator-formalism/releases/tags/v0.4-draft",
+    "github_published_at_utc": "2026-12-06T05:30:36Z",
+    "github_published_at_local": "2026-12-05T23:30:36-06:00",
+    "release_tag": "v0.4-draft",
+    "release_commit": "afc33c6c4d227f8c2449b8162c6236e098516cda",
+    "version_doi": "10.5281/zenodo.24886288",
+    "concept_doi": "10.5281/zenodo.24739418",
+    "zenodo_record_id": 24886288,
+    "zenodo_metadata_source": "https://zenodo.org/api/records/24886288",
+    "zenodo_publication_date": "2026-12-06",
+    "zenodo_created_at_utc": "2026-12-06T05:30:41.489578+00:00",
+    "zenodo_archive": {
+      "name": "aseidelusa/laughlin-spectator-formalism-v0.4-draft.zip",
+      "download_url": "https://zenodo.org/api/records/24886288/files/aseidelusa/laughlin-spectator-formalism-v0.4-draft.zip/content",
+      "bytes": 5277315,
+      "advertised_checksum": "md5:b5712f8222ed498b5598f932eefa666d",
+      "checksum_verified_locally": false
+    },
+    "verification_scope": "Read public GitHub and Zenodo record metadata, resolved the tag, and verified all 180 files of the tagged GitHub snapshot against its inventory and root checksums."
   }
 }

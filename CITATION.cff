@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: 'This is the prepared v0.4-draft snapshot. Cite the specific archived release when using archived materials.'
+message: 'Please cite the archived v0.4-draft release using DOI 10.5281/zenodo.24886288.'
 title: 'Spectator methods for Laughlin spectral gaps: research materials'
 type: software
 authors:
@@ -8,6 +8,8 @@ authors:
   - family-names: Tang
     given-names: Xiang
 version: 0.4-draft
+doi: '10.5281/zenodo.24886288'
+date-released: '2026-12-06'
 url: 'https://github.com/aseidelusa/laughlin-spectator-formalism'
 # Historical v0.3-draft publication record follows.
 # GitHub publication: 2026-12-03T05:54:14Z, or 2026-12-02 23:54:14 America/Chicago.
