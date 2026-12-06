@@ -11,6 +11,11 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 JOBS = {
+    'boson_half_gap': ('bosonic_v0/physical_half_gap', [
+        ['root/exact_physical.py', 'gram_next/successor/eff14b.js', 'gram_next/successor/effHalf12a.js'],
+        ['root/physical_staircase_refinement.py'],
+        ['root/physical_two_slopes.py'],
+    ]),
     'boson': ('bosonic_v0/computational', [['verify.py']]),
     'fermion10': ('fermionic_v1/computational', [['verify_compact.py', 'data/compact_M9_P7.json']]),
     'fermion11': ('fermionic_v1/computational', [['verify_compact.py', 'data/compact_M10_P8.json']]),

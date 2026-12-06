@@ -1,5 +1,9 @@
 # Verification and mathematical audit records
 
+## Planar bosonic physical half-gap
+
+Run `python3 scripts/verify_all.py boson_half_gap` from the repository root. The [fresh transcript](bosonic_v0_physical_half_gap.txt) records the independent integer reconstruction and both frozen JavaScript replays, the two staircase scalar checks, and the exact crossing. The [physical proof](../bosonic_v0/physical_half_gap/planar_physical_half_gap.pdf) supplies the analytic lift and physical range restrictions.
+
 The computational records were produced in fresh working copies during review and snapshot preparation. Original computational package files, including historical verification output, are preserved. The separate analytic-review records are indexed below.
 
 ## Computational certificates

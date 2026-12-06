@@ -2,7 +2,7 @@
 **Archived release (`v0.3-draft`):** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24770781.svg)](https://doi.org/10.5281/zenodo.24770781)
 
 **Alexander Seidel and Xiang Tang**  
-Research snapshot **0.3-draft** · Released 2 December 2026 (America/Chicago) · Manuscript in preparation
+Prepared snapshot **0.4-draft** · 5 December 2026 (America/Chicago) · Manuscript in preparation
 
 [GitHub repository](https://github.com/aseidelusa/laughlin-spectator-formalism)
 
@@ -24,6 +24,8 @@ See [AI_ASSISTANCE.md](AI_ASSISTANCE.md) for the division of roles and known lim
 
 ## Main results
 
+The new [planar bosonic physical half-gap proof](bosonic_v0/physical_half_gap/README.md) gives $H_{N,L}^2\succeq d H_{N,L}$ with $d=0.534751907789950963953\ldots>1/2$ for every $N\ge2$ and every planar angular momentum, including center-of-mass descendants. The single-witness proof already gives $0.534341161156462585\ldots$. The result concerns the physical extraction range. The whole-space spectator and spherical bounds retain the scopes listed below.
+
 The normalization is one unit per unordered-pair pseudopotential projector. The gap denotes the bottom of the positive spectrum, above the full zero-mode space when zero modes are present.
 
 | Result | Lower bound | Scope and supporting argument |
@@ -31,7 +33,9 @@ The normalization is one unit per unordered-pair pseudopotential projector. The 
 | Bosonic $V_0$: analytic proof | $\gamma=86493971/1025024000=0.0843823861\ldots>1/12$ | Full plane, uniformly in particle number and angular momentum; the same constant in the spherical thermodynamic lower limit |
 | Fermionic $V_1$: two-field human-checkable proof | $8292073/774918144=0.0107005792\ldots>1/94$ | Full plane; 32 entry enclosures, 18 row comparisons, and one terminal Cauchy–Schwarz comparison |
 | Fermionic $V_1$: seven-field human-checkable proof | $20013628367827/995365404633600=0.0201068153\ldots>1/50$ | Full plane; 47 entry enclosures and 23 row comparisons; retains $3D_N/20$ |
-| Bosonic $V_0$: computational certificate | $0.273929630203939\ldots$ | Physical planar Hamiltonian; analytic reduction and exact certificate |
+| Bosonic $V_0$: physical half-gap | $0.534751907789950963953\ldots$ | Full physical plane, two exact Gram comparisons and rational crossing |
+| Bosonic $V_0$: physical single-witness bound | $0.534341161156462585\ldots$ | Full physical plane, one exact Gram comparison |
+| Bosonic $V_0$: earlier computational certificate | $0.273929630203939\ldots$ | Physical planar Hamiltonian; analytic reduction and exact certificate |
 | Fermionic $V_1$: smaller certificate | $0.20039190873632073\ldots>1/5$ | Full plane; ten active orbitals and eight tag levels |
 | Fermionic $V_1$: stronger bound | $0.24165618931389482\ldots>6/25$ | Full plane; eleven active orbitals and nine tag levels |
 
@@ -71,7 +75,7 @@ From the repository root, run:
 python3 scripts/verify_all.py
 ```
 
-The wrapper checks the original package checksums and runs the seven short fermionic planar checks and the three stronger computational certificates in temporary working copies. Select just the new planar checks, or an individual computational certificate, with:
+The wrapper verifies package checksums and runs the seven short fermionic planar checks, the three historical computational certificates, and the new bosonic physical half-gap replay in temporary working copies. Select just the new planar checks, or an individual computational certificate, with:
 
 ```sh
 python3 scripts/verify_all.py fermion_planar
@@ -80,7 +84,7 @@ python3 scripts/verify_all.py fermion10
 python3 scripts/verify_all.py fermion11
 ```
 
-Use Python 3.10 or newer for the wrapper. Both new planar packages and the older fermionic computational checks otherwise use only Python's standard library. The individual new packages can also be selected as `fermion_two_field` and `fermion_seven_field`. The bosonic check additionally requires NumPy, SciPy, Poppler's `pdftotext`, and a C11 compiler supporting signed `__int128`; set `CC` to select another compiler. Once these dependencies are installed, certificate verification requires neither an SDP optimizer nor network access.
+Use Python 3.10 or newer for the wrapper. Both new planar packages and the older fermionic computational checks otherwise use only Python's standard library. The individual new packages can also be selected as `fermion_two_field` and `fermion_seven_field`. The half-gap target uses only the Python standard library. The historical `boson` target additionally requires NumPy, SciPy, Poppler's `pdftotext`, and a C11 compiler supporting signed `__int128`; set `CC` to select another compiler. Once these dependencies are installed, certificate verification requires neither an SDP optimizer nor network access.
 
 The new compact rational manuscript is excluded from the completed-certificate targets above. Its separate [scalar check](verification/compact_rational/fermionic_v1/README.md) verifies only the displayed scalar budgets and five tail margins.
 
@@ -90,11 +94,11 @@ The [verification guide](verification/README.md) links the successful checks, ex
 
 Please cite the specific archived release used in your work. Author and version metadata are provided in [CITATION.cff](CITATION.cff). The associated manuscript is in preparation; its citation will be added when available.
 
-The published release is **`v0.3-draft`**, archived at [DOI 10.5281/zenodo.24770781](https://doi.org/10.5281/zenodo.24770781). It was published on GitHub at **23:54 on 2 December 2026 (America/Chicago)**. Zenodo records the publication date as **3 December 2026**, which is the citation date used in `CITATION.cff`.
+The published release is **`v0.3-draft`**, archived at [DOI 10.5281/zenodo.24770781](https://doi.org/10.5281/zenodo.24770781). It was published on GitHub at **23:54 on 2 December 2026 (America/Chicago)**. Zenodo records the publication date as **3 December 2026**, which is the archived release date recorded in `CITATION.cff`.
 
 The version DOI identifies [tag `v0.3-draft`](https://github.com/aseidelusa/laughlin-spectator-formalism/tree/v0.3-draft), at commit `c9c9e1f050f41d10ef787ac5c6f0c2bf7f5bbafb`. The [all-versions DOI](https://doi.org/10.5281/zenodo.24739418) groups the project's archived versions; cite the version-specific DOI when referring to these exact research materials. The preceding `v0.2-draft` release remains available at [DOI 10.5281/zenodo.24739419](https://doi.org/10.5281/zenodo.24739419).
 
-The current branch includes a publication-metadata follow-up made after archiving. It records the assigned DOI and dates and refreshes the current inventory and checksums. The research files and verification evidence are unchanged from the archived release. The published tag is retained; this follow-up does not constitute another research release. The word “draft” describes the research documents' maturity; the associated manuscript remains in preparation.
+The base of this draft includes a publication-metadata follow-up made after archiving. It records the assigned DOI and dates and refreshes the current inventory and checksums. That follow-up preserved the archived research files and verification evidence. The v0.4-draft adds the planar half-gap package. The published tag is retained; this follow-up does not constitute another research release. The word “draft” describes the research documents' maturity; the associated manuscript remains in preparation.
 
 ## Licensing
 

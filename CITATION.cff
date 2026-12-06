@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: 'Please cite the archived v0.3-draft release identified by this DOI. This citation metadata was updated after publication; the associated manuscript is in preparation.'
+message: 'This is the prepared v0.4-draft snapshot. Cite the specific archived release when using archived materials.'
 title: 'Spectator methods for Laughlin spectral gaps: research materials'
 type: software
 authors:
@@ -7,11 +7,9 @@ authors:
     given-names: Alexander
   - family-names: Tang
     given-names: Xiang
-version: 0.3-draft
-doi: '10.5281/zenodo.24770781'
-date-released: '2026-12-03'
+version: 0.4-draft
 url: 'https://github.com/aseidelusa/laughlin-spectator-formalism'
-# Citation date follows Zenodo's publication date.
+# Historical v0.3-draft publication record follows.
 # GitHub publication: 2026-12-03T05:54:14Z, or 2026-12-02 23:54:14 America/Chicago.
 # Original preparation date: 2026-12-02 (America/Chicago).
 # All-versions DOI: 10.5281/zenodo.24739418.
@@ -20,8 +18,19 @@ url: 'https://github.com/aseidelusa/laughlin-spectator-formalism'
 # project software: MIT; original research documents and data: CC-BY-4.0.
 # The optional license key is omitted because a CFF license list denotes alternatives.
 # Substantive AI assistance is described in AI_ASSISTANCE.md; AI tools are not authors.
-abstract: 'AI-assisted research snapshot containing human-checkable uniform planar Laughlin gap proofs for bosonic V0 and fermionic V1, a bosonic spherical extension and whole-space spectator corollary, exact arithmetic review records, and stronger computer-assisted bounds with reproducible certificates. It also preserves a newer compact rational fermionic plane-and-sphere manuscript under partial review, with full matrix-certificate replay pending.'
+abstract: 'AI-assisted research snapshot containing human-checkable uniform planar Laughlin gap proofs for bosonic V0 and fermionic V1, a bosonic spherical extension and whole-space spectator corollary, exact arithmetic review records, and stronger computer-assisted bounds with reproducible certificates. The v0.4-draft adds the exact planar bosonic physical half-gap. It also preserves a newer compact rational fermionic plane-and-sphere manuscript under partial review, with full matrix-certificate replay pending.'
 references:
+  - type: software
+    title: 'Spectator methods for Laughlin spectral gaps: research materials'
+    authors:
+      - family-names: Seidel
+        given-names: Alexander
+      - family-names: Tang
+        given-names: Xiang
+    version: 0.3-draft
+    date-released: '2026-12-03'
+    doi: '10.5281/zenodo.24770781'
+    url: 'https://github.com/aseidelusa/laughlin-spectator-formalism/releases/tag/v0.3-draft'
   - type: software
     title: 'Spectator methods for Laughlin spectral gaps: research materials'
     authors:

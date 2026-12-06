@@ -1,0 +1,186 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=.94in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,booktabs,tabularx,array}
+\usepackage{microtype,enumitem,xcolor,hyperref,fancyhdr}
+\definecolor{ink}{RGB}{23,45,63}\definecolor{teal}{RGB}{12,91,89}
+\hypersetup{colorlinks=true,linkcolor=teal,pdftitle={The planar bosonic physical half-gap}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small Bosonic $V_0$}\rhead{\small The planar physical half-gap}\cfoot{\thepage}
+\setlength{\headheight}{14pt}\setlength{\emergencystretch}{1.6em}\setlist{nosep}
+\newtheorem{theorem}{Theorem}[section]\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\id}{I}\newcommand{\K}{\mathcal K}\newcommand{\C}{\mathcal C}
+\newcommand{\PP}{\mathsf P}\newcommand{\QQ}{\mathsf Q}\newcommand{\Ran}{\operatorname{Ran}}
+\newcommand{\tr}{\operatorname{Tr}}\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}\newcommand{\ip}[2]{\left\langle #1,#2\right\rangle}
+\newcommand{\ex}[2]{\left\langle #1,#2\,#1\right\rangle}
+\newcommand{\HH}{H_P}\newcommand{\kthree}{\tfrac{7536030120341}{10934870848902}}
+\newcommand{\code}[1]{\texttt{\small\detokenize{#1}}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries The planar bosonic physical half-gap\par}
+\medskip Research snapshot v0.4-draft
+\end{center}
+\noindent This proof is adapted from the physical sections of the supplied research memorandum dated 3 December 2026. It treats the planar bosonic $V_0$ Hamiltonian with one unit per unordered-pair projector.
+
+\begin{theorem}[Uniform planar physical gap]
+For every $N\ge2$ and every angular momentum $L$, including center-of-mass descendants, $H_{N,L}^2\succeq d H_{N,L}$ with
+\[
+ d=\frac{9672673393811621593703786856741139517110727}
+ {18088151258379465809011639049600472000000000}
+ =0.534751907789950963953\ldots >\tfrac12 .
+\]
+A single Gram witness already gives $d_0=7854815069/14700000000
+=0.534341161156462585\ldots>\tfrac12$.
+The inequalities give the same floors for the positive spectrum above the full zero-mode space.
+\end{theorem}
+The physical comparison takes place on the extraction range. The whole auxiliary-space operator and the spherical Hamiltonian have separate bounds documented in the repository result index.
+
+\section{Conventions and physical compression}
+Set $N=n+2$. After removing the global center of mass, use $\K_{n,L}=\mathbb C[x_1,\ldots,x_n]^{S_n}_L$ with orthogonal monomials of norm squared $\prod_i k_i!$. For $n=0$ the list of spectator modes is empty. For $n\ge1$, with $[\alpha_i,\alpha_j^\dagger]=\delta_{ij}$ and $x_i=\alpha_i^\dagger$, put
+\[
+ \gamma_n=\frac{\sqrt{(n+2)/2}-1}{n},\quad
+ c_i=\sqrt{2/3}\,(\alpha_i+\gamma_n\textstyle\sum_j\alpha_j),\qquad
+ [c_i,c_j^\dagger]=(2\delta_{ij}+1)/3 .
+\]
+The symmetric canonical oscillator is the relative motion of the spectator cloud against the distinguished pair. For $K_i=2(-1/2)^{N_{c_i}}+E_{i,1}$ and $E_{i,k}=1_{\{k\}}(N_{c_i})$, set
+\[
+ A=I+\sum_i K_i,\quad P_{ij}=1_{\{0\}}(N_{(\alpha_i-\alpha_j)/\sqrt2}),\quad
+ V=\sum_{i<j}P_{ij},\quad G=A+V .
+\]
+Put $P=P_{\ker V}$ and $Q=I-P$. Every symmetric contact-free polynomial is divisible by the squared Vandermonde $\Delta_n^2=\prod_{i<j}(x_i-x_j)^2$.
+
+\paragraph{Passage to the physical system.}
+Let $M_N$ insert the distinguished relative vacuum using the normalized center coordinate $w=(Z_{N-1}+Z_N)/\sqrt2$ and let $S_N$ symmetrize all coordinates. Define
+\begin{equation}
+ T_N=\sqrt{\tbinom N2}\,S_NM_N:\K_{n,L}\longrightarrow\mathcal H_{N,L}.
+\end{equation}
+Then $H_N^{(B,0)}=T_NT_N^\dagger$, and on $\K_{n,L}$ the Gram operator is $\bar H_n=T_N^\dagger T_N$. The tagged-pair expansion gives
+\[
+ G_n=\bar H_n+\Lambda_n,\qquad
+ \Lambda_n=\sum_iE_{i,1}+2\sum_{i<j}P_{ij}P_{g_{ij},\mathrm{odd}},\qquad
+ \Lambda_n T_N^\dagger=0 .
+\]
+Here $g_{ij}$ is the relative mode of the two pair centers. Thus positive physical eigenvalues agree with the eigenvalues of $G_n$ on $\Ran T_N^\dagger$. 
+The expansion of $T_N^\dagger T_N$ has one unchanged pair, two ways to share a particle with each spectator, and one term for each disjoint spectator pair. The shared-particle contraction on the relative mode is $-1/2$, with the triple center unchanged. A disjoint pair contributes its relative vacuum projector followed by exchange of the two pair centers. These are the three terms in the expansion recorded in \code{root/effective_final_audit.md}; the two restrictions below make the completion vanish.
+
+The extraction map is bounded on the full symmetric Bargmann space. Symmetric polynomials are dense, and their images are dense in $\mathcal W_n=\overline{\Ran T_N^\dagger}$. Both constraint operators in $\Lambda_n$ are bounded, hence the identities derived below for polynomial extractions hold throughout $\mathcal W_n$. Sectorwise the extraction range is finite-dimensional. The proof uses the degree decomposition and does not require a closed-range hypothesis on the full Bargmann space.
+
+For $n\ge2$, $V_n$ is itself the bosonic $n$-particle contact Hamiltonian with the free marker oscillator. Thus a physical floor $d$ for the smaller system implies $V_n\succeq dQ$. For $n=0,1$, $V_n=Q=0$. The improved bound below uses the single-witness physical floor, already valid for all $n$.
+
+\section{The physical half-gap certificate}
+\label{sec:physicalproof}
+Let \(\mathcal E_{n,L}=\Ran T_N^\dagger\), \(N=n+2\). On this subspace the original operator satisfies the quadratic-form inequality
+\[
+ \langle\psi,G_n\psi\rangle\ \ge\
+ {7854815069\over14700000000}\|\psi\|^2+
+ {74376441\over39130000000}\langle\psi,V_n\psi\rangle .
+ \tag{P1}
+\]
+In particular \( (H^{(B,0)}_{N,L})^2\succeq .534341161\, H^{(B,0)}_{N,L}\).
+
+\paragraph{Restrictions supplied by Bose symmetry.}
+Use ordinary spectator oscillators \(z_i\) and the old pair center \(w=(Z_{N-1}+Z_N)/\sqrt2\). Their common center is free in the following calculation. In a triple with the distinguished pair, an invariant linear form is proportional to the sum of the three coordinates. At fixed triple center a symmetric polynomial therefore has no linear term in its two relative coordinates. Setting the distinguished relative coordinate to zero therefore gives \(E_{i,1}\psi=0\) for every \(\psi=T_N^\dagger f\). For a distinct spectator pair put \(x=(z_i-z_j)/\sqrt2\), \(h=((z_i+z_j)/\sqrt2-w)/\sqrt2\). After projecting to \(N_x=0\), exchange of the two fused pairs sends \(h\mapsto-h\) and fixes the four-particle center. Thus \(P_{ij}\mathbf1_{\mathrm{odd}}(N_h)\psi=0\). These constraints hold at arbitrary values of the untouched coordinates. They are exactly the two deletions in the certificate below.
+
+\paragraph{Finite positive square and its exact comparison.}
+Let \(d_a\) annihilate the normalized Bargmann orbital of degree \(a\). Use the rows \(\langle j|_w O\) for \(O=I,d_a^\dagger d_b\), \(0\le j\le13\), \(0\le a,b\le14\). The block labels are \(j\) and \(j+b-a\), respectively. In each block the witness \code{eff14b.js} gives an integer array \(L\). With \(Y\) the column of rows, sum \(2^{-50}Y^\dagger LL^\mathsf{T}Y\) over the blocks. The resulting positive operator is well defined on every particle-number sector. Normal order and integrate its translates \(z_i\mapsto z_i+s,\ w\mapsto w+\sqrt2s\), using Weyl displacement and measure \(3\,d^2s/\pi\). The scalar, single and unordered-pair coefficients of the translated positive form are denoted by \(M_0,S_1,S_2\). Integrating the common oscillator takes its partial trace with factors \(3/2,1,3/4\), respectively. In normalized relative coordinates the integer certificate verifies
+\[
+ M_0\le c,\qquad S_1\le K_i+\alpha r^{N_{c_i}},\qquad
+ S_2\le\eta P_{ij}+u b^{N_x}t^{N_h},\qquad b={2t\over1+t},
+ \tag{P2}
+\]
+with \(c=.464938430,\ \alpha=.000011168,\ u=.00000563,\ r=.91,\ t=.86,\ \eta=.998\). The single comparison uses \(m=N_{c_i}\ne1\). At pair degree \(q=N_x+N_h\) it uses all even \(N_x\), omitting only \(N_x=0\) for odd \(q\); every matrix element between retained rows is included. By the preceding paragraph these restrictions suffice on \(\mathcal E_{n,L}\).
+
+The witness reconstructs \(376{,}711\) ordered Gram entries. It encloses the normalized oscillator rotations using integer square roots on the \(2^{-76}\) grid and budgets \(10^{-10}\) per entry. In each pair block it subtracts the full block dimension times this allowance on the diagonal before testing positive pivots by fraction-free elimination. The one- and two-body partial traces of its normal-ordered coefficients vanish above relative degrees 27 and 41, respectively. The odd single-shell tail beyond the head has largest ratio \(2(2r)^{-29}\) against \(r^m\); the even single-shell and pair tails are positive. Thus (P2) includes every angular shell. Replaying \code{eff14b.js} with a BigInt JavaScript runtime performs the integer proof.
+
+\paragraph{Independent integer verification.}
+The same finite comparisons have a separate standard-library implementation,
+\code{root/exact_physical.py}. It reads the window and integer factors from the first two declarations in \code{eff14b.js}. It evaluates the Gram on zero, one and two particles in $2^{-50}\mathbb Z[\sqrt2]$, then subtracts the lower-order lifts to obtain the pair kernel. Direct multinomial expansion gives the rotations into relative and common coordinates. Integer square roots on a $2^{-92}$ grid enclose each entry. The maximum accumulated enclosure radius per entry is $2092\cdot2^{-92}$ for the one-body matrix and $103841\cdot2^{-92}$ for a two-body matrix. Subtracting the corresponding dimension times the radius on the diagonal and checking positive integer pivots proves (P2) again. This verifier and the JavaScript verifier produce the identical rational intercept and slope in (P1). The derivations of the rounding bounds and conditional coherent-state heat estimates are in \code{effective_final_audit.md} and \code{physical_rounding.md}.
+
+\paragraph{Uniform heat estimates.}
+For $0<b<1$ in an ordinary translated frame put $U_b=\sum_i b^{N_{z_i}}$. The trace-normalized one-mode thermal operator is a positive mixture of coherent projectors. Write $n_\xi=d_\xi^\dagger d_\xi$ for the occupation of coherent orbital $\xi$. With $f_b(\xi)=b^{-1}e^{-(1-b)|\xi|^2/b}$ one has $U_b=\int f_b(\xi)n_\xi\,d^2\xi/\pi$. In this normalization $\int n_\xi(n_\xi-1)d^2\xi/\pi=V$ by the normalized coherent pair frame. Jensen for the normalized mixture gives
+\[
+ U_b^2\le U_b/(1-b)+V/[b(1-b)] .
+\]
+On a unit vector with $v=\langle V\rangle$, this gives $\langle U_b\rangle\le(1-b)^{-1}+v/b$ by solving the quadratic inequality and using the tangent bound on the square root. Resolving the old marker yields the scalar symbol $3b^{N_{z_i}}/(2+r_1)$, $b=3r_1/(2+r_1)$, for the single relative heat. For the pair heat one has $2r_2^{N_r}b^{N_g}/(1+r_2)$ with $g=(z_i+z_j)/\sqrt2$ and $b=2r_2/(1+r_2)$. Both are in the same displaced ordinary frame. Since $r_2\le b$, the unordered-pair sum is bounded by $U_b^2/(1+r_2)$. Averaging the old marker, which commutes with the ordinary contact energy, gives
+\begin{align*}
+ \left\langle\sum_i r_1^{N_{c_i}}\right\rangle&\le {3\over2(1-r_1)}+{v\over r_1},\\
+ \left\langle\sum_{i<j}r_2^{N_r+N_t}\right\rangle&\le {1+r_2\over(1-r_2)^2}
+                 +{(1+r_2)v\over r_2(1-r_2)} .
+\end{align*}
+For the elliptic envelope used here, replace the pair factor $r_2^{N_r+N_t}$ by $b^{N_x}t^{N_h}$ with $b=2t/(1+t)$. Its coherent symbol conditioned on the marker is exactly $2b^{N_i+N_j}/(1+t)$ in the common translated frame. The preceding pair estimate follows with $r_2=t$ and no intermediate occupation comparison. The conditional identities follow by Gaussian convolution of diagonal coherent symbols and extend to entangled inputs by the operator-valued coherent resolution. The details are given in \code{root/physical_rounding.md}.
+
+\paragraph{Lifting the comparison and identifying the physical spectrum.}
+For a normalized vector write \(v=\langle V_n\rangle\). The coherent-state estimates below bound the sums of the single and pair heat terms by \(3/[2(1-r)]+v/r\) and \((1+t)/(1-t)^2+(1+t)v/[t(1-t)]\), respectively. These are uniform estimates on the unrestricted Fock space. Positivity of the translated square and (P2) give an affine lower bound on \(\langle G_n\rangle\) with intercept and slope
+\[
+ 1-c-{3\alpha\over2(1-r)}-{(1+t)u\over(1-t)^2},\qquad
+ 1-\eta-{\alpha\over r}-{(1+t)u\over t(1-t)} .
+\]
+They equal the two fractions in (P1). For any physical \(f\), put \(\psi=T_N^\dagger f\). Then \(H_N=T_NT_N^\dagger\), \(G_n\psi=T_N^\dagger T_N\psi\), and
+\[
+ \langle f,H_N^2f\rangle=\langle\psi,G_n\psi\rangle
+ \ \ge\ {7854815069\over14700000000}\,\langle f,H_N f\rangle .
+\]
+For \(N=2\) the Hamiltonian is a single projector; for \(N<2\) it vanishes. The global center oscillator tensors with the identity throughout. Decomposing by its occupation therefore gives the same result at every total \(L\), including all center-of-mass descendants.
+
+
+\subsection{Sharpening the physical bound with the spectator zero modes}\label{sec:thermal}
+The very same integer factors give the stronger physical estimate
+\[
+ \langle\psi,G_n\psi\rangle\ \ge\
+ .53470972\|\psi\|^2+.00000039\,\langle\psi,V_n\psi\rangle,
+ \qquad \psi\in\Ran T_N^\dagger .
+\]
+The two exact checkers above supply the local matrix comparisons. The gain comes from estimating their thermal remainder on the entire space and additionally on $\ker V$. 
+
+Write $R=\alpha\sum_i r^{N_{c_i}}+u\sum_{i<j}b_2^{N_x}t^{N_h}$ for the positive heat in (P2), with $b_1=3r/(2+r)$ and $b_2=2t/(1+t)$. Three scalar constants satisfy
+\begin{align*}
+ PRP&\preceq C_P P,& C_P&=\frac{3\alpha}{(2+r)(1-b_1^2)}
+       +\frac{2u b_2^2}{(1+t)(1-b_2^2)(1-b_2^4)},\\
+ R&\preceq C_F I+S_F V,& C_F&=\frac{3\alpha}{2(1-r)}
+     +u\left[\frac{1+t}{(1-t)^2}-\frac{1}{(1+t)(1-b_2^2)}\right],\\[-2pt]
+ && S_F&=\frac{\alpha}{2r}+\frac{3u(1+t)}{4t(1-t)} .
+\end{align*}
+For the first inequality resolve the old marker coherently and translate the ordinary coordinates by the common center. The slice of any spectator zero mode is still divisible by $\Delta_n^2$. The sum of any $k$ ordinary exponents in its monomial support is at least $k(k-1)$ by divisibility on that subset. The ordered prefix sums therefore dominate those of $0,2,\ldots,2(n-1)$ from the lower end. For $0<b<1$ the symmetric convex decreasing functions $\sum b^{a_i}$ and $\sum_{i<j}b^{a_i+a_j}$ are bounded by their values on this staircase. Summing the geometric series gives $1/(1-b^2)$ and $b^2/[(1-b^2)(1-b^4)]$ respectively. This proves $C_P$ on all multipliers.
+
+For the second comparison use the full-space coherent estimate on $U_b=\sum_i b^{N_i}$ derived below. The integer inequality $n_\xi\le1+n_\xi(n_\xi-1)/2$ improves its linear bound to $U_b\preceq(1-b)^{-1}I+V/(2b)$. Retain both terms in the unordered pair sum $(U_b^2-U_{b^2})/2$. The coherent upper density for $U_b/(1-b)-U_{b^2}$ is nonnegative for $b\ge1/2$ and bounded by $1/[b(1-b)]$; this follows by subtracting the two exponential coherent densities. Its integral is $(1-b)^{-2}-(1-b^2)^{-1}$. Applying the integer bound to this density and using $U_b^2\preceq U_b/(1-b)+V/[b(1-b)]$ gives exactly the stated $C_F,S_F$. Coherent conditioning and reintegration preserve spectator contact for marker-entangled states.
+
+Set $D_F=C_F I+S_FV$ and $a=C_P/C_F$. The positive contraction $Y=D_F^{-1/2}R D_F^{-1/2}$ satisfies $PYP\preceq aP$. For $0<\theta<(1-a)/a$,
+\[
+ Y\preceq (1+\theta)aP+
+                   (1-a)(1+1/\theta)Q .
+\]
+Indeed a two-dimensional compression with diagonal entries $x\le a,y\le1$ has off-diagonal modulus squared at most $\min(xy,(1-x)(1-y))$, by positivity of both $Y$ and $I-Y$. With $x_0=(1+\theta)a<1$, the maximum of $y+\min(xy,(1-x)(1-y))/(x_0-x)$ occurs at $y=1-x$, then at $x=a$, giving the displayed $Q$ coefficient. This proves the inequality including every mixed entry.
+
+Let $p_\theta=(1+\theta)C_P$, $q_\theta=(1-a)(1+1/\theta)$, and use a separately proved physical floor $d$ on the smaller spectator system, so $V\succeq dQ$. Multiplying back by $D_F^{1/2}$ gives
+\[
+ R\preceq p_\theta I+
+ \left[q_\theta S_F+(q_\theta C_F-p_\theta)/d\right]V .
+\]
+Here $q_\theta C_F\ge p_\theta$. Only the heat comparison was split into $P,Q$. The local deleted-row comparison (P2) is applied to the original effective vector. Starting at the independently proved (P1) value of $d$, take $\theta=.537$. The new physical scalar exceeds $.53470960$. It holds for every smaller particle system as well, so a second pass with this floor and $\theta=.5365$ gives scalar $.5347097203998\ldots$ and slope $.0000004017011\ldots$. Both passes use rational arithmetic and a proved lower input. See \code{root/physical_staircase_refinement.py}. No cutoff enters the spectrum of $V$ in this calculation.
+
+
+\paragraph{Two affine bounds on the same physical vector.}
+The sharper final scalar uses a second effective-range square \code{effHalf12a.js} with $207{,}704$ ordered entries. Its costs in the notation of (P2) are $(c,\alpha,u,\eta)=(.471290326,.000011402,.00000723,.499)$ and $(r,t)=(.91,.86)$ as before. It was optimized at a spectator-contact coefficient of $1/2$. Adding the remaining $V/2$ gives a comparison for the same original $G$.
+
+Apply the positive-contraction estimate above separately to the one-body and pair heats, with $\theta_1=3/20$ and $\theta_2=11/40$. In the pair slope one may retain the subtraction $u/[2(1+t)b_2^2]$. Indeed before taking a supremum the coefficient density of $n_\xi(n_\xi-1)$ in $U_b^2-U_{b^2}$ is bounded by
+\[
+ \frac{3}{2b(1-b)}e^{-(1-b)|\xi|^2/b}
+   -\frac{1}{2b^2}e^{-(1-b^2)|\xi|^2/b^2}.
+\]
+Its maximum is at the origin for $b\ge1/2$: its derivative in $|\xi|^2$ there is $(1-4b^2)/(2b^4)\le0$ and the positive term decays faster. Using the already proved physical $d=7854815069/14700000000$ on the smaller spectator system, the resulting two lower lines for $\langle G\rangle$ on any normalized effective vector are, to displayed working precision,
+\[
+ .534781606995-.002310418282v,\qquad
+ .528379220558+.495756469380v .
+\]
+Their slopes have opposite signs. The larger lower line is minimized at their intersection $v=.01285447114708\ldots$. With the actual rational coefficients the intersection height is
+\[
+ d_{\rm phys}=
+ \frac{9672673393811621593703786856741139517110727}
+      {18088151258379465809011639049600472000000000}
+       >.53475190 .
+\]
+Thus $H_{N,L}^2\succeq d_{\rm phys}H_{N,L}$ on the full physical space including its genuine zero modes. The input comparisons, coherent estimates, and crossing arithmetic can all be replayed without optimization. Use \code{root/physical_two_slopes.py} for the exact four line coefficients.
+
+The auxiliary positive slope in (P1) also has a physical interpretation. For symmetric physical $f$, $\langle T_N^\dagger f,V T_N^\dagger f\rangle$ is the sum of $\langle f,P_eP_{e'} f\rangle$ over ordered pairs of disjoint particle pairs $e,e'$. This follows by inserting the old pair vacuum and symmetrizing over its $\binom N2$ possible choices. Each product is a positive projection.
+\end{document}

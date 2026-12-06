@@ -1,12 +1,22 @@
 # Provenance and version relationships
 
+## Prepared v0.4-draft
+
+The base is public main commit `b052e4c283b24bbffbeb87e14c1fda838ea21214`. The new physical package is selected from the archive supplied for this update, `bosonic_two_inequality_sdp.zip` (11,092,142 bytes, SHA-256 `2a4d57b5e0470cb452efc5aa93badca1390b7a6d8c32655c90581ad6de5f386b`). All 915 entries in the source archive's internal checksum file passed. The manifest records the identity of the supplied ZIP under its supplied filename.
+
+The [physical proof](bosonic_v0/physical_half_gap/planar_physical_half_gap.pdf) is an edited extract of the physical and thermal arguments in the supplied 3 December 2026 memorandum. It makes the extraction-range closure argument explicit. The [package guide](bosonic_v0/physical_half_gap/README.md) records the curated files and modifications. The two Gram programs and frozen outputs retain their original bytes. The discarded Shen-following run is excluded. The broader memorandum and its exploratory runs are outside this package.
+
+The [fresh verification record](verification/bosonic_v0_physical_half_gap.txt) covers both finite comparisons, the intermediate staircase checks and the exact rational crossing. The whole-space and spherical entries in the [result index](RESULTS.md) refer to the historical proofs.
+
+## Archived v0.3-draft
+
 Version **0.3-draft** was prepared on 2 December 2026 (America/Chicago) and published at **23:54:14 that evening**, corresponding to `2026-12-03T05:54:14Z`. Zenodo records the publication date as **2026-12-03** and assigns [DOI 10.5281/zenodo.24770781](https://doi.org/10.5281/zenodo.24770781). The release tag identifies commit `c9c9e1f050f41d10ef787ac5c6f0c2bf7f5bbafb`.
 
 The cumulative preparation was based on public main commit `d852ea8d7a94266a73bff382ca599c412dfba36d`, including Xiang's documentation edits. The preceding `v0.2-draft` release remains archived at [DOI 10.5281/zenodo.24739419](https://doi.org/10.5281/zenodo.24739419). Both releases belong to the version group [10.5281/zenodo.24739418](https://doi.org/10.5281/zenodo.24739418).
 
-The Zenodo ZIP was downloaded and checked against its advertised MD5 and the GitHub tag. Its 165 file contents match the prepared cumulative snapshot exactly, and its internal checksums pass. The extra upload wrapper is absent. Source URLs, the published tag, archive identity, and the scope of this check are recorded in the `publication_record` field of `MANIFEST.json`.
+The Zenodo ZIP was downloaded and checked against its advertised MD5 and the GitHub tag. Its 165 file contents match the prepared cumulative snapshot exactly, and its internal checksums pass. The extra upload wrapper is absent. Source URLs, the published tag, archive identity, and the scope of this check are recorded in the `archived_v0_3_metadata.publication_record` field of `MANIFEST.json`.
 
-The current branch adds publication metadata after that archived release. Only six root documentation/integrity files change: `README.md`, `CITATION.cff`, `CHANGELOG.md`, `PROVENANCE.md`, `MANIFEST.json`, and `SHA256SUMS`. All research documents, coefficient data, programs, and verification evidence remain as archived. The refreshed root inventory covers this current tree; the version DOI continues to identify the preserved `v0.3-draft` tag.
+The v0.3-draft base branch added publication metadata after that archived release. Only six root documentation/integrity files changed: `README.md`, `CITATION.cff`, `CHANGELOG.md`, `PROVENANCE.md`, `MANIFEST.json`, and `SHA256SUMS`. All research documents, coefficient data, programs, and verification evidence remain as archived. The refreshed root inventory covers this current tree; the version DOI continues to identify the preserved `v0.3-draft` tag.
 
 ## Existing bosonic analytic manuscript
 

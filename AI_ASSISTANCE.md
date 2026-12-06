@@ -1,5 +1,9 @@
 # AI assistance and research provenance
 
+## Planar bosonic physical half-gap update
+
+The referenced ChatGPT manuscript collaboration discussed the supplied half-gap proof and the distinction between the range of the extraction map and its closure. For this draft, Codex (OpenAI) inspected the supplied archive, curated the physical proof and frozen inputs, edited the range argument and release documentation, and reran the included exact finite comparisons and scalar checks. The source archive establishes the provenance of the selected files. The available record does not identify the model used for each original witness or derivation. The replay is computational evidence for the finite arithmetic in the written proof.
+
 This repository is a research snapshot assembled and curated by Alexander Seidel and Xiang Tang. It records an ongoing, human-directed research project with substantial AI assistance in mathematical exploration, proof development, programming, checking, and writing. Its documents represent the current state of that work. The associated joint paper remains in preparation.
 
 This statement identifies the roles that can be established from the available record. It does not reconstruct a complete prompt history or assign every argument, sentence, or line of code to a particular person or model. [RESULTS.md](RESULTS.md) gives the mathematical statements and their scope; [PROVENANCE.md](PROVENANCE.md) identifies the source materials and their relationships.

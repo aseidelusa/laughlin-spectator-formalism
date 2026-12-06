@@ -1,9 +1,11 @@
 # Results and their supporting files
 
-Version 0.3-draft (cumulative prepared snapshot). Each pair projector has unit coefficient. Here the gap is the bottom of the positive spectrum. When the Hamiltonian has zero modes, this is the gap above the entire zero-mode space. On the sphere below the zero-mode flux threshold, it is the ground-state energy.
+Version 0.4-draft (prepared snapshot). Each pair projector has unit coefficient. Here the gap is the bottom of the positive spectrum. When the Hamiltonian has zero modes, this is the gap above the entire zero-mode space. On the sphere below the zero-mode flux threshold, it is the ground-state energy.
 
 | ID | Statement | Scope | Supporting material | Verification status |
 | --- | --- | --- | --- | --- |
+| B-HALF | `H^2 >= d H` with `d = 9672673393811621593703786856741139517110727/18088151258379465809011639049600472000000000 = 0.534751907789950963953...` | Physical planar bosonic V0, all N >= 2 and all angular momenta, including COM descendants | [Proof and package](bosonic_v0/physical_half_gap/README.md) | Two exact finite matrix replays and rational crossing: PASS |
+| B-HALF-1 | `H^2 >= d0 H` with `d0 = 7854815069/14700000000 = 0.534341161156462585...` | Same physical planar scope | Same proof, single Gram comparison | Independent integer replay: PASS |
 | B-AN | `gamma = 86493971/1025024000 = 0.0843823861685... > 1/12` | Bosonic V0 on the full plane; every N >= 2 and every angular momentum | [Analytic manuscript](bosonic_v0/analytic/bosonic_laughlin_gap.pdf), Sections II-III | Complete analytic argument; AI-assisted mathematical review and explicit finite scalar arithmetic |
 | B-SPH | `liminf_(d->infinity) inf_(N>=2) Delta(H_(N,d)) >= gamma`; hence the same lower limit along `d=2(N-1)` | Bosonic V0 on the round sphere | Same manuscript, Sections IV-V and Appendix A; [audit](verification/analytic/bosonic_sphere/bosonic_spherical_audit.txt) | Dedicated AI-assisted mathematical review found no unresolved gap; flux thresholds are uniform in N |
 | B-SPH-EX | For every N >= 2: `Delta >= 1/60` at `d >= 10^9`; `Delta >= gamma-1/1000 > 1/12` at `d >= 2^37` | Explicit spherical large-flux estimates | Same manuscript, Appendix A | Analytic estimates and exact rational margins checked |

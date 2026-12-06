@@ -1,5 +1,11 @@
 # Changes between research snapshots
 
+## 0.4-draft — prepared 5 December 2026 (America/Chicago)
+
+- Added the uniform planar bosonic physical half-gap proof, with exact lower bounds of `0.534341161156462585...` from one Gram witness and `0.534751907789950963953...` from two.
+- Included the two frozen integer witnesses, independent exact matrix verification, and the rational scalar checks. The earlier physical, whole-space, spherical, and fermionic results and their verification records remain available.
+- Refreshed the result index, provenance, citation metadata, inventory and checksums for this prepared snapshot.
+
 ## Publication metadata for v0.3-draft
 
 - Recorded version DOI [10.5281/zenodo.24770781](https://doi.org/10.5281/zenodo.24770781) and all-versions DOI [10.5281/zenodo.24739418](https://doi.org/10.5281/zenodo.24739418).

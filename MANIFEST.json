@@ -1,9 +1,9 @@
 {
-  "version": "0.3-draft",
-  "snapshot_date": "2026-12-02",
+  "version": "0.4-draft",
+  "snapshot_date": "2026-12-05",
   "date_timezone": "America/Chicago",
-  "publication_status": "v0.3-draft published and archived; current branch adds publication metadata after the archived tag",
-  "supersedes": "v0.2-draft (DOI 10.5281/zenodo.24739419)",
+  "publication_status": "Prepared draft",
+  "supersedes": "v0.3-draft (DOI 10.5281/zenodo.24770781)",
   "source_materials": [
     {
       "source_name": "bosonic_v0_two_tag_gap_rederivation.zip",
@@ -113,6 +113,13 @@
       "destination": "fermionic_v1/compact_rational/Spectator_Estimates_Plane_and_Sphere.pdf",
       "current_edition_relation": "Supplied PDF preserved byte for byte under a stable filename; source and full verifier are pending.",
       "review_status": "PARTIAL_REVIEW"
+    },
+    {
+      "source_name": "bosonic_two_inequality_sdp.zip",
+      "source_sha256": "2a4d57b5e0470cb452efc5aa93badca1390b7a6d8c32655c90581ad6de5f386b",
+      "source_bytes": 11092142,
+      "destination": "bosonic_v0/physical_half_gap/",
+      "current_edition_relation": "Curated physical extract. Preserved witness bytes and derived proof edition are described in the package guide."
     }
   ],
   "generated_materials": [
@@ -233,7 +240,7 @@
   },
   "current_results_index": "RESULTS.md",
   "change_log": "CHANGELOG.md",
-  "files_including_manifest_and_checksums": 165,
+  "files_including_manifest_and_checksums": 180,
   "file_inventory_excludes": [
     "MANIFEST.json",
     "SHA256SUMS"
@@ -242,18 +249,18 @@
   "file_inventory": [
     {
       "path": "AI_ASSISTANCE.md",
-      "bytes": 8795,
-      "sha256": "37a16ff84efa1eef403cc61f366b7cca46bbe4b41d06cb6eea74fe71d7c7ad10"
+      "bytes": 9481,
+      "sha256": "f331bbdf13cd7dc26adead5aaffb4debc619d592dbe9c99d71e04829be9cf879"
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 9267,
-      "sha256": "db9b16a3fb61f8bb76544f38d4b5016d4ff4e073be61d29d210ad35e7313b334"
+      "bytes": 9853,
+      "sha256": "fb7caa548f3aee09009bb5fd6ca855cab14543c0d53c03bbe48835cafc1b1358"
     },
     {
       "path": "CITATION.cff",
-      "bytes": 2021,
-      "sha256": "83fbbcfc39438cfa168e131a72af6866a5c2d5d14eb08281d7f2d7bdca0f4771"
+      "bytes": 2376,
+      "sha256": "6bb82e268242c4ee4b9237fd96166e99dd189c572fc238cbd5e093aa1d28ef73"
     },
     {
       "path": "LICENSE-CC-BY-4.0",
@@ -272,18 +279,18 @@
     },
     {
       "path": "PROVENANCE.md",
-      "bytes": 18611,
-      "sha256": "a439933824ee42fceb7020510cf542ba6a01223950fc0f66f99d6d0120968ac7"
+      "bytes": 19950,
+      "sha256": "bc170930028d960d09162c762a93f67ba2c1688f7a4e3362ef0662369b92271e"
     },
     {
       "path": "README.md",
-      "bytes": 15287,
-      "sha256": "e9e1c2bd703feebdbefc87be315649480ca709d6a481b0f9440c182b4769739d"
+      "bytes": 16180,
+      "sha256": "bf3bc4a7864c5e74a7f025e921cf688183a8efe8c3aec0fa2a78037ea9f6f1a3"
     },
     {
       "path": "RESULTS.md",
-      "bytes": 9793,
-      "sha256": "35730287c988d5b7562c843bf6a1868ac3ca24d57339ab64abe0a2bd221c3bec"
+      "bytes": 10344,
+      "sha256": "c53d658e7ced105a6f6849bee79773b6a8e984b8313652e8d908c88ffdc7cc8d"
     },
     {
       "path": "bosonic_v0/README.md",
@@ -394,6 +401,76 @@
       "path": "bosonic_v0/computational/verify.py",
       "bytes": 4038,
       "sha256": "31b81637a4b98595d4348ccf7e5a68392151d0c07143ae7764fbc1fbcc4548ee"
+    },
+    {
+      "path": "bosonic_v0/physical_half_gap/README.md",
+      "bytes": 2882,
+      "sha256": "4d1c06ed579c6b08877118ef3a2ebd165ce70d214504daedc123caea430462d9"
+    },
+    {
+      "path": "bosonic_v0/physical_half_gap/SHA256SUMS",
+      "bytes": 1239,
+      "sha256": "9370547ae114b0913b70b1b4caeb808b898b3c3b78c7a7069db83635cb7765ba"
+    },
+    {
+      "path": "bosonic_v0/physical_half_gap/gram_next/successor/eff14b.js",
+      "bytes": 949078,
+      "sha256": "c381cf7e88d01c375dda526b9d076640a176485fdb8b5db212f59d27ee00d9e2"
+    },
+    {
+      "path": "bosonic_v0/physical_half_gap/gram_next/successor/eff14b.out",
+      "bytes": 497,
+      "sha256": "46bf049214e2a4faea987e8f522564e68a967d7cf35b9dea7bdbb9e0b31e008e"
+    },
+    {
+      "path": "bosonic_v0/physical_half_gap/gram_next/successor/effHalf12a.js",
+      "bytes": 577914,
+      "sha256": "570bded3daa8a994cab3adb43bf907b606944048282bd3a3b9c8ac000b0c8625"
+    },
+    {
+      "path": "bosonic_v0/physical_half_gap/gram_next/successor/effHalf12a.out",
+      "bytes": 495,
+      "sha256": "87b648edead5202ca8fea025aa2e7612b148f1a4a49f685996ce7905516deb16"
+    },
+    {
+      "path": "bosonic_v0/physical_half_gap/planar_physical_half_gap.pdf",
+      "bytes": 331197,
+      "sha256": "1b307dfaf35aa0dbd833e044c1cc0470fae37f9e3593cac4fc99db2d055bb99c"
+    },
+    {
+      "path": "bosonic_v0/physical_half_gap/planar_physical_half_gap.tex",
+      "bytes": 19138,
+      "sha256": "cf183aedbeb7f19b079fa9dec42008b6ebf91625ce038dd06952734b80bc0329"
+    },
+    {
+      "path": "bosonic_v0/physical_half_gap/root/effective_final_audit.md",
+      "bytes": 8989,
+      "sha256": "2014674576cfbb12bf5cfb07500fe3ab254bc18e1286b6021c4f530e6660d804"
+    },
+    {
+      "path": "bosonic_v0/physical_half_gap/root/exact_physical.py",
+      "bytes": 9771,
+      "sha256": "435679786d294c5145c7b12433c1abfdbcb810698753cf87e37a5b11e169df6c"
+    },
+    {
+      "path": "bosonic_v0/physical_half_gap/root/physical_rounding.md",
+      "bytes": 5775,
+      "sha256": "000cd7225efe504ee4b9ef5c11a3cbe2c2c5d27d9c7494d2a31e55ba533b23a9"
+    },
+    {
+      "path": "bosonic_v0/physical_half_gap/root/physical_staircase_refinement.md",
+      "bytes": 8876,
+      "sha256": "0286093acdfeb76f67986f107aecd495535a135337105617c76d68bc4575b294"
+    },
+    {
+      "path": "bosonic_v0/physical_half_gap/root/physical_staircase_refinement.py",
+      "bytes": 1500,
+      "sha256": "fc2f8c6ee0d666de3053abb6fcc1e56105e4dbef7a76fd0aac570c0c561af91b"
+    },
+    {
+      "path": "bosonic_v0/physical_half_gap/root/physical_two_slopes.py",
+      "bytes": 1686,
+      "sha256": "9d1a50770fbd34d5951bd69d2e8e61ec547ec8662c1f62d9cf4ffd244b4107dc"
     },
     {
       "path": "fermionic_v1/README.md",
@@ -767,8 +844,8 @@
     },
     {
       "path": "scripts/verify_all.py",
-      "bytes": 2590,
-      "sha256": "04bc3c0e09e42a22fc0bbfd6a039e580389c0013c3b7066811d36254425d2167"
+      "bytes": 2853,
+      "sha256": "d262322a7d5cf661eeaf832cd4cf8978b13099bec2424423409a872dae0168d1"
     },
     {
       "path": "spectator_formalism/background/Laughlin_Gap_Memorandum_Expanded.pdf",
@@ -802,8 +879,8 @@
     },
     {
       "path": "verification/README.md",
-      "bytes": 5891,
-      "sha256": "85fb95da05f7d625535f904bef6572cd053e8a33bffdca1dcc643cd4eb4d444b"
+      "bytes": 6346,
+      "sha256": "3a7fbe812023ffb89b4f732b1a6d5499dd85d3d4d6e285a7edccc4a111c30d33"
     },
     {
       "path": "verification/all_verification.txt",
@@ -991,6 +1068,11 @@
       "sha256": "ca6789ebd08a64a89f908e17f08640fefd2e4f278f037e2338bfa66a6e7d3baa"
     },
     {
+      "path": "verification/bosonic_v0_physical_half_gap.txt",
+      "bytes": 3107,
+      "sha256": "4a3750bf75adf3e007b81f588d5dd313098d725076ce4418345fd59d7e57fbb5"
+    },
+    {
       "path": "verification/compact_rational/fermionic_v1/README.md",
       "bytes": 2387,
       "sha256": "154f27b017b6fb9c5ada18698b921d00bd68d7bc91bb5108a94bca48e00d38de"
@@ -1056,7 +1138,7 @@
       "sha256": "3f8ed64ac5e0fbb2649efb2150c0f9012518f802b91586c51bb4223c2095e6f5"
     }
   ],
-  "documentation_revision": "Publication metadata follow-up on main: assigned DOI, publication dates, preserved archived tag, and current-tree inventory/checksums; scientific contents and verification evidence unchanged.",
+  "documentation_revision": "Physical half-gap proof and verification, with historical result and provenance records retained.",
   "repository_url": "https://github.com/aseidelusa/laughlin-spectator-formalism",
   "licensing": {
     "scope_document": "LICENSE.md",
@@ -1080,27 +1162,8 @@
     "new_fermionic_planar_scope": "AI-assisted proof development, recovery, finite checking, targeted mathematical review, and reading-copy preparation; full earlier model/settings history not reconstructed.",
     "compact_rational_fermionic_scope": "The supplied PDF acknowledges ChatGPT. This revision adds AI-assisted structural review and limited exact scalar checks; no exact model/settings attribution for this specific PDF is inferred."
   },
-  "release_tag": "v0.3-draft",
-  "release_date": "2026-12-03",
-  "release_date_timezone": "UTC",
-  "release_date_status": "Canonical citation date follows Zenodo publication_date; the local publication timestamp is recorded separately",
-  "release_url": "https://github.com/aseidelusa/laughlin-spectator-formalism/releases/tag/v0.3-draft",
-  "doi_status": "Assigned version-specific Zenodo DOI for the published v0.3-draft tag",
-  "upstream_base_commit": "d852ea8d7a94266a73bff382ca599c412dfba36d",
-  "upstream_base_url": "https://github.com/aseidelusa/laughlin-spectator-formalism/commit/d852ea8d7a94266a73bff382ca599c412dfba36d",
-  "release_url_status": "Published GitHub release",
-  "doi": "10.5281/zenodo.24770781",
-  "previous_release": {
-    "version": "0.2-draft",
-    "tag": "v0.2-draft",
-    "commit": "f494a470bda0531d7d484ea4a9f4f18c0df89bf7",
-    "doi": "10.5281/zenodo.24739419",
-    "concept_doi": "10.5281/zenodo.24739418",
-    "zenodo_publication_date": "2026-12-02",
-    "zenodo_record_created_utc": "2026-12-02T05:57:00.605693+00:00",
-    "metadata_source": "https://zenodo.org/api/records/24739419",
-    "note": "The historical local preparation date was 2026-12-01; the Zenodo publication date is recorded separately."
-  },
+  "upstream_base_commit": "b052e4c283b24bbffbeb87e14c1fda838ea21214",
+  "upstream_base_url": "https://github.com/aseidelusa/laughlin-spectator-formalism/tree/b052e4c283b24bbffbeb87e14c1fda838ea21214",
   "new_planar_fermionic_results": {
     "normalization": "H_N is the sum of unit unordered-pair relative-degree-one projectors on antisymmetric planar Bargmann space; monomial norm squared j!.",
     "double_contact": "D_N is the sum of projector products over ordered choices of disjoint unordered pairs.",
@@ -1164,7 +1227,7 @@
     },
     "review_classification": "Exact finite arithmetic and targeted AI-assisted review; no formal proof-assistant certification or completed external peer review."
   },
-  "preparation_revision": "post-publication-metadata",
+  "preparation_revision": "v0.4-draft overlay",
   "new_compact_rational_fermionic_results": {
     "status": "PARTIAL_REVIEW; reported manuscript claims, full finite-certificate replay pending",
     "source": "fermionic_v1/compact_rational/Spectator_Estimates_Plane_and_Sphere.pdf",
@@ -1194,50 +1257,77 @@
     "original_hand_checkable_proofs_retained": true
   },
   "concept_doi": "10.5281/zenodo.24739418",
-  "release_date_local": "2026-12-02",
-  "release_date_local_timezone": "America/Chicago",
-  "release_commit": "c9c9e1f050f41d10ef787ac5c6f0c2bf7f5bbafb",
-  "publication_record": {
-    "github_release_url": "https://github.com/aseidelusa/laughlin-spectator-formalism/releases/tag/v0.3-draft",
-    "github_metadata_source": "https://api.github.com/repos/aseidelusa/laughlin-spectator-formalism/releases/tags/v0.3-draft",
-    "github_published_at_utc": "2026-12-03T05:54:14Z",
-    "github_published_at_local": "2026-12-02T23:54:14-06:00",
-    "local_timezone": "America/Chicago",
+  "archived_v0_3_metadata": {
     "release_tag": "v0.3-draft",
-    "release_commit": "c9c9e1f050f41d10ef787ac5c6f0c2bf7f5bbafb",
-    "commit_verification": "Resolved refs/tags/v0.3-draft from the fetched public Git repository",
-    "version_doi": "10.5281/zenodo.24770781",
-    "concept_doi": "10.5281/zenodo.24739418",
-    "zenodo_record_id": 24770781,
-    "zenodo_metadata_source": "https://zenodo.org/api/records/24770781",
-    "zenodo_publication_date": "2026-12-03",
-    "zenodo_created_at_utc": "2026-12-03T05:54:20.296712+00:00",
-    "zenodo_archive": {
-      "name": "aseidelusa/laughlin-spectator-formalism-v0.3-draft.zip",
-      "download_url": "https://zenodo.org/api/records/24770781/files/aseidelusa/laughlin-spectator-formalism-v0.3-draft.zip/content",
-      "bytes": 4630403,
-      "advertised_checksum": "md5:92c0deb8bf00b8bb6f6ba3ef64687702",
-      "independently_computed_sha256": "a5453db76e79766290cc6bfd39187c667c04d68847f866057b19b71db10339c7",
-      "file_count": 165,
-      "advertised_checksum_verified": true,
-      "contents_match_release_tag": true,
-      "contents_match_prepared_cumulative_snapshot": true,
-      "internal_checksums_verified": true,
-      "extra_files_wrapper_present": false
+    "release_date": "2026-12-03",
+    "release_date_timezone": "UTC",
+    "release_date_status": "Canonical citation date follows Zenodo publication_date; the local publication timestamp is recorded separately",
+    "release_url": "https://github.com/aseidelusa/laughlin-spectator-formalism/releases/tag/v0.3-draft",
+    "release_url_status": "Published GitHub release",
+    "doi_status": "Assigned version-specific Zenodo DOI for the published v0.3-draft tag",
+    "doi": "10.5281/zenodo.24770781",
+    "previous_release": {
+      "version": "0.2-draft",
+      "tag": "v0.2-draft",
+      "commit": "f494a470bda0531d7d484ea4a9f4f18c0df89bf7",
+      "doi": "10.5281/zenodo.24739419",
+      "concept_doi": "10.5281/zenodo.24739418",
+      "zenodo_publication_date": "2026-12-02",
+      "zenodo_record_created_utc": "2026-12-02T05:57:00.605693+00:00",
+      "metadata_source": "https://zenodo.org/api/records/24739419",
+      "note": "The historical local preparation date was 2026-12-01; the Zenodo publication date is recorded separately."
     },
-    "post_publication_update_scope": {
-      "changed_files": [
-        "README.md",
-        "CITATION.cff",
-        "CHANGELOG.md",
-        "PROVENANCE.md",
-        "MANIFEST.json",
-        "SHA256SUMS"
-      ],
-      "research_contents_changed": false,
-      "archived_tag_changed": false,
-      "current_inventory_scope": "Current branch after publication-metadata changes; not the identical archived ZIP",
-      "mathematical_verification_scope": "No new theorem audit or certificate replay; source/archive integrity and metadata only"
+    "release_date_local": "2026-12-02",
+    "release_date_local_timezone": "America/Chicago",
+    "release_commit": "c9c9e1f050f41d10ef787ac5c6f0c2bf7f5bbafb",
+    "publication_record": {
+      "github_release_url": "https://github.com/aseidelusa/laughlin-spectator-formalism/releases/tag/v0.3-draft",
+      "github_metadata_source": "https://api.github.com/repos/aseidelusa/laughlin-spectator-formalism/releases/tags/v0.3-draft",
+      "github_published_at_utc": "2026-12-03T05:54:14Z",
+      "github_published_at_local": "2026-12-02T23:54:14-06:00",
+      "local_timezone": "America/Chicago",
+      "release_tag": "v0.3-draft",
+      "release_commit": "c9c9e1f050f41d10ef787ac5c6f0c2bf7f5bbafb",
+      "commit_verification": "Resolved refs/tags/v0.3-draft from the fetched public Git repository",
+      "version_doi": "10.5281/zenodo.24770781",
+      "concept_doi": "10.5281/zenodo.24739418",
+      "zenodo_record_id": 24770781,
+      "zenodo_metadata_source": "https://zenodo.org/api/records/24770781",
+      "zenodo_publication_date": "2026-12-03",
+      "zenodo_created_at_utc": "2026-12-03T05:54:20.296712+00:00",
+      "zenodo_archive": {
+        "name": "aseidelusa/laughlin-spectator-formalism-v0.3-draft.zip",
+        "download_url": "https://zenodo.org/api/records/24770781/files/aseidelusa/laughlin-spectator-formalism-v0.3-draft.zip/content",
+        "bytes": 4630403,
+        "advertised_checksum": "md5:92c0deb8bf00b8bb6f6ba3ef64687702",
+        "independently_computed_sha256": "a5453db76e79766290cc6bfd39187c667c04d68847f866057b19b71db10339c7",
+        "file_count": 165,
+        "advertised_checksum_verified": true,
+        "contents_match_release_tag": true,
+        "contents_match_prepared_cumulative_snapshot": true,
+        "internal_checksums_verified": true,
+        "extra_files_wrapper_present": false
+      },
+      "post_publication_update_scope": {
+        "changed_files": [
+          "README.md",
+          "CITATION.cff",
+          "CHANGELOG.md",
+          "PROVENANCE.md",
+          "MANIFEST.json",
+          "SHA256SUMS"
+        ],
+        "research_contents_changed": false,
+        "archived_tag_changed": false,
+        "current_inventory_scope": "Current branch after publication-metadata changes; not the identical archived ZIP",
+        "mathematical_verification_scope": "No new theorem audit or certificate replay; source/archive integrity and metadata only"
+      }
     }
+  },
+  "new_planar_bosonic_physical_results": {
+    "single_witness": "7854815069/14700000000",
+    "two_inequality": "9672673393811621593703786856741139517110727/18088151258379465809011639049600472000000000",
+    "scope": "Physical planar V0 for every N >= 2 and angular momentum, including center-of-mass descendants",
+    "verification": "verification/bosonic_v0_physical_half_gap.txt"
   }
 }
