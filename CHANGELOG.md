@@ -1,8 +1,14 @@
 # Changes between research snapshots
 
-## 0.5-draft — prepared 12 December 2026 (America/Chicago)
+## Publication follow-up for v0.5-draft
 
-Publication date and version-specific DOI are pending. The preceding archived release is [v0.4-draft](https://doi.org/10.5281/zenodo.24886288).
+- Recorded the assigned DOI, publication date, release commit, and verified Zenodo archive identity in the default-branch metadata. The 202 archived files match the prepared research snapshot.
+- Corrected the single stale README digest in `bosonic_v0/physical_half_gap/SHA256SUMS`, then refreshed the root inventory and checksums. The archived v0.5 copy retains this documentation-checksum mismatch; its root manifest is consistent, and its mathematical sources and certificate data are unaffected.
+- Preserved the released tag, research files, and historical verification records. No certificate arithmetic was rerun for this follow-up.
+
+## 0.5-draft — published 12 December 2026
+
+Published on GitHub and Zenodo on 12 December 2026. [DOI 10.5281/zenodo.25131865](https://doi.org/10.5281/zenodo.25131865). The preceding archived release is [v0.4-draft](https://doi.org/10.5281/zenodo.24886288).
 
 - Added the bosonic spherical physical half-gap package, preserving all 17 supplied files: PDF/LaTeX proof, exact verifier, both frozen planar witnesses, original replay and journal, attribution, license texts, and checksums.
 - Recorded the uniform bound `0.527366900733857...` for `Q >= 10000`, retaining a positive disjoint-contact term, and the exact planar coefficient `0.534751907789950963953...` for `Q >= 100000000`. Both thresholds are independent of boson number. The first witness alone also yields `0.53435 H + 0.001 D` at the latter threshold.

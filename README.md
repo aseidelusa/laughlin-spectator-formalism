@@ -1,12 +1,12 @@
 # Spectator methods for Laughlin spectral gaps
-**Latest archived release (`v0.4-draft`):** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24886288.svg)](https://doi.org/10.5281/zenodo.24886288)
+**Archived release (`v0.5-draft`):** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25131865.svg)](https://doi.org/10.5281/zenodo.25131865)
 
 **Alexander Seidel and Xiang Tang**  
-Prepared research snapshot **v0.5-draft** · 12 December 2026 (America/Chicago) · Publication and new version DOI pending
+Published research snapshot **v0.5-draft** · 12 December 2026 (America/Chicago) · Manuscript in preparation
 
 [GitHub repository](https://github.com/aseidelusa/laughlin-spectator-formalism)
 
-This repository presents spectral-gap bounds for bosonic and fermionic Laughlin parent Hamiltonians, obtained using the **spectator formalism**. Its central results are uniform planar gap proofs for both the bosonic $V_0$ and fermionic $V_1$ pseudopotentials, presented for direct human verification. The bosonic proof also has a spherical extension. Stronger bosonic and fermionic bounds, supported by exact computational certificates, are included as companion results. This prepared update extends the certified bosonic planar coefficient $0.53475190778995\ldots$ to every sphere with flux $Q\ge10^8$, uniformly in particle number, and proves a bound above $1/2$ already for $Q\ge10^4$. A compact rational fermionic manuscript records additional plane-and-sphere progress, with its partial review status stated separately.
+This repository presents spectral-gap bounds for bosonic and fermionic Laughlin parent Hamiltonians, obtained using the **spectator formalism**. Its central results are uniform planar gap proofs for both the bosonic $V_0$ and fermionic $V_1$ pseudopotentials, presented for direct human verification. The bosonic proof also has a spherical extension. Stronger bosonic and fermionic bounds, supported by exact computational certificates, are included as companion results. This release extends the certified bosonic planar coefficient $0.53475190778995\ldots$ to every sphere with flux $Q\ge10^8$, uniformly in particle number, and proves a bound above $1/2$ already for $Q\ge10^4$. A compact rational fermionic manuscript records additional plane-and-sphere progress, with its partial review status stated separately.
 
 The spectator formalism, including its oscillator formulation, organizes contact constraints through tagged clusters and Gram operators on auxiliary spaces. It makes the distinction between physically extracted states, the larger auxiliary spaces, and their null modes explicit. The approach grew out of finite-particle analytic work begun in 2015; the present uniform-gap results combine its later development with AI-assisted analysis and, for the stronger computational bounds, semidefinite programming. The [provenance record](PROVENANCE.md) describes the history and sources of the included materials.
 
@@ -97,15 +97,15 @@ The [verification guide](verification/README.md) links the successful checks, ex
 
 ## Citation and versions
 
-This directory prepares **v0.5-draft**. Its publication date and version-specific DOI have not yet been assigned. The associated author-edited manuscript is in preparation. Author and version metadata are provided in [CITATION.cff](CITATION.cff).
+Version **v0.5-draft** was published on **12 December 2026** and archived by Zenodo. The associated author-edited manuscript is in preparation. Author and version metadata are provided in [CITATION.cff](CITATION.cff). Cite the specific archived release used in your work:
 
-The latest archived version remains **v0.4-draft**, which contains the planar half-gap but predates this spherical extension. Cite the specific archived release used in your work:
+Seidel, Alexander, and Xiang Tang (2026). *Spectator methods for Laughlin spectral gaps: research materials*, v0.5-draft. Zenodo. [DOI 10.5281/zenodo.25131865](https://doi.org/10.5281/zenodo.25131865).
 
-Seidel, Alexander, and Xiang Tang (2026). *Spectator methods for Laughlin spectral gaps: research materials*, v0.4-draft. Zenodo. [DOI 10.5281/zenodo.24886288](https://doi.org/10.5281/zenodo.24886288).
+GitHub published the release at 11:07:53 on 12 December 2026 in Chicago (`2026-12-12T17:07:53Z`). The Zenodo citation date is also 12 December 2026. The archived tag identifies commit `2971a50537bcb36cfe950a28106ab37797a7ecd3`. [GitHub release](https://github.com/aseidelusa/laughlin-spectator-formalism/releases/tag/v0.5-draft)
 
-GitHub published the release at 23:30:36 on 5 December 2026 in Chicago. The Zenodo citation date is 6 December 2026. The archived tag identifies commit `afc33c6c4d227f8c2449b8162c6236e098516cda`. [GitHub release](https://github.com/aseidelusa/laughlin-spectator-formalism/releases/tag/v0.4-draft)
+The preceding [v0.4-draft](https://doi.org/10.5281/zenodo.24886288) contains the planar half-gap but predates the new spherical extension. Earlier snapshots are available at [v0.3-draft](https://doi.org/10.5281/zenodo.24770781) and [v0.2-draft](https://doi.org/10.5281/zenodo.24739419). The [all-versions DOI](https://doi.org/10.5281/zenodo.24739418) groups the archived versions.
 
-Earlier snapshots are available at [v0.3-draft](https://doi.org/10.5281/zenodo.24770781) and [v0.2-draft](https://doi.org/10.5281/zenodo.24739419). The [all-versions DOI](https://doi.org/10.5281/zenodo.24739418) groups the archived versions.
+The default branch records the publication metadata and a correction to one nested README checksum after archiving. All research sources and certificate data remain as released; [PROVENANCE.md](PROVENANCE.md) records the exact scope.
 
 ## Licensing
 
@@ -116,7 +116,7 @@ Earlier snapshots are available at [v0.3-draft](https://doi.org/10.5281/zenodo.2
 
 ## Provenance and archive integrity
 
-The two earlier computational source packages and the two human-checkable fermionic planar packages are preserved with their internal checksum manifests. Their original reports, discovery records, and historical inputs are documented in [PROVENANCE.md](PROVENANCE.md). The existing bosonic manuscript and its introduction are unchanged in this update. The fermionic reading copy collects the two planar proofs with their worksheets and preserves their mathematical formulas and certificate data. The historical [disclosure revision record](verification/disclosure_update.json) remains evidence for the earlier covered documents; [the earlier v0.3 preparation record](verification/v0.3_update.json) records the first planar addition. The [v0.3 cumulative update record](verification/v0.3_cumulative_update.json) records preservation of that work and the compact rational PDF, documentation, and limited checks. The [v0.4 planar half-gap guide](bosonic_v0/physical_half_gap/README.md) identifies its curated sources and exact witnesses. The [v0.5 spherical package guide](bosonic_v0/spherical_half_gap/README.md), [current preparation record](verification/v0.5_update.json), and [fresh spherical replay](verification/bosonic_v0_spherical_half_gap.txt) document the new source, preservation checks, and complete verification run.
+The two earlier computational source packages and the two human-checkable fermionic planar packages are preserved with their internal checksum manifests. Their original reports, discovery records, and historical inputs are documented in [PROVENANCE.md](PROVENANCE.md). The existing bosonic manuscript and its introduction are unchanged in this update. The fermionic reading copy collects the two planar proofs with their worksheets and preserves their mathematical formulas and certificate data. The historical [disclosure revision record](verification/disclosure_update.json) remains evidence for the earlier covered documents; [the earlier v0.3 preparation record](verification/v0.3_update.json) records the first planar addition. The [v0.3 cumulative update record](verification/v0.3_cumulative_update.json) records preservation of that work and the compact rational PDF, documentation, and limited checks. The [v0.4 planar half-gap guide](bosonic_v0/physical_half_gap/README.md) identifies its curated sources and exact witnesses. The [v0.5 spherical package guide](bosonic_v0/spherical_half_gap/README.md), [v0.5 preparation record](verification/v0.5_update.json), and [fresh spherical replay](verification/bosonic_v0_spherical_half_gap.txt) document the new source, preservation checks, and complete verification run.
 
 See [CHANGELOG.md](CHANGELOG.md) for version changes, [MANIFEST.json](MANIFEST.json) for the file inventory and source identities, and [SHA256SUMS](SHA256SUMS) for the snapshot checksums.
 

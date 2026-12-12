@@ -1,6 +1,6 @@
 # Results and their supporting files
 
-Version 0.5-draft (prepared on 12 December 2026, America/Chicago; publication and version-specific DOI pending). Each pair projector has unit coefficient. Here the gap is the bottom of the positive spectrum. When the Hamiltonian has zero modes, this is the gap above the entire zero-mode space. On the sphere below the zero-mode flux threshold, it is the ground-state energy.
+Version 0.5-draft, published 12 December 2026; [DOI 10.5281/zenodo.25131865](https://doi.org/10.5281/zenodo.25131865). Each pair projector has unit coefficient. Here the gap is the bottom of the positive spectrum. When the Hamiltonian has zero modes, this is the gap above the entire zero-mode space. On the sphere below the zero-mode flux threshold, it is the ground-state energy.
 
 | ID | Statement | Scope | Supporting material | Verification status |
 | --- | --- | --- | --- | --- |
@@ -61,4 +61,4 @@ Its very small magnitude reflects the general determinant estimate used below th
 
 The mathematical review records describe AI-assisted audits of the written proofs and exact cross-checks. They do not claim formal proof-assistant verification or completed external peer review. The computational verification logs concern the specific certificates identified above.
 
-The scope of AI assistance, including proof development, drafting, and literature synthesis, is described in [AI_ASSISTANCE.md](AI_ASSISTANCE.md). Version 0.3 added F-AN2, F-AN7, and their contact refinements, and recorded F-CRS/F-CRE/F-CRSPH as partially reviewed progress. Version 0.4 added the physical planar bosonic half-gap. This prepared version 0.5 adds its spherical transfer and explicit flux thresholds. All previously indexed mathematical results and their source files are retained.
+The scope of AI assistance, including proof development, drafting, and literature synthesis, is described in [AI_ASSISTANCE.md](AI_ASSISTANCE.md). Version 0.3 added F-AN2, F-AN7, and their contact refinements, and recorded F-CRS/F-CRE/F-CRSPH as partially reviewed progress. Version 0.4 added the physical planar bosonic half-gap. Version 0.5 adds its spherical transfer and explicit flux thresholds. All previously indexed mathematical results and their source files are retained.

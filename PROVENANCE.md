@@ -1,8 +1,8 @@
 # Provenance and version relationships
 
-## Prepared v0.5-draft: spherical bosonic physical half-gap
+## Archived v0.5-draft: spherical bosonic physical half-gap
 
-This update was prepared on **12 December 2026 (America/Chicago)** from public main commit [`931699422a8353b8db6a5856e1172f9a0885dc94`](https://github.com/aseidelusa/laughlin-spectator-formalism/tree/931699422a8353b8db6a5856e1172f9a0885dc94). This base includes the publication metadata added after the archived v0.4-draft tag. Publication of v0.5-draft, its release date, and its version-specific DOI are pending. The latest archived release remains [v0.4-draft, DOI 10.5281/zenodo.24886288](https://doi.org/10.5281/zenodo.24886288).
+This update was prepared on **12 December 2026 (America/Chicago)** from public main commit [`931699422a8353b8db6a5856e1172f9a0885dc94`](https://github.com/aseidelusa/laughlin-spectator-formalism/tree/931699422a8353b8db6a5856e1172f9a0885dc94). This base includes the publication metadata added after the archived v0.4-draft tag. GitHub published v0.5-draft at `2026-12-12T17:07:53Z` (12 December 2026, 11:07:53 in Chicago), from tag commit `2971a50537bcb36cfe950a28106ab37797a7ecd3`. Zenodo assigns the publication date **2026-12-12** and [DOI 10.5281/zenodo.25131865](https://doi.org/10.5281/zenodo.25131865). The preceding release remains archived as [v0.4-draft](https://doi.org/10.5281/zenodo.24886288).
 
 The source is the supplied `spherical-transfer.zip` (730,642 bytes; SHA-256 `5d8d11eb86cb08d0dd1bde8b8708dc4e3c57770ea6c94184e2244b627690cb4c`). Its 17 files are imported byte for byte under [bosonic_v0/spherical_half_gap/](bosonic_v0/spherical_half_gap/README.md), including the fourteen-page PDF, matching LaTeX source, verifier, compressed integer factors, original replay, research journal, attribution, license notices, and internal checksum manifest. The repository adds a reading guide alongside those files. The input manifest covers the original 16 files other than itself; the root inventory also covers the new guide and repository-level records.
 
@@ -11,6 +11,15 @@ The supplied proof transfers the released planar witnesses to the sphere. With u
 The two compressed witness datasets were checked against the JavaScript factors in the frozen v0.4-draft package: their headers and every integer factor agree. The new work supplies the spherical heat comparison, occupation estimates, finite-flux error control, and transfer of the physical certificate. It introduces no newly optimized SDP witness. The [fresh wrapper replay](verification/bosonic_v0_spherical_half_gap.txt) is separate from the preserved input replay. The [review note](verification/bosonic_v0_spherical_half_gap_review.md) describes the AI-assisted analytical audit and its limits. The [update record](verification/v0.5_update.json) records preservation of the supplied package and existing research files.
 
 The source package does not identify its precise AI model or settings. This update records the known AI-assisted development and review without assigning an unconfirmed model. The proof is a computer-assisted spherical result; the earlier bosonic argument intended for direct human verification remains a separate component. Positivity of the bare `G_n(1,0)` for arbitrary spectator number remains open in the documented research. The physical half-gap does not assert a half-gap for the full auxiliary `G_n(1,1)`.
+
+
+### Publication and archive integrity
+
+The Zenodo archive was downloaded and its advertised MD5 verified. All **202 repository files** match the prepared v0.5 snapshot byte for byte after removing the ZIP's top-level wrapper. The root SHA-256 manifest and file inventory pass. The archived ZIP has SHA-256 `cad08c94316b6a7fabffa618453b639032490aeccbb3a2fe8cfb3d63f0b66c53`. The source URLs, timestamps, archive identity, and checks are recorded in `MANIFEST.json` under `publication_record`.
+
+A deeper check found one documentation-only inconsistency in the archived package: `bosonic_v0/physical_half_gap/SHA256SUMS` retains the earlier hash for its README, which had been edited to link the new spherical result. Every other entry in that manifest, and all five other nested package manifests, passes. Consequently, the archived root wrapper's default `all` run and `boson_half_gap` target stop at the planar package's README precheck; the independent `boson_sphere` target is unaffected. This follow-up corrects that one digest; it changes neither the README itself nor any proof, program, or certificate. The root manifest and checksums are then refreshed.
+
+The follow-up also records the assigned DOI and dates in the root metadata and result index. The archived `v0.5-draft` tag and Zenodo ZIP are preserved. The historical preparation and replay records describe the tagged research snapshot and retain their original contents and scope. No mathematical certificate was rerun for this metadata and checksum correction.
 
 ## Archived v0.4-draft
 

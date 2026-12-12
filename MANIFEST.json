@@ -2,8 +2,8 @@
   "version": "0.5-draft",
   "snapshot_date": "2026-12-12",
   "date_timezone": "America/Chicago",
-  "publication_status": "Prepared update; v0.5-draft has not been published or assigned a version-specific DOI by this packaging step.",
-  "supersedes": "v0.4-draft (DOI 10.5281/zenodo.24886288), upon publication",
+  "publication_status": "Published v0.5-draft; the default branch records publication metadata and one documentation-checksum correction after archiving.",
+  "supersedes": "v0.4-draft (DOI 10.5281/zenodo.24886288)",
   "source_materials": [
     {
       "source_name": "bosonic_v0_two_tag_gap_rederivation.zip",
@@ -219,7 +219,7 @@
     },
     {
       "path": "verification/v0.5_update.json",
-      "method": "Baseline and input-package preservation record for this prepared update."
+      "method": "Historical baseline and input-package preservation record for the prepared v0.5 snapshot, before publication metadata and the nested README checksum correction."
     }
   ],
   "pending_original_source": [
@@ -252,8 +252,8 @@
     "manuscript_build": "verification/disclosure_update.json",
     "original_manuscript_build": "verification/manuscript_build.json",
     "editorial_revision": "verification/disclosure_update.json",
-    "computational_replay_in_this_update": true,
-    "computational_evidence_note": "The new spherical target was replayed successfully in this update. Earlier successful runs retain their original dates and records; their research files remain byte-identical.",
+    "computational_replay_in_this_update": false,
+    "computational_evidence_note": "The v0.5 preparation replay and earlier successful runs retain their original dates and files. This follow-up verifies archive/source identity, records publication metadata, and corrects one nested README digest.",
     "planar_fermionic_status": "PASS",
     "planar_fermionic_checks": "verification/analytic/fermionic_v1_planar/verification.json",
     "planar_fermionic_script_count": 7,
@@ -266,11 +266,13 @@
     "compact_rational_fermionic_status": "PARTIAL_REVIEW",
     "compact_rational_fermionic_scalar_record": "verification/compact_rational/fermionic_v1/scalar_budget_checks.json",
     "compact_rational_fermionic_full_certificate_replayed": false,
-    "computational_replay_scope_in_this_update": "New boson_sphere target only; prior package results retain their historical replay records, and unchanged research files are checked by hashes.",
+    "computational_replay_scope_in_this_update": "No arithmetic replay for the publication follow-up. The successful boson_sphere replay remains the historical v0.5 preparation record.",
     "spherical_half_gap_status": "PASS: fresh exact arithmetic replay; accompanying AI-assisted mathematical review found no unresolved gap in the parts checked. No external human or proof-assistant certification claimed.",
     "spherical_half_gap_replay": "verification/bosonic_v0_spherical_half_gap.txt",
     "spherical_half_gap_replay_metadata": "verification/bosonic_v0_spherical_half_gap.json",
-    "spherical_half_gap_mathematical_review": "verification/bosonic_v0_spherical_half_gap_review.md"
+    "spherical_half_gap_mathematical_review": "verification/bosonic_v0_spherical_half_gap_review.md",
+    "publication_followup_record": "MANIFEST.json: publication_record",
+    "historical_preparation_record_scope": "verification/v0.5_update.json describes the archived preparation tree, before this publication metadata and README checksum correction."
   },
   "current_results_index": "RESULTS.md",
   "change_log": "CHANGELOG.md",
@@ -288,13 +290,13 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 11937,
-      "sha256": "df3d13c2d1c3bc14193d83f0c47b8333fbd5bb3c6ef587a739f9702630c65d17"
+      "bytes": 12669,
+      "sha256": "912ee040e8d0b4d7177bc0e5822637233ab046c02de8d583f24037c5fdd9abeb"
     },
     {
       "path": "CITATION.cff",
-      "bytes": 2967,
-      "sha256": "ea37a0a273840fedd960be5db775299b268d86994d94f01c96d915d857a943c1"
+      "bytes": 2984,
+      "sha256": "fcf06e712a55f7e4a8eec7841dcf23c03b94f2085a52a33761995957ac037b55"
     },
     {
       "path": "LICENSE-CC-BY-4.0",
@@ -313,18 +315,18 @@
     },
     {
       "path": "PROVENANCE.md",
-      "bytes": 23556,
-      "sha256": "bdbeb2276c6d4fbfea22311639c319cf9636c2154c433a31b3ce9008e7a94e70"
+      "bytes": 25256,
+      "sha256": "c5760159935afdc48d42c153a796daa0cd935d0950f3674f5431af7e23270c6e"
     },
     {
       "path": "README.md",
-      "bytes": 18294,
-      "sha256": "609aaa409576067b38ab9ee933cafc8fbb56575e62d23445e1d7ed85f7363db7"
+      "bytes": 18513,
+      "sha256": "c7760c1a5b727c68d7043968bdf467a95c4788eb71acc39e1a26be860263da10"
     },
     {
       "path": "RESULTS.md",
-      "bytes": 13353,
-      "sha256": "7e7c1094b10f446729463ccbb4af8259822476b70766ea69360971ec1798903a"
+      "bytes": 13345,
+      "sha256": "3795fc111b7959dba88534cadc30bc134e572393e3a1ec9bfc536e4650d91456"
     },
     {
       "path": "bosonic_v0/README.md",
@@ -444,7 +446,7 @@
     {
       "path": "bosonic_v0/physical_half_gap/SHA256SUMS",
       "bytes": 1239,
-      "sha256": "9370547ae114b0913b70b1b4caeb808b898b3c3b78c7a7069db83635cb7765ba"
+      "sha256": "49e47da49a405113211458ffd7e3bdb9eb7961a1868792e91676d4dc182f2487"
     },
     {
       "path": "bosonic_v0/physical_half_gap/gram_next/successor/eff14b.js",
@@ -1282,7 +1284,7 @@
       "sha256": "fc150801676e6b7732cac6cdbab14b96dc8dac19e210347a0cfb992685e2eefe"
     }
   ],
-  "documentation_revision": "Prepared v0.5-draft: bosonic spherical physical half-gap, verification integration, status distinctions, and refreshed inventory.",
+  "documentation_revision": "v0.5 publication metadata and single nested README checksum correction; scientific contents unchanged.",
   "repository_url": "https://github.com/aseidelusa/laughlin-spectator-formalism",
   "licensing": {
     "scope_document": "LICENSE.md",
@@ -1509,13 +1511,78 @@
     "version": "0.4-draft"
   },
   "release_tag": "v0.5-draft",
-  "release_commit": null,
-  "release_url": null,
-  "release_date": null,
-  "release_date_status": "Pending publication; snapshot_date is the preparation date only.",
-  "doi": null,
-  "doi_status": "Pending version-specific DOI; archived v0.4 DOI is retained only in archived_v0_4_metadata.",
-  "publication_record": null,
+  "release_commit": "2971a50537bcb36cfe950a28106ab37797a7ecd3",
+  "release_url": "https://github.com/aseidelusa/laughlin-spectator-formalism/releases/tag/v0.5-draft",
+  "release_date": "2026-12-12",
+  "release_date_status": "Canonical citation date follows Zenodo publication_date; UTC and Chicago release timestamps are recorded separately.",
+  "doi": "10.5281/zenodo.25131865",
+  "doi_status": "Assigned version-specific DOI for the published v0.5-draft tag.",
+  "publication_record": {
+    "github_release_url": "https://github.com/aseidelusa/laughlin-spectator-formalism/releases/tag/v0.5-draft",
+    "github_metadata_source": "https://api.github.com/repos/aseidelusa/laughlin-spectator-formalism/releases/tags/v0.5-draft",
+    "github_published_at_utc": "2026-12-12T17:07:53Z",
+    "github_published_at_local": "2026-12-12T11:07:53-06:00",
+    "local_timezone": "America/Chicago",
+    "release_tag": "v0.5-draft",
+    "release_commit": "2971a50537bcb36cfe950a28106ab37797a7ecd3",
+    "commit_verification": "Resolved the public GitHub tag and main; the tagged tree matches the prepared 202-file snapshot.",
+    "version_doi": "10.5281/zenodo.25131865",
+    "concept_doi": "10.5281/zenodo.24739418",
+    "zenodo_record_id": 25131865,
+    "zenodo_metadata_source": "https://zenodo.org/api/records/25131865",
+    "zenodo_publication_date": "2026-12-12",
+    "zenodo_created_at_utc": "2026-12-12T17:07:58.861044+00:00",
+    "zenodo_archive": {
+      "name": "aseidelusa/laughlin-spectator-formalism-v0.5-draft.zip",
+      "download_url": "https://zenodo.org/api/records/25131865/files/aseidelusa/laughlin-spectator-formalism-v0.5-draft.zip/content",
+      "bytes": 6033897,
+      "advertised_checksum": "md5:e1ce0f4090c708ef4de4e0ba29c825f9",
+      "independently_computed_sha256": "cad08c94316b6a7fabffa618453b639032490aeccbb3a2fe8cfb3d63f0b66c53",
+      "advertised_checksum_verified": true,
+      "file_count": 202,
+      "contents_match_prepared_cumulative_snapshot": true,
+      "contents_match_release_tag": true,
+      "extra_upload_wrapper_present": false,
+      "root_checksums_verified": true,
+      "inventory_verified": true,
+      "nested_package_checksums_all_verified": false,
+      "nested_package_checksum_exception": {
+        "manifest": "bosonic_v0/physical_half_gap/SHA256SUMS",
+        "file": "bosonic_v0/physical_half_gap/README.md",
+        "archived_expected_sha256": "4d1c06ed579c6b08877118ef3a2ebd165ce70d214504daedc123caea430462d9",
+        "actual_readme_sha256": "c35d522a09c63bfb5569e526127546de64a9847229fdfd62e00996e6fa85b853",
+        "scope": "Documentation checksum only. README contents, proof sources, computational code, and certificate data are unchanged by this follow-up.",
+        "corrected_in_default_branch_followup": true,
+        "archived_tag_changed": false
+      }
+    },
+    "post_publication_update_scope": {
+      "base_commit": "2971a50537bcb36cfe950a28106ab37797a7ecd3",
+      "changed_files": [
+        "README.md",
+        "RESULTS.md",
+        "CITATION.cff",
+        "CHANGELOG.md",
+        "PROVENANCE.md",
+        "MANIFEST.json",
+        "SHA256SUMS",
+        "bosonic_v0/physical_half_gap/SHA256SUMS"
+      ],
+      "research_contents_changed": false,
+      "archived_tag_changed": false,
+      "nested_documentation_checksum_correction": {
+        "manifest": "bosonic_v0/physical_half_gap/SHA256SUMS",
+        "file": "bosonic_v0/physical_half_gap/README.md",
+        "archived_expected_sha256": "4d1c06ed579c6b08877118ef3a2ebd165ce70d214504daedc123caea430462d9",
+        "actual_readme_sha256": "c35d522a09c63bfb5569e526127546de64a9847229fdfd62e00996e6fa85b853",
+        "scope": "Documentation checksum only. README contents, proof sources, computational code, and certificate data are unchanged by this follow-up.",
+        "corrected_in_default_branch_followup": true,
+        "archived_tag_changed": false
+      },
+      "current_inventory_scope": "Default branch after publication-metadata updates and the nested README digest correction; not the identical archived ZIP.",
+      "mathematical_verification_scope": "No new theorem audit or arithmetic replay. Archive/source integrity, citation metadata, and checksum consistency only."
+    }
+  },
   "new_spherical_bosonic_physical_results": {
     "normalization": "H_N,Q is the sum of unit unordered-pair projectors onto maximal pair spin Q, at integer flux Q. D counts ordered disjoint unordered pairs.",
     "domain": "Every N >= 2 at every integer spherical flux above the stated threshold; no bosonic particle-number cap.",
@@ -1550,5 +1617,7 @@
   "open_auxiliary_questions": {
     "G_n_1_0": "Positivity for arbitrary spectator number remains unproved in the documented materials; finite-sector numerical support and small-n analytic bounds are not an all-n theorem.",
     "G_n_1_1_half_gap": "The whole-space inequality G_n(1,1) >= I/2 remains open; the proved human-checkable whole-space bound is strictly above I/16."
-  }
+  },
+  "release_date_local": "2026-12-12",
+  "release_date_local_timezone": "America/Chicago"
 }
