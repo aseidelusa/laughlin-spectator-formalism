@@ -1,0 +1,44 @@
+Both frozen integer-factor packages match their SHA-256 digests.
+constructed exact raw Fock actions and the unique irreducible kernels
+Raw one and pair kernel norm ceilings (units of 0.001) 170 228
+maximum independent enclosure errors 2092 103841 times 2^-92
+head witness eff14b.json window 14 13
+Minimum single head margin in units of 10^-12 (rounded down) 324
+Every nonempty pair head block has strict margin at least 1/10000000000
+Witness 14 body order 1 full sufficient charge 85588702372
+Witness 14 body order 1 half sufficient charge 9585239
+Witness 14 body order 2 full sufficient charge 3202883123
+Witness 14 body order 2 half sufficient charge 82697024
+At flux 100000000 half-gap intercept 7658114189/14700000000 slope 589988913/1720000000000
+Single-witness affine lower bound for original G 7854815069/14700000000 74376441/39130000000
+constructed exact raw Fock actions and the unique irreducible kernels
+Raw one and pair kernel norm ceilings (units of 0.001) 175 227
+maximum independent enclosure errors 1525 58102 times 2^-92
+head witness effHalf12a.json window 12 12
+Minimum single head margin in units of 10^-12 (rounded down) 206
+Every nonempty pair head block has strict margin at least 1/10000000000
+Witness 12 body order 1 full sufficient charge 50950127578
+Witness 12 body order 2 full sufficient charge 31120482014
+Single-witness affine lower bound for original G 38795764339/73500000000 2799895597/5590000000
+At Q >= 10000, physical coefficients for the 11-times prices: 1387660525901/2631300000000 23737948299751/19230561480000000
+Bootstrap lower floor 10687/20000 with available intercept 1406066874301/2631300000000
+Physical lower line 1 37989837307756520881/71038040222100000000 -998890395392383249864973673007/432341798586733709745967280000000
+Physical lower line 2 1501400972901756870841/2841521608884000000000 214336243632934590666940253107951/432341798586733709745967280000000
+Intersection contact 968806743561954127462779557864003/75367296909914440870881829373335300
+Intersection height 9672673393811621593703786856741139517110727/18088151258379465809011639049600472000000000
+Exact extraction, physical selection and ordered-contact checks: 121 states
+Exact spherical heat eigenvalues from independent Casimirs: 48
+Exact witness, spherical threshold, and scalar verification passed.
+eff14b direct 224-bit enclosures at 51 nodes completed
+interpolation operator error < 1.6438743790573314e-15
+all degree 50 Bernstein matrices pass; max coefficient entry error < 9.278337369567657e-37
+PASS eff14b for all fluxes >= 10000 at price multiplier 11
+eff14b direct 224-bit enclosures at 13 nodes completed
+interpolation operator error < 3.141765214494641e-21
+all degree 12 Bernstein matrices pass; max coefficient entry error < 6.208622600601357e-53
+PASS eff14b for all fluxes >= 100000000 at price multiplier 1
+effHalf12a direct 224-bit enclosures at 13 nodes completed
+interpolation operator error < 3.141765214494641e-21
+all degree 12 Bernstein matrices pass; max coefficient entry error < 6.208622600601357e-53
+PASS effHalf12a for all fluxes >= 100000000 at price multiplier 1
+PASS: both stated flux thresholds, analytic-tail arithmetic, and physical gap coefficients.

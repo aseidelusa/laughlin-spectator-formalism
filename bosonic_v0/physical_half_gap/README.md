@@ -7,7 +7,7 @@ For the planar bosonic contact Hamiltonian with one unit per unordered-pair proj
 | Single Gram witness | `7854815069/14700000000` | `0.534341161156462585...` |
 | Two affine inequalities on the same physical vector | `9672673393811621593703786856741139517110727/18088151258379465809011639049600472000000000` | `0.534751907789950963953...`, rounding to `0.534751907789950964` |
 
-The finite comparisons use the constraints obeyed on the physical extraction range. For bounds on the entire auxiliary operator $G_n(1,1)$ and the separate spherical geometry, see the historical entries in the [result index](../../RESULTS.md).
+The finite comparisons use the constraints obeyed on the physical extraction range. The [spherical transfer](../spherical_half_gap/README.md) now proves the same exact two-witness coefficient for all fluxes $Q\ge10^8$, uniformly in particle number, and a bound above $1/2$ for $Q\ge10^4$. Bounds on the entire auxiliary operator $G_n(1,1)$ retain the separate scope in the [result index](../../RESULTS.md).
 
 ## Replay the exact checks
 

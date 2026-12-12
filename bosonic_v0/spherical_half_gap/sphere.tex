@@ -1,0 +1,730 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A physical half-gap for the bosonic contact Hamiltonian on large spheres},
+ pdfsubject={Uniform spherical Laughlin gap with exact spectator certificates}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ran}{\operatorname{Ran}}
+\newcommand{\id}{I}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\dd}{\mathrm{d}}
+\setlength{\emergencystretch}{2em}
+\title{A physical half-gap for the bosonic contact Hamiltonian on large spheres}
+\author{Research note accompanying the v0.4-draft spectator certificates}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+On the round sphere we prove a uniform physical gap of at least \(0.53475190778995\ldots\) for the bosonic contact Hamiltonian with unit pair projectors.
+A single square proves a half-gap for every flux \(Q\ge10^4\). Both squares transfer the full coefficient for \(Q\ge10^8\), with the same thresholds at every particle number. We rotate the two finite positive squares of Seidel and Tang's frozen planar certificate. Conditional spherical heat kernels absorb their local residuals before any sum over spectator labels. An exact coherent-state density bounds the resulting many-body error in terms of the disjoint-contact energy. A strict reserve in the single-witness estimate also transfers the endpoint of the planar two-line comparison.
+\end{abstract}
+
+\section{Statement and conventions}
+At integer flux \(Q\ge0\), write \(U_Q=\Sym^Q\mathbb C^2\) for the spin-\(Q/2\) orbital space, with orthonormal basis
+\(\ket a_Q=\binom Qa^{1/2}u^{Q-a}v^a\).
+On \(\Sym^N U_Q\) let \(H=H_{N,Q}=\sum_{i<j}P_{ij}\), where \(P_{ij}\) projects onto pair spin \(Q\).
+Write \(D=D_{N,Q}=\sum_{e,e':\,e\cap e'=\varnothing}P_eP_{e'}\), over \emph{ordered} choices of disjoint unordered pairs. Each such product is an orthogonal projection on the labeled tensor product. The sums preserve the symmetric space.
+Define
+\[
+ d_0=\frac{7854815069}{14700000000},\qquad
+ d_*=\frac{9672673393811621593703786856741139517110727}
+ {18088151258379465809011639049600472000000000}.
+\]
+
+\begin{theorem}\label{thm:main}
+For every \(N\ge2\) we have
+\begin{align}
+ H^2 &\succeq \frac{1387660525901}{2631300000000}H
+       +\frac{23737948299751}{19230561480000000}D
+       &&(Q\ge10^4),\label{eq:shortthm}\\
+ H^2 &\succeq d_* H &&(Q\ge10^8).\label{eq:longthm}
+\end{align}
+The coefficient of \(H\) in \eqref{eq:shortthm} is \(0.5273669007338577889\ldots>1/2\), and the coefficient of \(D\) is positive.
+At \(Q\ge10^8\) the first square alone also gives
+\[
+ H^2\succeq .53435\,H+.001\,D,\qquad .53435>d_0.
+\]
+In particular \(d_0-\epsilon\) and \(d_*-\epsilon\) are uniform spherical lower bounds for every \(\epsilon>0\).
+At Laughlin flux \(Q=2(N-1)\) the neutral excitation gap above the unique zero mode is at least \(0.5273669007338577889\ldots\) for \(N\ge5001\), and at least \(d_*\) for \(N\ge50\,000\,001\).
+\end{theorem}
+
+The dimension of the single-particle space is \(Q+1\), and the boson number can be arbitrarily large at any fixed flux. We work with a fused spin and ordinary spectators and take all local comparisons on explicitly specified spaces. The finite positive squares and their rational prices are credited to the frozen release \cite{release}. The spin transfer and its uniform error estimates are given below.
+
+\section{Pair extraction and the physical domain}\label{sec:extract}
+Set \(n=N-2\), \(M=\binom N2\). The linear map \(W^*:U_Q\otimes U_Q\to U_{2Q}\) given by polynomial multiplication evaluates both spinors at the same point. It intertwines rotations and maps the product of the top vectors to the unit top vector. The multiplicity-one maximal-spin summand gives \(W^*W=I\) and \(WW^*=P\), the two-particle contact. If \(B\) is \(\sqrt M W^*\) on the marked pair restricted to physical symmetric tensors, its target is \(\mathcal A_n=U_{2Q}\otimes\Sym^n U_Q\), with marker first. Put \(V=\sum_{i<j\le n}P_{ij}\) on the spectators. Symmetry gives
+\[
+ B^*B=H,\qquad B^*VB=D .
+\]
+All \(M\) choices of the initial pair have identical expectation on symmetric states. Summing the possible disjoint second contacts for each initial pair counts each ordered choice once.
+
+Let \(E_{i,q}\) select \(U_{3Q-2q}\) in the coupling of \(U_{2Q}\) with spectator \(i\), \(0\le q\le Q\). For \(\psi=Bf\), \(h=\|\psi\|^2\),
+\begin{equation}
+ \langle f,H^2 f\rangle
+ = h + \left\langle\psi,\left(V+\sum_i K_i\right)\psi\right\rangle,\qquad
+ K_i=2\sum_{q=0}^Q(-1)^q p_{Q,q}E_{i,q},\quad
+ p_{Q,q}=\binom Qq/\binom{2Q}q .
+ \label{eq:physical}
+\end{equation}
+We use the spherical exchange calculation of \cite{release}. In the expansion of \(BB^*\) the unchanged pair contributes the identity. Each of the \(n\) spectators shares one particle with the old pair in two ways. Each disjoint pair first fuses by \(W^*\), then exchanges its marker with the old marker and splits back. On a physical extraction the double fusion is symmetric under this exchange. Consequently the disjoint term has expectation \(\langle\psi,V\psi\rangle\). For a shared particle the compressed transposition is rotation-invariant and multiplicity free. On the highest polynomial
+\([xz]^q u_x^{2Q-q}u_z^{Q-q}\), where \([xz]=u_xv_z-v_xu_z\), evaluate at \(x=(1,0)\) after splitting \(x\), transposing a partner and then fusing back. In the original polynomial only the term with all \(q\) lowerings on the marker survives when its old spectator is evaluated at \(x\). Of these \(q\) lowerings all must go to the swapped-out partner. Splitting a degree-\(2Q\) monomial of index \(q\) assigns indices \(a,q-a\) with coefficient
+\(\binom Qa\binom Q{q-a}/\binom{2Q}q\) in ordinary monomials, by adjointness to multiplication. The ratio to the highest polynomial evaluated at \((x,z)\) is exactly \((-1)^q p_{Q,q}\). This proves \eqref{eq:physical} and fixes the factor two.
+
+The following local deletions apply to \(\psi\) with any untouched labels as tensor coefficients.
+\begin{enumerate}
+\item \(E_{i,1}\psi=0\). In the symmetric triple the weight one step below the top has dimension one for \(Q\ge1\). It is already the lowered top vector. Intertwining by \(W^*\) therefore excludes the entire spin \(3Q/2-1\).
+\item For two spectators first couple their spins with defect \(d\), obtaining \(U_{2Q-2d}\). Exchange acts by \((-1)^d\), as seen from the bracket to power \(d\) on a highest vector. Only even \(d\) occur. In the block of total defect \(q\) (total spin \(2Q-q\)), the \(d=0\) row vanishes for odd \(q\). Indeed the double fusion lies in the symmetric product of the two degree-\(2Q\) spins, whose exchange in that block has sign \((-1)^q\).
+\end{enumerate}
+No other row is removed. Local matrix inequalities on these subspaces can be tensored with identities on all unused labels and applied to the original \(\psi\). Subsequent bounds on heat operators will hold on the entire auxiliary space.
+
+The same fusion identifies every physical zero mode. In an affine chart setting two coordinates equal annihilates the polynomial precisely when the corresponding difference is a factor. Bosonic symmetry makes the first quotient antisymmetric, so a second difference divides it. Homogenization, or localization at \(u_i u_j\) followed by coprimality of the bracket with \(u_i u_j\), gives the factor \([ij]^2\) in spinor variables. Unique factorization gives \(\prod_{i<j}[ij]^2\) times a symmetric multiplier of degree \(Q-2(N-1)\) in each spinor. The converse follows by evaluation. At equality the multiplier is constant. Below this flux the Hamiltonian has trivial kernel, and the bounds apply to its ground energy. For \(N=2\), \(H\) is itself a projector.
+
+\section{Local comparison to be transferred}\label{sec:prices}
+Use fixed rational \(r=91/100,\ t=86/100\), and
+\[
+ b_1=\frac{3r}{2+r},\quad c_1=\frac{3}{2+r},\qquad
+ b_2=\frac{2t}{1+t},\quad c_2=\frac{2}{1+t}.
+\]
+For a frame \(g\in SU(2)\), let \(A_i(g,b)=g b^{k_i}g^*\) on spectator \(i\), where \(k\ket a_Q=a\ket a_Q\).
+Put \(F_g=g\ket0_{2Q}\bra0_{2Q}g^*\), and use probability Haar measure. Define the positive individual heat operators
+\[
+ \mathcal H_{1,i}=c_1(2Q+1)\int F_g\otimes A_i(g,b_1)\,\dd g,\qquad
+ \mathcal H_{2,ij}=c_2(2Q+1)\int F_g\otimes A_i(g,b_2)A_j(g,b_2)\,\dd g.
+\]
+Denote the heat sums (with prices) by \(R_1=\alpha\sum_i\mathcal H_{1,i}\), \(R_2=u\sum_{i<j}\mathcal H_{2,ij}\).
+The following prices are exact terminating decimals.
+\[
+\begin{array}{c|rrrr|cc}
+ &c&\alpha&u&\eta& D_{\rm orb}& W_{\rm mark}\\\hline
+ A&.464938430&.000011168&.00000563&.998&14&13\\
+ B&.471290326&.000011402&.00000723&.499&12&12
+\end{array}
+\]
+The second price \(\eta\) is used against the \emph{same} coefficient one of \(V\) in \eqref{eq:physical}.
+
+\subsection{Exact local input and its verification}\label{sec:certificate}
+For either window $(D_{\rm orb},W_{\rm mark})=(D_0,J)$ the local rows are
+$\bra j_w$ and $\bra j_w d_a^*d_b$, in order of increasing $j$, then
+increasing $a$, then increasing $b$, with the identity before the density
+rows for each $j$. Here $0\le j\le J$ and $0\le a,b\le D_0$.
+Group them by $j$ and $j+b-a$, respectively. If $Y_g$ is the row list in
+grade $g$, the square used below is
+\[
+    \sum_g 2^{-50}Y_g^*L_g L_g^{\mathsf T}Y_g.
+\]
+The integer arrays $L_g$, including their dimensions, are supplied in
+\texttt{certificate/eff14b.json.gz} and
+\texttt{certificate/effHalf12a.json.gz}. They come from the two planar
+v0.4-draft witnesses~\cite{release}. Here are the exact comparisons used
+in the transfer. Let $X_{m,L}$ be the raw normal kernel of order $m$
+on laboratory degree $L$, with $m=2$ counting unordered pairs. Write
+$S_m^0(q)$ for its planar common-oscillator partial trace at relative
+defect $q$, with factor $3/(2+m)$. The allowed multiplicity indices for
+$m=2$ are the even $d$ from $0$ through $q$, except for $d=0$ if $q$
+is odd. For each witness, setting $\delta=10^{-10}$, the following
+finite inequalities have been verified.
+\begin{align*}
+ \tfrac32\Tr X_0&\le c,\\
+ S_1^0(q)+\delta &\le 2(-1/2)^q+\alpha r^q
+       &&(0\le q\le J+D_0,\quad q\ne1),\\
+ S_2^0(q)+\delta I &\preceq
+   \operatorname{diag}_{d}\!\left(\eta\,\mathbf{1}_{d=0}+
+            u b_2^d t^{q-d}\right)
+       &&(0\le q\le J+2D_0).
+\end{align*}
+The sums of squares have zero normal kernel beyond their laboratory
+windows. The maximum of $\|X_{1,L}\|$ and of $\|X_{2,L}\|$ over all
+$L$ is bounded by $.170,.228$ for A and $.175,.227$ for B, respectively.
+
+\paragraph{Arithmetic proof of the local comparisons.}
+The standalone verifier \texttt{verify.py} constructs the square on
+zero, one, and two bosons using the normalized occupation action of
+$d_a^*d_b$, with no truncation of those three particle sectors except
+for the site support of the normal kernels. Subtract the zero-body
+lift from the one- and two-body arrays, then the resulting one-body
+lift from the two-body array. All raw entries lie in
+$2^{-50}\mathbb Z[\sqrt2]$. Above the site window a remaining term
+would have to contain a creation or annihilation index exceeding the
+row cutoff, which cannot occur after normal ordering. At $m=1,2$ the
+coefficient at $q$ is the sum over $q\le L\le J+mD_0$ of compression
+to the orthonormal relative and common columns at $L$, times $3/(m+2)$.
+These columns are normalized monomials. For $m=1$ their linear forms
+are $(\sqrt2 z-w)/\sqrt3$ and $(z+\sqrt2w)/\sqrt3$, of degrees $q,L-q$.
+For $m=2$ they are $(z_1-z_2)/\sqrt2$, $(z_1+z_2-\sqrt2w)/2$ and
+$(z_1+z_2+\sqrt2w)/2$, of degrees $d,q-d,L-q$. Expansion in the
+symmetric normalized laboratory basis includes the normalization factor
+$\sqrt2$ for distinct ordinary indices.
+
+Signed integer square roots enclose each raw entry and each multinomial
+rotation coefficient on a $2^{-92}$ grid, with error of at most one
+grid unit. Write $h_{ij}$ for the integer-grid raw entries in a block
+of order $k$. Both exact and truncated rotation entries are bounded in
+absolute value by one. Replacing the raw entries between exact
+rotations costs at most $k^2$ grid units per output entry. Replacing
+the two rotations then costs at most
+$\lceil 2\sum_{ij}|h_{ij}|/2^{92}\rceil$ units. The partial trace
+factor for $m=1,2$ is at most one, and one more unit covers the final
+rounding at each $L$. Summing over $L$, the largest entry errors are
+$(2092,103841)2^{-92}$ for A and $(1525,58102)2^{-92}$ for B, in orders
+one and two. The maximal absolute row sum of each raw block, adding one
+grid unit per entry, proves the displayed raw norm estimates.
+
+In each one-body block the verifier rounds the right-hand side down and
+adds the enclosure error to the left-hand side. The least certified
+slack is at least $324\cdot10^{-12}$ for A and $206\cdot10^{-12}$
+for B. In a pair block of allowed dimension $k$, form the downward-
+rounded target minus the rounded matrix and subtract $k$ times its
+entry error on the diagonal. This bounds the exact difference from
+below by the row-sum inequality. After also subtracting $\delta I$,
+integer fraction-free elimination gives positive leading principal
+minors. In addition, testing the same blocks after
+subtracting successive doubled margins $2^j\delta$ gives separate
+certified lower margins in each shell. The single-block margins are
+read directly from the scalar inequalities. These shell margins enter
+the explicit flux threshold. The tests check every permitted off-diagonal
+entry as well. The empty block imposes no inequality. In the planar
+one-body tail the first possible negative target after the finite
+window has odd $q$ and $2/(2r)^q\le\alpha$ there. The ratio decreases
+afterwards. These head and planar tail comparisons are finite arithmetic
+inputs to the separate spherical all-channel argument below.
+\section{Rotation of the finite spectator square}
+\label{sec:local-transfer}
+
+The one-spectator defect $q$ selects the spin-$3Q/2-q$ representation.
+With two spectators, first couple the ordinary pair to spin $Q-d$,
+$d$ even, then couple to the marker to obtain total spin $2Q-q$.
+The representation exists for $d\le q\le d+\min(2Q,2Q-2d)$.
+The contact operator is diagonal with entry $1$ at $d=0$ and $0$ elsewhere.
+We use the exact physical deletions established above throughout this section.
+
+\paragraph{Twirl of a finite square.}
+Let $J,D_0$ be the marker and ordinary orbital cutoffs of a witness
+($J=13,D_0=14$ or $J=12,D_0=12$). Use its frozen integer factors on
+the same rows $\langle j|I$, $\langle j|d_a^*d_b$ in the finite
+spin site basis. Here $d_a$ annihilates site orbital $|a\rangle_Q$.
+The sum of squares is positive at every particle number.
+Its normal kernels $X_0,X_1,X_2$ (constant, one spectator and single
+unordered spectator pair) are obtained by evaluating at zero, one, and
+two spectators and subtracting the lower-order lifts. Only these three orders occur because the canonical
+bosonic commutation relation expresses the product of two number-preserving one-body rows using at most two
+creations and two annihilations after normal ordering. Hence the three
+kernels equal their planar laboratory arrays in the normalized site
+basis as soon as $Q\ge D_0$ and $2Q\ge J$. On active sites a nonzero
+entry has total laboratory degree $L=j+\sum_i a_i\le K_m=J+mD_0$,
+equal on both sides by row grading. Outside the active site window
+these kernels are zero. This refers to the irreducible $m$-body
+kernels after subtraction of the lower orders.
+
+Integrate the rotated square with $3Q$ times probability Haar measure.
+Positivity and normal ordering commute with this common rotation.
+At $m=0$ the scalar is $3Q\operatorname{tr}X_0/(2Q+1)\le c$.
+At $m=1,2$ put $A=(m+2)Q$. Choose a unit highest vector in each
+multiplicity row $d$ of defect $q$, then obtain all its normalized
+descendants by total spin lowering with positive ladder coefficients.
+For $m=1$ there is a single row per $q$. Let $Z^Q_{q,L}$ have the
+degree-$L$ descendants as columns in the laboratory basis. Schur's
+lemma gives the exact multiplicity block tensored with the spin
+identity in the following form.
+\begin{equation}
+ S^Q_m(q)=\frac{3Q}{A-2q+1}
+  \sum_{L=q}^{K_m} (Z^Q_{q,L})^* X_{m,L} Z^Q_{q,L}.
+ \label{eq:finite-twirl}
+\end{equation}
+A weight below the bottom of a multiplet contributes zero. This follows
+also by taking the trace in the irreducible factor, including its
+off-diagonal multiplicity entries. All blocks $q>K_m$ vanish. When
+$Q\ge 2K_m$ the head multiplicities are the planar ones. In the planar
+formula the factor is $3/(m+2)$, the columns $Z^0_{q,L}$ have the
+relative quantum numbers $q,d$ and common excitation $L-q$, and the
+same $X_{m,L}$ occurs. For $m=1$ the relative oscillator is
+$(\sqrt2 z-w)/\sqrt3$. For $m=2$ the ordinary difference is
+$x=(z_1-z_2)/\sqrt2$ and the difference of centers is
+$h=((z_1+z_2)/\sqrt2-w)/\sqrt2$. Choosing columns as the normalized
+monomials in these variables and their orthogonal common creation
+operator yields the signed matrices of the planar certificate.
+
+\paragraph{Quantitative contraction of the multiplicity blocks.}
+For $K=K_m$, $Q\ge100(K+1)^2$, the descendant phases in
+\eqref{eq:finite-twirl} can be chosen so that
+\begin{equation}
+ \|S^Q_m(q)-S^0_m(q)\|
+ \le \frac{100(K+1)^4}{Q}\,
+                 \max_{0\le L\le K}\|X_{m,L}\|,\qquad 0\le q\le K.
+ \label{eq:finite-error}
+\end{equation}
+Here the reference superscript $0$ denotes the plane. To prove this,
+identify each site's first $K+1$ levels with oscillator levels.
+For a subset of sites of total spin degree $A_I=\sum_{i\in I}Q_i$,
+$Q_i=Q$ or $2Q$, write
+$R_I=\sum_{i\in I}J_{i,+}/\sqrt{A_I}$ and
+$a_I=\sum_{i\in I}\sqrt{Q_i/A_I}\,a_i$.
+On total occupation $L$, Cauchy--Schwarz and the site ladder
+$J_{i,+}|k\rangle=\sqrt{k(Q_i-k+1)}|k-1\rangle$ give
+\[
+ \|R_I-a_I\|\le L^{3/2}/Q,\quad
+ \|R_I\|,\|a_I\|\le\sqrt L,\quad
+ \|R_I^*R_I-a_I^*a_I\|\le2L^2/Q .
+\]
+Indeed the relative site multiplier on each nonzero raising entry is
+$\sqrt{1-(k-1)/Q_i}$, at distance at most $L/Q$ from one.
+On a normalized descendant $z=Z^Q_{q,L}e_d$,
+$R_{\rm all}^*R_{\rm all}$ has eigenvalue
+$(L-q)(1-(L+q-1)/A)$. Thus
+$\|(a_{\rm all}^*a_{\rm all}-(L-q))z\|\le 4L^2/Q$.
+For $m=2$, decompose into ordinary pair magnetic levels $p$.
+On each such component $R_{12}^*R_{12}$ has eigenvalue
+$(p-d)(1-(p+d-1)/(2Q))$. Since $p-a_{12}^*a_{12}=N_x$ there,
+$\|(N_x-d)z\|\le 3L^2/Q$. The planar common and difference
+number operators commute. Their joint eigenspace for the prescribed
+integers is one dimensional in laboratory degree $L$ (only the common
+number is needed for $m=1$). Their spectral gaps of one imply
+\[
+  1-|\langle Z^0_{q,L}e_d,z\rangle|^2\le 25L^4/Q^2.
+\]
+This estimate alone permits independent signs in each weight.
+Choose real coupled vectors and match the sign at $L=q$. To propagate
+it, let $y_L=Z^0_{q,L}e_d$ and $z_L=Z^Q_{q,L}e_d$. For
+$L+1\le K$ apply $R_{\rm all}$ to $y_{L+1}$ in
+$\langle y_{L+1},R_{\rm all}^*z_L\rangle$.
+The result is $\sqrt{L+1-q}\langle y_L,z_L\rangle$ with absolute
+error at most $(L+1)^{3/2}/Q$. The coefficient relating
+$R_{\rm all}^*z_L$ to $z_{L+1}$ is positive. The absolute overlap
+exceeds $1/2$ and the error is below $1/2$ throughout, so induction
+fixes the sign of the entire multiplet. Hence
+$\|z_L-y_L\|\le 8L^2/Q$. For the isometric column matrices the norm
+difference is at most $8\sqrt{K+1}\,K^2/Q$ by the Frobenius bound.
+In \eqref{eq:finite-twirl} the scalar prefactor is at most $2$ and
+differs from $3/(m+2)$ by at most $2(K+1)/Q$. Bounding the difference
+of the two isometric compressions by twice the column norm difference
+and summing $K+1$ terms yields \eqref{eq:finite-error}. This bound
+also controls compression to the allowed rows.
+
+The thermal estimates in the following section compare all spherical rows to
+their corresponding planar heat diagonals. On a fixed head the least planar
+heat eigenvalue is positive, so arbitrarily small positive increments of the
+heat costs absorb the norm error in \eqref{eq:finite-error} and the finite
+exchange error.
+\section{Exact angular heat and all omitted channels}
+\label{sec:tails}
+
+Use $s=1,2$ for the number of ordinary sites in a local kernel. Put $d=0$ for $s=1$ and let $d$ be the internal ordinary-pair defect for $s=2$. Write $l=q-d$, $A=2Q$, $B=sQ-2d$. The two spins of degrees $A,B$ have coupling defect $l$. In the top marker frame the total ordinary excitation is $d+j$, where $0\le j\le B$ indexes the remaining spin of degree $B$. On this row the eigenvalue of the individual heat $\mathcal H_s$ is
+\begin{equation}
+ h^Q_s(q,d)=c_s b_s^d\frac{2Q+1}{A+B-2l+1}
+ \sum_{j=l}^B b_s^j\binom jl
+ \frac{(A)_{l}}{(A+B-l+1)_{l}}\,
+ \frac{(B-l)_{j-l}}{(A+B-2l)_{j-l}},
+ \label{eq:finite-heat}
+\end{equation}
+where $(a)_k=a(a-1)\cdots(a-k+1)$ and $(a)_0=1$.
+Indeed the normalized highest vector for defect $l$ is proportional to
+$[12]^l u_1^{A-l}u_2^{B-l}$. Its squared norm before normalization is
+$\binom{A+B-l+1}l/[\binom Al\binom Bl]$. Indeed, after multiplying the norm sum by $\binom Al\binom Bl$, its summands are
+$\binom{A-i}{l-i}\binom{B-l+i}i$, whose sum is Vandermonde's convolution.
+Thus its squared overlap with $|0\rangle_A|l\rangle_B$ is
+$\binom Al/\binom{A+B-l+1}l$. At weight $j$ only lowerings on the ordinary site contribute to the component with marker north. Normalizing the descendants multiplies this square by
+$\binom jl (B-l)_{j-l}/(A+B-2l)_{j-l}$. The twirl divides its trace by $A+B-2l+1$. This derivation also applies to $d>0$ because the ordinary heat counts the total magnetic lowering, with initial value $d$ in that copy.
+
+\begin{lemma}[Conditional heat dominates the planar heat]\label{lem:heat-order}
+At every allowed spherical row and flux the individual conditional-heat eigenvalues satisfy
+\[
+ h^Q_1(q,0)\ge r^q,\qquad h^Q_2(q,d)\ge b_2^d t^{q-d}.
+\]
+\end{lemma}
+\begin{proof}
+In \eqref{eq:finite-heat} omit $c_s b_s^d$ and set $b_s=1$. The resulting summands $P_Q(j)$ are probabilities on $j=l,\ldots,B$, since the twirl of the north-marker projector with the identity on the ordinary sites, multiplied by $2Q+1$, is the identity. Compare to
+\[
+ P_0(j)=a^{l+1}\binom jl g^{j-l},\quad
+ j\ge l,\qquad a=2/(2+s),\quad g=s/(2+s),\quad a+g=1.
+\]
+The negative-binomial series gives $\sum_{j\ge l}P_0(j)=1$. The ratio $P_Q(j)/P_0(j)$ is nonincreasing, continuing by zero past $B$. Indeed for $j<B$ the quotient of its consecutive values is
+\[
+ \frac{B-j}{g(A+B-l-j)}\le1 ,
+\]
+because $(2+s)(B-j)-s(A+B-l-j)=sl-4d-2j\le0$.
+Consequently $P_Q-P_0$ changes sign at most once, from positive to negative, and has total mass zero. Its expectation against the decreasing $b_s^j$ is nonnegative. Multiplying the planar sum by $c_s b_s^d$ gives $c_s b_s^d a^{l+1}b_s^l/(1-gb_s)^{l+1}$, equal to the claimed right-hand side.
+\end{proof}
+
+\paragraph{Large defects at arbitrary flux.}
+Beyond $K_s=W_{\rm mark}+sD_{\rm orb}$ the normal kernel is zero. All two-body comparison terms there are positive. At even single defects exchange and heat are positive. At odd single defects its magnitude is at most $2^{1-q}$ since $p_{Q,q}\le2^{-q}$. The release checks $2(2r)^{-q}<\alpha$ at the first odd $q>K_1$ of each witness, and it decreases thereafter. Lemma~\ref{lem:heat-order} thus gives the entire omitted single comparison on every allowed row and all fluxes. No bound proportional to the number of spectators occurs.
+
+\subsection{Flux thresholds for the finite blocks}\label{sec:finite-thresholds}
+With \(K_m=W_{\rm mark}+mD_{\rm orb}\), the only remaining comparisons are the nonempty allowed blocks \(0\le q\le K_m\). Their number and dimensions are independent of \(n\). The quantitative interval calculation in Appendix~\ref{app:practical-heads} gives the heat multipliers in the table.
+\[
+\begin{array}{c|c|c}
+\text{flux range}&\text{witness}&\text{multipliers of both heat prices}\\\hline
+Q\ge 10^4&A&11\\
+Q\ge 10^8&A,\ B&1
+\end{array}
+\]
+In detail, the spherical scalar is at most \(c\). The single kernel is bounded by \(K_i+\lambda\alpha\mathcal H_{1,i}\) and the pair kernel by
+\(\eta P_{ij}+\lambda u\mathcal H_{2,ij}\) on the allowed rows. Here \(\lambda\) denotes the tabulated multiplier. The exact comparison of angular heat in Lemma~\ref{lem:heat-order} and the preceding tail argument extend the finite checks to every spherical channel.
+
+There is also a shorter route to the existence of a uniform threshold. Equation~\eqref{eq:finite-error} gives convergence of the two twirled normal kernels in each of the finitely many heads, including all multiplicity entries with a common choice of phases. The exchange coefficients converge as well. Lemma~\ref{lem:heat-order} leaves the strict planar head margins available to absorb those errors. This argument gives the original two prices for all sufficiently large \(Q\) without the interval calculation. Appendix~\ref{app:coarse} evaluates a direct norm bound for this route.
+
+
+\section{From the local comparison to the gap}\label{sec:assemble}
+For clarity, the rotation average of the global finite square is positive on every \(n\)-particle space. In its normal-ordered expansion write \(M_0,S_{1,i},S_{2,ij}\) for the scalar, single and unordered-pair terms. At the original prices the preceding local comparisons imply
+\[
+ 0\le \langle M_0+\textstyle\sum_i S_{1,i}+\sum_{i<j}S_{2,ij}\rangle_\psi
+ \le c\,h+\langle\textstyle\sum_i K_i+\eta V+R_1+R_2\rangle_\psi .
+\]
+Here \(\langle X\rangle_\psi=\langle\psi,X\psi\rangle\) on the physical extraction, with \(h=\|\psi\|^2\). Thus for either witness
+\begin{equation}
+ \langle f,H^2f\rangle\ \ge\
+ (1-c)h+(1-\eta)\langle V\rangle_\psi-\langle R_1+R_2\rangle_\psi .
+ \label{eq:master}
+\end{equation}
+For the first row of the flux table, multiply \(R_1+R_2\) in \eqref{eq:master} by eleven. Each local matrix error has already been absorbed into its heat before summation over particle labels.
+
+\subsection{Spherical heat and arbitrary occupation}\label{sec:heat}
+We derive estimates on the full auxiliary space. Set
+\[
+ L_b=(1-b)^{-1},\qquad L_{b,Q}=L_b(1-b^{Q+1}),\qquad
+ \rho_Q=\frac{2(Q+1)}{2Q+1}.
+\]
+For a unit spin coherent orbital \(\ket z\in U_Q\), let \(n_z\) count the spectators in that orbital and write \(d\nu=(Q+1)d\Omega\), with \(d\Omega\) sphere probability. Schur averaging gives
+\[
+ \int\ket z\bra z\,d\nu=I,\qquad
+ \int n_z(n_z-1)\,d\nu=\rho_Q V .
+\]
+Indeed a doubled coherent vector belongs to the maximal pair spin, whose dimension is \(2Q+1\), and each unordered pair appears twice in the factorial moment.
+
+In the north frame put \(x=|z|^2/(1+|z|^2)\), where \(z\) is stereographic coordinate. The ordinary heat has the exact positive density
+\begin{equation}
+ b^k=\int f_b(x)\ket z\bra z\,d\nu,\qquad
+ f_b(x)=\frac1b\big[1+(b^{-1}-1)x\big]^{-Q-2}.
+ \label{eq:upper}
+\end{equation}
+To see this, sandwich the coherent identity by \(b^{k/2}\). It sends the coherent vector with coefficients
+\(\sqrt{\binom Qa}z^a/(1+|z|^2)^{Q/2}\) to the coherent vector at \(\sqrt b\,z\) times its norm. Changing variables to this new coordinate in
+\(d\Omega=d^2z/[\pi(1+|z|^2)^2]\) gives \eqref{eq:upper}. Taking the trace gives \(\int f_b\,d\nu=L_{b,Q}\).
+
+Write \(U_b=\sum_i b^{k_i}\) in this frame. The integer inequality \(k\le1+k(k-1)/2\) for \(k\ge0\), the bound \(f_b\le1/b\), and the positive variance of \(n_z\) under the probability \(f_b\,d\nu/L_{b,Q}\) give
+\begin{align}
+ U_b &\preceq L_b I+\rho_Q V/(2b),\label{eq:linearheat}\\
+ U_b^2 &\preceq L_{b,Q}\int f_b n_z^2\,d\nu
+ \preceq L_b U_b+L_b\int f_b n_z(n_z-1)\,d\nu . \label{eq:squareheat}
+\end{align}
+Variance here follows by integrating
+\((n_z-U_b/L_{b,Q})^2\), which is positive even for noncommuting occupations.
+For \(b\ge1/2\), the density \(L_b f_b-f_{b^2}\) is nonnegative because its first prefactor is larger and its denominator grows more slowly. Subtract \(U_{b^2}\) in \eqref{eq:squareheat} and use the integer inequality with that nonnegative density. Its integral is
+\[
+ L_b L_{b,Q}-L_{b^2,Q}
+ \le L_b^2-L_{b^2},
+\]
+since \(L_b^2 b^{Q+1}\ge L_{b^2}b^{2Q+2}\). The remaining density multiplying \(n_z(n_z-1)\) is
+\(F(x)=3L_b f_b(x)/2-f_{b^2}(x)/2\).
+Its maximum is \(F(0)=3L_b/(2b)-1/(2b^2)\). In fact the positive term in \(F'(x)\), divided by the absolute value of its negative term, is proportional to
+\(\{[1+(b^{-1}-1)x]/[1+(b^{-2}-1)x]\}^{Q+3}\), a decreasing function.
+At zero \(F'(0)=(Q+2)(1-4b^2)/(2b^4)\le0\). Hence
+\begin{equation}
+ U_b^2-U_{b^2}\preceq(L_b^2-L_{b^2})I+
+ \rho_Q\left(\frac{3L_b}{2b}-\frac1{2b^2}\right)V .
+ \label{eq:orderedheat}
+\end{equation}
+
+Conditional on the marker at \(g\), the single sum is \(c_1 U_{b_1}\) in frame \(g\). The unordered-pair sum is \(c_2(U_{b_2}^2-U_{b_2^2})/2\). Rotations commute with \(V\), and \((2Q+1)\int F_g\,dg=I\). Applying the estimates to the unnormalized conditional vector and integrating proves, for \(j=1,2\),
+\begin{equation}
+ 0\preceq R_j\preceq C_{F,j} I+\rho_Q S_{F,j}V .
+ \label{eq:full}
+\end{equation}
+The constants are
+\begin{align*}
+ C_{F,1}&=\alpha c_1 L_{b_1}=\frac{3\alpha}{2(1-r)},&
+ S_{F,1}&=\frac{\alpha c_1}{2b_1}=\frac{\alpha}{2r},\\
+ C_{F,2}&=\frac{u}{1+t}(L_{b_2}^2-L_{b_2^2}),&
+ S_{F,2}&=\frac{u}{1+t}\left(\frac{3L_{b_2}}{2b_2}-\frac1{2b_2^2}\right).
+\end{align*}
+This gives an exact finite-flux contact charge for each heat on arbitrary entangled inputs.
+
+\subsection{The spectator zero modes}\label{sec:hardcore}
+Let \(P\) project onto \(\ker V\) including the marker factor, and \(P^\perp=I-P\).
+The same conditional sphere-frame calculation yields
+\begin{align}
+ P R_j P&\preceq C_{P,j}P,\label{eq:hardcore}\\[-4pt]
+ C_{P,1}&=\frac{\alpha c_1}{1-b_1^2},\qquad
+ C_{P,2}=\frac{u c_2 b_2^2}{(1-b_2^2)(1-b_2^4)}.\nonumber
+\end{align}
+Indeed conditioning on the marker and rotating the ordinary frame preserve the spectator contact kernel. In north affine coordinates every monomial with spectator exponents \(a_i\) in such a state has, for any \(k\) chosen labels,
+\(\sum_{\mathrm{chosen}}a_i\ge k(k-1)\). The factors \((z_i-z_j)^2\) within those labels already have that total degree. If the kernel is empty the compression assertion is vacuous.
+
+Here is the required majorization argument. Put \(\delta=(0,2,\dots,2n-2)\).
+The subset inequalities place \(a\) in the convex hull of the permutations of \(\delta\), plus the nonnegative orthant. For if a linear form separated \(a\) below this set, its coefficients would be nonnegative. Order the coefficients from largest to smallest. A nonnegative weighted sum of the successive prefix inequalities then gives the minimum of that form over all permutations of \(\delta\), contradicting separation. Both \(\sum_i b^{a_i}\) and \(\sum_{i<j}b^{a_i+a_j}\) are coordinatewise decreasing convex symmetric functions. Their maxima over the indicated set are bounded by their values at \(\delta\). Extending the two resulting staircase sums to infinity gives \(1/(1-b^2)\) and \(b^2/[(1-b^2)(1-b^4)]\), respectively. These observables are diagonal in the normalized spin monomials. Integration gives \eqref{eq:hardcore}, also when the marker and spectators are entangled.
+\subsection{Closing the contact estimate}\label{sec:cross}
+For \(Q\ge10^4\) use \(\lambda=11\) in witness \(A\), and insert \eqref{eq:full} into \eqref{eq:master}. This gives intercept \(1-c-11\sum_j C_{F,j}\) and contact slope at least \(1-\eta-11(1+1/20001)\sum_j S_{F,j}\). Substitution of the rational prices yields exactly \eqref{eq:shortthm}. The contact term is restored on the physical space by \(B^*VB=D\).
+
+For \(Q\ge10^8\), apply \eqref{eq:full} at the original prices of witness \(A\) in \eqref{eq:master}.
+The intercept is
+\[
+ 1-c-C_{F,1}-C_{F,2}=\frac{1406066874301}{2631300000000}>.53435.
+\]
+The slope
+\(1-\eta-\rho_Q(S_{F,1}+S_{F,2})\) exceeds \(1/1000\) for \(Q\ge10^6\).
+This proves the asserted single-witness inequality once the local comparisons hold. In particular, at the \emph{same} flux and uniformly in particle number,
+\[
+ V\succeq d'P^\perp,\qquad d'=10687/20000=.53435>d_0 .
+\]
+This is the physical estimate on the \(n\)-boson Hamiltonian tensored with the marker identity. For \(n=0,1\) the complement vanishes. No induction threshold depends on \(n\).
+
+For each heat separately abbreviate \(C_P,C_F,S_F\) by dropping the index. Put \(D_F=C_F I+\rho_Q S_F V\) and \(Y=D_F^{-1/2}R_jD_F^{-1/2}\). Then \(0\preceq Y\preceq I\) and \(PYP\preceq aP\), \(a=C_P/C_F\). Given \(0<\theta<(1-a)/a\), set \(w=(1+\theta)a\), \(z=(1-a)(1+1/\theta)\). We have
+\[
+ Y\preceq wP+zP^\perp .
+\]
+To verify the mixed entry, compress to unit vectors in each subspace. Write \(x,y\) for the two diagonal entries of the compression, and \(u_0\) for its off-diagonal. Positivity of \(Y,I-Y\) gives
+\(|u_0|^2\le\min(xy,(1-x)(1-y))\), with \(x\le a\). Since \(w<1<z\), the difference \((w-x)(z-y)-\min(xy,(1-x)(1-y))\) is minimized in \(y\) at \(1-x\). There it equals \(wz-w-(z-w)x\), nonnegative for \(x\le a\) by equality at \(x=a\). This proves the bound, including one-component vectors.
+
+Put \(p=(1+\theta)C_P\). Conjugating back and using \(V\succeq d'P^\perp\), with \(z C_F>p\), yields
+\begin{equation}
+ R_j\preceq pI+
+ \left[z\rho_Q S_F+(zC_F-p)/d'\right]V .
+ \label{eq:splitheat}
+\end{equation}
+The projection split applies to the full-domain thermal estimates. Both finite Gram comparisons remain on the original extraction vectors.
+
+For \(\theta_1=3/20,\ \theta_2=11/40\), each of the four sets of constants (two witnesses, two heats) satisfies
+\begin{equation}
+ z S_F/(2000001)\ \le\ (z C_F-p)(1/d_0-1/d').
+ \label{eq:endpointreserve}
+\end{equation}
+The verifier checks this inequality and the strict side conditions above in rational arithmetic. Since \(\rho_Q-1\le1/2000001\) for \(Q\ge10^6\), the slope in \eqref{eq:splitheat} is at most \(z S_F+(zC_F-p)/d_0\). Thus even at finite flux the planar lines can be used with their original exact coefficients. The reserve is what permits the endpoint in Theorem~\ref{thm:main}.
+
+For \(h>0\) set \(v=\langle V\rangle_\psi/h\). For each witness \(k=A,B\), equations \eqref{eq:master} and \eqref{eq:splitheat} give
+\[
+ \frac{\langle H^2\rangle_f}{h}\ge I_k+S_k v,\quad
+ I_k=1-c-\sum_{j=1}^2p_j,\quad
+ S_k=1-\eta-\sum_{j=1}^2 [z_j S_{F,j}+(z_j C_{F,j}-p_j)/d_0].
+\]
+To nine decimal places the two lines are
+\[
+ .534781607-.002310418v,\qquad .528379221+.495756469v.
+\] Both bound the same vector and \(v\ge0\). The maximum of the two lines is minimized at their positive intersection. Exact rational evaluation gives
+\[
+ \frac{I_A S_B-I_B S_A}{S_B-S_A}=d_* .
+\]
+This proves \(\langle H^2\rangle_f\ge d_*\langle H\rangle_f\), also for \(h=0\) when all contacts vanish. Applying the inequality to positive eigenvectors proves the spectral assertion and its specialization along \(Q=2(N-1)\). All cutoffs in the proof occur in operators on a marker and at most two spectators.
+
+\appendix
+\section{Certificates over reciprocal-flux intervals}\label{app:practical-heads}
+For the allowed block in \eqref{eq:finite-twirl} define \(F_m(q,x)\) by subtracting the exchange \(2(-1)^q\binom Qq/\binom{2Q}q\) at \(m=1\) and the diagonal contact \(\eta P_{ij}\) at \(m=2\), with \(x=1/Q\). At \(x=0\) use the planar partial trace and exchange. Write \(A_1(q)=\alpha r^q\) and \(A_2(q)_{dd}=u b_2^d t^{q-d}\).
+For each row of the table below the exact calculation certifies
+\begin{equation}
+ F_m(q,x)\preceq \lambda A_m(q)
+ \quad(0\le x\le x_0,\ 0\le q\le J+mD_0)
+ \label{eq:practical-heads}
+\end{equation}
+on every nonempty allowed block. The values between integral fluxes refer to the analytic continuation constructed below.
+\[
+\begin{array}{c|rrr}
+\text{witness}&1/x_0&\text{polynomial degree }p&\lambda\\\hline
+ A&10^4&50&11\\
+ A&10^8&12&1\\
+ B&10^8&12&1
+\end{array}
+\]
+\paragraph{Binary coupling formula.}
+For site degrees $M,N$ and spin defect $h$, write $L=i+j$, $k=L-h$.
+For $0\le h\le\min(M,N)$, $0\le k\le M+N-2h$, $i\le M$ and
+$j\le N$, the coefficient of $|i\rangle_M|j\rangle_N$ in the normalized
+$k$th descendant is
+\begin{align}
+ C(M,N;h;i,j)
+ &= \frac{\displaystyle
+ \sum_a(-1)^a\binom ha\binom{k}{i-a}
+     (M-a)_{i-a}(N-h+a)_{j-h+a}}{
+ \sqrt{\binom Mi\binom Nj\,
+        \dfrac{\binom{M+N-h+1}{h}}{\binom Mh\binom Nh}\,
+                  k! (M+N-2h)_k}} .
+ \label{eq:binary-cg}
+\end{align}
+Here $(s)_p=s(s-1)\cdots(s-p+1)$ and the sum uses
+$\max(0,h-j)\le a\le\min(h,i)$. Outside the admissible ranges the
+coefficient is zero. In spinor variables use the highest polynomial
+$[12]^h u_1^{M-h}u_2^{N-h}$, then apply the $k$th power of
+$v_1\partial_{u_1}+v_2\partial_{u_2}$. Its highest squared norm is
+$\sum_a\binom ha^2/(\binom Ma\binom N{h-a})
+ =\binom{M+N-h+1}{h}/(\binom Mh\binom Nh)$, from the coefficient of
+$z^h$ in $(1-z)^{-(M-h+1)}(1-z)^{-(N-h+1)}$. The squared norm
+multiplier for lowering is $k!(M+N-2h)_k$. Expansion gives
+\eqref{eq:binary-cg}, including its sign.
+
+For $m=1$ the required column entry at marker level $j$ and site level
+$a$ is $C(2Q,Q;q;j,a)$. For $m=2$ and normalized unordered orbitals
+$a\le b$, it is
+\[
+ \sqrt{1+\mathbf1_{a\ne b}}\;
+ C(Q,Q;d;a,b)\,
+ C(2Q,2Q-2d;q-d;j,a+b-d).
+\]
+The first binary coupling has even $d$, so projection onto the
+symmetric laboratory pair supplies exactly the displayed factor.
+In the limit $x\to0$ these choices agree with the oscillator
+coordinates of \eqref{eq:finite-twirl} because the even powers of the internal ordinary coordinate are invariant under its possible sign change.
+
+\paragraph{Analytic envelope.}
+Every retained block continues holomorphically through $x=0$ to
+$|x|\le\rho=1/1024$. We give a common bound $2^{160}$ on its
+operator norm throughout this disk. Write binary site degrees as
+$c_s/x-\delta_s$ with $c_s=1$ or $2$, and set $K=41$. Each shift is
+zero except that the second-stage ordinary degree has $\delta_s=2d\le2K$.
+A site falling factorial of order at most $K$, with its leading power
+of $c_s/x$ removed, has factors $1-ux$ with $0\le u\le3K$.
+The total-degree factors in highest-vector normalization and normalized
+lowering have
+$u\le(2K+2h+K)/(c_1+c_2)\le 5K/2$. Hence every such factor has
+modulus between $7/8$ and $9/8$ in this disk. Take the analytic square
+root positive at zero.
+
+For clarity, the normalized highest coefficients squared are
+\[
+ \binom ha^2\frac{\binom Mh\binom Nh}
+ {\binom Ma\binom N{h-a}\binom{M+N-h+1}h}.
+\]
+Relative to the corresponding planar squared coefficients the
+numerators and denominators each have $2h$ stripped linear factors.
+Consequently the continued highest vector has Euclidean norm at most
+$(9/7)^h$. To pass from descendant $t$ to $t+1$, write the site
+lowering operators in the normalized oscillator basis. The scaled total
+lowering, divided by $\sqrt{(c_1+c_2)/x}$, has norm at most
+$\sqrt{(9/8)(h+t+1)}$ on site degree $h+t$. For example, transpose
+this matrix and use Cauchy--Schwarz in the two weighted site
+annihilations and sum the site occupation numbers to obtain $h+t+1$.
+The normalized descendant requires division by
+$\sqrt{(t+1)(1-(\delta_1+\delta_2+2h+t)x/(c_1+c_2))}$.
+Thus at degree $L=h+k$ the binary vector has norm at most
+$(9/7)^{h+k/2}\sqrt{\binom Lh}\le (9/7)^K2^{K/2}$.
+This construction also gives the promised holomorphic extension with
+the positive square roots just specified. In two-stage coupling the
+ordinary-pair expansions at distinct ordinary magnetic degrees have
+disjoint supports. Expanding the first-stage binary vector into
+the second-stage vector therefore increases its norm by at most
+another factor $(9/7)^K2^{K/2}$. Equivalently, expand the vector of
+marker and fused ordinary pair into the full three-site space.
+Restriction to the cutoffs and compression to the symmetric basis
+have norm at most one.
+
+There are at most $21$ columns of the coupled isometry, so on the
+complex disk its norm squared is at most $21(9/7)^{4K}4^K$.
+Use the transpose (the columns are real on the physical axis) to
+continue the twirl formula. The scalar prefactor has modulus less than
+$2$, and the raw laboratory norm is at most one by the certified
+row sum including grid rounding. The exchange subtraction has norm
+at most $2$, since the ratio of binomials is $2^{-q}$ times factors of
+modulus at most $9/7$ per index. The pair subtraction has norm
+$\eta<1$. The resulting common upper bound on $\|F_m(q,x)\|$ is
+$2(K+1)21(9/7)^{4K}4^K+3<2^{160}$.
+
+\paragraph{Polynomial comparison.}
+Use the degree \(p\) and endpoint \(x_0\) of each table row. In \(t=x/x_0\) take \(t_0=0\) and \(t_i=1/(x_0 Q_i)\), with \(Q_i\) the nearest integer to \(p/(i x_0)\) (ties rounded up). They are distinct with \(|t_i-i/p|\le10^{-4}\), including \(t_p=1\). For the Lagrange interpolant \(P_m(q,x)\) at these exact nodes, the contour formula for the interpolation remainder on \(|z|=\rho\) gives
+\[
+ \|F_m(q,x)-P_m(q,x)\|\le e=
+ \frac{2^{160}\rho}{\rho-x_0}
+ \left(\frac{0.51x_0}{\rho-x_0}\right)^{p+1}.
+\]
+This gives \(e<1.65\cdot10^{-15}\) at \(10^4\) and \(e<3.15\cdot10^{-21}\) at \(10^8\). Indeed each unperturbed symmetric node pair \(s,1-s\) satisfies \(|(t-s)(t-1+s)|\le1/4\) on \([0,1]\). Moving each by at most \(10^{-4}\) increases this bound by at most \(2\cdot10^{-4}+10^{-8}\), leaving it below \(0.51^2\). The remaining center factor is at most \(0.51\).
+Writing $\omega(z)=\prod_i(z-x_0t_i)$, the residues of $F_m(q,z)\omega(x)/[(z-x)\omega(z)]$ give $F_m(q,x)-P_m(q,x)$ after contour integration with factor $1/(2\pi i)$. On the contour each nodal denominator factor is at least $\rho-x_0$.
+This argument works in matrix operator norm by applying the
+matrix-valued Cauchy integral entrywise and bounding its norm.
+
+Write $P_m=\sum_{k=0}^{p}\binom pk t^k(1-t)^{p-k}B_k$.
+The inverse nodal-evaluation weights for $B_k$ come from the
+Lagrange polynomials $\ell_i(t)=\sum_s a_{is}t^s$ via the identity
+\[
+ B_k=\sum_i\left(\sum_{s\le k}
+             a_{is}\binom ks/\binom ps\right)F_m(q,x_0t_i).
+\]
+The verifier forms the weights with rational arithmetic and encloses
+each nodal entry on a $2^{-224}$ grid. For each witness contraction,
+a binary coefficient is rounded toward zero by integer square root
+in \eqref{eq:binary-cg}. A two-stage coefficient, incorporating the
+symmetric normalization, is within $5$ grid units, and its magnitude is
+bounded by its exact magnitude (at most one on real nodes). Each raw
+matrix coefficient has modulus at most one and is rounded to within
+one grid unit. Thus each product of a raw coefficient with two columns
+has error at most $11$ grid units. Per entry there are at most
+$(J+1)\binom{D_0+2}{2}=1680$ laboratory states on each side,
+at most $42$ laboratory shells, and a twirl prefactor at most two.
+Including one unit for each shell sum and the exact rational
+diagonal subtraction rounded once, the per-node entry error is below
+$2^{36}$ grid units. The plane uses its direct integer rotation
+formulas on this same grid. The verifier multiplies this bound by the
+absolute sum of the interpolation weights, accounting also for their
+grid enclosure and the final division. It subtracts the allowed row
+count times the resulting entry error on the diagonal, as well as $e$,
+and certifies by fraction-free positive pivots that
+$\lambda A_m(q)-eI-B_k$ is positive semidefinite for every $k,m,q$.
+The Bernstein weights are nonnegative and sum to one on $[0,1]$.
+Combining with the interpolation remainder proves
+\eqref{eq:practical-heads}.
+\section{A direct norm bound for the same transfer}\label{app:coarse}
+\begin{proposition}[Quantitative transfer]\label{prop:explicit-half}
+For all $N\ge2$ and $Q\ge10^8$ the first witness gives
+\[
+ H^2\ \succeq\ \frac{7658114189}{14700000000}H+
+                     \frac{589988913}{1720000000000}D .
+\]
+For $Q\ge10^{11}$ the spherical local comparisons of both witnesses hold at their original prices.
+\end{proposition}
+\begin{proof}
+We keep track of laboratory weight in the perturbation argument of \eqref{eq:finite-error}.
+Let $x_{s,L}$ be an upper bound for the largest absolute row sum of the frozen normal kernel $X_{s,L}$. Hermiticity then bounds the operator norm by the same row sum. Write $k_{1,q}=1$, $k_{2,q}=\lfloor q/2\rfloor+1$ and $c'_1=5,c'_2=4$. For $Q\ge10^6$, the spin--oscillator error on each allowed head compression has the bound
+\begin{equation}
+ \|S_s^Q(q)-S_s^0(q)\|\le Q^{-1}
+ \sum_{L=q}^{K_s} \bigl[c'_s\lceil\sqrt{k_{s,q}}\rceil L^2+(q+1)\bigr]x_{s,L}.
+ \label{eq:finer-error}
+\end{equation}
+Here $L\le41$, so $1-\sqrt{1-x}\le.501x$ for every site ladder correction $x\le41/10^6$. The proof of \eqref{eq:finite-error} gives
+$\|R_I-a_I\|\le.501 L^{3/2}/Q$ and a $1.002 L^2/Q$ residual in $R_I^*R_I-a_I^*a_I$. The difference of $(L-q)(1-(L+q-1)/A_{\rm all})$ from $L-q$ is at most $L^2/A_{\rm all}$, since $(L-q)(L+q-1)=L(L-1)-q(q-1)$. The analogous ordinary-pair error is at most $L^2/(2Q)$. Thus the total and internal number-operator residuals for a pair row are at most $1.252 L^2/Q$ and $1.502 L^2/Q$, respectively. For a single row the total residual is at most $1.336 L^2/Q$ and suffices on its own. Since $\sqrt{1.252^2+1.502^2}<1.956$, the sine of the angle between a sphere column and corresponding planar column is bounded by $1.956 L^2/Q$ for either body order. With the sign fixed as in the proof of \eqref{eq:finite-error}, the cosine exceeds $.99$. Using $2(1-\cos\theta)=2\sin^2\theta/(1+\cos\theta)$ gives a column distance bounded by $2 L^2/Q$.
+
+The norm of the difference of the column matrices is at most $2\sqrt{k_{s,q}}L^2/Q$. The twirl prefactor $3Q/((s+2)Q-2q+1)$ is at most $1.001$ for a single and $.751$ for a pair. Its difference from $3/(s+2)$ is at most $(q+1)/Q$. Applying the column bound to both sides of the compression proves \eqref{eq:finer-error}. The single exchange contributes at most one additional unit to its numerator since
+\[
+ 0\le2(2^{-q}-p_{Q,q})\le
+ 2^{1-q}\sum_{i=0}^{q-1}\frac i{2Q-i}
+ \le\frac{2^{-q}q(q-1)}{Q}\le\frac1Q .
+\]
+For $q=0$ the sum is empty.
+
+Denote the numerator of \eqref{eq:finer-error}, including the single exchange unit for $s=1$, by $e_{s,q}$. The verifier obtains $x_{s,L}$ from the reconstructed raw matrix $2^{-50}(a+b\sqrt2)$ entry by entry, bounding its absolute value by its dyadic approximation in absolute value plus $2^{-92}$ if $b\ne0$. It checks the following finite scalar comparisons with rational arithmetic. In each, $q$ ranges over every nonempty allowed head, with its full allowed multiplicity matrix.
+\begin{enumerate}
+\item For witness A, $e_{1,q}<10^8\,(4-1)\alpha r^q$ and $e_{2,q}<10^8\,(25-1)u t^q$. By Lemma~\ref{lem:heat-order} and $b_2\ge t$, replacing the two prices by $4\alpha,25u$ pays these errors before summing over particle labels.
+\item For each witness, let $m_{s,q}$ be its certified positive lower margin in the planar comparison on that head. The same row sums satisfy $e_{s,q}<10^{11}m_{s,q}$. Lemma~\ref{lem:heat-order} leaves the entire planar margin available, so the original spherical prices are valid at this threshold.
+\end{enumerate}
+The maximum sufficient flux ratios in these tests, rounded upward to integers, are
+\[
+\begin{array}{c|rr}
+ &s=1&s=2\\\hline
+\text{A, enlarged prices}&9\,585\,239&82\,697\,024\\
+\text{A, original prices}&85\,588\,702\,372&3\,202\,883\,123\\
+\text{B, original prices}&50\,950\,127\,578&31\,120\,482\,014
+\end{array}
+\]
+In both parts the scalar twirl is at most its original planar price. The angular tails established above apply without any finite-head estimate.
+
+To give the global half-gap at the first threshold, set $\rho=2(Q+1)/(2Q+1)\le1.001$. In the conditional coherent representation of Section~\ref{sec:heat}, $U=\sum_i b^{k_i}$, $M=\Tr b^k\le1/(1-b)$ and the coherent density has supremum $1/b$. The integer bound $n\le1+n(n-1)/2$ gives $U\preceq M I+\rho V/(2b)$, and operator Cauchy--Schwarz gives $U^2\preceq M(U+\rho V/b)$. Bound the unordered-pair sum by $U^2/2$. The resulting intercept is
+$1-c-4\alpha\cdot3/[2(1-r)]-25u(1+t)/(1-t)^2$.
+The coefficient of $v$ is bounded below by
+$1-\eta-1.001\,[4\alpha/(2r)+25u\cdot3(1+t)/(4t(1-t))]$.
+Substitution gives the two fractions in the proposition, with positive contact reserve and intercept above $1/2$.
+\end{proof}
+\begin{thebibliography}{9}
+\bibitem{release} A. Seidel and X. Tang,
+\emph{Spectator methods for Laughlin spectral gaps: research materials},
+\href{https://github.com/aseidelusa/laughlin-spectator-formalism/releases/tag/v0.4-draft}{v0.4-draft}.
+The inputs are the two integer Gram factors and the planar physical half-gap proof in
+\texttt{bosonic\_v0/physical\_half\_gap}, and the spherical pair extraction in
+\texttt{bosonic\_v0/analytic/bosonic\_laughlin\_gap.tex},
+Sections IV--V and Appendix A. Software and original research data retain the respective MIT and CC BY 4.0 notices in the accompanying package.
+\bibitem{spin} A. R. Edmonds, \emph{Angular Momentum in Quantum Mechanics},
+Princeton University Press, Chs.~III--VI. We use the spin ladder action, Clebsch--Gordan decomposition, and Schur orthogonality.
+\bibitem{bareiss} E. H. Bareiss,
+\href{https://doi.org/10.1090/S0025-5718-1968-0226829-0}
+{\emph{Sylvester's identity and multistep integer-preserving Gaussian elimination}},
+Mathematics of Computation \textbf{22} (1968), 565--578.
+\end{thebibliography}
+\end{document}
