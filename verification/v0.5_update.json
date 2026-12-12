@@ -1,0 +1,232 @@
+{
+  "schema_version": 1,
+  "version": "0.5-draft",
+  "preparation_date": "2026-12-12",
+  "preparation_timezone": "America/Chicago",
+  "checked_at_utc": "2026-12-12T16:16:33.427365+00:00",
+  "checked_at_local": "2026-12-12T10:16:33.427365-06:00",
+  "scope": "Research snapshot preparation and verification integration; no remote repository writes or release publication.",
+  "baseline": {
+    "repository": "https://github.com/aseidelusa/laughlin-spectator-formalism",
+    "branch": "main",
+    "commit": "931699422a8353b8db6a5856e1172f9a0885dc94",
+    "commit_message": "half-gap metadata update",
+    "file_count": 180,
+    "downloaded_source_archive_sha256": "b1c294758c713c18fcefb1fee801bd23db84d33f1b010a41418b2a8ddb26dcfa",
+    "latest_archived_release": "v0.4-draft",
+    "latest_archived_doi": "10.5281/zenodo.24886288"
+  },
+  "source_package": {
+    "name": "spherical-transfer.zip",
+    "bytes": 730642,
+    "sha256": "5d8d11eb86cb08d0dd1bde8b8708dc4e3c57770ea6c94184e2244b627690cb4c",
+    "original_file_count": 17,
+    "original_files_byte_identical": true,
+    "files": [
+      {
+        "source_path": "JOURNAL.md",
+        "repository_path": "bosonic_v0/spherical_half_gap/JOURNAL.md",
+        "bytes": 4061,
+        "sha256": "4dd0497c5490c434b041cb3f397c354e65ddb517a1d70732133d308b1303580d"
+      },
+      {
+        "source_path": "REPORT.md",
+        "repository_path": "bosonic_v0/spherical_half_gap/REPORT.md",
+        "bytes": 4624,
+        "sha256": "87922269435cbfe15cb35d36338167886734d5bcd175d615463c2f7108e3613c"
+      },
+      {
+        "source_path": "SHA256SUMS",
+        "repository_path": "bosonic_v0/spherical_half_gap/SHA256SUMS",
+        "bytes": 1374,
+        "sha256": "1adf9abeae465c486288f307ca99c6257be4c46b616ed5503639495c199b6e4d"
+      },
+      {
+        "source_path": "certificate/ATTRIBUTION.md",
+        "repository_path": "bosonic_v0/spherical_half_gap/certificate/ATTRIBUTION.md",
+        "bytes": 1451,
+        "sha256": "5eb0f7da370a63fc98a6182ee215fab369af1d8a39c94f78962ed42c855025c3"
+      },
+      {
+        "source_path": "certificate/LICENSE-CC-BY-4.0",
+        "repository_path": "bosonic_v0/spherical_half_gap/certificate/LICENSE-CC-BY-4.0",
+        "bytes": 17023,
+        "sha256": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744"
+      },
+      {
+        "source_path": "certificate/LICENSE-MIT",
+        "repository_path": "bosonic_v0/spherical_half_gap/certificate/LICENSE-MIT",
+        "bytes": 1088,
+        "sha256": "9862648fae112282c6aaf988551d25377f37312d6c4ff0691a34a39585c620f9"
+      },
+      {
+        "source_path": "certificate/eff14b.json.gz",
+        "repository_path": "bosonic_v0/spherical_half_gap/certificate/eff14b.json.gz",
+        "bytes": 146108,
+        "sha256": "09d1eb9b2e57d4b0c751ccf091e70b2f696661131c27c6ec6bd9f6c1bd64e693"
+      },
+      {
+        "source_path": "certificate/effHalf12a.json.gz",
+        "repository_path": "bosonic_v0/spherical_half_gap/certificate/effHalf12a.json.gz",
+        "bytes": 115028,
+        "sha256": "a0edc412fe0225a5652af0ec9c31d2e6ca1b89503376cedf7e4e7e8e473f956c"
+      },
+      {
+        "source_path": "certificate/replay.txt",
+        "repository_path": "bosonic_v0/spherical_half_gap/certificate/replay.txt",
+        "bytes": 3194,
+        "sha256": "910fc349f3cff07449f4eca4aabdd8e9c0c0a85c57e56905103872b6ec8e6fa3"
+      },
+      {
+        "source_path": "checker/contraction.py",
+        "repository_path": "bosonic_v0/spherical_half_gap/checker/contraction.py",
+        "bytes": 3054,
+        "sha256": "c04456c5e0a04b5844fb2acb93a920d80604f87c3e2c9d951b873c34ff92743e"
+      },
+      {
+        "source_path": "checker/gram.py",
+        "repository_path": "bosonic_v0/spherical_half_gap/checker/gram.py",
+        "bytes": 13359,
+        "sha256": "144b036ffd888682044c4f2fb2a3f7634f042aaa8f1ec1363a9d3c4bec46bd6e"
+      },
+      {
+        "source_path": "checker/interval.py",
+        "repository_path": "bosonic_v0/spherical_half_gap/checker/interval.py",
+        "bytes": 8321,
+        "sha256": "c2e2848c72e332b45bac00d8c4665459409f16414ae8eb43f09234960f3de5a2"
+      },
+      {
+        "source_path": "checker/spin_checks.py",
+        "repository_path": "bosonic_v0/spherical_half_gap/checker/spin_checks.py",
+        "bytes": 6458,
+        "sha256": "756207d4b70c4d4029e3305c1a7b858f0f4837505ba5228127d41808c0d64329"
+      },
+      {
+        "source_path": "checker/spin_head.py",
+        "repository_path": "bosonic_v0/spherical_half_gap/checker/spin_head.py",
+        "bytes": 1639,
+        "sha256": "29233e2fae596c98ff716117208f49ce72864db537b261335cc38c55d3be82f4"
+      },
+      {
+        "source_path": "sphere.pdf",
+        "repository_path": "bosonic_v0/spherical_half_gap/sphere.pdf",
+        "bytes": 423423,
+        "sha256": "6191685af5cd7fc9bb9fa65b87fe201c57f7a88e4d03a36496673ad67d8bb6a7"
+      },
+      {
+        "source_path": "sphere.tex",
+        "repository_path": "bosonic_v0/spherical_half_gap/sphere.tex",
+        "bytes": 49352,
+        "sha256": "13cf6fe28107a6242370e2f8f254b5e49ea9b5a716b22207f5ba7d196005a871"
+      },
+      {
+        "source_path": "verify.py",
+        "repository_path": "bosonic_v0/spherical_half_gap/verify.py",
+        "bytes": 2146,
+        "sha256": "5048b5c2464d30341e5349a48e57406163a5675afc6c3f49d5ce93587cfabb23"
+      }
+    ]
+  },
+  "preservation": {
+    "baseline_files_removed": [],
+    "unchanged_baseline_file_count_excluding_root_inventory_files": 167,
+    "allowed_modified_baseline_paths": [
+      "AI_ASSISTANCE.md",
+      "CHANGELOG.md",
+      "CITATION.cff",
+      "LICENSE.md",
+      "MANIFEST.json",
+      "PROVENANCE.md",
+      "README.md",
+      "RESULTS.md",
+      "SHA256SUMS",
+      "bosonic_v0/README.md",
+      "bosonic_v0/physical_half_gap/README.md",
+      "scripts/verify_all.py",
+      "verification/README.md"
+    ],
+    "modified_baseline_files_except_generated_inventory": [
+      {
+        "path": "AI_ASSISTANCE.md",
+        "previous_sha256": "f331bbdf13cd7dc26adead5aaffb4debc619d592dbe9c99d71e04829be9cf879",
+        "new_sha256": "100f48dca9412549553cbbdca4b0c9fee30bc82b6f3e8f24f7b06d6291446d4f"
+      },
+      {
+        "path": "CHANGELOG.md",
+        "previous_sha256": "04575775c958c3908d2ae5057d9349dbc6590492a88540875a917e4cf89efc49",
+        "new_sha256": "df3d13c2d1c3bc14193d83f0c47b8333fbd5bb3c6ef587a739f9702630c65d17"
+      },
+      {
+        "path": "CITATION.cff",
+        "previous_sha256": "079ebca48dcf1cf21520943def8c8ac94f398e25a11a2ef0675a2763b0030c15",
+        "new_sha256": "ea37a0a273840fedd960be5db775299b268d86994d94f01c96d915d857a943c1"
+      },
+      {
+        "path": "LICENSE.md",
+        "previous_sha256": "d99994862e38361b749836c0d3a89c838a45bb99d5a05dff8bb8799db01b4be4",
+        "new_sha256": "5d353be305abdf4f5de4a78639371f7184f38d206d1367c3a5908fce62fbc431"
+      },
+      {
+        "path": "PROVENANCE.md",
+        "previous_sha256": "525c313feaad7c559704f64359611ae763663dc2ec74b981ad04c7aa35d720ad",
+        "new_sha256": "bdbeb2276c6d4fbfea22311639c319cf9636c2154c433a31b3ce9008e7a94e70"
+      },
+      {
+        "path": "README.md",
+        "previous_sha256": "dd7fbeb06ebbe5b3eacc9f4f8116c580b2f7ada8c33eb7ad0d1360dde017088e",
+        "new_sha256": "609aaa409576067b38ab9ee933cafc8fbb56575e62d23445e1d7ed85f7363db7"
+      },
+      {
+        "path": "RESULTS.md",
+        "previous_sha256": "c53d658e7ced105a6f6849bee79773b6a8e984b8313652e8d908c88ffdc7cc8d",
+        "new_sha256": "7e7c1094b10f446729463ccbb4af8259822476b70766ea69360971ec1798903a"
+      },
+      {
+        "path": "bosonic_v0/README.md",
+        "previous_sha256": "083ceed54135faf42909affbc1477650a2a4b445de3754f89db7d7b2e0005868",
+        "new_sha256": "996047d4104e1f1e63e4cc12a9cb3351f4bd8874aa233587b3e2e3fadf3c27db"
+      },
+      {
+        "path": "bosonic_v0/physical_half_gap/README.md",
+        "previous_sha256": "4d1c06ed579c6b08877118ef3a2ebd165ce70d214504daedc123caea430462d9",
+        "new_sha256": "c35d522a09c63bfb5569e526127546de64a9847229fdfd62e00996e6fa85b853"
+      },
+      {
+        "path": "scripts/verify_all.py",
+        "previous_sha256": "d262322a7d5cf661eeaf832cd4cf8978b13099bec2424423409a872dae0168d1",
+        "new_sha256": "67beb22d190ba8bb08d245e4f381a4aebed977d2d7b77b9322a5e5d9038821af"
+      },
+      {
+        "path": "verification/README.md",
+        "previous_sha256": "3a7fbe812023ffb89b4f732b1a6d5499dd85d3d4d6e285a7edccc4a111c30d33",
+        "new_sha256": "d894851c1afac26a33a19f5e6330dffd223ad90628d8c5057f11df3c9281ebe6"
+      }
+    ],
+    "note": "Every retained scientific source, certificate, earlier proof, and historical verification record is unchanged. The modifications are metadata, repository guides, and one wrapper target. MANIFEST.json and SHA256SUMS are refreshed after this record to avoid circular hashes."
+  },
+  "validation": {
+    "source_file_identity": "PASS",
+    "source_manifest_entries": 16,
+    "fresh_spherical_wrapper": "PASS",
+    "fresh_spherical_wrapper_record": "verification/bosonic_v0_spherical_half_gap.json",
+    "fresh_spherical_wrapper_elapsed_seconds": 233.95,
+    "fresh_spherical_transcript": "verification/bosonic_v0_spherical_half_gap.txt",
+    "prior_computational_targets": "Not rerun in this update; their source bytes and historical records are preserved.",
+    "citation_yaml_parse": "PASS",
+    "publication_metadata_consistency": "PASS; v0.5 preparation only, release date/DOI pending",
+    "scientific_scope_consistency": "PASS; planar endpoint matches spherical endpoint; flux thresholds are independent of particle number.",
+    "mathematical_review": "verification/bosonic_v0_spherical_half_gap_review.md",
+    "inventory_commands": [
+      "python3 scripts/refresh_inventory.py",
+      "python3 scripts/refresh_inventory.py --check"
+    ],
+    "packaging_check": "The external update manifest records overlay/full-snapshot reconstruction checks; archive hashes accompany the deliverables.",
+    "relative_markdown_links": "PASS for current repository guides and metadata documents.",
+    "cross_file_review": "PASS: exact bounds, flux and particle scopes, archival status, source attribution, authors and licensing agree."
+  },
+  "review_limits": [
+    "AI-assisted analytic review and exact arithmetic replay, not external human peer review or proof-assistant verification.",
+    "G_n(1,0) positivity for all n and the whole-space G_n(1,1) half-gap remain open.",
+    "The compact rational fermionic manuscript retains its partial-review status."
+  ]
+}

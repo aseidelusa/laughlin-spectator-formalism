@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "preparation_version": "v0.5-draft",
+  "status": "PASS",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/verify_all.py",
+    "boson_sphere"
+  ],
+  "started_at_utc": "2026-12-12T16:10:23.046616+00:00",
+  "finished_at_utc": "2026-12-12T16:14:16.996316+00:00",
+  "elapsed_seconds": 233.95,
+  "exit_code": 0,
+  "environment": {
+    "python": "3.12.16",
+    "implementation": "CPython",
+    "system": "Linux",
+    "machine": "x86_64",
+    "workers": 1,
+    "optional_dependencies_required": false
+  },
+  "log_file": "verification/bosonic_v0_spherical_half_gap.txt",
+  "log_sha256": "d0db49838a02c996dfdba3d2d4742b9d41547fb595c523938154f75f77d726ec",
+  "wrapper_sha256": "67beb22d190ba8bb08d245e4f381a4aebed977d2d7b77b9322a5e5d9038821af",
+  "package_directory": "bosonic_v0/spherical_half_gap",
+  "package_manifest_sha256": "1adf9abeae465c486288f307ca99c6257be4c46b616ed5503639495c199b6e4d",
+  "package_manifest_entries": [
+    {
+      "path": "JOURNAL.md",
+      "sha256": "4dd0497c5490c434b041cb3f397c354e65ddb517a1d70732133d308b1303580d",
+      "status": "PASS"
+    },
+    {
+      "path": "REPORT.md",
+      "sha256": "87922269435cbfe15cb35d36338167886734d5bcd175d615463c2f7108e3613c",
+      "status": "PASS"
+    },
+    {
+      "path": "certificate/ATTRIBUTION.md",
+      "sha256": "5eb0f7da370a63fc98a6182ee215fab369af1d8a39c94f78962ed42c855025c3",
+      "status": "PASS"
+    },
+    {
+      "path": "certificate/LICENSE-CC-BY-4.0",
+      "sha256": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744",
+      "status": "PASS"
+    },
+    {
+      "path": "certificate/LICENSE-MIT",
+      "sha256": "9862648fae112282c6aaf988551d25377f37312d6c4ff0691a34a39585c620f9",
+      "status": "PASS"
+    },
+    {
+      "path": "certificate/eff14b.json.gz",
+      "sha256": "09d1eb9b2e57d4b0c751ccf091e70b2f696661131c27c6ec6bd9f6c1bd64e693",
+      "status": "PASS"
+    },
+    {
+      "path": "certificate/effHalf12a.json.gz",
+      "sha256": "a0edc412fe0225a5652af0ec9c31d2e6ca1b89503376cedf7e4e7e8e473f956c",
+      "status": "PASS"
+    },
+    {
+      "path": "certificate/replay.txt",
+      "sha256": "910fc349f3cff07449f4eca4aabdd8e9c0c0a85c57e56905103872b6ec8e6fa3",
+      "status": "PASS"
+    },
+    {
+      "path": "checker/contraction.py",
+      "sha256": "c04456c5e0a04b5844fb2acb93a920d80604f87c3e2c9d951b873c34ff92743e",
+      "status": "PASS"
+    },
+    {
+      "path": "checker/gram.py",
+      "sha256": "144b036ffd888682044c4f2fb2a3f7634f042aaa8f1ec1363a9d3c4bec46bd6e",
+      "status": "PASS"
+    },
+    {
+      "path": "checker/interval.py",
+      "sha256": "c2e2848c72e332b45bac00d8c4665459409f16414ae8eb43f09234960f3de5a2",
+      "status": "PASS"
+    },
+    {
+      "path": "checker/spin_checks.py",
+      "sha256": "756207d4b70c4d4029e3305c1a7b858f0f4837505ba5228127d41808c0d64329",
+      "status": "PASS"
+    },
+    {
+      "path": "checker/spin_head.py",
+      "sha256": "29233e2fae596c98ff716117208f49ce72864db537b261335cc38c55d3be82f4",
+      "status": "PASS"
+    },
+    {
+      "path": "sphere.pdf",
+      "sha256": "6191685af5cd7fc9bb9fa65b87fe201c57f7a88e4d03a36496673ad67d8bb6a7",
+      "status": "PASS"
+    },
+    {
+      "path": "sphere.tex",
+      "sha256": "13cf6fe28107a6242370e2f8f254b5e49ea9b5a716b22207f5ba7d196005a871",
+      "status": "PASS"
+    },
+    {
+      "path": "verify.py",
+      "sha256": "5048b5c2464d30341e5349a48e57406163a5675afc6c3f49d5ce93587cfabb23",
+      "status": "PASS"
+    }
+  ],
+  "supplied_package_files_checked": 17,
+  "supplied_package_files_preserved": true,
+  "scope": [
+    "Complete root wrapper target, including source package checksum validation and execution in a temporary copy.",
+    "Both exact Gram reconstructions, strict finite margins, and direct contraction estimates.",
+    "Bernstein interval certificates for all Q >= 10000 at enlarged prices and all Q >= 100000000 at original prices.",
+    "Exact spherical scalar estimates and rational crossing at the stated planar endpoint.",
+    "121 physical-state identity checks and 48 heat-eigenvalue checks via independent Casimir calculations."
+  ],
+  "limits": [
+    "This record documents the fresh arithmetic replay; the written proof supplies analytic identities and uniformity in particle number.",
+    "It is not proof-assistant verification or completed external human peer review.",
+    "Historical verifier targets were preserved but were not rerun for this record."
+  ]
+}

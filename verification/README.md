@@ -1,5 +1,17 @@
 # Verification and mathematical audit records
 
+## Spherical bosonic physical half-gap in version 0.5
+
+Run `python3 scripts/verify_all.py boson_sphere` from the repository root. The wrapper checks the supplied package's SHA-256 manifest and runs its complete verifier in a temporary copy. This target is also included in the default `all` run. It uses only Python's standard library and runs serially by default; the package's standalone verifier additionally supports `--workers 4` on systems with the `fork` multiprocessing method.
+
+The [fresh wrapper transcript](bosonic_v0_spherical_half_gap.txt) and [machine-readable record](bosonic_v0_spherical_half_gap.json) document the replay during preparation of this update. They are separate from the [original supplied replay](../bosonic_v0/spherical_half_gap/certificate/replay.txt), which is retained unchanged.
+
+The complete replay checks both frozen planar Gram witnesses, their reconstructed normal kernels and strict comparison margins, the direct contraction estimates, the exact spherical scalar budget and crossing, and the reciprocal-flux interval certificates. These cover the first witness at enlarged heat prices for every `Q >= 10000`, and both witnesses at their original prices for every `Q >= 100000000`. The interval checks use an analytic interpolation-remainder bound and exact positivity checks of all Bernstein coefficient matrices. They are not an inference from sampled fluxes alone. The same replay includes independent Casimir calculations for extraction and physical-selection identities on 121 states and for 48 conditional-heat eigenvalues.
+
+The [spherical proof](../bosonic_v0/spherical_half_gap/sphere.pdf), with its [matching source](../bosonic_v0/spherical_half_gap/sphere.tex), supplies the analytic extraction identities, all-angular-channel heat comparison, arbitrary-occupation estimates, and extension to every bosonic particle number. The accompanying review found no unresolved gap in these arguments or in the finite-certificate implementation. This is an AI-assisted mathematical review together with exact arithmetic confirmation; it does not claim proof-assistant certification or completed external human review.
+
+This package supports the stronger **computer-assisted** spherical bounds, including the coefficient `0.534751907789950963953...` at `Q >= 100000000`. The earlier [human-checkable bosonic spherical argument](analytic/bosonic_sphere/README.md) and its smaller constant remain separate results with their own evidence.
+
 ## Planar bosonic physical half-gap
 
 Run `python3 scripts/verify_all.py boson_half_gap` from the repository root. The [fresh transcript](bosonic_v0_physical_half_gap.txt) records the independent integer reconstruction and both frozen JavaScript replays, the two staircase scalar checks, and the exact crossing. The [physical proof](../bosonic_v0/physical_half_gap/planar_physical_half_gap.pdf) supplies the analytic lift and physical range restrictions.

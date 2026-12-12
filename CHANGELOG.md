@@ -1,5 +1,17 @@
 # Changes between research snapshots
 
+## 0.5-draft — prepared 12 December 2026 (America/Chicago)
+
+Publication date and version-specific DOI are pending. The preceding archived release is [v0.4-draft](https://doi.org/10.5281/zenodo.24886288).
+
+- Added the bosonic spherical physical half-gap package, preserving all 17 supplied files: PDF/LaTeX proof, exact verifier, both frozen planar witnesses, original replay and journal, attribution, license texts, and checksums.
+- Recorded the uniform bound `0.527366900733857...` for `Q >= 10000`, retaining a positive disjoint-contact term, and the exact planar coefficient `0.534751907789950963953...` for `Q >= 100000000`. Both thresholds are independent of boson number. The first witness alone also yields `0.53435 H + 0.001 D` at the latter threshold.
+- Added a repository reading guide, an AI-assisted mathematical review record, and a fresh exact replay through the `boson_sphere` verification target. The interval certificates cover all fluxes above the stated thresholds; an alternative finite-head contraction argument reaches the endpoint at `Q >= 10^11`.
+- Confirmed that the two compressed sphere datasets reproduce every integer factor in the released planar JavaScript witnesses. No new SDP witness is introduced.
+- Retained the earlier human-checkable proofs, planar certificates, and historical verification records. The compact rational fermionic manuscript remains marked partial review.
+- Clarified that positivity of `G_n(1,0)` for arbitrary spectator number remains unproved, and that the physical half-gap does not establish a whole-auxiliary-space half-gap for `G_n(1,1)`.
+- Updated reading guides, result index, AI disclosure, provenance, citation metadata, inventory, and checksums. The update starts from current public main, including the post-v0.4 metadata edits.
+
 ## Publication metadata for v0.4-draft
 
 Recorded the assigned Zenodo version DOI and citation date, the published tag and its commit, and the release time on GitHub. Refreshed the branch inventory and checksums. [DOI 10.5281/zenodo.24886288](https://doi.org/10.5281/zenodo.24886288)

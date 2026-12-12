@@ -1,5 +1,17 @@
 # Provenance and version relationships
 
+## Prepared v0.5-draft: spherical bosonic physical half-gap
+
+This update was prepared on **12 December 2026 (America/Chicago)** from public main commit [`931699422a8353b8db6a5856e1172f9a0885dc94`](https://github.com/aseidelusa/laughlin-spectator-formalism/tree/931699422a8353b8db6a5856e1172f9a0885dc94). This base includes the publication metadata added after the archived v0.4-draft tag. Publication of v0.5-draft, its release date, and its version-specific DOI are pending. The latest archived release remains [v0.4-draft, DOI 10.5281/zenodo.24886288](https://doi.org/10.5281/zenodo.24886288).
+
+The source is the supplied `spherical-transfer.zip` (730,642 bytes; SHA-256 `5d8d11eb86cb08d0dd1bde8b8708dc4e3c57770ea6c94184e2244b627690cb4c`). Its 17 files are imported byte for byte under [bosonic_v0/spherical_half_gap/](bosonic_v0/spherical_half_gap/README.md), including the fourteen-page PDF, matching LaTeX source, verifier, compressed integer factors, original replay, research journal, attribution, license notices, and internal checksum manifest. The repository adds a reading guide alongside those files. The input manifest covers the original 16 files other than itself; the root inventory also covers the new guide and repository-level records.
+
+The supplied proof transfers the released planar witnesses to the sphere. With unit unordered-pair projectors, it proves `H^2 >= 0.527366900733857... H + 0.001234386646715... D` for every `Q >= 10000`, and `H^2 >= d_* H` with the exact planar coefficient `d_* = 0.534751907789950963953...` for every `Q >= 100000000`, uniformly for all `N >= 2`. Here `D` counts ordered choices of disjoint unordered pairs. The first witness alone gives `H^2 >= 0.53435 H + 0.001 D` at the latter threshold. At Laughlin flux `Q=2(N-1)`, the respective sufficient particle thresholds are `N >= 5001` and `N >= 50000001`.
+
+The two compressed witness datasets were checked against the JavaScript factors in the frozen v0.4-draft package: their headers and every integer factor agree. The new work supplies the spherical heat comparison, occupation estimates, finite-flux error control, and transfer of the physical certificate. It introduces no newly optimized SDP witness. The [fresh wrapper replay](verification/bosonic_v0_spherical_half_gap.txt) is separate from the preserved input replay. The [review note](verification/bosonic_v0_spherical_half_gap_review.md) describes the AI-assisted analytical audit and its limits. The [update record](verification/v0.5_update.json) records preservation of the supplied package and existing research files.
+
+The source package does not identify its precise AI model or settings. This update records the known AI-assisted development and review without assigning an unconfirmed model. The proof is a computer-assisted spherical result; the earlier bosonic argument intended for direct human verification remains a separate component. Positivity of the bare `G_n(1,0)` for arbitrary spectator number remains open in the documented research. The physical half-gap does not assert a half-gap for the full auxiliary `G_n(1,1)`.
+
 ## Archived v0.4-draft
 
 GitHub published v0.4-draft at `2026-12-06T05:30:36Z` (5 December 2026, 23:30:36 in Chicago). The Zenodo record names Alexander Seidel and Xiang Tang, gives the citation date as 6 December 2026, and links to the GitHub tag at commit `afc33c6c4d227f8c2449b8162c6236e098516cda`. [DOI 10.5281/zenodo.24886288](https://doi.org/10.5281/zenodo.24886288)
@@ -12,7 +24,7 @@ The base is public main commit `b052e4c283b24bbffbeb87e14c1fda838ea21214`. The n
 
 The [physical proof](bosonic_v0/physical_half_gap/planar_physical_half_gap.pdf) is an edited extract of the physical and thermal arguments in the supplied 3 December 2026 memorandum. It makes the extraction-range closure argument explicit. The [package guide](bosonic_v0/physical_half_gap/README.md) records the curated files and modifications. The two Gram programs and frozen outputs retain their original bytes. The discarded Shen-following run is excluded. The broader memorandum and its exploratory runs are outside this package.
 
-The [fresh verification record](verification/bosonic_v0_physical_half_gap.txt) covers both finite comparisons, the intermediate staircase checks and the exact rational crossing. The whole-space and spherical entries in the [result index](RESULTS.md) refer to the historical proofs.
+The [fresh verification record](verification/bosonic_v0_physical_half_gap.txt) covers both finite comparisons, the intermediate staircase checks and the exact rational crossing. In that release, the whole-space and spherical entries referred to the earlier human-checkable proofs; the current [result index](RESULTS.md) also includes the new v0.5 spherical half-gap.
 
 ## Archived v0.3-draft
 

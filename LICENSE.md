@@ -6,7 +6,7 @@ Copyright (c) 2026 Alexander Seidel and Xiang Tang, to the extent copyright subs
 
 ## Software: MIT
 
-The project's executable source code, verification and discovery scripts, code comments and docstrings, and software configuration are licensed under the **MIT License**. In the present snapshot this includes all `.py` and `.c` source files, wherever they occur in the repository.
+The project's executable source code, verification and discovery scripts, code comments and docstrings, and software configuration are licensed under the **MIT License**. In the present snapshot this includes all `.py`, `.c`, and `.js` source files, wherever they occur in the repository.
 
 The complete license text and copyright notice are in [LICENSE-MIT](LICENSE-MIT).
 
