@@ -11,6 +11,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 JOBS = {
+    'boson_sphere': ('bosonic_v0/spherical_half_gap', [['verify.py']]),
     'boson_half_gap': ('bosonic_v0/physical_half_gap', [
         ['root/exact_physical.py', 'gram_next/successor/eff14b.js', 'gram_next/successor/effHalf12a.js'],
         ['root/physical_staircase_refinement.py'],
