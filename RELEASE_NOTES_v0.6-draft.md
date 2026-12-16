@@ -1,8 +1,8 @@
-# Proposed v0.6-draft: Laughlin gaps on the infinite cylinder
+# v0.6-draft: Laughlin gaps on the infinite cylinder
 
-**Status:** prepared 16 December 2026; release and version DOI pending.
-These notes describe the proposed update to the public repository after
-`v0.5-draft`. The existing v0.5 DOI does not include the cylinder additions.
+**Status:** published 16 December 2026.
+[DOI 10.5281/zenodo.25302360](https://doi.org/10.5281/zenodo.25302360).
+These notes describe the cylinder update following `v0.5-draft`.
 
 ## New results
 
@@ -75,9 +75,18 @@ packages.
 ## Publication metadata
 
 The update was prepared from public main commit
-`785a0d23b8afc1647f2395a469e9e530339219bf`. The latest published archive
-remains [v0.5-draft](https://doi.org/10.5281/zenodo.25131865).
+`785a0d23b8afc1647f2395a469e9e530339219bf`. GitHub published
+[`v0.6-draft`](https://github.com/aseidelusa/laughlin-spectator-formalism/releases/tag/v0.6-draft)
+at `2026-12-16T17:55:05Z` from commit
+`2f48d5772e9becb0ebdbe65e80d6fefe2ddab121`. Zenodo records the
+publication date as 16 December 2026 and assigns the version DOI
+[10.5281/zenodo.25302360](https://doi.org/10.5281/zenodo.25302360).
+The preceding archive is [v0.5-draft](https://doi.org/10.5281/zenodo.25131865).
 The [all-versions DOI](https://doi.org/10.5281/zenodo.24739418) groups
-the published snapshots; it is not evidence that this pending update
-has been archived. Citation metadata intentionally omit a new DOI
-and release date until publication.
+the published snapshots.
+
+The subsequent publication metadata update records this DOI and date
+on the default branch and refreshes its inventory and checksums. The
+archived tag, research sources, certificate data, and historical replay
+records retain their released contents; no certificate arithmetic was
+rerun for that follow-up.

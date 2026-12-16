@@ -1,6 +1,6 @@
 # AI assistance and research provenance
 
-## Pending cylinder update
+## Cylinder update: v0.6-draft
 
 The bosonic and fermionic cylinder packages record AI-assisted mathematical research: adapting the spectator construction to the full infinite orbital lattice, developing sampled oscillator and lattice comparisons, proving tail estimates, finding and checking finite certificates, and drafting the proofs and research logs. The later fermionic reduction records a further search for a shorter manual treatment of the intermediate interval, with successful alternative computer-assisted comparisons and signed obstructions to particular proposed simplifications. The supplied sources do not establish a precise model-and-settings attribution for every step.
 
@@ -9,6 +9,8 @@ ChatGPT (OpenAI), including the Codex archive workflow, assisted in reading and 
 The bosonic cylinder argument prints all required arithmetic and is presented for direct human verification; its exact checker is optional. The all-circumference fermionic proof and both later intermediate-interval replacements remain computer-assisted. The reduction's weaker $10^{-4}$ fallback does not supersede the original $1/100$ result. Its negative tests concern stated proof methods and do not establish a general obstruction to a hand proof.
 
 The fresh runs verify the specified finite arithmetic. They do not replace the written analytic reductions and infinite-tail estimates, and this update does not claim a new complete proof audit, completed independent human review, or proof-assistant certification. The authors retain responsibility for the mathematical claims and their presentation.
+
+After publication, ChatGPT assisted in checking the GitHub and Zenodo publication records and archive integrity, recording the assigned DOI and dates, and updating the root documentation and inventory. This metadata follow-up preserves the release-preparation replays and does not add a new mathematical check or proof review.
 
 ## Spherical bosonic physical half-gap update
 

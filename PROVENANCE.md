@@ -1,10 +1,10 @@
 # Provenance and version relationships
 
-## Pending v0.6-draft: full infinite-cylinder interactions
+## Archived v0.6-draft: full infinite-cylinder interactions
 
-This working update starts from public main commit [`785a0d23b8afc1647f2395a469e9e530339219bf`](https://github.com/aseidelusa/laughlin-spectator-formalism/tree/785a0d23b8afc1647f2395a469e9e530339219bf), which includes the v0.5 publication metadata and the corrected nested README checksum described below. Version **v0.6-draft is unpublished and has no assigned DOI**. The latest archived snapshot remains [v0.5-draft](https://doi.org/10.5281/zenodo.25131865); that DOI predates the cylinder additions.
+The cylinder update was prepared on **16 December 2026 (America/Chicago)** from public main commit [`785a0d23b8afc1647f2395a469e9e530339219bf`](https://github.com/aseidelusa/laughlin-spectator-formalism/tree/785a0d23b8afc1647f2395a469e9e530339219bf), which includes the v0.5 publication metadata and the corrected nested README checksum described below. GitHub published **v0.6-draft** at `2026-12-16T17:55:05Z` (16 December 2026, 11:55:05 in Chicago), from tag commit `2f48d5772e9becb0ebdbe65e80d6fefe2ddab121`. Zenodo assigns the publication date **2026-12-16** and [DOI 10.5281/zenodo.25302360](https://doi.org/10.5281/zenodo.25302360). The preceding [v0.5-draft archive](https://doi.org/10.5281/zenodo.25131865) predates the cylinder additions.
 
-Three supplied packages are imported without changing their contents:
+Three supplied packages were imported without changing their contents:
 
 | Supplied material | Repository location | Preserved contents |
 | --- | --- | --- |
@@ -18,11 +18,19 @@ The bosonic theorem is a hand-checkable bound for the full lowest-Landau-level c
 
 The later reduction addresses the closed intermediate interval `0.70 <= kappa <= 0.95`. It preserves the physical moment constraints and imports the quartet comparison, analytic tails, and outer regimes from the original proof. Its one-star and pair constructions provide alternative middle certificates; each yields a weaker `10^-4` uniform bound when combined with the original outer regimes. Both remain computer-assisted, and the original `1/100` theorem remains available. The signed tests in the local, dual, block, and angular notes exclude specified comparison methods, rather than establishing any general impossibility of a short hand proof.
 
-The [fresh verification record](verification/cylinder/README.md) is separate from every supplied log. Selected replays passed for the bosonic arithmetic, the main fermionic certificate and F11 supplement, and the one-star and both pair reductions with the inherited tail estimate. The integrated `cylinder` wrapper group also passed. The optional obstruction and few-particle calculations retain their supplied historical records; they were not newly replayed for this update.
+The [release-preparation verification record](verification/cylinder/README.md) is separate from every supplied log. Selected replays passed for the bosonic arithmetic, the main fermionic certificate and F11 supplement, and the one-star and both pair reductions with the inherited tail estimate. The integrated `cylinder` wrapper group also passed. The optional obstruction and few-particle calculations retain their supplied historical records; they were not newly replayed during release preparation.
 
 These are exact arithmetic checks of the identified certificates and preservation checks of the imported sources. The analytic reductions and infinite-tail bounds remain part of the written arguments. This archive preparation does not constitute a new complete analytic proof audit, completed independent human review, or proof-assistant formalization. The source packages describe AI-assisted research, and [AI_ASSISTANCE.md](AI_ASSISTANCE.md) records the known roles without assigning an unsupported model history.
 
 Previously released research documents, coefficient data, and programs are retained. The new result index and guides distinguish the full cylinder theorems, the supplementary reduction, and the earlier partially reviewed plane-and-sphere manuscript. The v0.5 and earlier publication records below retain their historical dates and scope.
+
+### Publication follow-up
+
+The downloaded Zenodo ZIP passes its advertised MD5 check, and all **348 repository files** match the published tag byte for byte after removing the ZIP's top-level directory. The root SHA-256 manifest, file inventory, and all nine nested checksum manifests pass. The ZIP has SHA-256 `8f38bb81c6e1bb00b8b399fc0ef11431ae1f68a1e8ed4a595bed4aeca07c7eb5`.
+
+The publication metadata follow-up starts from the published tag commit [`2f48d5772e9becb0ebdbe65e80d6fefe2ddab121`](https://github.com/aseidelusa/laughlin-spectator-formalism/tree/2f48d5772e9becb0ebdbe65e80d6fefe2ddab121). It records the assigned DOI, release dates, and archive identity in the current branch and replaces the prepublication notices in the root documentation. The source URLs, timestamps, and archive checks are recorded in `MANIFEST.json` under `publication_record`.
+
+The archived `v0.6-draft` tag and its Zenodo ZIP remain unchanged. The root inventory and checksums describe the branch after this documentation follow-up. All research documents, programs, coefficient data, and historical preparation and replay records retain their released contents. This follow-up verifies publication metadata and archive integrity; it does not rerun mathematical certificates or extend the scope of the release-preparation checks.
 
 ## Archived v0.5-draft: spherical bosonic physical half-gap
 
@@ -39,7 +47,7 @@ The source package does not identify its precise AI model or settings. This upda
 
 ### Publication and archive integrity
 
-The Zenodo archive was downloaded and its advertised MD5 verified. All **202 repository files** match the prepared v0.5 snapshot byte for byte after removing the ZIP's top-level wrapper. The root SHA-256 manifest and file inventory pass. The archived ZIP has SHA-256 `cad08c94316b6a7fabffa618453b639032490aeccbb3a2fe8cfb3d63f0b66c53`. The source URLs, timestamps, archive identity, and checks are recorded in `MANIFEST.json` under `publication_record`.
+The Zenodo archive was downloaded and its advertised MD5 verified. All **202 repository files** match the prepared v0.5 snapshot byte for byte after removing the ZIP's top-level wrapper. The root SHA-256 manifest and file inventory pass. The archived ZIP has SHA-256 `cad08c94316b6a7fabffa618453b639032490aeccbb3a2fe8cfb3d63f0b66c53`. The source URLs, timestamps, archive identity, and checks are recorded in `MANIFEST.json` under `archived_v0_5_metadata.publication_record`.
 
 A deeper check found one documentation-only inconsistency in the archived package: `bosonic_v0/physical_half_gap/SHA256SUMS` retains the earlier hash for its README, which had been edited to link the new spherical result. Every other entry in that manifest, and all five other nested package manifests, passes. Consequently, the archived root wrapper's default `all` run and `boson_half_gap` target stop at the planar package's README precheck; the independent `boson_sphere` target is unaffected. This follow-up corrects that one digest; it changes neither the README itself nor any proof, program, or certificate. The root manifest and checksums are then refreshed.
 

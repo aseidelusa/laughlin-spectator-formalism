@@ -1,13 +1,22 @@
 # Changes between research snapshots
 
-## 0.6-draft — pending cylinder update, unpublished
+## Publication follow-up for v0.6-draft
+
+- Recorded the assigned version DOI [10.5281/zenodo.25302360](https://doi.org/10.5281/zenodo.25302360), publication date 16 December 2026, and release commit `2f48d5772e9becb0ebdbe65e80d6fefe2ddab121` in the default-branch metadata.
+- Verified the downloaded Zenodo ZIP against its advertised checksum and the release tag: all 348 repository files match byte for byte. The root inventory, root checksums, and all nine nested checksum manifests pass.
+- Updated current release descriptions, citation metadata, provenance, the root manifest, and checksums. The publication record describes the archived release separately from this documentation follow-up.
+- Preserved the released tag, research files, and historical preparation and verification records. This follow-up covers publication metadata and archive integrity; no certificate arithmetic was rerun.
+
+## 0.6-draft — published 16 December 2026
+
+Published on GitHub and Zenodo on 16 December 2026. [DOI 10.5281/zenodo.25302360](https://doi.org/10.5281/zenodo.25302360). The preceding archived release is [v0.5-draft](https://doi.org/10.5281/zenodo.25131865).
 
 - Added the full bosonic V0 and fermionic V1 interactions on the infinite orbital lattice, for every inverse radius `kappa > 0` and every finite `N >= 2`. The physical gaps are at least `Lambda_B(kappa)/1000` and `Lambda_F(kappa)/100`, respectively, where each `Lambda` is the exact two-particle gap in the planar unit-energy normalization. The corresponding coefficient-one unordered-pair projector gaps are at least `1/1000` and `1/100`.
 - Preserved the seven-file bosonic package under `bosonic_v0/cylinder/` and the 56-file fermionic package under `fermionic_v1/cylinder/`, including source/PDF pairs, exact-check programs, reports, supplied logs, journals, and internal checksums. The bosonic argument prints all arithmetic for direct human verification. The all-circumference fermionic proof is computer-assisted; its original wide-cylinder, few-particle, and limitation supplements are retained.
 - Preserved the 64-file later fermionic reduction under `fermionic_v1/cylinder_hand_reduction/`. It provides two alternative intermediate-interval comparisons and a weaker `10^-4` uniform fallback with the original outer proofs. Both replacements remain computer-assisted. The original `1/100` theorem remains the principal result, and the signed obstructions concern only their specified proof methods.
 - Added package guides and a separate [fresh verification record](verification/cylinder/README.md). The selected exact replays passed: the optional bosonic arithmetic, the main fermionic certificate and F11 transfer, and the one-star and both pair reductions with the inherited tail estimate. Optional obstruction and few-particle logs remain historical evidence. These checks do not constitute a new independent review of all analytic arguments.
-- Added `boson_cylinder`, `fermion_cylinder`, and `fermion_cylinder_reduction` verification targets, the combined `cylinder` group, and inclusion in the default `all` group. Updated result summaries, normalization and scope statements, AI disclosure, provenance, pending-version metadata, inventory, and checksums.
-- Started from public main `785a0d23b8afc1647f2395a469e9e530339219bf`, including the v0.5 publication metadata and documentation-checksum correction. Preserved the previously released research files, archived tags, and historical verification records. **No v0.6 release or DOI has been assigned.** The latest archived version remains v0.5-draft, [DOI 10.5281/zenodo.25131865](https://doi.org/10.5281/zenodo.25131865).
+- Added `boson_cylinder`, `fermion_cylinder`, and `fermion_cylinder_reduction` verification targets, the combined `cylinder` group, and inclusion in the default `all` group. Updated result summaries, normalization and scope statements, AI disclosure, provenance, prepublication metadata, inventory, and checksums.
+- Started from public main `785a0d23b8afc1647f2395a469e9e530339219bf`, including the v0.5 publication metadata and documentation-checksum correction. Preserved the previously released research files, archived tags, and historical verification records. The archived v0.5 DOI predates the cylinder additions.
 
 ## Publication follow-up for v0.5-draft
 
