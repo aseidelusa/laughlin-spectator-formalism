@@ -1,0 +1,153 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.77in]{geometry}
+\usepackage{amsmath,amssymb,microtype,booktabs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\begin{document}
+\begin{center}
+{\Large\bfseries Necessary star coefficients for the three cylinder fields}\\[3pt]
+A finite obstruction on physical trimer slices
+\end{center}
+
+\textbf{Question.} Keep the three rational emission arrays $v$ of Appendix~E of
+\emph{A gap for the fermionic $V_1$ pseudopotential on the infinite cylinder}.
+In Section~6 allow the three bare entries $b\in\mathbb R^3$ to vary
+freely and the common field weight $\tau$ to range over $[0,1]$.
+The quartic comparison is unchanged since it uses only $v$.
+How short can the excited-pair stars be if we pay the diagonal by
+the Pauli bound?
+
+Using the notation of Sections~2, 3 and 6 of that paper, the following
+two conditions are necessary for this construction even with \emph{zero}
+gap target. Allow any positive semidefinite star Gram $G$ on signed
+orbital differences and arbitrary nonnegative diagonal $d$.
+Write $X=3j-T$, $a=(X+2Y)/3$, $c=(2X+Y)/3$, and
+$F_T(b)=E^*B^T(b)E$ with the full Fourier series. The requirements are
+\begin{align}
+ A+(G_{ac})+\tau F_T(b)+\operatorname{diag}(d_X)&\succeq0
+        &&\text{on each physical trimer slice}, \label{trimer}\\
+ \tau|b|^2+\sum_{r\equiv p\ (2)}G_{rr}
+                 +\sum_{X\equiv p\ (2)}d_X&\le L_p
+        &&(p=0,1). \label{pair}
+\end{align}
+Here $A_{XY}=-2\sqrt{2/\pi}\,\kappa^3 ac\exp(-\kappa^2(a^2+c^2)/4)$.
+Use the real reflection average $G_{ij}\gets\Re(G_{ij}+G_{-i,-j})/2$
+and likewise reflect $d$. This preserves feasibility. The bounds below
+are for these averages. Signed diagonal prices paid by summing their
+positive parts are included by replacing them by their positive parts.
+
+\textbf{Result.} At $\kappa=.70$, if all stars have support $|r|\le7$,
+the following are rigorous lower bounds on the diagonals.
+\[
+\begin{array}{c|rrrrrrr}
+ r&1&2&3&4&5&6&7\\\hline
+ 10^9G_{rr}\ \text{at least}&1306980&298540&1366020&12873700&7333020&1231130&20
+\end{array}
+\]
+In particular support radius six fails. Radius seven is sufficient by
+the original certificate, so this cutoff is sharp in this construction.
+The following off-diagonal entries are also forced. Each signed integer
+$t$ means $10^6\operatorname{sgn}(t) G_{ij}\ge |t|$.
+\[
+\begin{array}{r|rrrrrrrrrrr}
+ i\backslash j&-5&-4&-3&-2&-1&0&1&2&3&4&5\\\hline
+ 4&&-6108&-3813&&4995&&-1769&&&&\\
+ 5&-2742&-9905&-3241&15&&&-1421&&1205&4035&\\
+ 6&-340&-3124&&&&&&&&563&
+\end{array}
+\]
+For stars of odd reflection parity only, the same support cutoff also
+forces $G_{7,4}+G_{7,5}-G_{7,2}>10^{-4}$. Thus for a single real odd star
+$g$, choosing $g_4>0$, the table fixes the signs of $g_1,\ldots,g_6$ to
+$(-,-,+,+,+,+)$. Since $g_4+g_5-g_2>0$, necessarily $g_7>0$.
+
+For
+\emph{unrestricted} star support, the following signed bounds in
+millionths hold with the same convention.
+\[
+\begin{array}{c|rrrr|rr}
+ \kappa&G_{33}&G_{44}&G_{55}&G_{66}&G_{5,-4}&G_{4,-3}\\\hline
+ .70&175&7847&4436&106&-5504&\\
+ .80&995&3419&31&&&-1271
+\end{array}
+\]
+These conclusions hold on some neighborhood of each tested width by the
+strict inequalities in the checks.
+
+The separate limitation note in the cylinder package omits the field
+term and allows payment by the full spectator interaction. Here the
+fields are retained and \eqref{pair} is required. Stronger payments using
+spectator contacts, or a different joint comparison, require separate
+analysis. These restrictions concern the proof and give no upper bound
+on the spectral gap.
+
+\newpage
+\textbf{Physical test vectors.}
+Each row in the data file gives a finite collection of vectors $z$ in
+residue $T=0$ or $1$ on
+$I_T=\{X:|X|\le R,\ X\equiv -T\ (3)\}$.
+Each is specified by its nonpivot entries in increasing order.
+Take $P=(-3,0,6)$ for $T=0$ and $P=(-4,-1,2)$ for $T=1$.
+For $p\in P$ with $\{i,j\}=P\setminus\{p\}$ recover
+\[
+ z_p=-\sum_{X\notin P}
+ \frac{(X-i)(X-j)(X+i+j)}{(p-i)(p-j)(p+i+j)}
+ e^{-\kappa^2(X^2-p^2)/12} z_X .
+\]
+The three vanishing moments $0,1,3$ are then exact. These vectors are
+actual three-fermion extractions. On orbital set
+$\{(X+T)/3:X\in I_T\}$, a Slater triple $i<j<k$ of sum $T$ gives,
+after removing nonzero row and column factors, the three entries
+$(k-j,i-k,j-i)$ at $i,j,k$. Indeed the Gaussian exponent at row $i$
+is $-\kappa^2(j-k)^2/4=\kappa^2(3i-T)^2/12$ plus a symmetric term.
+Integer row reduction verifies rank $|I_T|-3$ for both residues at
+each $R=18,20,24$. Thus the constraints suffice on these supports.
+
+\textbf{Dual inequality.} Average $\sum zz^*$ with its reflection,
+obtaining $Z$, extended by zero. Set
+$\Gamma_{ac}=Z_{2c-a,2a-c}$ and $W=\operatorname{diag}(w_{a\bmod2})$
+for two positive prices $w_0,w_1$. For an indicated $(i,j)$ take the
+matrix $Q$ formed by averaging the signed matrix unit
+$\sigma e_i e_j^*$ with its transpose and their two reflections.
+It suffices to check
+\[
+ Z_{XX}\le w_{X\bmod2},\qquad W-\Gamma+Q\succeq0 .
+\]
+For radius seven restrict the second test to $[-7,7]$.
+Otherwise $[-R,R]$ suffices since $a,c$ are convex combinations of
+$X,Y$. For the odd test in \texttt{odd.json} add the tests $Q$ for
+$(7,4),(7,5)$, subtract the one for $(7,2)$, and keep only the odd
+block. Below replace $\sigma G_{ij}$ by that same combination.
+Let $P_*=\operatorname{Tr}(ZA)+\sum_p w_p L_p$ and write
+$\operatorname{Tr}(ZF(b))=f+2h\cdot b$ on the three-residue direct sum.
+For emission row $l$, the coefficient $h_l$ is the sum over test vectors
+and active orders of
+$-\tfrac23 |(Ez)_q|^2\sum_j U_2(t_l,j;q)v_{ljq}$.
+Reflection gives the same expectation.
+Contract \eqref{trimer} with $Z$, insert the two tests, and apply
+\eqref{pair} with weights $w_p$. Completing the square in $b$ gives
+\[
+ 0\le\sigma G_{ij}+P_*+
+  \tau\big(f+2h\cdot b-(w_0+w_1)|b|^2\big)
+ \le\sigma G_{ij}+P_*+\max\{0,f+|h|^2/(w_0+w_1)\}.
+\]
+Each asserted bound follows by changing the sign of the last two terms.
+
+\textbf{Arithmetic.} Run \texttt{python3 -B check.py} with the original
+\texttt{checks} directory as optional argument.
+In \texttt{support.json} each object lists $100\kappa$, $R$, cutoff $J$,
+$(i,j)$, sign, decimal places, vector rows prefixed by $T$, both prices
+and the claimed bound in billionths. Coordinates and prices use the same
+decimal places. A cutoff $J=R$ denotes the unrestricted test.
+The checker uses the original outward arithmetic. It adds $10^{-20}$ to
+each pair sum through distance 16 by a geometric tail of ratio below
+$.001$. In $f$ it adds $10^{-12}\operatorname{Tr}Z$ to cover all omitted
+harmonics $|l|\ge3$ by Section~6.1. It splits the star test into
+unnormalized reflection blocks and uses the positive-pivot rule of
+Appendix~D at scale $10^{18}$. For the radius-six exclusion, the
+$G_{77}$ row alone gives $P_*<-2.15006\cdot10^{-5}$ and
+$f+|h|^2/(w_0+w_1)<2.14740\cdot10^{-5}$.
+
+\end{document}

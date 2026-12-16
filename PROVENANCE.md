@@ -1,5 +1,29 @@
 # Provenance and version relationships
 
+## Pending v0.6-draft: full infinite-cylinder interactions
+
+This working update starts from public main commit [`785a0d23b8afc1647f2395a469e9e530339219bf`](https://github.com/aseidelusa/laughlin-spectator-formalism/tree/785a0d23b8afc1647f2395a469e9e530339219bf), which includes the v0.5 publication metadata and the corrected nested README checksum described below. Version **v0.6-draft is unpublished and has no assigned DOI**. The latest archived snapshot remains [v0.5-draft](https://doi.org/10.5281/zenodo.25131865); that DOI predates the cylinder additions.
+
+Three supplied packages are imported without changing their contents:
+
+| Supplied material | Repository location | Preserved contents |
+| --- | --- | --- |
+| `cylinder-gap.zip` | [bosonic_v0/cylinder/](bosonic_v0/cylinder/README.md) | All seven files: `cylinder.tex`, matching PDF, `REPORT.md`, `verify.py`, supplied verification transcript, research journal, and checksum manifest |
+| `fermion-cylinder-gap.zip` | [fermionic_v1/cylinder/](fermionic_v1/cylinder/README.md) | All 56 files: main proof/source, exact data and verifiers, reports and logs, F11 wide-cylinder supplement, few-particle supplements, limitation note, attribution and license notices, and checksums |
+| `fermion-hand.zip` | [fermionic_v1/cylinder_hand_reduction/](fermionic_v1/cylinder_hand_reduction/ARCHIVE_GUIDE.md) | All 64 files: reduction/source, arithmetic worksheet, original README, affirmative comparison data and checkers, scoped obstruction notes, journal, supplied logs, checksums, and its baseline proof/archive |
+
+The repository adds a README alongside each cylinder proof package and an `ARCHIVE_GUIDE.md` alongside the reduction's preserved README. Source identities and file hashes are recorded in the root inventory. The original package manifests and historical outputs retain their supplied contents.
+
+The bosonic theorem is a hand-checkable bound for the full lowest-Landau-level contact interaction. It gives `H^2 >= Lambda_B(kappa) H/1000` and `Hhat^2 >= Hhat/1000`. The fermionic theorem gives `H^2 >= Lambda_F(kappa) H/100` and `Hhat^2 >= Hhat/100` and is computer-assisted. Both apply at every `kappa > 0` and every finite `N >= 2` on the entire orbital lattice, also in each total momentum sector. The physical interactions have unit planar two-particle energy; `Lambda_B` and `Lambda_F` are their exact cylinder two-particle gaps. `Hhat` uses one orthogonal range projector per unordered pair, normalizing the two pair-momentum parities separately. [RESULTS.md](RESULTS.md#cylinder-normalization-and-scope) gives the prefactors, formulas, and scope.
+
+The later reduction addresses the closed intermediate interval `0.70 <= kappa <= 0.95`. It preserves the physical moment constraints and imports the quartet comparison, analytic tails, and outer regimes from the original proof. Its one-star and pair constructions provide alternative middle certificates; each yields a weaker `10^-4` uniform bound when combined with the original outer regimes. Both remain computer-assisted, and the original `1/100` theorem remains available. The signed tests in the local, dual, block, and angular notes exclude specified comparison methods, rather than establishing any general impossibility of a short hand proof.
+
+The [fresh verification record](verification/cylinder/README.md) is separate from every supplied log. Selected replays passed for the bosonic arithmetic, the main fermionic certificate and F11 supplement, and the one-star and both pair reductions with the inherited tail estimate. The integrated `cylinder` wrapper group also passed. The optional obstruction and few-particle calculations retain their supplied historical records; they were not newly replayed for this update.
+
+These are exact arithmetic checks of the identified certificates and preservation checks of the imported sources. The analytic reductions and infinite-tail bounds remain part of the written arguments. This archive preparation does not constitute a new complete analytic proof audit, completed independent human review, or proof-assistant formalization. The source packages describe AI-assisted research, and [AI_ASSISTANCE.md](AI_ASSISTANCE.md) records the known roles without assigning an unsupported model history.
+
+Previously released research documents, coefficient data, and programs are retained. The new result index and guides distinguish the full cylinder theorems, the supplementary reduction, and the earlier partially reviewed plane-and-sphere manuscript. The v0.5 and earlier publication records below retain their historical dates and scope.
+
 ## Archived v0.5-draft: spherical bosonic physical half-gap
 
 This update was prepared on **12 December 2026 (America/Chicago)** from public main commit [`931699422a8353b8db6a5856e1172f9a0885dc94`](https://github.com/aseidelusa/laughlin-spectator-formalism/tree/931699422a8353b8db6a5856e1172f9a0885dc94). This base includes the publication metadata added after the archived v0.4-draft tag. GitHub published v0.5-draft at `2026-12-12T17:07:53Z` (12 December 2026, 11:07:53 in Chicago), from tag commit `2971a50537bcb36cfe950a28106ab37797a7ecd3`. Zenodo assigns the publication date **2026-12-12** and [DOI 10.5281/zenodo.25131865](https://doi.org/10.5281/zenodo.25131865). The preceding release remains archived as [v0.4-draft](https://doi.org/10.5281/zenodo.24886288).

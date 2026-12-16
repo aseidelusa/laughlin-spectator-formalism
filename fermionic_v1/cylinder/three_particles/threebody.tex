@@ -1,0 +1,121 @@
+% Standalone supplement to fermion_cylinder.tex. No external inequalities are required.
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1in]{geometry}
+\title{An explicit three-fermion gap on every cylinder}
+\author{}\date{}
+\begin{document}
+\maketitle
+Let $H$ be the Gaussian $V_1$ pair sum of the accompanying cylinder
+paper, $\widehat H$ the sum of its normalized pair projectors, and
+$\Lambda$ the smaller of the two nonzero pair energies.
+On $\bigwedge^3\ell^2(\mathbb Z)$, for every $\kappa>0$,
+\[
+ \operatorname{gap}\widehat H\ge .27,\qquad
+ \operatorname{gap} H\ge .27\Lambda.
+\]
+Here a gap is measured above the common kernel, in the same convention as in the paper.
+
+\paragraph{Fiber reduction.}
+Use the paper's pair extraction $f=B\Psi$, so that $\|f\|^2=\langle H\rangle$.
+Each $f_s$ contains just one spectator. The triple fiber $T$ consists of the
+scalar samples $g_T(j)=c_jf_{T-j}$ and $\sum_T\|g_T\|^2=\|f\|^2$.
+Write $h=\sqrt{3/2}\,\kappa$, $E_q^T(j)=\sqrt h\,\phi_q(h(j-T/3))$,
+with $\phi_q$ the normalized real Hermite function. The exact exchange expansion
+of the paper gives coefficient $-2\ell_{1q}=(-1)^q(3q-1)2^{-q}$ in
+$\langle H^2\rangle-\langle L_s\rangle_f$.
+The channels $q=0,1,3$ vanish on physical extractions. Drop the other
+even channels. The remaining loss on each fiber is bounded by
+$\|G_T\|\|g_T\|^2$, where $G_T$ is the Gram matrix of
+$\sqrt{b_q}E_q^T$ for odd $q\ge5$, $b_q=(3q-1)2^{-q}$.
+All sums below converge by exponential decay of $b_q$ and the paper's
+polynomial sample norm bound. It suffices to consider $T=0,\pm1$.
+
+\paragraph{Trace at zero shift.}
+Put $y=2\pi^2/h^2$. For $\kappa\le.95$ one has $y>29/2$.
+Since $\int |\phi_q(t)|^2 e^{-i\xi t}dt=e^{-Y/2}L_q(Y)$, $Y=\xi^2/2$,
+Poisson summation gives
+\[
+ \begin{aligned}
+ \operatorname{Tr}G_0&=2/3+2\sum_{l\ge1}F(yl^2),\\
+ F(Y)&=(2-6Y)e^{-3Y/2}+(2/3-2Y/9)e^{-Y/6}
+              -(2-4Y+3Y^2/2-Y^3/6)e^{-Y/2}.
+ \end{aligned}
+\]
+Indeed apply $3s\partial_s-1$ to
+$e^{-Y/2}\sum s^qL_q(Y)=(1-s)^{-1}\exp[-Y(1+s)/(2(1-s))]$,
+take the odd part at $s=1/2$, and subtract the $q=1,3$ terms.
+This also gives $F(0)=2/3$. The summed real-space density is a finite
+combination of polynomial Gaussians by the diagonal Mehler formula, so
+Poisson summation can be applied directly to that density.
+
+For $Y\ge14$ the last two terms of $F(Y)$ have nonpositive sum.
+After factoring $(Y-3)e^{-Y/2}$ this says
+\[
+  e^{Y/3}\ge\tfrac34\{ Y^2-6Y+6+6/(Y-3)\}.
+\]
+It suffices to bound the braces by $Y^2-6Y+7$. The ratio
+$e^{Y/3}/(Y^2-6Y+7)$ is increasing for $Y\ge14$ since
+$Y^2-12Y+25>0$, and $e^{14/3}>90>(3/4)(14^2-6\cdot14+7)$.
+Thus $F(Y)<0$ and $\|G_0\|\le \operatorname{Tr}G_0\le2/3$.
+
+\paragraph{The shifted fibers.}
+Let $G_*$ denote the same weighted Gram sampled with spacing $h/3$ and zero
+shift. Reflection makes the two nonzero residues equal since all orders are
+odd. Splitting the fine lattice into the three residues gives the exact identity
+$G_{\pm1}=(3G_*-G_0)/2$.
+For $B_*=\operatorname{diag}(b_q)$ we have $\|G_*-B_*\|<.001$.
+Here are details of this estimate. The Fourier matrix $M(\xi)$ has entries
+$\langle\phi_i,e^{-i\xi t}\phi_j\rangle$. For $r=2/3$ we have
+$b_q r^{-q}\le3\sum_{m\ge1}m(3/4)^m=36$. With $N$ here the oscillator degree,
+the squared Hilbert--Schmidt norm of $r^{N/2}M(\xi)r^{N/2}$ is
+\[
+ (1-r^2)^{-1}\exp[-Y(1-r)/(1+r)],\qquad Y=\xi^2/2.
+\]
+Indeed this norm squared is the double integral of the square of the Mehler
+kernel times $e^{i\xi(t-t')}$. In the coordinates $t+t',t-t'$ the Gaussian
+in the latter coordinate is $\exp[-(1+r)(t-t')^2/(2(1-r))]$,
+and the integral at zero frequency is $\sum r^{2n}=(1-r^2)^{-1}$.
+Sandwiching by the diagonal factors of norm $\le\sqrt{36}$ bounds each
+nonzero fine-grid Fourier term by $50e^{-Y/10}$. Here $Y=9yl^2$.
+Thus $\|G_*-B_*\|\le100\sum_{l\ge1}e^{-9yl^2/10}<.001$,
+using $y>29/2$ and $l^2\ge l$.
+Entrywise Poisson summation and this summable norm bound give the operator
+identity first on finite sequences and then on all of $\ell^2$.
+It follows that $\|G_{\pm1}\|\le\tfrac32(7/16+.001)<2/3$.
+
+\paragraph{Conversion to a projector gap.}
+Write $L=\operatorname{diag}(L_s)$ on the extraction space.
+For $z=\pi^2/\kappa^2\ge z_0=10.9$ the paper's two-particle
+Fourier formula gives
+\[
+ |L_s-1|\le 2(z_0-1)e^{-z_0/2}/(1-5e^{-3z_0/2})<.086.
+\]
+Indeed $(z-1)e^{-z/2}$ decreases and the consecutive polynomial factors
+$(z(l+1)^2-1)/(zl^2-1)$ are at most $4/(1-1/z_0)<5$.
+Thus $L\ge.914 I$ for $\kappa\le.95$. The fiber estimates give
+\[
+ H^2\ge B^*(L-\tfrac23 I)B\ge c B^*LB,\qquad
+ c=1-(2/3)/.914>.27.
+\]
+To convert this weighted bound, use $H=B^*B$ and
+$\widehat H=B^* L^{-1} B$. For $\Psi=H\eta$,
+\[
+ \|\Psi\|^4=|\langle B\Psi,B\eta\rangle|^2
+ \le\langle\Psi,\widehat H\Psi\rangle\langle\eta,B^*LB\eta\rangle
+ \le c^{-1}\langle\Psi,\widehat H\Psi\rangle\,\|\Psi\|^2 .
+\]
+The range of $H$ is dense in the common kernel complement.
+
+Finally for $\kappa\ge.95$ one has $x=e^{-\kappa^2}<13/32$.
+Use the companion paper's four-contact thin-cylinder estimate
+\emph{prior} to summing its eight diagonal prices.
+At a given marker a single spectator pays at most the largest
+price $.586$, since the sum of its occupation numbers is one.
+The omitted-row and pivot-correction costs are $<.005+.00067$.
+The repeated-pair energy is at least one in the $H'$ normalization.
+Consequently $H'^2\ge(1-.586-.005-.00067)H'$.
+Since $\widehat H\ge(4/5)H'$ on their common kernel complement, its
+gap exceeds $.32$. Finally $H\ge\Lambda\widehat H$ with the same
+kernel at every width, proving the physical bound as well.
+\end{document}

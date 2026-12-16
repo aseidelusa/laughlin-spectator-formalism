@@ -1,10 +1,24 @@
 # Bosonic V0 materials: reading guide and AI assistance
 
-## Current analytic proof
+## Planar and spherical analytic proof
 
 Start with [analytic/bosonic_laughlin_gap.pdf](analytic/bosonic_laughlin_gap.pdf) and its [guide](analytic/README.md). The current source/PDF pair includes a disclosure cover followed by the original scientific text. The draft supplied was developed with substantial AI assistance. The model used was **Astra 6.2 Ultra**. ChatGPT (OpenAI) separately assisted the associated research, reviews, companion derivation, and archive preparation.
 
 This proof gives $0.0843823861\ldots>1/12$ on the plane and the same coefficient in the spherical thermodynamic lower limit. It is presented for direct human verification and remains separate from the stronger computational certificates below.
+
+## Full infinite-cylinder contact interaction
+
+The [cylinder package](cylinder/README.md) contains a hand-checkable proof for every circumference $2\pi/\kappa$, $\kappa>0$, and every finite $N\ge2$ on the full orbital lattice $\mathbb Z$. The physical contact interaction, normalized to unit planar two-particle energy, obeys
+
+$$
+H^2\succeq\frac{\Lambda_B(\kappa)}{1000}H,
+\qquad
+\widehat H^2\succeq\frac1{1000}\widehat H.
+$$
+
+Here $\Lambda_B$ is the exact cylinder two-particle gap, defined in the [supplied report](cylinder/REPORT.md) and [result index](../RESULTS.md#cylinder-normalization-and-scope). The Hamiltonian $\widehat H$ assigns coefficient one to each unordered-pair range projector, rescaling the two pair-momentum parities separately. The bounds hold above the entire zero-mode space and in every total momentum sector, with no occupation cap. They concern the infinite axis; finite orbital cuts and a particular infinite-particle representation are outside the theorem.
+
+Read [cylinder.pdf](cylinder/cylinder.pdf) or its matching [LaTeX source](cylinder/cylinder.tex). All arithmetic is printed in the proof. The seven supplied files, including the optional standard-library checker, original report, journal, transcript, and checksum manifest, are preserved unchanged. The [fresh arithmetic replay](../verification/cylinder/README.md) passed and is recorded separately from the supplied log. This is an AI-assisted research argument presented for direct human verification; that description does not assert completed independent human review.
 
 ## Physical half-gap on the plane and sphere
 

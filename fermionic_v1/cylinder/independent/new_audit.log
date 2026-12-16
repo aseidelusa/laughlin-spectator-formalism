@@ -1,0 +1,9 @@
+Maximum collocation inverse residual 3.090725557331055214847158314043031712348450900000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000E-112 at 148 digits.
+Interval 0.70 0.95 122 matrices with 2196 positive pivots, minimum scalar floor 263
+  scalar even 0.000263287936129709 at Bernstein index 60
+  scalar odd 0.000338000152489475 at Bernstein index 20
+  LDL pivot T=0 5.10066771997464e-7 at Bernstein index 0
+  LDL pivot T=1 5.00654296739698e-7 at Bernstein index 0
+  reciprocal inverse trace T=0 1.17959297266805e-7 at Bernstein index 0
+  reciprocal inverse trace T=1 9.55439665130331e-8 at Bernstein index 0
+PASS, all 122 matrices and 2196 pivots.

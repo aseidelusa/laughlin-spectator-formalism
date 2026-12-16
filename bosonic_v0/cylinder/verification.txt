@@ -1,0 +1,5 @@
+PASS: angular residual, both parity sums, wide gap and overlap.
+PASS: rescaled contacts, coherent charges and shared Gaussian tail.
+PASS: reflection-odd rows and the remaining zero-residue tail.
+PASS: all four weighted rows, completion and nonzero-residue tails.
+All hand-proof arithmetic passed.

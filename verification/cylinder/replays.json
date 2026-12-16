@@ -1,0 +1,256 @@
+{
+  "date": "2026-12-16",
+  "status": "All selected direct checks passed.",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "assertions_enabled": true,
+  "scope": "Fresh execution of the supplied affirmative certificate verifiers and their arithmetic checks; not a new independent analytic proof review.",
+  "path_note": "Command interpreter labels and package paths are normalized for repository use; the output logs retain the original recorded commands and timestamps.",
+  "checks": [
+    {
+      "command": [
+        "python3",
+        "-I",
+        "-B",
+        "verify.py"
+      ],
+      "python": "3.12.16",
+      "started_utc": "2026-12-16T17:05:08.185717+00:00",
+      "completed_utc": "2026-12-16T17:05:08.228896+00:00",
+      "elapsed_seconds": 0.043,
+      "exit_code": 0,
+      "package": "bosonic_v0/cylinder",
+      "scope": "Optional exact rational arithmetic replay; not an independent review of analytic reductions.",
+      "label": "boson_arithmetic",
+      "log": "logs/boson_arithmetic.log",
+      "log_sha256": "305f6ddb06285a4231e563b2eb27b5bc51074ed0d81bd81e97e3cda1f6c90df3"
+    },
+    {
+      "label": "base_sha256",
+      "command": [
+        "sha256sum",
+        "--check",
+        "--quiet",
+        "SHA256SUMS"
+      ],
+      "started_utc": "2026-12-16T17:05:56.560246+00:00",
+      "assertions_enabled": true,
+      "status": "passed",
+      "exit_status": 0,
+      "finished_utc": "2026-12-16T17:05:56.565558+00:00",
+      "elapsed_seconds": 0.005052,
+      "log_sha256": "60d9066b7fe7ff901c6c04b73ddf0cbd8227becbfbe8a75a119df6cb1db9e5fa",
+      "package": "fermionic_v1/cylinder",
+      "working_copy": "Isolated temporary copy of fermionic_v1/cylinder",
+      "log": "logs/base_sha256.log"
+    },
+    {
+      "label": "base_proof",
+      "command": [
+        "python3",
+        "-B",
+        "-E",
+        "-u",
+        "verify.py"
+      ],
+      "started_utc": "2026-12-16T17:05:56.566452+00:00",
+      "assertions_enabled": true,
+      "status": "passed",
+      "exit_status": 0,
+      "finished_utc": "2026-12-16T17:06:07.581666+00:00",
+      "elapsed_seconds": 11.014969,
+      "log_sha256": "b0725f8e322e05ac02521b4665ec2605483811a7e16888a156b5d9504cb067dd",
+      "package": "fermionic_v1/cylinder",
+      "working_copy": "Isolated temporary copy of fermionic_v1/cylinder",
+      "log": "logs/base_proof.log"
+    },
+    {
+      "label": "f11_transfer",
+      "command": [
+        "python3",
+        "-B",
+        "-E",
+        "-u",
+        "asymptotic/verify_asymptotic.py"
+      ],
+      "started_utc": "2026-12-16T17:06:07.582820+00:00",
+      "assertions_enabled": true,
+      "status": "passed",
+      "exit_status": 0,
+      "finished_utc": "2026-12-16T17:06:18.686963+00:00",
+      "elapsed_seconds": 11.103928,
+      "log_sha256": "66b7adb2490350801c5fbdb4963a871b229f67cc43bed24f1c39003dbd77995d",
+      "package": "fermionic_v1/cylinder",
+      "working_copy": "Isolated temporary copy of fermionic_v1/cylinder",
+      "log": "logs/f11_transfer.log"
+    },
+    {
+      "label": "hand_sha256",
+      "command": [
+        "sha256sum",
+        "--check",
+        "--quiet",
+        "SHA256SUMS"
+      ],
+      "started_utc": "2026-12-16T17:05:56.559723+00:00",
+      "assertions_enabled": true,
+      "status": "passed",
+      "exit_status": 0,
+      "finished_utc": "2026-12-16T17:05:56.569625+00:00",
+      "elapsed_seconds": 0.00951,
+      "log_sha256": "ef1c5dc8bb840fdf25a8ec49b522cae4fe1cfc388e4b5f6a116bb9c256a6ffbf",
+      "package": "fermionic_v1/cylinder_hand_reduction",
+      "working_copy": "Isolated temporary copy of fermionic_v1/cylinder_hand_reduction",
+      "log": "logs/hand_sha256.log"
+    },
+    {
+      "label": "hand_printed_tables",
+      "command": [
+        "python3",
+        "-B",
+        "-E",
+        "-u",
+        "printed.py"
+      ],
+      "started_utc": "2026-12-16T17:05:56.570498+00:00",
+      "assertions_enabled": true,
+      "status": "passed",
+      "exit_status": 0,
+      "finished_utc": "2026-12-16T17:05:56.600713+00:00",
+      "elapsed_seconds": 0.030135,
+      "log_sha256": "6cfb6347e4f1fb89c95ae91389cbf97497786ef94ee5f48c91a7f6079bb1e616",
+      "package": "fermionic_v1/cylinder_hand_reduction",
+      "working_copy": "Isolated temporary copy of fermionic_v1/cylinder_hand_reduction",
+      "log": "logs/hand_printed_tables.log"
+    },
+    {
+      "label": "hand_tail_bounds",
+      "command": [
+        "python3",
+        "-B",
+        "-E",
+        "-u",
+        "checks/tail_bounds.py"
+      ],
+      "started_utc": "2026-12-16T17:05:56.601548+00:00",
+      "assertions_enabled": true,
+      "status": "passed",
+      "exit_status": 0,
+      "finished_utc": "2026-12-16T17:05:56.926427+00:00",
+      "elapsed_seconds": 0.324325,
+      "log_sha256": "2d51fba947231bb4b7f7f50f79bf6a52cb2a58751ab5f7d463328ddbbe93d176",
+      "package": "fermionic_v1/cylinder_hand_reduction",
+      "working_copy": "Isolated temporary copy of fermionic_v1/cylinder_hand_reduction",
+      "log": "logs/hand_tail_bounds.log"
+    },
+    {
+      "label": "hand_one_star",
+      "command": [
+        "python3",
+        "-B",
+        "-E",
+        "-u",
+        "one/check.py"
+      ],
+      "started_utc": "2026-12-16T17:05:56.927395+00:00",
+      "assertions_enabled": true,
+      "status": "passed",
+      "exit_status": 0,
+      "finished_utc": "2026-12-16T17:06:07.440188+00:00",
+      "elapsed_seconds": 10.51266,
+      "log_sha256": "2e8ad3fe0759450d655b6346767ce6bc914e9db0d6b2c6bbbae312b70cd908d1",
+      "package": "fermionic_v1/cylinder_hand_reduction",
+      "working_copy": "Isolated temporary copy of fermionic_v1/cylinder_hand_reduction",
+      "log": "logs/hand_one_star.log"
+    },
+    {
+      "label": "hand_pairs_compact",
+      "command": [
+        "python3",
+        "-B",
+        "-E",
+        "-u",
+        "pairs/check.py",
+        "compact.json"
+      ],
+      "started_utc": "2026-12-16T17:06:07.441365+00:00",
+      "assertions_enabled": true,
+      "status": "passed",
+      "exit_status": 0,
+      "finished_utc": "2026-12-16T17:06:22.694660+00:00",
+      "elapsed_seconds": 15.253237,
+      "log_sha256": "13a05e1a8b71813da7db0a0d71efc04effaaba72fa457a028673d6b0f37189c8",
+      "package": "fermionic_v1/cylinder_hand_reduction",
+      "working_copy": "Isolated temporary copy of fermionic_v1/cylinder_hand_reduction",
+      "log": "logs/hand_pairs_compact.log"
+    },
+    {
+      "label": "hand_pairs_larger_margin",
+      "command": [
+        "python3",
+        "-B",
+        "-E",
+        "-u",
+        "pairs/check.py"
+      ],
+      "started_utc": "2026-12-16T17:06:22.697720+00:00",
+      "assertions_enabled": true,
+      "status": "passed",
+      "exit_status": 0,
+      "finished_utc": "2026-12-16T17:06:35.913191+00:00",
+      "elapsed_seconds": 13.215076,
+      "log_sha256": "8cac95489b843e7b206ee0a8266bd90367a4cfdcc285cc8b27fd544debf054ab",
+      "package": "fermionic_v1/cylinder_hand_reduction",
+      "working_copy": "Isolated temporary copy of fermionic_v1/cylinder_hand_reduction",
+      "log": "logs/hand_pairs_larger_margin.log"
+    }
+  ],
+  "workloads": {
+    "base_quartet_pivots": 23,
+    "base_intermediate_matrices": 122,
+    "base_intermediate_matrix_order": 18,
+    "one_star_matrices": 122,
+    "one_star_matrix_order": 18,
+    "each_pair_row_inequalities": 2484,
+    "each_pair_triangular_entries": 18078,
+    "f11_nonzero_local_blocks": 190,
+    "f11_local_maximum_order": 32,
+    "f11_averaged_four_body_blocks": 22,
+    "f11_four_body_maximum_order": 16,
+    "f11_source_kernel_blocks": 23
+  },
+  "margins": {
+    "base_middle_before_analytic_error_millionths": 263,
+    "one_star_budget_millionths": [
+      178,
+      510
+    ],
+    "compact_pair_budget_millionths": [
+      141,
+      197
+    ],
+    "compact_pair_row_trillionths": [
+      1086693,
+      1505164,
+      1052678
+    ],
+    "compact_polynomial_row_trillionths": [
+      4306853,
+      5959961,
+      2078980
+    ],
+    "larger_pair_budget_millionths": [
+      840,
+      845
+    ],
+    "larger_pair_row_trillionths": [
+      4996737,
+      18767715,
+      1377025
+    ],
+    "f11_gamma_decimal_display": "0.24165618931389482",
+    "f11_local_margin": "1/2097152",
+    "f11_transfer_kappa_0357_lower_bound_floor_picounits": 241656237607,
+    "f11_transfer_kappa_03865_lower_bound_floor_picounits": 240051762707
+  },
+  "optional_supplements": "The wrapper-only obstruction, discovery, additional few-particle and independent-audit scripts were not part of this selected replay."
+}

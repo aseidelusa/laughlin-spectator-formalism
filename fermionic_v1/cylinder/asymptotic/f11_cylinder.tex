@@ -1,0 +1,430 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.96in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,microtype,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\tw}{\mathcal T}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\Z}{\mathbb Z}
+\begin{document}
+\title{The planar F11 fermionic gap on sufficiently wide cylinders}
+\author{Spectator formalism \quad Research supplement}
+\date{15 December 2026}
+\maketitle
+\begin{abstract}
+The frozen eleven-orbital F11 witness gives its full certified gap
+on every infinite cylinder with inverse radius at most $0.357$, uniformly
+in particle number. At inverse radius at most $0.3865$ the bound is still
+strictly above $6/25$. We dilate the sampled orbitals to orthonormal modes,
+compress the normal-ordered seed to the auxiliary vacuum and use exact
+physical quartet moments. Uniform frame estimates and the strict margin
+in the frozen witness pay for sampling errors.
+\end{abstract}
+
+\begin{theorem}
+Let the magnetic length be one and the cylinder circumference
+$2\pi/\kappa$. On $\bigwedge^N\ell^2(\Z)$, $N\ge2$ finite, let $H$ be the
+physical fermionic $V_1$ contact-derivative Hamiltonian in plane
+unit-energy normalization. Let $\widehat H$ use one orthogonal range
+projector per unordered pair. With the exact rational F11 constant
+$\gamma=0.2416561893138948096\ldots$ of~\cite{f11},
+\[
+ H^2\succeq d H,\qquad \widehat H^2\succeq d\widehat H,\qquad
+ d=\begin{cases}\gamma,&0<\kappa\le357/1000=0.357,\\6/25,&0.357<\kappa\le773/2000=0.3865.\end{cases}
+\]
+The conclusions hold also in each total orbital momentum sector.
+\end{theorem}
+
+\section{Conventions and finite inputs}
+Use normalized real Hermite functions $\phi_m(y)$, with $\phi_0(y)=\pi^{-1/4}e^{-y^2/2}$ and creation operator $(y-\partial_y)/\sqrt2$.
+For the cylinder fermions $c_i$ write
+\[
+ w_1(r)=\sqrt{\sqrt2\kappa}\,\phi_1(\kappa r/\sqrt2),\quad
+ D_s=2^{-1/2}\sum_{i+j=s}w_1(i-j)c_jc_i,\quad H=\sum_s D_s^*D_s .
+\]
+Set $L_s=\sum_{r\equiv s\ (2)}w_1(r)^2$. The pair interaction at sum $s$
+has its one nonzero eigenvalue $L_s>0$. For $f_s=D_s\Psi$ put
+$E_q(X)=\sqrt h\,\phi_q(hX/3)$, $h=\sqrt{3/2}\,\kappa$, and
+\[
+ J_q=\sum_T\Big\|\sum_j E_q(3j-T)c_j f_{T-j}\Big\|^2,\quad
+ D=\sum_{s,s'}(D_{s'}D_s)^*(D_{s'}D_s),\quad K(q)=(3q-1)(-1/2)^q .
+\]
+The cylinder extraction and reflected-oscillator identities~\cite[Secs.~2--3]{cyl} give
+\begin{equation}
+ \langle H^2\rangle=\sum_s L_s\norm{f_s}^2+
+       \sum_{q\ge0}K(q)J_q+\langle D\rangle,\qquad
+ \sum_s\norm{f_s}^2=\langle H\rangle,\qquad J_0=J_1=J_3=0.
+ \label{eq:raw}
+\end{equation}
+Indeed the two overlapping pair terms have kernel $-2w_1(-u)w_1(-v)$,
+$u=(X+2Y)/3$, $v=(2X+Y)/3$. The oscillator reflection with first mode
+fixed to order one has diagonal $(-1)^q(1-3q)/2^{q+1}$ in the second.
+Its integral kernel sampled on the relative lattice has the stated
+coefficients in $E_q(X)E_q(Y)$. The three vanishing moments follow by
+alternating the centered monomials $1,X,X^3$ times the paired
+difference in a triple with a common symmetric Gaussian. Pauli estimates
+below also give absolute convergence of the $q$ series.
+
+The only finite mathematical input is the frozen F11 certificate
+of~\cite{f11}. In an orthonormal eleven-mode space with canonical
+annihilators $d_0,\ldots,d_{10}$ write
+\[
+ B_p=\sum_{a<b,\ a+b=p+1}(a-b)
+          \sqrt{p!/(2^pa!b!)}\,d_bd_a,\qquad 0\le p\le8 .
+\]
+The data are $h_p\ge0$, a block Hermitian $W$ on $(m,p)$ with
+$m+p=m'+p'$, and a four-body $Y$ preserving total oscillator degree.
+They give three exact assertions.
+\begin{enumerate}
+\item The seed on the entire active Fock space is
+\[
+ \mathcal S=\sum_ph_pB_p^*B_p-
+ \sum W_{mp,m'p'}(d_m B_p)^*(d_{m'} B_{p'})+\LL_4(Y)
+ \succeq \eta\sum_p B_p^*B_p,\quad \eta=2^{-21}.
+\]
+With $C\psi=(B_p\psi)_{p=0}^8$ on four active particles,
+$\ker C\subseteq\ker Y$. In particular $Y=C^*RC$ for a finite Hermitian
+$R$. Here and below $\LL_4$ is the normal-ordered fermionic lift.
+\item The continuous four-particle center trace of $Y$ is bounded from
+above by the four-body double contact $F_4$. More precisely, decompose the
+normalized oscillator space into an intrinsic shell $L$ and its center
+occupation. On the alternating intrinsic space the block
+$\overline Y_L=\tfrac12\Tr_{\rm center}Y$ is bounded above by $F_{4,L}$,
+the intrinsic planar double contact. It vanishes for $L>28$.
+\item For the mass-two cluster and one spectator let $U_2(p,m;q)$ be
+the coefficient of relative order $q$ in the normalized product
+with center order $p$ and spectator order $m$. Its rotation has
+relative coordinate $(\sqrt2 x_{\rm sp}-x_{\rm cluster})/\sqrt3$.
+Writing $v_{tq}=(U_2(p,m;q))_{p+m=t}$ on the supported indices, set
+\[
+ S(q)=\tfrac23\sum_t v_{tq}^*W^{(t)}v_{tq}.
+\]
+Then $K(q)+S(q)\ge0$ for $q\le18$ except the three missing moments,
+and $S(q)=0$ above 18. Define
+\[
+ k_q=\frac32\,\frac{3^q}{\binom{q}{p_q}2^{q-p_q}},\qquad
+ p_q=\lfloor(q+1)/3\rfloor.
+\]
+The certified rational $\delta<1$ dominates
+$\sum_{q>18,\ q\ {\rm odd}}(3q-1)2^{-q}k_q$.
+The F11 constant is $\gamma=1-\sum_p h_p-\delta$.
+\end{enumerate}
+The exact checker tests 190 nonzero local Fock blocks, 23 source
+kernel blocks, 22 averaged quartet blocks and the scalar and tail
+bounds. The raw to normalized metrics, mathematical definitions,
+witness hash and replay are specified at the end.
+
+\section{Sampling and local Fock positivity}
+Use $x\in\mathbb R$, $\theta\in[0,2\pi)$, $d\nu=(2/\kappa)dx\,d\theta/(2\pi)$, and
+\[
+ m_j^{(k)}(s)=\sqrt{\kappa/\sqrt k}\,e^{-is\theta}
+       \phi_j(\kappa s/\sqrt k-\sqrt k x),\quad
+ d_j(x,\theta)=\sum_s m_j^{(1)}(s)c_s,\quad
+ B[p]=\sum_s m_p^{(2)}(s)D_s.
+\]
+Center integration gives $\int\overline{m_i^{(k)}(s)}
+m_j^{(k)}(s')\,d\nu=(2/k)\delta_{ss'}\delta_{ij}$.
+Orthogonal rotation of the two Hermite modes at each lattice point
+identifies $B[p]$ exactly with $B_p$ evaluated on the $d_j(x,\theta)$.
+In particular its two-particle wavefunction has relative order one,
+center order $p$. Expanding the two rotated creation operators gives
+the displayed normalized Slater coefficient $(a-b)\sqrt{p!/(2^pa!b!)}$.
+All $p\le8$ therefore use only the eleven emitted modes. It follows
+that $\int\|B[p]\Psi\|^2d\nu=\langle H\rangle$.
+
+At arbitrary $m$ the one-mode Gram also has the estimate
+\begin{equation}
+ B_m(\kappa):=\sup_z \kappa\sum_{n\in\Z}\phi_m(\kappa n-z)^2
+ \le 1+2\kappa\sqrt{m+1/2}.
+ \label{eq:large}
+\end{equation}
+Indeed the quadrature error is at most $\kappa\|(\phi_m^2)'\|_1$ by
+comparing the value in each cell with its integral, and
+$\|\phi'_m\|_2^2=m+1/2$.
+
+\paragraph{Orthogonal dilation and vacuum compression.}
+Take any constant $B\ge1$ that bounds the norm of the eleven-mode
+one-particle packet Gram $G$ uniformly in $(x,\theta)$. At a fixed center,
+enlarge the one-particle Hilbert space by $\mathbb C^{11}$.
+Take the physical components of the eleven new one-particle orbitals
+to be the sampled packets defining $d_j(x,\theta)/\sqrt B$, and their
+auxiliary components the columns of $(I-G/B)^{1/2}$. The new family
+is orthonormal. Thus the finite F11 inequality applies on its whole
+Fock space and with all orthogonal spectator modes passive.
+Test it on $\Psi\otimes\Omega$, where the added modes are in their vacuum.
+A quadratic form in normally ordered $k$-body monomials compresses
+exactly to the same form in the physical packet annihilators times
+$B^{-k}$. Every auxiliary annihilator kills the vacuum after
+anticommuting past physical annihilators, and adjoints give the
+corresponding rule in the bra. In particular no lower-order
+contractions are generated in the signed four-body term. This
+argument also applies to the positive two-body source margin.
+It holds for each $(x,\theta)$ independently. Multiplying the result
+by $B^3$, one obtains
+\begin{equation}
+ B\sum_p(h_p-\eta)B[p]^*B[p]-
+ \sum W_{mp,m'p'}(d_m B[p])^*(d_{m'}B[p'])
+ +Y_\kappa/B\ \succeq\ 0,
+ \label{eq:seed}
+\end{equation}
+where $Y_\kappa$ is the original normally ordered lift of $Y$ on
+the unscaled sampled packets. This proof works for any finite signed
+four-body coefficient matrix in a certified normal-ordered seed.
+\section{Exact averaged forms and the four-particle comparison}
+The singleton form uses the strings $d_m(x,\theta)B[p]$. Rotating
+the one spectator and marked-pair center gives exactly
+\[
+ d_m(x,\theta)B[p]=\sum_{q=0}^{t} U_2(p,m;q)
+    \sum_T m^{(3)}_{t-q}(T)\sum_j E_q(3j-T)c_jD_{T-j},\qquad t=m+p .
+\]
+The product sampling prefactors agree since $h\kappa/\sqrt3=\kappa^2/\sqrt2$.
+Data $W$ preserve $t$ and the center integral fixes $q$.
+Thus the averaged singleton is exactly $\sum_q S(q)J_q$.
+There is no anticommutator in these normal-ordered strings.
+
+Let $Y_\kappa$ be the normal-ordered quartic term at $(x,\theta)$
+and bar denote its integral. We claim
+\begin{equation} \overline{Y_\kappa}\ \preceq\ B D .
+ \label{eq:quartet}\end{equation}
+Here $B$ also bounds the sampled frame norm of the even Hermites
+through order 26 at spacing $\kappa$, uniformly over shifts.
+To verify the comparison first take four particles and fix total momentum $T$.
+In an orthogonal transformation of $\kappa(i_1,i_2,i_3,i_4)$ use
+center $\kappa T/2$ and any three intrinsic Jacobi coordinates $r$.
+For multiindices $|\alpha|=L$ form the vectors
+\[
+ y_{L,T}(\alpha)=\sqrt{2\kappa^3}
+     \sum_{i_1+\cdots+i_4=T}\Psi_{i_1i_2i_3i_4}
+       \prod_{a=1}^3\phi_{\alpha_a}(r_a).
+\]
+These vectors are in the alternating intrinsic oscillator subspace.
+Indeed the permutation-invariant lattice, alternating coefficients
+and pointwise Hermite rotation at fixed degree give exactly the
+alternating transformation law. Orthogonality of intrinsic samples
+is unnecessary. A four-orbital product decomposes pointwise into its
+ordinary oscillator rotation coefficients times $m_n^{(4)}(T)$
+and the corresponding intrinsic product with factor $\sqrt{2\kappa^3}$.
+This follows directly from the creation-operator rotation and
+$\kappa^2=\sqrt{\kappa/2}\sqrt{2\kappa^3}$. Antisymmetrizing the
+products with factor $1/\sqrt{4!}$ gives exactly normalized Slaters.
+The angle integral fixes $T$. Equal total degree of the bra and ket
+in $Y$, followed by the center integral, fixes the intrinsic degree
+$L$. The latter integral supplies $2/4$. Consequently
+\[
+ \langle\overline{Y_\kappa}\rangle
+   =\sum_{T,L\le28}\langle y_{L,T},\overline Y_L y_{L,T}\rangle
+   \le\sum_{T,L\le28}\langle y_{L,T},F_{4,L}y_{L,T}\rangle.
+\]
+
+To bound the right-hand side take the first two axes to be the
+relative coordinates of pairs 12 and 34, and the third the separation
+of their centers. On alternating intrinsic vectors $F_{4,L}$ is six
+times the squared amplitude at indices $(1,1,L-2)$ for $L\ge2$,
+since there are six ordered disjoint pair choices. Below $L=2$ it
+vanishes. For these axes the sampled amplitude is
+\[
+ y_{L,T}(1,1,L-2)=\sqrt\kappa\sum_s
+    \phi_{L-2}(\kappa(s-T/2))\,g_{s,T},\quad
+ g_{s,T}=\sum_{\substack{i_1+i_2=s\\i_3+i_4=T-s}}
+             w_1(i_1-i_2)w_1(i_3-i_4)\Psi_{i_1i_2i_3i_4}.
+\]
+The normalization is $\sqrt\kappa\,\sqrt2\kappa=\sqrt{2\kappa^3}$.
+On four particles $\langle D\rangle=6\sum_{s,T}|g_{s,T}|^2$.
+Only even orders $L-2$ contribute, because exchanging the two pairs
+gives $g_{s,T}=g_{T-s,T}$ and opposite arguments in the Hermite
+function. Applying the indicated finite frame estimate proves
+\eqref{eq:quartet}. Normal-ordered four-particle comparisons lift
+to all $N$ by summing over four-subsets of labels. For $N<4$ both
+quartic terms vanish. Thus the small frame excess multiplies the
+double contact, which remains available in \eqref{eq:raw}. It never
+needs to be estimated by an $N$-dependent multiple of $H$.
+
+\section{Paying for the tail and assembling the bound}
+The CAR at a sampled center give $d_m(x,\theta)^*d_m(x,\theta)
+\preceq B_m(\kappa)I$. Apply this to $B[p]\Psi$ and integrate.
+The single string rotation just used yields the exact positive sum
+\[
+ \tfrac23\sum_{a=0}^{p+m}|U_2(p,m;a)|^2J_a\le B_m(\kappa)\langle H\rangle .
+\]
+Take $p=p_q$ and $m=q-p_q$ (the auxiliary pair center in this
+estimate may have arbitrary order). The top relative coefficient
+has squared modulus $\binom qp 2^{q-p}/3^q$, the largest term of
+the associated binomial distribution. Therefore $k_q\le3(q+1)/2$
+and $J_q\le k_q B_m(\kappa)\langle H\rangle$ uniformly in $N$.
+For $q\le37$ the required $m\le25$. If $B_m\le1+b_0$ on these
+orders and $0<\kappa\le k$, the extra cost beyond the planar allowance
+satisfies
+\begin{equation}
+ \sum_{q>18,\ q\ {\rm odd}}|K(q)|J_q
+ \le (\delta+b_0\delta+e_{39})\langle H\rangle,\qquad
+ e_{39}=\frac{3k\,40^3}{2\cdot 2^{39}(1-.54)} .
+ \label{eq:tails}
+\end{equation}
+Indeed the excess at odd $q\ge39$ is bounded by the sum over all
+$q\ge39$ of $(9k)(q+1)^{5/2}2^{-q}$ by \eqref{eq:large}.
+Use $\sqrt{q+1}\le(q+1)/6$ in this range and bound consecutive
+ratios of the resulting cubic times $2^{-q}$ by $.54$.
+
+\paragraph{Numerical sizes from rational scalar inequalities.}
+Let $X_0$ be the lower bound in the table below for $2\pi^2/k^2$.
+At frequency $g=2\pi l/\kappa$ put $s=|g|/\sqrt2$. Thus
+$s^2\ge X_0 l^2$. The absolute Fourier coefficient of
+$\phi_i\phi_j$ at $g$ is $|H_{ij}(s)|$, where
+\[
+ H_{ij}(s)=\frac{e^{-s^2/2}}{\sqrt{i!j!}}\sum_{a=0}^{\min(i,j)}
+ (-1)^a a!\binom ia\binom jas^{i+j-2a}.
+\]
+This follows by integrating the Hermite generating functions against
+$e^{-igy}$. The coefficient of $u^iv^j$ in
+$e^{-s^2/2+s(u+v)-uv}$ is $H_{ij}(s)/\sqrt{i!j!}$, giving
+\[
+ \sqrt{i}H_{ij}=sH_{i-1,j}-\sqrt{j}H_{i-1,j-1},
+ \quad H'_{ij}=-sH_{ij}+\sqrt i H_{i-1,j}+\sqrt j H_{i,j-1}
+\]
+with negative indices set to zero. Take $K=26$, $r=5/8$.
+In both rows $\sqrt{X_0}\ge\sqrt K(r+1/r)$, so
+$0<H_{i-1,j},H_{i,j-1}\le rH_{ij}$ whenever these indices exist
+and $i,j\le K$. Indeed the claim holds on the axes and the first
+recursion bounds $\sqrt{i}H_{ij}$ below by
+$(s-\sqrt j r)H_{i-1,j}\ge(\sqrt K/r)H_{i-1,j}$ inductively.
+Transposing gives the other inequality. Since
+$1-2r\sqrt{K/X_0}\ge2/5$, the derivative recursion integrates to
+\[
+ H_{ij}(s)\le r^{2K-i-j}H_{KK}(\sqrt{X_0})
+              \exp[-(s^2-X_0)/5].
+\]
+Write $P_n(X)=(-1)^n n! L_n(X)$, where $L_n$ is the ordinary
+Laguerre polynomial. Compute $P_0=1$, $P_1=X-1$ and
+$P_{n+1}=(X-2n-1)P_n-n^2P_{n-1}$.
+Then $H_{KK}(\sqrt{X_0})=e^{-X_0/2}P_K(X_0)/K!$.
+The two signs and all nonzero integers in the Poisson sum, obtained by
+periodizing $\phi_i\phi_j$, have absolute entries bounded by
+$A r^{K-i}r^{K-j}$ with
+\[
+ A=\frac{2e^{-X_0/2}P_K(X_0)}{K!(1-e^{-3X_0/5})}.
+\]
+This follows from $l^2-1\ge3(|l|-1)$ for $l\ne0$. The scalar $A$
+is therefore enough for a uniform bound at every shift. For a set
+of orders $I$ the rank-one majorant has norm
+$A\sum_{i\in I} r^{2(K-i)}$. Thus we may choose
+\begin{align*}
+ B-1&=A\max\{(1-r^4)^{-1},\,r^{2(K-10)}/(1-r^2)\},\\
+ b_0&=A r^2,\qquad b_1=\frac{X_0 e^{-X_0/4}}{1-4e^{-3X_0/4}} .
+\end{align*}
+The first bound covers even quartet orders through $26$ and all active
+one-particle orders through $10$. The second covers the individual
+Pauli packet norms at $m\le25$. The pair lattice has spacing
+$\sqrt2\kappa$, so its first Laguerre variable is at least $X_0/2$.
+Since $H_{11}(s)=(s^2-1)e^{-s^2/2}$, each pair alias has absolute
+value at most $(X_0l^2/2)e^{-X_0l^2/4}$ by monotonicity.
+Summing both signs gives $|L_s-1|\le b_1$.
+
+\[
+\begin{array}{c|r|r|r|r|r}
+ k & X_0 & B-1\ \text{less than} & b_0\ \text{less than}
+       &b_1\ \text{less than}& e_{39}\ \text{less than}\\\hline
+ .357 &154.878& .000005423& .000001795&2.4\cdot10^{-15}&.000000136\\
+ .3865&132.138& .002123375& .000702881&6.0\cdot10^{-13}&.000000147
+\end{array}
+\]
+
+These are finite scalar sums with explicit tails. The arithmetic
+check uses $\pi>3.14159$ and $e^{-a}\le1/\sum_{j=0}^{249}a^j/j!$.
+
+Integrating \eqref{eq:seed} and applying \eqref{eq:quartet} yields
+\[
+ \langle D\rangle\ge\sum_q S(q)J_q -
+       B\big(\textstyle\sum_p h_p-9\eta\big)\langle H\rangle.
+\]
+All $q\le18$ are now nonnegative in \eqref{eq:raw}, by the F11
+singleton inequalities and the exact zeros. With $h_*=\sum_p h_p$,
+\eqref{eq:tails} gives $H^2\succeq aH$ with
+\[
+ a=\gamma+9\eta-(B-1)h_*-b_0\delta-b_1-e_{39}.
+\]
+The normalized and physical Hamiltonians have the same kernel and
+$H\preceq(1+b_1)\widehat H$. Restricting to the kernel complement
+and using the spectral theorem gives $\widehat H^2\succeq
+[a/(1+b_1)]\widehat H$. In the two table rows the respective lower
+bounds on $a/(1+b_1)$ are $.241656237$ and $.240051762$, rounded
+down using the unrounded rational enclosures. They prove the theorem.
+All operations are valid first on finite orbital support. Gaussian
+sampling bounds and the summable Pauli series give bounded fixed-sector
+forms, including the integrated retained strings. The four-body terms
+are bounded on $N=4$ by their finitely many intrinsic sample rows and
+then lifted. Density extends the conclusions to all fixed-$N$ spaces.
+\hfill$\square$
+
+\section{One analytic function for the entire range}
+The following combines this supplement with the bounds in~\cite{cyl}.
+For \(x=e^{-\kappa^2}\), put
+\[
+ g(\kappa)=\frac{1+99(1-x^2)^{200}}{100}
+            +\frac{\gamma-.01}{1+[7(x^{-1}-1)]^{80}},\qquad
+ \Lambda(\kappa)=8\sqrt{\frac2\pi}\,\kappa^3\sum_{j\ge1}j^2 x^{2j^2}.
+\]
+Then for every $\kappa>0$ and every finite $N\ge2$,
+\[
+ \boxed{\quad H^2\succeq \Lambda(\kappa)g(\kappa)H,\qquad
+          \widehat H^2\succeq g(\kappa)\widehat H .\quad}
+\]
+Both functions are real analytic on the positive axis.
+The factor $g$ is at least $1/100$ and tends to $\gamma$
+as $\kappa\downarrow0$, and to one as $\kappa\to\infty$.
+
+Indeed $\Lambda$ is the smaller pair energy. Set $a=7(x^{-1}-1)$,
+$t=1-x^2$. For $\kappa\le.3865$ we have $\Lambda\le1$ and
+$x>13/32$. For $\kappa\le.357$ one has $a<1$ and $t\le 2a/7$, so
+$.99t^{200}\le.99(2/7)^{80}a^{80}<(\gamma-.01)a^{80}/(1+a^{80})$.
+Thus $g\le\gamma$ there. On $[.357,.3865]$ use $a>.95$,
+$t^{200}<10^{-5}$ and $\gamma<.242$, which give
+\[
+ g<.01001+.232/(1+.95^{80})<.24 .
+\]
+For $\kappa\ge.3865$ we have $a>1.12$, so the fraction added
+to the main bound is below $.00003$. The lower bounds on $a$
+follow from the exponential series through degree four. For the
+upper bound at $.357$ one may use the series through degree four
+plus the next term divided by $1-.357^2/6$.
+If $x\ge13/32$, use $t^{200}<10^{-5}$ to get $g<.0102$.
+For $.15\le x\le13/32$ use $t^{200}<1/80$ to get $g<1/30$.
+These two comparisons suffice by~\cite[Secs.~5--8]{cyl}.
+Finally, for $0<x\le.15$, $a\ge x^{-1}$ gives
+\[
+ \frac{1-g(\kappa)}{x^2}\ge.99\sum_{j=0}^{199}(1-x^2)^j
+                        -(\gamma-.01)x^{78}
+ \ge .99\frac{1-1/80}{.15^2}-\frac{.15^{78}}{4}
+ >43>42+9x^2.
+\]
+Now apply the elementary thin estimate of~\cite[Appendix~A]{cyl}.
+For a bound expressed entirely by elementary functions one may use
+the separate $(1+\kappa^2)^{3/2}e^{-2\kappa^2}/100$ of~\cite{cyl}.
+
+\paragraph{Reproduction.}
+The exact F11 witness is \texttt{f11/data/compact\_M10\_P8.json}.
+Its SHA-256 begins \texttt{cdb748c1319045b1} and ends
+\texttt{ae017e054ed58cd8}. The four unchanged release files needed
+for the finite result are bundled under \texttt{f11/}. In the raw
+metrics a spectator monomial has norm squared $m!$, a tag $2^pp!$,
+and a Slater vector $\prod_{m\in I}m!$. The normalized matrices
+$W,Y$ divide each raw entry by the two basis norms. The script
+\texttt{verify\_asymptotic.py} replays the frozen checker, validates
+the full witness digest, and checks all coarse inequalities above.
+Run it with Python 3.10 or later. The calculation uses the two explicit endpoints as sufficient thresholds.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{f11} A. Seidel and X. Tang, supplied
+\href{https://github.com/aseidelusa/laughlin-spectator-formalism/releases/tag/v0.4-draft}{spectator-formalism v0.4-draft release},
+\texttt{RESULTS.md} (F11), \texttt{fermionic\_v1/computational/report.tex},
+Sections 2--4 including the local seed, four-particle comparison and
+tail bound. The verifier files are \texttt{fermionic\_v1/computational/verify\_compact.py},
+\texttt{compact\_exact.py}, \texttt{exact\_certificate.py} and the
+eleven-orbital rational witness.
+\bibitem{cyl} \emph{A gap for the fermionic $V_1$ pseudopotential on the
+infinite cylinder}, accompanying cylinder manuscript, 15 December 2026.
+\end{thebibliography}
+\end{document}

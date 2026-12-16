@@ -1,0 +1,8 @@
+Command: sha256sum --check --quiet SHA256SUMS
+Working directory: /workspace/scratch/779c02bdb03f/cylinder_update_verification/fermionic/run_20261216T170549Z/work/fermion_hand
+Started UTC: 2026-12-16T17:05:56.559723+00:00
+
+
+Finished UTC: 2026-12-16T17:05:56.569625+00:00
+Exit status: 0
+Elapsed seconds: 0.00951

@@ -1,0 +1,13 @@
+physical rank 0 12
+physical rank 1 12
+star and diagonal signs passed
+raw dual upper bound in millionths -384
+allowed mixed blocks passed
+field dual upper bound in millionths -40
+large-order polynomial pieces 0 12 10
+large-order polynomial pieces 1 5 4
+Hermite signs through 590001 minimum in 10^-18 units 5650688983
+large-order polynomial pieces 0 12 10
+large-order polynomial pieces 1 12 9
+Hermite signs through 590001 minimum in 10^-18 units 5419786316
+PASS. Scalar oscillator reductions with four mixed blocks, all orders, fail at kappa=23/25.

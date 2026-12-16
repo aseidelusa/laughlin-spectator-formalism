@@ -11,6 +11,14 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 JOBS = {
+    'boson_cylinder': ('bosonic_v0/cylinder', [['-I', 'verify.py']]),
+    'fermion_cylinder': ('fermionic_v1/cylinder', [
+        ['verify.py'], ['asymptotic/verify_asymptotic.py'],
+    ]),
+    'fermion_cylinder_reduction': ('fermionic_v1/cylinder_hand_reduction', [
+        ['printed.py'], ['checks/tail_bounds.py'], ['one/check.py'],
+        ['pairs/check.py', 'compact.json'], ['pairs/check.py'],
+    ]),
     'boson_sphere': ('bosonic_v0/spherical_half_gap', [['verify.py']]),
     'boson_half_gap': ('bosonic_v0/physical_half_gap', [
         ['root/exact_physical.py', 'gram_next/successor/eff14b.js', 'gram_next/successor/effHalf12a.js'],
@@ -29,7 +37,10 @@ JOBS = {
         ['-I', '-S', 'audit_hermite.py'],
     ]),
 }
-GROUPS = {'fermion_planar': ['fermion_two_field', 'fermion_seven_field']}
+GROUPS = {
+    'cylinder': ['boson_cylinder', 'fermion_cylinder', 'fermion_cylinder_reduction'],
+    'fermion_planar': ['fermion_two_field', 'fermion_seven_field'],
+}
 
 def check_checksums(folder):
     for line in (folder / 'SHA256SUMS').read_text().splitlines():

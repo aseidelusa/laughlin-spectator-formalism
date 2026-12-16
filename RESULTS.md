@@ -1,9 +1,14 @@
 # Results and their supporting files
 
-Version 0.5-draft, published 12 December 2026; [DOI 10.5281/zenodo.25131865](https://doi.org/10.5281/zenodo.25131865). Each pair projector has unit coefficient. Here the gap is the bottom of the positive spectrum. When the Hamiltonian has zero modes, this is the gap above the entire zero-mode space. On the sphere below the zero-mode flux threshold, it is the ground-state energy.
+Working tree for **v0.6-draft**, the pending cylinder update; no DOI has been assigned to this version. The latest published snapshot is v0.5-draft, 12 December 2026, [DOI 10.5281/zenodo.25131865](https://doi.org/10.5281/zenodo.25131865).
+
+The plane and sphere results use unit coefficients for unordered-pair projectors. Cylinder results distinguish the physical Hamiltonian `H` from the coefficient-one projector Hamiltonian `Hhat`; their normalization is specified below. Here the gap is the bottom of the positive spectrum. When the Hamiltonian has zero modes, this is the gap above the entire zero-mode space. On the sphere below the zero-mode flux threshold, it is the ground-state energy.
 
 | ID | Statement | Scope | Supporting material | Verification status |
 | --- | --- | --- | --- | --- |
+| B-CYL | `H^2 >= (Lambda_B(kappa)/1000) H` and `Hhat^2 >= Hhat/1000` | Full bosonic V0 on the infinite orbital lattice; every kappa > 0 and finite N >= 2, including each total momentum sector; no occupation cap | [Cylinder proof and package](bosonic_v0/cylinder/README.md), Theorem 1; [fresh checks](verification/cylinder/README.md) | Hand-checkable analytic argument with all scalar data printed; optional exact arithmetic replay: PASS |
+| F-CYL | `H^2 >= (Lambda_F(kappa)/100) H` and `Hhat^2 >= Hhat/100` | Full fermionic V1, with all Gaussian interaction terms, on the infinite orbital lattice; every kappa > 0 and finite N >= 2, including each total momentum sector | [Cylinder proof and package](fermionic_v1/cylinder/README.md), Theorem 1; [fresh checks](verification/cylinder/README.md) | Computer-assisted argument; main exact verifier: PASS; analytic reductions and infinite tails are part of the written proof |
+| F-CYL-RED | Supplementary `H^2 >= 10^-4 Lambda_F(kappa) H` and `Hhat^2 >= 10^-4 Hhat` | Two replacements for the intermediate interval 0.70 <= kappa <= 0.95, combined with F-CYL's quartet comparison, tails, and outer regimes | [Reduction and archive guide](fermionic_v1/cylinder_hand_reduction/ARCHIVE_GUIDE.md), Theorem 1; [fresh checks](verification/cylinder/README.md) | Still computer-assisted; one-star and both pair-comparison replays: PASS; weaker than the retained F-CYL result |
 | B-HALF | `H^2 >= d H` with `d = 9672673393811621593703786856741139517110727/18088151258379465809011639049600472000000000 = 0.534751907789950963953...` | Physical planar bosonic V0, all N >= 2 and all angular momenta, including COM descendants | [Proof and package](bosonic_v0/physical_half_gap/README.md) | Two exact finite matrix replays and rational crossing: PASS |
 | B-HALF-1 | `H^2 >= d0 H` with `d0 = 7854815069/14700000000 = 0.534341161156462585...` | Same physical planar scope | Same proof, single Gram comparison | Independent integer replay: PASS |
 | B-SPH-HALF | `H^2 >= d_* H`, with the exact `d_* = d` of B-HALF | Physical spherical bosonic V0, every N >= 2 and every flux Q >= 10^8 | [Spherical proof and package](bosonic_v0/spherical_half_gap/README.md), Theorem 1.1; [fresh replay](verification/bosonic_v0_spherical_half_gap.txt) | Analytic transfer, both exact interval comparisons, and rational crossing: PASS |
@@ -28,6 +33,52 @@ The exact long rational constants for F10 and F11 are recorded in the verificati
 
 F-CRS, F-CRE, and F-CRSPH are reported claims from the newly supplied manuscript, with partial review status. The accompanying source and full verifier are pending. [The limited-check record](verification/compact_rational/fermionic_v1/README.md) is not a full certificate. `D_N` uses the same ordered-disjoint-pair convention as F-AN2 and F-AN7.
 
+## Cylinder normalization and scope
+
+For B-CYL and F-CYL the magnetic length is one, the circumference is $2\pi/\kappa$, and the one-particle orbital space is $\ell^2(\mathbb Z)$. The bounds apply on its symmetric or antisymmetric $N$-particle space for every finite $N\ge2$. All orbital separations and hopping terms are retained.
+
+The physical interactions have unit planar two-particle energy. Using ordered sums over orbital indices, their annihilator conventions are
+
+$$
+Q_{B,s}=\sum_{i+j=s}e^{-\kappa^2(i-j)^2/4}a_i a_j,
+\qquad
+H_B=\frac{\kappa}{\sqrt{2\pi}}\sum_s Q_{B,s}^{\dagger}Q_{B,s},
+$$
+
+$$
+Q_{F,s}=\sum_{i+j=s}(i-j)e^{-\kappa^2(i-j)^2/4}c_jc_i,
+\qquad
+H_F=\frac{\kappa^3}{\sqrt{2\pi}}\sum_s Q_{F,s}^{\dagger}Q_{F,s}.
+$$
+
+For bosons this is the lowest-Landau-level projection of $4\pi\sum_{i<j}\delta^{(2)}(r_i-r_j)$. The fermionic convention is the projected contact derivative specified in Section 1 of its source. Their exact two-particle gaps are
+
+$$
+\Lambda_B(\kappa)=\sqrt{\frac2\pi}\,\kappa
+\sum_{m\in\mathbb Z}e^{-2\kappa^2(m+1/2)^2},
+\qquad
+\Lambda_F(\kappa)=8\sqrt{\frac2\pi}\,\kappa^3
+\sum_{j\ge1}j^2e^{-2\kappa^2j^2}.
+$$
+
+Both tend to one in the wide-cylinder limit $\kappa\downarrow0$. They decay in the thin-cylinder limit, so the circumference-uniform constants $1/1000$ and $1/100$ bound the physical gap divided by the corresponding $\Lambda$. The Hamiltonian $\widehat H$ instead sums the orthogonal range projectors of the pair interactions, with one unit per unordered particle pair. Each parity of the pair momentum is normalized separately, and its gap bounds are absolute.
+
+The manuscripts also give elementary physical lower bounds
+
+$$
+\operatorname{gap}H_B\ge
+\frac{\sqrt{1+\kappa^2}}{1000}e^{-\kappa^2/2},
+\qquad
+\operatorname{gap}H_F\ge
+\frac{(1+\kappa^2)^{3/2}}{100}e^{-2\kappa^2}.
+$$
+
+The bosonic proof prints all required arithmetic and treats the complete oscillator sum and all lattice tails analytically. Its standard-library checker is supplementary. The fermionic proof uses finite exact quartet comparisons and an interpolation certificate for the full closed interval $[0.70,0.95]$, together with analytic wide- and thin-cylinder estimates. The [supplied fermionic report](fermionic_v1/cylinder/REPORT.md) also describes the preserved F11 wide-cylinder transfer, few-particle improvements, and thin-limit estimates. The [fresh verification record](verification/cylinder/README.md) states which checks were replayed; the F11 transfer was replayed, while the optional few-particle and obstruction checks retain their supplied historical evidence.
+
+F-CYL-RED retains the physical moment constraints and the joint quartet estimate. The single-star replacement still requires 122 matrices of order 18. The pair replacement reduces the intermediate positivity test to 2,484 scalar row inequalities involving 18,078 triangular entries. Both give the listed $10^{-4}$ fallback with the original outer proofs. A short fully manual treatment of this middle interval remains open. The signed obstructions in the supplementary package apply to the specified comparison methods; they establish no general impossibility of a hand proof and no obstruction to the physical gap.
+
+All cylinder statements concern the positive spectrum above the entire zero-mode space on the infinite axis, also in each total orbital momentum sector. They make no claim about a finite orbital window with edges, a specified finite-cylinder boundary, a particular infinite-particle representation, a torus, or the whole auxiliary spectator space.
+
 ## Spherical interpretation
 
 For B-SPH-HALF and its two companion rows, `Q` is the integer magnetic flux and each particle has spin `Q/2`. All thresholds are independent of boson number; there is no restriction `N <= Q+1`. At Laughlin flux `Q=2(N-1)` the zero mode is unique. Hence B-SPH-HALF-LOW bounds the neutral excitation gap from `N=5001`, while B-SPH-HALF gives the exact planar coefficient from `N=50,000,001` and the same thermodynamic lower limit. These are sufficient thresholds, not claimed optimal. The endpoint is attained at the stated finite fluxes; this is stronger than a statement only for `d_*-epsilon`.
@@ -46,6 +97,8 @@ Its very small magnitude reflects the general determinant estimate used below th
 
 ## Distinctions when quoting the results
 
+- B-CYL is presented for direct human verification. F-CYL is a computer-assisted theorem at every circumference; its exact finite checks accompany analytic reductions and tail estimates. A successful replay is not a separate review of those analytic arguments.
+- F-CYL-RED is supplementary work toward simplifying the middle interval. Its weaker $10^{-4}$ bound leaves the original $1/100$ result intact, and its obstruction notes concern only explicitly defined proof methods.
 - B-HALF and B-SPH-HALF concern the physical Hamiltonian on the plane and sphere respectively. They do not establish a half-gap on the entire auxiliary spectator space.
 - The new spherical half-gap is computer-assisted. The earlier B-AN/B-SPH arguments retain their separate role as proofs presented for direct human verification.
 - B-COMP is a physical planar bound. Its reduction uses the absent one-quantum triple channel and even parity after extracting two contacting pairs. The `0.2739...` constant is not asserted on arbitrary spectator amplitudes or on the sphere.
@@ -61,4 +114,4 @@ Its very small magnitude reflects the general determinant estimate used below th
 
 The mathematical review records describe AI-assisted audits of the written proofs and exact cross-checks. They do not claim formal proof-assistant verification or completed external peer review. The computational verification logs concern the specific certificates identified above.
 
-The scope of AI assistance, including proof development, drafting, and literature synthesis, is described in [AI_ASSISTANCE.md](AI_ASSISTANCE.md). Version 0.3 added F-AN2, F-AN7, and their contact refinements, and recorded F-CRS/F-CRE/F-CRSPH as partially reviewed progress. Version 0.4 added the physical planar bosonic half-gap. Version 0.5 adds its spherical transfer and explicit flux thresholds. All previously indexed mathematical results and their source files are retained.
+The scope of AI assistance, including proof development, drafting, and literature synthesis, is described in [AI_ASSISTANCE.md](AI_ASSISTANCE.md). Version 0.3 added F-AN2, F-AN7, and their contact refinements, and recorded F-CRS/F-CRE/F-CRSPH as partially reviewed progress. Version 0.4 added the physical planar bosonic half-gap. Version 0.5 added its spherical transfer and explicit flux thresholds. The pending version 0.6 adds B-CYL, F-CYL, and the supplementary F-CYL-RED package. All previously indexed mathematical results and their source files are retained.

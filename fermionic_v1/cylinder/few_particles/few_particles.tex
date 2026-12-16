@@ -1,0 +1,307 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.84in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype,xcolor,booktabs}
+\definecolor{ink}{HTML}{133F57}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink} Three and four fermions at every cylinder radius\par}
+\vspace{6pt}
+{\small Supplement to \emph{A gap for the fermionic \(V_1\) pseudopotential on the infinite cylinder}}
+\end{center}
+Use the infinite orbital lattice, \(x=e^{-\kappa^2}\), and the two conventions of the
+main paper. The projector Hamiltonian \(\widehat H_N\) gives each
+unordered pair the orthogonal projector onto its interacting subspace.
+The physical interaction \(H_N\) has smaller pair energy
+\(\Lambda=8\sqrt{2/\pi}\,\kappa^3\sum_{j\ge1} j^2x^{2j^2}\).
+We prove at every \(\kappa>0\)
+\[
+ \boxed{\quad\min\{\operatorname{gap}\widehat H_N,\,
+             (\operatorname{gap}H_N)/\Lambda\}
+ \ \ge\begin{cases} .51&N=3,\\ .02&N=4.\end{cases}\quad}
+\]
+The proof uses the extraction identities in the main paper and three
+univariate polynomial signs. This argument is independent of the interval interpolation. We give the complete polynomial test including integer input
+formulas. All bounds hold on each momentum sector.
+
+\paragraph{Reduction to three particles.}
+The kernels coincide and \(H_N\succeq\Lambda\widehat H_N\), so it suffices
+to prove the projector estimate. Given \(\widehat H_3^2\succeq c\widehat H_3\),
+apply this inequality to each of the four triples in an alternating
+four-particle state, with the remaining particle fixed. Repeated pairs are
+counted twice and each ordered pair of overlapping edges once. Since
+each projector squares to itself this gives
+\[
+ \widehat H_4^2\succeq (2c-1)\widehat H_4+\widehat D_4,\qquad
+ \widehat D_4=\sum_{e\cap e'=\varnothing}P_eP_{e'}\succeq0 .
+\]
+We will use \(c=.51\).
+
+\paragraph{Fiber reduction.}
+Use the paper's pair extraction $f=B\Psi$, so that $\|f\|^2=\langle H\rangle$.
+Each $f_s$ contains just one spectator. The triple fiber $T$ consists of the
+scalar samples $g_T(j)=c_jf_{T-j}$ and $\sum_T\|g_T\|^2=\|f\|^2$.
+Write $h=\sqrt{3/2}\,\kappa$, $E_q^T(j)=\sqrt h\,\phi_q(h(j-T/3))$,
+with $\phi_q$ the normalized real Hermite function. The exact exchange expansion
+of the paper gives coefficient $-2\ell_{1q}=(-1)^q(3q-1)2^{-q}$ in
+$\langle H^2\rangle-\langle L_s\rangle_f$.
+The channels $q=0,1,3$ vanish on physical extractions. Drop the other
+even channels. The remaining loss on each fiber is bounded by
+$\|G_T\|\|g_T\|^2$, where $G_T$ is the Gram matrix of
+$\sqrt{b_q}E_q^T$ for odd $q\ge5$, $b_q=(3q-1)2^{-q}$.
+All sums below converge by exponential decay of $b_q$ and the paper's
+polynomial sample norm bound. It suffices to consider $T=0,\pm1$.
+
+\paragraph{Wide cylinders.}
+Set $y=2\pi^2/h^2=4\pi^2/(3\kappa^2)$. For $y\ge32$ we prove
+$\|G_T\|<.489$ for every residue $T$. In particular this covers
+$x=e^{-\kappa^2}\ge2/3$, since $\log(3/2)<.41<\pi^2/24$.
+Split the weighted Gram into order $5$ and the odd orders $j\ge7$ as follows.
+\[
+ G_T=\begin{pmatrix}a&v^*\\v&C\end{pmatrix}.
+\]
+We will prove $a<.449$, $\|C\|<.313$, and $\|v\|^2<.0064$.
+
+Write $M_{ij}(\xi)=\langle\phi_i,e^{-i\xi t}\phi_j\rangle$ and
+$Y=\xi^2/2$. At lattice spacing $h$ the Poisson harmonics have
+$Y=yl^2$, $l\in\mathbb Z$. Their shift phases have modulus one.
+The following two identities follow from the same Gaussian integral below.
+\[
+ \begin{split}
+ \sum_{j\ge0}r^j|M_{5j}(\xi)|^2
+   &=r^5e^{-(1-r)Y}L_5\big(-Y(1-r)^2/r\big),\\
+ \big\|r^{A/2}M(\xi)r^{A/2}\big\|_{\rm HS}^2
+   &=(1-r^2)^{-1}e^{-Y(1-r)/(1+r)},\quad 0<r<1,
+ \end{split}
+\]
+where $A$ is oscillator degree. Indeed, for $0<s,r<1$, integrate the
+product of the Mehler kernels of ratios $s,r$ against $e^{i\xi(t-t')}$.
+In the difference $t-t'$ its Gaussian coefficient is
+$(1-sr)/(2(1-s)(1-r))$. The zero-frequency integral is $1/(1-sr)$.
+Thus
+\[
+ \sum_{i,j\ge0}s^ir^j|M_{ij}(\xi)|^2
+    =\frac{1}{1-sr}\exp\!\left[-Y\frac{(1-s)(1-r)}{1-sr}\right].
+\]
+Taking $[s^5]$ by the Laguerre generating function gives the first
+identity. Setting $s=r$ gives the second. Poisson summation below can
+first be used on finitely many Hermite orders. The bounds are uniform
+over such compressions and hence pass to the full Gram.
+
+For $a$ use $M_{55}(\xi)=e^{-Y/2}L_5(Y)$. The polynomial
+$-120L_5(14+u)$ has ascending coefficients
+$(16904,19080,5840,760,45,1)$. Its logarithmic derivative in $Y$
+is therefore at most $5/(Y-14)$ for $Y>14$. Hence for $Y\ge32$
+the absolute Fourier entry decreases at logarithmic rate at least
+$1/2-5/18=2/9$, starting from $(1662289/15)e^{-16}<.0125$.
+Since $l^2-1\ge3(l-1)$ for $l\ge1$ and $b_5=7/16$, we obtain
+\[
+ a\le\frac7{16}\left(1+\frac{2(.0125)}{1-e^{-96(2/9)}}\right)<.449.
+\]
+
+For the tail $C$, include the original lattice in a shifted lattice of
+spacing $h/2$. Positivity of the added sample squares gives
+$C\preceq 2C_{h/2}$. With $r=2/3$ we have $b_j r^{-j}<3$ on
+all odd $j\ge7$, by the value at $7$ and the consecutive ratios.
+Thus each nonzero Fourier term of $C_{h/2}$ has norm at most
+$3(1-r^2)^{-1/2}e^{-Y/10}<5e^{-Y/10}$ by the Hilbert--Schmidt
+bound above, now with $Y=4yl^2$. The zero term has norm $b_7=5/32$.
+Using $l^2\ge l$ gives
+\[
+ \|C\|\le2\left(5/32+\frac{10}{e^{128/10}-1}\right)<.313 .
+\]
+
+For the off-diagonal, the zero Fourier term vanishes. Take $r=3/5$.
+For odd $j\ge7$, $b_{j+2}/b_j\le26/80<r^2$ and hence
+$b_j\le b_7 r^{j-7}$. Each sign of a harmonic contributes to
+$\|v\|$ at most $\sqrt{b_5 D(Y)}$, where by the first Mehler identity
+\[
+ D(Y)=b_7 r^{-2}e^{-(1-r)Y} L_5(-Y(1-r)^2/r).
+\]
+At $Y=32$ this is less than $.00351$, by
+$L_5(-u)=\sum_{k=0}^5\binom5k u^k/k!$. Its positive polynomial factor
+has logarithmic derivative at most $5/Y$. Hence $D(Y)$ decreases
+at logarithmic rate at least $2/5-5/32>.24$ throughout $Y\ge32$.
+The triangle inequality and $l^2-1\ge3(l-1)$ give
+\[
+ \|v\|^2\le\frac{4b_5(.00351)}{(1-e^{-96(.12)})^2}<.0064 .
+\]
+The block Schur inequality now gives $G_T\prec.489I$, since
+$(.489-.449)(.489-.313)=.00704>.0064$.
+
+In this range $z=\pi^2/\kappa^2=3y/4\ge24$. The pair Fourier formula
+and consecutive ratios give
+$|L_s-1|\le 48 e^{-12}/(1-4e^{-36})<.001$ (use
+$(zl^2-1)e^{-zl^2/2}\le zl^2e^{-zl^2/2}$). Hence the fiber
+reduction gives
+\[
+ H^2\succeq B^*(L-.489I)B\succeq
+ (1-.489/.999)B^*LB\succeq .51 B^*LB.
+\]
+The weighted comparison therefore gives
+$\operatorname{gap}\widehat H_3\ge.51$ and
+$\operatorname{gap}H_3\ge.51\Lambda$.
+
+\paragraph{Counting the missing directions for \(0<x\le 2/3\).}
+For the rest of the proof use the insertion \(W'\) from Section~7,
+with \(r_s=2-(s\bmod 2)\),
+\[
+ (W'e_s)_{ij}=\mathbf1_{i+j=s}\frac{i-j}{\sqrt2\,r_s}
+          x^{((i-j)^2-r_s^2)/4},\qquad
+ \lambda_s=\|W'e_s\|^2=\sum_{\substack{m>0\\m\equiv s\ (2)}}
+          (m/r_s)^2 x^{(m^2-r_s^2)/2}.
+\]
+Use \(B'=\sqrt{3}(W')^*\) on the first two labels and
+\(C=\lambda^{-1/2}B'\), so \(C^*C=\widehat H_3\).
+At fixed total momentum \(T\) the tagged coordinates are
+\(X=3j-T=2j-s\) with \(s=T-j\), of the same parity as \(s\).
+Writing \(a=(2X+Y)/3,\ c=(X+2Y)/3\) gives on the full tagged space
+\[
+ CC^*= I+A,\quad A=\lambda^{-1/2}P\lambda^{-1/2},\qquad
+ P_{XY}=-\frac{ac}{r_Xr_Y}x^{(a^2+c^2-r_X^2-r_Y^2)/4}
+\]
+with \(P_{XY}=0\) when \(ac=0\).
+Indeed, expand \(B'B'^*\) using three times the antisymmetrizer
+on tensors alternating in the first pair. Keeping the spectator gives
+the diagonal \(\lambda\). Each of the other two choices contributes minus
+the product of the two pair entries with shared orbital \(T-j-l\),
+where \(Y=3l-T\). Their sum is \(P\).
+
+As in Section~7, the vectors
+\[
+ \big(\sqrt{\lambda_X}\,X^m r_X x^{X^2/12+r_X^2/4}\big)_X,\qquad m=0,1,3,
+\]
+are in \(\ker C^*\) by the exact physical moments. They are independent
+because the Gaussian is strictly positive and the residue is infinite.
+Thus \(.49 I+A=CC^*-.51I\) has at least three negative directions.
+It suffices to show it has at most three. Its negative spectral subspace
+will then be exactly \(\ker C^*\), so \(CC^*\) has a gap of at least
+\(.51\). The same follows for \(C^*C\) by polar decomposition.
+
+\paragraph{Three-particle exchange tails.}
+Fix a residue $X\equiv Y\pmod3$. Split the normalized exchange matrix
+$A=\lambda^{-1/2}P\lambda^{-1/2}$ into a head $H=\{|X|\le15\}$ and
+a tail $F=\{|X|>15\}$ in this residue. For $0<x\le b=2/3$,
+\[
+ \|A_{HF}\|_{\rm F}^2<.005,\qquad \|A_{FF}\|_{\rm F}^2<.0025.
+\]
+Here the first norm counts the rectangle in one orientation. Set
+$a=(2X+Y)/3$, $c=(X+2Y)/3$, so $X=2a-c$, $Y=2c-a$.
+These coordinates give a bijection from integer pairs $(a,c)$ onto
+all ordered pairs $(X,Y)$ of equal residue. Since $X$ has the parity
+of $c$, $Y$ that of $a$, the first two shells of each pair norm give
+$|A_{XY}|^2\le w_{|a|}(x)w_{|c|}(x)$, where $w_0=0$ and, for $m>0$,
+\[
+ d=2-(m\bmod2),\qquad u_m(x)=(m/d)^2 x^{(m^2-d^2)/2},\qquad
+ w_m(x)=\frac{u_m(x)}{1+(1+2/d)^2x^{2+2d}}.
+\]
+Whenever $|Y|>15$, $\max(|a|,|c|)\ge6$. For a nonzero entry the
+product numerator then has degree at least $16$. Its denominator has
+nonnegative coefficients and degree at most $12$. Thus the product
+is increasing since each term in the derivative numerator of
+$x^k/\sum_j d_jx^j$ has coefficient $(k-j)d_j\ge0$. Evaluate all
+weights at $b$ from now on.
+
+For $|a|,|c|\le8$ write $[ij]=w_iw_j$. The two sums in each residue
+are below, by listing $|2c-a|>15$ and sorting by $|2a-c|\le15$ or $>15$.
+Reflection identifies the two nonzero residues.
+\[
+\begin{array}{c|l|l}
+ X\bmod3&HF&FF\\\hline
+ 0&2([47]+[28])&4[58]+2([88]+[77]+[66])\\
+ \pm1&[46]+[38]+[27]+[18]+[37]&2([48]+[78]+[67]+[56]+[68]+[57])
+\end{array}
+\]
+In units of $10^{-6}$ the rows are bounded above by $(637,226)$ and
+$(4144,1607)$. To include all larger distances, observe that
+$u_{m+2}/u_m=((m+2)/m)^2 b^{2m+2}\le 2b^{20}$ for $m\ge9$. Set
+\[
+ E=2(u_9+u_{10})/(1-2b^{20}),\qquad S=2\sum_{j=1}^8 w_j+E.
+\]
+The omitted sum is at most $2SE<124\cdot10^{-6}$ even before imposing
+a residue or a block restriction. Adding this to the finite sums proves
+the two estimates. The standalone rational replay \texttt{tail.py} also
+checks a cutoff of ten, giving the uniform upper bounds $.004150$ and
+$.001609$, respectively.
+
+\paragraph{The finite sign test.}
+The tail block of \(.49 I+A\) is at least \(.44I\).
+The Schur complement on the head is bounded below by
+\(A_{HH}+(.49-.005/.44)I\succeq A_{HH}+.47I\).
+Completing the square with the tail therefore bounds the negative index
+by that of the real symmetric head matrix
+\[
+ M_{XY}= P_{XY}+.47\,\delta_{XY}
+                  \big(1+(1+2/r_X)^2 x^{2+2r_X}\big),
+ \qquad |X|,|Y|\le15 .
+\]
+Indeed conjugate by \(\sqrt\lambda\) and retain its first two shells.
+
+Reflection exchanges the nonzero residues. In residue zero split into even
+and odd vectors. Represent each by its values at the indicated sites
+in the table. For \(Y>0\) replace column \(Y\) by
+\(M_{XY}\pm M_{X,-Y}\) in the even and odd cases, respectively.
+For \(Y=0\) keep the original column. This represents the restriction by
+similarity, so the determinant is independent of any normalization of
+the even basis. In each case take \(D(x)=\det(400M)\) on the indicated block.
+All powers in the entries are nonnegative integers by parity.
+At \(x=0\) only \(|a|,|c|\in\{1,2\}\) remain in \(P\).
+In the nonzero residue there are two diagonal entries \(-1\) at
+\(-1,2\) and one edge of weight one between \(-4,5\). In residue zero the
+edge \((-6,6)\) has weight one and the three sites \((-3,0,3)\) give
+the all-ones matrix minus the identity after negating the center.
+Thus the respective numbers of negative eigenvalues of \(M(0)\)
+are the indices \(\nu\) in the table.
+
+To check that the index stays fixed, put \(z=9x^2/4\in[0,1]\).
+The determinants have only even powers. Write \(D(x)/D(0)=\sum_{j=0}^d a_j z^j\).
+Take \(a^{(0)}=a\), \(a_j^{(i+1)}=\sum_{l=0}^j a_l^{(i)}\).
+For a row with \(m\) summations define
+\[
+ u=\min_{0\le j\le d}\frac{a_j^{(m)}}{\binom{j+m-1}{m-1}},\qquad
+ v_i=\left\lfloor\frac{a_d^{(i)}}{\binom{d+i-1}{i-1}}\right\rfloor
+ \quad(1\le i\le m).
+\]
+\[
+\begin{array}{l|r|r|r|r|r|l}
+\text{sites, step three}&\dim&\nu&d&m&\lfloor1000u\rfloor&(v_1,\ldots,v_m)\\\hline
+0,\ldots,15\ \text{even}&6&1&124&1&1000&71\\
+3,\ldots,15\ \text{odd}&5&2&121&2&887&1,1\\
+-13,\ldots,14&10&3&185&6&194&75,72,70,67,64,61
+\end{array}
+\]
+The table uses just integer polynomial arithmetic followed by rational
+sums. For clarity, one recurrence for its entire computation starts with
+\(p_\varnothing=1\). For an ordered column subset \(J=\{j_1<\cdots<j_k\}\)
+use the first \(k\) rows and form
+\[
+ p_J=\sum_{i=1}^k(-1)^{k-i}(400M_{k,j_i})p_{J\setminus\{j_i\}}.
+\]
+Use one-based row indices in this recurrence. For the full set take
+\(a_j=(4/9)^j[x^{2j}]p_J/p_J(0)\), checking that the odd coefficients vanish.
+The complete calculation is in \texttt{determinants.py}.
+
+All displayed lower bounds are positive. The identity
+\[
+ \sum_{j=0}^d a_j^{(i-1)}z^j
+  =(1-z)\sum_{j=0}^{d-1}a_j^{(i)}z^j + a_d^{(i)}z^d
+\]
+shows by iteration that \(D(x)/D(0)>0\) throughout, including the endpoints.
+The index cannot change along a continuous nonsingular symmetric family.
+It is therefore three in each residue, adding the two reflection blocks
+at zero. This proves the required bound and completes the proof.
+
+\paragraph{Reproduction.}
+Run \texttt{python3 -B verify.py} from the directory of this supplement,
+with assertions enabled. The largest arithmetic step is a determinant of
+order ten over the integer polynomials. The scalar comparisons use Taylor
+lower sums for positive exponentials through degree 80 and
+\(\pi>3.1415\). \texttt{independent.py} also recovers the determinant coefficients
+as balanced digits of one integer per block. It chooses a base larger
+than twice the product of the largest row polynomial coefficient
+norms (\(\ell^1\) in powers), times the factorial of the order. The
+Leibniz formula precludes carries in this base.
+\end{document}

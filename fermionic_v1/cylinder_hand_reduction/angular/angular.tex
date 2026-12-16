@@ -1,0 +1,408 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{prop}{Proposition}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\wt}{\widetilde}
+\newcommand{\N}[1]{\left\|#1\right\|}
+\newcommand{\B}{\mathcal B}
+\allowdisplaybreaks[2]
+\begin{document}
+\begin{center}
+{\Large\bfseries A limitation of scalar trimer estimates on the cylinder\par}
+\medskip
+{\small Physical fermion spectator space $\cdot$ Intermediate radii $\cdot$ 15 December 2026}
+\end{center}
+\begin{abstract}
+Can one finish the existing quartet and star comparison simply by leaving
+a nonnegative sum of individual trimer oscillator squares?
+At $\kappa=23/25$ we exclude that reduction even at zero requested gap,
+with arbitrary stars, arbitrary bare amplitudes and all Hermite orders.
+The test uses only realizable three-fermion extractions. A finite signed
+functional detects the obstruction. An elementary uniform Hermite estimate
+reduces its infinitely many signs to a finite computation. The result limits
+a specific proof technique. The known computer-assisted cylinder gap
+is unaffected.
+\end{abstract}
+
+\section{The comparison being tested}
+
+We use the supplied all-circumference package,
+\emph{A gap for the fermionic $V_1$ pseudopotential on the infinite cylinder}
+(referred to as the cylinder paper), Sections 1--3 and 6 and its integer
+field table. Its spectator and coherent field constructions build on
+Seidel and Tang, \emph{Spectator methods for Laughlin spectral gaps},
+v0.4-draft. Here are the conventions needed to state the test. Put
+\[
+ w(r)=(2/\pi)^{1/4}\kappa^{3/2}r e^{-\kappa^2r^2/4},\quad
+ L_p=\sum_{r\equiv p\ (2)} w(r)^2,\quad
+ D_s=2^{-1/2}\sum_{i+j=s}w(i-j)c_jc_i.
+\]
+On a triple of momentum $T$, take $X=3j-T$, so $X\equiv-T\pmod3$.
+A physical test vector has components $f_X=c_jD_{T-j}\Psi$ for a
+three-fermion state $\Psi$ of finite orbital support. Define
+\[
+ z_X=\kappa X/\sqrt6,\qquad
+ E_a(X)=(\sqrt{3/2}\kappa)^{1/2}\,
+ \frac{e^{-z_X^2/2}H_a(z_X)}{\pi^{1/4}\sqrt{2^a a!}},
+ \quad \sum_{a\ge0}H_a(z)t^a/a!=e^{2zt-t^2}.
+\]
+The physical constraints are
+$\sum_X X^m e^{-z_X^2/2} f_X=0$ for $m=0,1,3$.
+Write $u=(X+2Y)/3$, $v=(2X+Y)/3$, and $P_{XY}=-2w(u)w(v)$.
+
+Fix the three emission arrays $v_{\alpha ja}$ and orders $t_\alpha=0,2,2$
+from the cylinder paper's table \emph{Three common fields}. Allow the three
+bare amplitudes $b_\alpha$ to vary freely. Define
+$\B_T(b)_{XY}=\sum_{a,d} E_a(X) B^T_{ad}(b) E_d(Y)$ by
+the field contraction in that paper. Explicitly, with $t=t_\alpha$
+inside each field sum,
+\begin{align*}
+ B^T_{ad}(b)&=B^T_{ad}(0)
+ -\tfrac43\delta_{ad}\sum_{\alpha,j} b_\alpha U_2(t,j;a)v_{\alpha ja},\\
+ B^T_{ad}(0)&=-\tfrac23\sum_{\alpha,j,k} v_{\alpha ja}v_{\alpha kd}
+  \sum_{\ell}e^{-2\pi i \ell T/3}
+  M_{jk}(\xi_\ell)M_{t+j-a,t+k-d}(-\xi_\ell/\sqrt3).
+\end{align*}
+Here $M_{ij}(\xi)$ is the Fourier integral of the two normalized Hermite
+functions at frequency $\xi$ with negative exponent, $\xi_\ell=2\pi\ell/\kappa$,
+and the rotation coefficient is
+\[
+ U_2(t,j;a)=
+ \sqrt{\frac{\binom{t+j}t\,2^{t-a}}{3^{t+j}\binom{t+j}a}}
+ \sum_i(-1)^i2^{a-i}\binom ti\binom j{a-i}.
+\]
+We allow either all integer harmonics or just $|\ell|\le2$.
+
+\begin{prop}\label{p}
+At $\kappa=23/25$ the following system has no solution.
+Use a common $\tau\ge0$, $b\in\R^3$, any positive semidefinite star
+Gram matrix $G$ on $\Z$ and numbers $d_X\ge0$ with
+\begin{equation}\label{prices}
+ \tau\N{b}^2+\sum_{u\equiv p\ (2)}G_{uu}
+       +\sum_{X\equiv p\ (2)}d_X\le L_p,\qquad p=0,1.
+\end{equation}
+In each of $T=0,1,-1$, require the equality
+\begin{equation}\label{target}
+ P_{XY}+G_{uv}+\tau\B_T(b)_{XY}+\delta_{XY}d_X
+ =\delta_{XY} e_X+\sum_{q\ge0} h_{T,q} E_q(X)E_q(Y)+K^T_{XY}
+\end{equation}
+as quadratic forms on physical test vectors, with $e_X,h_{T,q}\ge0$
+and convergence on those vectors. The term $K^T$ can be zero or a sum
+of positive semidefinite blocks
+$\sum_{i,j\in I} W^T_{ij}E_i(X)E_j(Y)$, $W^T\succeq0$,
+on any of the sets
+\[
+ I=\{2,4\},\qquad\{5,7,8\},\qquad\{7,8,9\},\qquad\{5,9\}.
+\]
+These four blocks may all participate simultaneously, with separate matrices
+in each fiber.
+\end{prop}
+The case $K^T=0$ tests fully scalar trimer comparisons. The same test covers complex star or block coefficients by restriction
+to real vectors and taking real parts. Complex bare amplitudes with real
+emissions only raise the cost for given real parts. Arbitrarily many
+weighted copies of the three fields with different bare amplitudes reduce
+to one common weighted average by convexity of the squared norm.
+The usual quartet estimate uses $0\le\tau\le1$. Here the relaxation
+allows larger $\tau$ without imposing a quartet test. The individual prices
+$d_X$ are charged by the ordinary Pauli bound. A positive gap would reduce
+the available $L_p$ further.
+
+\section{The separating functional}
+
+Write $\langle A,Z\rangle=\sum_{X,Y}A_{XY}Z_{XY}$ on the three residues.
+A real symmetric $A=\bigoplus_T A_T$ is supported on $|X|\le R$.
+Use the constants
+\[
+ R=22,\qquad \pi_0=7171950857/10^{10},\qquad \mu=384,\qquad \lambda=40.
+\]
+The range of $A$ in each fiber consists of physical test vectors. This property
+allows us to pair \emph{equalities} of forms with $A$, including
+pointwise limits of convergent sums, by diagonalizing $A$ in that finite
+subspace. The functional is signed, so its positivity on each allowed
+summand needs separate verification.
+
+\paragraph{Construction.}
+Let $\pi_1=1-\pi_0$. Use the two integer
+lists after the first number in \texttt{witness.json}, in units of
+$10^{-10}$, as the lower triangles in row order of symmetric matrices
+$M_0,M_1$. Within the window, remove the pivot sites $(-3,0,6)$ for
+$T=0$ and $(-4,-1,2)$ for $T=1$. The remaining sites are in increasing
+order. Use the map $S$ whose nonpivot rows are the identity and whose
+row at pivot $p$, with other pivots $i,j$, is
+\[
+ S_{pX}=-
+ \frac{(X-i)(X-j)(X+i+j)}{(p-i)(p-j)(p+i+j)}
+ e^{\kappa^2(p^2-X^2)/12}.
+\]
+These Lagrange polynomials span $1,X,X^3$, so $S$ parametrizes
+the constrained vectors in the window. Set $A_T=SM_T S^{\mathsf T}$.
+Average $A_0$ with its reflection and reflect $A_1$ to obtain $A_{-1}$.
+
+\paragraph{Realizability.}
+Use only Slater triples $i<j<k$, $i+j+k=T$, in
+$\mathcal J_T=\{j:|3j-T|\le R\}$. After invertible row and column scalings
+their extraction vectors have entries $(k-j,i-k,j-i)$ on $(i,j,k)$
+and zero elsewhere. This follows by expanding the alternating state and using
+\[
+ (k-j)^2/4=\tfrac12\sum_{a\in\{i,j,k\}}(a-T/3)^2-(3i-T)^2/12.
+\]
+Hence their three indicated Gaussian moments vanish, using the centered
+sum zero for degree three. Rational elimination on these integer columns
+gives ranks $12=|\mathcal J_T|-3$ for each of $T=0,1$.
+Thus every vector used by the functional is physically realizable.
+Reflection handles $T=-1$.
+
+\paragraph{Signs and costs.}
+For $u,v\in\Z$ let $\Gamma_{uv}=A_{2v-u,2u-v}$. Then
+\begin{align}
+ |A_{XY}|&\le1,\qquad 0\le A_{XX}\le\pi_{X\bmod2},\quad
+ \Gamma\preceq\diag(\pi_{u\bmod2}),\label{sgn}\\
+ (E_i^{\mathsf T}A_T E_j)_{i,j\in I}&\succeq0,\qquad
+ E_q^{\mathsf T}A_TE_q\ge0\quad(q\ge0).\label{chan}
+\end{align}
+The star test is finite since $|u|,|v|\le R$ whenever $\Gamma_{uv}\ne0$.
+On the diagonal $\Gamma_{uu}=A_{uu}$. The all-order part of
+\eqref{chan} is proved below. The other signs and the next two bounds
+are verified by the finite tests in \texttt{obstruction.py}. Define
+\[
+ c_\alpha=-\tfrac23\sum_{j,a}U_2(t_\alpha,j;a)v_{\alpha ja}
+          \sum_T E_a^{\mathsf T} A_T E_a .
+\]
+We obtain
+\begin{align}
+ \langle A,P\rangle+\sum_p\pi_p L_p &< -\mu\cdot10^{-6},
+ \label{pairbound}\\
+ \langle A,\B(0)\rangle+\sum_\alpha c_\alpha^2 &< -\lambda\cdot10^{-6}.
+ \label{fieldbound}
+\end{align}
+Indeed, by \eqref{sgn} the star pairing is
+$\tr(\Gamma G)\le\sum_u\pi_{u\bmod2}G_{uu}$.
+Using \eqref{prices} and completing the square in $b$ bounds
+the pairing of the left side of \eqref{target} by
+\[
+ \langle A,P\rangle+\sum_p\pi_p L_p+
+ \tau\big(\langle A,\B(0)\rangle+2c\cdot b-\N{b}^2\big)
+ < -(\mu+\lambda\tau)\cdot10^{-6}.
+\]
+By \eqref{sgn}--\eqref{chan}, the right side has nonnegative pairing.
+This proves Proposition~\ref{p} subject to the sign tests.
+
+\paragraph{Quantitative consequence.}
+Suppose we increase each budget in \eqref{prices} by $\eta_p$ and add an
+arbitrary matrix $\Delta_T$ on the right of \eqref{target}. Since
+$|A_{XY}|\le1$, the same calculation requires
+\[
+ \pi_0\eta_0+\pi_1\eta_1+
+ \sum_T\sum_{\substack{|X|,|Y|\le22\\ X,Y\equiv -T\ (3)}}
+      |\Delta_{T,XY}|>(384+40\tau)\cdot10^{-6}.
+\]
+For example, an orbital remainder supported entirely outside this square
+cannot repair the comparison at the original prices. The bound also holds
+for any larger finite physical head containing this window.
+
+\paragraph{Finite verification.}
+We reuse the cylinder package's outward interval operations on the
+$10^{-100}$ grid, its field data and its evaluation of the five harmonics.
+Each positive matrix test rounds entries down in units of $10^{-12}$,
+checks a maximum loss of two units per entry, subtracts $2n$ more
+units on the diagonal for an $n$ by $n$ matrix, and verifies all positive
+pivots by fraction-free elimination. The diagonal subtraction bounds the
+error in operator norm. The $T=1$ test of mixed blocks is scaled by two
+to account for the reflected fiber, whose matrix is congruent by parity.
+The sums for $b=0$ use
+$B^{-T}_{ij}(0)=(-1)^{i+j} B^T_{ij}(0)$ by simultaneous reversal
+of both Fourier arguments and the harmonic index.
+For $L_p$ keep $|r|\le24$ and add $10^{-50}$.
+At $r=25$ the exponent exceeds $260$, the successive ratio is below
+$1/2$ and $4\cdot625\cdot2^{-260}<10^{-50}$.
+For \eqref{fieldbound} add $10^{-12}$ by the omitted-alias estimate
+of Section 6.1 of the cylinder paper, applied at $b=0$ before multiplying
+by $\tau$. It bounds the full entrywise absolute sum over the three
+residues, and $|A_{XY}|\le1$.
+
+\section{All Hermite orders}
+
+Write $C$ for a rational lower bound on $A_T$ obtained by the same
+rounding and diagonal subtraction as above. We check $E_q^{\mathsf T} C E_q\ge0$
+for all $q\ne0,1,3$. The three exceptions vanish identically on $A_T$
+by construction. Only $T=0,1$ need be checked. Our parameters are
+\[
+ m_0=128,\quad m_{\max}=295000,\quad h_{\max}=69,\quad
+ \nu_*=1080,\quad e=.011,\quad a=.0035.
+\]
+
+\subsection{Finite recurrence test}
+
+For orders through $2m_{\max}+1$, write $z=z_X$ and $h=z^2\in[0,h_{\max}]$. Rescale the even and odd
+Hermite functions to
+\[
+ Y_m=e^{-h/2}\frac{H_{2m}(z)}{H_{2m}(0)},\qquad
+ G_m=e^{-h/2}\frac{H_{2m+1}(z)}{2z(2m+1)H_{2m}(0)}
+\]
+with continuous extension at zero. It suffices to test $Y_m$ and $XG_m$.
+Both $Y_0,G_0$ equal $e^{-h/2}$. At $d=2m+2$ one step of the Hermite
+recursion is
+\[
+ Y'=Y-2hG,\qquad G'=\frac{Y'+dG}{d+1}.
+\]
+Through $m=m_0$ the checker computes the rational polynomial factors
+exactly and encloses each entry to two units on a $\Delta=10^{-44}$ grid.
+The remaining steps through $m=m_{\max}$ use that grid with upward rounding
+in $Y'$ and downward rounding in $G'$.
+
+For completeness, errors stay small in this recurrence. At $X=0$ the
+recurrence is exact. Else $h>1/10$. For $m\ge m_0$ put
+\[
+ Q_d(Y,G)=Y^2-2hYG+2hdG^2.
+\]
+The cross term has magnitude at most
+$\sqrt{h/(2d)}<.4$ times the sum of the diagonal terms.
+The map $(Y,G)\mapsto(Y',\wt G=G+Y'/d)$ preserves $Q_d$.
+Then $G'=d\wt G/(d+1)$. In $Q_{d+2}(Y',G')$ the quadratic term
+in $\wt G$ has decreased, and the cross term has increased by at
+most $Q_d/(d+1)$. Thus each step amplifies errors in the square-root
+norm by at most $1+1/m$. Local rounding errors in the two components
+are bounded by $\Delta,2\Delta$, with square-root norm less than
+$10^5\Delta$ over this range, also valid for the initial rounding.
+Since $Q_d\ge.6(Y^2+G^2)$, each tested entry including its possible
+$X$ multiplier has error less than
+$2\cdot22\cdot295001^2\cdot10^5\Delta<10^{-26}$.
+The computed entries have magnitude at most $100$, and $|C_{ij}|\le1$.
+Hence quadratic error is below $15^2\cdot201\cdot10^{-26}<10^{-18}$.
+The integer tests verify a computed minimum above $10^{-18}$ in every case.
+
+\subsection{Uniform high-order sign}
+
+Put $\nu=\sqrt{2q+1}\ge\nu_*$. Let $f=\cos$ for even $q$, $f=\sin$
+for odd $q$. Normalize the Hermite solution $y$ of
+$y''+(\nu^2-z^2)y=0$ by
+\[
+ y(0)=f(0),\qquad y'(0)=(\nu+1/(4\nu^3))f'(0).
+\]
+The small derivative correction matches the last term in the approximation
+below. Rescaling separately at each order does not change a quadratic sign. Write
+\[
+ F=f(\nu z),\qquad G=-\tfrac16 z^3 f'(\nu z),\qquad
+ \rho^2=F^2+\nu^{-2}G^2
+\]
+componentwise on the sites. The following
+two-column test holds for every phase on either fiber,
+\begin{equation}\label{two}
+ \begin{pmatrix}
+ F^{\mathsf T}CF-(e+a)\N F^2 & F^{\mathsf T}CG\\
+ G^{\mathsf T}CF & G^{\mathsf T}CG-e\N G^2+a\,\nu_*^2\N F^2
+ \end{pmatrix}\succeq0.
+\end{equation}
+Testing on $(1,\nu^{-1})$ gives
+$(F+\nu^{-1}G)^{\mathsf T} C(F+\nu^{-1}G)\ge e\N\rho^2$.
+
+\paragraph{Polynomial check of \eqref{two}.}
+Use $s=3$ on $T=0$ and $s=1$ on $T=1$, $n=X/s$,
+$\theta=s\nu\kappa/\sqrt6$, $c=\cos\theta$.
+The arrays $\cos(n\theta)$ and $\sin(n\theta)/\sin\theta$ are
+polynomials in $c$ from the recursion $p_{n+1}=2cp_n-p_{n-1}$.
+Use reflection for negative $n$. In the determinant the common constant
+in $G$ appears only through its rational square $(\kappa^2/6)^3/36$.
+For odd $q$ divide both the top left entry and determinant by
+$1-c^2$ and extend to the endpoints by continuity. This leaves two
+rational polynomials of degree at most $4R$ for each fiber and parity.
+To check positivity, write a polynomial at $c=2r-1$ as
+$\sum_{j=0}^d p_j r^j$. Its Bernstein coefficients are
+$b_i=\sum_{j\le i}\binom ij p_j/\binom dj$. Subdivide at the midpoint
+by successive pairwise averaging until all coefficients on each piece
+are positive. The counts are
+\[
+\begin{array}{c|rrrr}
+ (T,\text{parity})&(0,\text{even})&(0,\text{odd})&(1,\text{even})&(1,\text{odd})\\\hline
+  \text{top left}&12&5&12&12\\
+ \text{determinant}&10&4&10&9
+\end{array}
+\]
+and the endpoint matrix signs follow by continuity.
+
+\paragraph{Remainder.}
+Write $B=z^2/4-z^6/72$. The function
+$u=F+\nu^{-1}G+\nu^{-2}BF$ has residual
+\[
+ u''+(\nu^2-z^2)u=\nu^{-2}(1/2-2z^4/3+z^8/72)F.
+\]
+Add one more term, $u_+=u+\nu^{-3}D f'(\nu z)$,
+$D=z/4-z^5/15+z^9/1296$. Now $u_+$ agrees with $y$ in value
+and derivative at zero since $D(0)=0$ and $D'(0)=1/4$. Its residual is
+\[
+ u_+''+(\nu^2-z^2)u_+
+ =\nu^{-3}(-19z^3/12+11z^7/90-z^{11}/1296)f'(\nu z).
+\]
+Using the sine kernel for $\partial_z^2+\nu^2$ on $y-u_+$, then
+Gronwall's inequality for the forcing term $z^2(y-u_+)$, gives
+\[
+ |y-u_+|\le \frac{e^{|z|^3/(3\nu)}}{\nu^4}
+ \left(\frac{19z^4}{48}+\frac{11z^8}{720}+\frac{z^{12}}{15552}\right).
+\]
+Here $|z|\le9$, $|z|^3<570$ and the exponential is below $1.20$.
+With $b=|B|$ and $g=|6D/z^3|$ at $z\ne0$, the difference of
+$u_+$ from $F+\nu^{-1}G$ is at most $\nu^{-2}\rho\sqrt{b^2+g^2}$.
+Bound the square root by $J=b+g^2/(2b)$ for $b\ge g$ and by $J=b+g$
+otherwise. Using $\rho\ge |z|^3/(6\nu)$ gives
+$|y-(F+\nu^{-1}G)|\le d'_X \rho_X$ with $d_0'=0$ and
+\[
+ d_X'=\nu_*^{-2}\left[J+
+ \frac{6\cdot1.20\cdot9}{\nu_*}
+ \left(\frac{19}{48}+\frac{11h^2}{720}+\frac{h^4}{15552}\right)\right]
+ \quad(z\ne0).
+\]
+The checker verifies $\max d_X'<.01$ and
+$9\N{C\diag(d')}_{\rm HS}^2<e^2$ by rational comparisons.
+Since $\N{F+\nu^{-1}G}\le\sqrt2\N\rho$, the possible quadratic
+loss is bounded by
+\[
+ (2\sqrt2+.01)\N{C\diag(d')}_{\rm HS}\N\rho^2\le e\N\rho^2.
+\]
+This completes the sign proof, with overlap at the order cutoff.
+
+\section{What remains open in this approach}
+The original limitation in the package tests a separation of stars and
+orbital prices, allowing a spectator contact budget and variable pair
+strengths. Here all three coherent fields participate, at the physical
+pair strengths, and the diagonal prices use the elementary Pauli payment.
+A mixed remainder with other off-diagonal entries, a different choice of
+emissions or a better payment for the diagonal could evade the test.
+For a concrete example of what the test misses, put $U=E_2-E_6$.
+In the two nonzero residues the direct evaluation in \texttt{escape.py}
+gives
+\[
+ -.426774 < U^{\mathsf T} A_T U < -.426770,\qquad T=\pm1.
+\]
+Thus a simple mixed square can already have negative pairing.
+If $h_T UU^{\mathsf T}$ in these two fibers were the only extra terms
+at unchanged budgets, the test would require
+$h_1+h_{-1}>(384+40\tau)/426774$.
+Whether these two extra squares suffice for the actual decomposition
+is open.
+
+The earlier cylinder journal (16:23:24 UTC) reports that Schur elimination
+and diagonal dominance controlled the outer samples while leaving about
+nine to ten correlated core coordinates. Those are orbital coordinates,
+and this diagnostic was specific to the chosen estimates.
+The obstruction here concerns a reduction to oscillator squares.
+It gives no lower bound on the size of a general Schur complement.
+An explicit successful route would be to pay \eqref{prices} with $L_p$
+replaced by $.9999L_p$ after all other charges, retain $0\le\tau\le1$
+and find a richer positive decomposition of the full physical fiber
+form uniformly for $.70\le\kappa\le.95$. The existing quartet comparison
+and the positivity of the resulting fiber squares would then apply to
+every particle number, including vector-valued extractions.
+
+The obstruction is computer-assisted and requires no spectral gap
+assumption. To reproduce the rational checks run
+\texttt{python3 -B obstruction.py} with the supplied cylinder package in
+its original location or pass its directory as the first argument.
+The optional example uses \texttt{python3 -B escape.py} with the same
+path convention.
+\end{document}

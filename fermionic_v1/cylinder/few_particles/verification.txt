@@ -1,0 +1,7 @@
+PASS: y>=32 covers x>=2/3; Gram norm <.489 and three-particle normalized gap >=.51.
+cut 8 cross and tail squared norms below 4267/1000000 1731/1000000
+cut 10 cross and tail squared norms below 83/20000 1609/1000000
+kind 1 degree 124 negative index at zero 1 minimum *1000 floor 1000 at 0 end floors [71]
+kind -1 degree 121 negative index at zero 2 minimum *1000 floor 887 at 6 end floors [1, 1]
+kind 0 degree 185 negative index at zero 3 minimum *1000 floor 194 at 12 end floors [75, 72, 70, 67, 64, 61]
+PASS. All three determinants keep their signs through x = 2/3.

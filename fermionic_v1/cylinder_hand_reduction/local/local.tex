@@ -1,0 +1,347 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.94in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,microtype,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\barp}[1]{\overline{#1}}
+\begin{document}
+\begin{center}
+{\Large\bfseries A range obstruction for local fermion squares}\\[.5em]
+{\large Physical trimer and fixed-marker tests on the cylinder}
+\end{center}
+Could a short window of orbital sites replace the jointly estimated oscillator fields?
+We show that a natural version of this proposal fails even with zero gap
+reserved. This extends the separated-price obstruction in
+\texttt{fermion\_cylinder/limitation/obstruction.tex}.
+The new certificates allow signed prices, contain at most three spectators
+per marker test, and use a single quadratic inequality for all parity ratios.
+In particular a window of six consecutive sites is too short near
+$\kappa=0.70015$. The conclusion concerns one way to split the proof.
+It is consistent with the established gap and the joint use of the
+delocalized quartet fields.
+
+\section{The two necessary tests}
+We use the pair conventions and exchange and star identities in
+Sections 1, 2 and 7 of the accompanying \texttt{fermion\_cylinder.tex}.
+Write $x=e^{-\kappa^2}$, $\barp i=i\bmod2$, $r_i=2-\barp i$,
+$a_0=t>0$, $a_1=1$. Put
+\[
+ D'_s=\frac1{\sqrt2}\sum_{i+j=s}
+ \frac{i-j}{\sqrt2\,r_s}x^{((i-j)^2-r_s^2)/4}c_jc_i,\quad
+ H_t=\sum_s a_{\barp s}(D'_s)^*D'_s,\quad g_s=a_{\barp s} D'_s\Psi.
+\]
+Here $c_j$ are orbital annihilators on fermionic Fock space over
+$\ell^2(\Z)$. Use $E(n)=(n/r_n)^2x^{(n^2-r_n^2)/2}$ for $n>0$ and
+$\lambda_p=\sum_{k\ge0}E(2k+2-p)$.
+These are the unweighted squared amplitude on one unordered pair
+and its sum over all pairs at the given marker, respectively.
+The two-body contact $H_t$ acting on the spectators is denoted $V_t$.
+
+On $g$ the repeated pair and disjoint pairs in $H_t^2$ give
+$\sum_s\langle g_s,(\lambda_{\barp s}+V_t/a_{\barp s})g_s\rangle$.
+At fixed triple sum $T=s+j$ use $X=3j-T=2j-s$,
+$f_X=c_jg_{T-j}$. The exchange is the sum over $T$ of the forms on
+$f$ with entries
+\[
+ P_{XY}=-\frac{uv}{r_X r_Y}x^{(u^2+v^2-r_X^2-r_Y^2)/4},
+ \qquad u=(2X+Y)/3,\quad v=(X+2Y)/3
+ \qquad(X,Y\equiv -T\!\pmod3).
+\]
+Set $P_{XY}=0$ if $uv=0$. Subtracting nonnegative excited-pair
+star squares adds a trimer kernel $G_{uv}$ at the scalar cost
+$\chi_p=\sum_{u\equiv p\ (2)}G_{uu}$ per marker of parity $p$.
+We allow any positive semidefinite Hermitian Gram $G$ on signed integers
+with finite costs.
+
+Fix a diameter $d$ in ordinary orbital units and a cutoff $R$ in $X$.
+A separated proof at gap zero would need the following inequalities
+with the same $G$ and signed real prices $h_X$.
+\begin{align}
+ &\sum_{X,Y}\overline{f_X}
+ (P_{XY}+G_{uv}+\delta_{XY}h_X) f_Y\ge0,\label{tri}\\
+ &\chi_p+\sum_{X\in J}h_X\le
+  \lambda_p+\sum_{\substack{i,j\in J\\i<j}}\frac{a_{\barp n}}{a_p}E(n),
+  \qquad n=(j-i)/2.\label{bud}
+\end{align}
+In \eqref{tri} we test only actual three-particle extractions of
+total momentum $T\in\{0,1,-1\}$, supported on $|X|\le R$.
+In \eqref{bud}, $J$ is any set of one to three integers in $[-R,R]$
+of parity $p$, spaced more than $2d$ apart. The occupied orbitals
+are $(s+X)/2$ for $X\in J$ at a fixed marker $s$ of parity $p$.
+The right side includes the full diagonal contact on this Slater state.
+
+\begin{theorem}\label{th}
+At each listed $(d,R,x)$, tests \eqref{tri} and \eqref{bud} are
+inconsistent for every $t>0$. They stay inconsistent for $x$ in some
+open neighborhood of the listed value, uniformly in $t$.
+\[
+\begin{array}{c|r|c|l}
+ d&R&x&\kappa\ \text{(approximately)}\\\hline
+ 4&12&3/5&.714721\\
+ 5&18&49/80&.700147
+\end{array}
+\]
+\end{theorem}
+Both are interior to $[.70,.95]$, for example by the alternating
+series for $e^{-z}$ through orders 7 and 8 at the squared endpoints.
+
+\paragraph{Physical scope.}
+Each marker test really occurs as an individual projection of a
+physical extraction. For $m=|J|$, choose finitely many orbitals closed
+under $j\mapsto s-j$, containing the occupied ones and $M>m$
+two-site orbits. The possible fixed site is passive. On this bank
+$D'_s$ is a sum of disjoint pair annihilators with all coefficients
+nonzero. A diagonal invertible rescaling of the one-site basis, lifted
+to the exterior algebra, makes these coefficients one by similarity
+(rescale one site of each pair). For the resulting $Q$ the
+anticommutation relations give
+$[Q,Q^*]=M-\mathcal N_{\rm active}$, so $QQ^*\succeq(M-m)I$ on
+$m$ spectators. Thus $D'_s$ is onto there, also respecting momentum
+with the shift by $s$. This proof handles configurations containing
+opposite separations. It does not assert that other marker components
+vanish. The budget test is necessary when the budget is imposed
+marker by marker. We impose no spectral condition on general
+auxiliary spectator vectors.
+
+\section{Why finite-window squares still fail}
+Consider a translation-covariant, particle-number-independent
+prescription, with the two tests applied after subtracting extra
+positive squares on the extracted $g$. Allow the price at the
+spectator $j$ to depend on the occupations of all other sites within
+distance $d$ of $j$. In both tests these sites are empty, so write
+$h_X$ for the price in this environment.
+
+Write the sum of extra squares, in normal order in the spectator
+operators, as $C+B+F$. Here $C$ acts only on the marker, $B$
+has one creation and one annihilation, and $F$ has at least two
+of each. We use number-preserving forms, with the sum preserving
+total momentum, and convergent contractions. On the trimer at fixed
+$T$, write $B^T$ for the one-spectator kernel. Write $C_s=C_{ss}$
+and $F_{s,J}$ for the fixed-marker Slater diagonal. The separated
+procedure under consideration requires
+\begin{enumerate}
+\item the left side of \eqref{tri} minus $\langle f,B^Tf\rangle$
+to be nonnegative,
+\item \eqref{bud} with $C_s+F_{s,J}$ added on the left.
+\end{enumerate}
+These signs follow by subtracting $C+B+F$ before splitting the
+exchange and the fixed-marker budget.
+
+\begin{corollary}
+At the parameters of Theorem~\ref{th}, this procedure fails for
+arbitrary mixtures of the following extra squares.
+\begin{enumerate}
+\item Squares whose spectator operators are supported on a set of
+diameter at most $d$. The marker support and degree in the local
+fermion operators are unrestricted.
+\item Hopping squares of the form
+\[
+ \left\|b g_s+\sum_{i\in I,\,|j-i|\le d}
+ v_{sij}\,c_i^* c_j g_{s+i-j}\right\|^2,
+ \qquad \operatorname{diam}(I)\le d.
+\]
+The input sites $j$ need not all fit into one such window.
+\end{enumerate}
+The families include their translates $s\mapsto s+2k$, $i\mapsto i+k$
+with the same coefficients.
+\end{corollary}
+
+\begin{proof}
+In both cases $F_{s,J}=0$ on all tested configurations. For the
+first class, two distinct occupied sites would have to be in the
+same window. For the hopping square, normal ordering a product with
+indices $i,j$ and $k,l$ gives a two-spectator term proportional to
+$-c_j^*c_k^*c_i c_l$. Its Slater diagonal requires
+$\{j,k\}=\{i,l\}$ with distinct elements. If $j=i$, the two sites
+are outputs $i,k$. If $k=i$, they are one hop $i,j$ apart.
+Both cases are excluded.
+
+For a first-class square indexed by $\alpha$ with spectator window
+$I_\alpha$, let $C_\alpha$ be its vacuum block, which is positive.
+Its one-spectator block is $C_\alpha\otimes1+B_\alpha\succeq0$ by
+the square itself. Since $B_\alpha$ is supported on $I_\alpha$,
+\[
+ -B_\alpha\preceq C_\alpha\otimes\mathbf1_{I_\alpha}.
+\]
+At fixed $T$ the right side is diagonal because $j$ fixes $s=T-j$.
+For a hopping square the emissions on one spectator are supported
+on $I$. Dropping the norm squared on that output set leaves at least
+the bare contribution on its complement. This gives the same bound
+with $C_\alpha=|b|^2|s\rangle\langle s|$, $I_\alpha=I$.
+Consequently $-B^T\preceq\operatorname{diag}D_X$, where
+\[
+ D_{2j-s}=\sum_\alpha(C_\alpha)_{ss}\mathbf1_{j\in I_\alpha},
+ \qquad
+ \sum_{X\in J}D_X\le C_s.
+\]
+Translation covariance makes $D$ a function of $X$, and at most one
+occupied site lies in each window. Replacing $h_X$ by $h_X+D_X$
+now implies both impossible tests. The same argument works for
+integrals of such squares.
+\end{proof}
+
+\paragraph{Keeping a joint comparison with the double contact.}
+There is a second useful version, independent of the fixed-marker
+diagonal of $F$. Suppose one proves on physical extractions that
+\[
+ \mathcal D-F\succeq c\mathcal D,\qquad
+ \mathcal D(g)=\sum_s\langle g_s,(V_t/a_{\barp s})g_s\rangle,
+ \qquad 0\le c\le1,
+\]
+and uses just this guaranteed $c\mathcal D$ in the marker budget.
+Here we are granting the comparison, including the possibility $c=0$.
+The two tests above now have the same first condition, with the
+second replaced by
+\[
+ \chi_p+C_s+\sum_{X\in J} h_X\le
+ \lambda_p+c\sum_{\substack{i,j\in J\\i<j}}\frac{a_{\barp n}}{a_p}E(n).
+\]
+The same obstruction holds and the hopping restriction $|j-i|\le d$
+can be removed entirely. Indeed only the one-spectator estimate for
+$-B^T$ was needed in this version. More generally the square can have
+arbitrary bare marker map $M$ and, on one spectator, map
+$M\otimes1+U$ with the output site of $U$ in a set $I$ of diameter
+at most $d$. Projecting the output to the complement of $I$ gives
+$-B_\alpha\preceq M^*M\otimes\mathbf1_I$ as before.
+The original oscillator fields emit on unbounded sets of sites,
+so this argument leaves their comparison intact. It also leaves open
+methods that exploit additional information in $\mathcal D-F$
+across different markers.
+
+\section{Proof of Theorem~\ref{th} and arithmetic worksheet}
+At $t=1$ use trimer rows $y$ on $U_T=\{X:|X|\le R,\ X\equiv-T\ (3)\}$.
+Set $m_X=(X^2+3r_X^2)/12$. The constraints are
+\[
+ \sum_{X\in U_T} X^l r_X x^{m_X}y_X=0,\qquad l=0,1,3.
+\]
+On $T=0$ take odd rows and list only the entries at $9,12,\ldots,R$.
+At $T=1$ list all entries except $-4,-1,2$ in increasing order.
+\[
+\begin{array}{cc|l}
+ d&T& \text{free entries}\\\hline
+ 4&0&22,16\\
+ 4&1&26,7,35,-22,-31\\\hline
+ 5&0&147,40,-55,-472\\
+ 5&0&1588,564,471,652\\
+ 5&1&845,-79,-168,-50,-267,158,194,-100,-2516\\
+ 5&1&727,2114,2093,-75,2634,-1429,-2608,-1747,-824
+\end{array}
+\]
+Each pivot value is
+$y_p=-\sum_{i\ {\rm free}}L(i)x^{m_i-m_p}y_i/L(p)$.
+For $T=0$, use $p=3,6$, $q=9-p$, $L(i)=r_i i(i^2-q^2)$,
+then extend by oddness. For $T=1$, let $j,k$ be the other two
+pivots and use $L(i)=r_i(i-j)(i-k)(i+j+k)$. All exponent
+differences are integers.
+
+\paragraph{Physical trimer test.}
+The displayed constraints give exactly the extraction range on these
+sets. Indeed on the orbitals $K_T=\{(T+X)/3:X\in U_T\}$ the
+columns of the extraction on $i<j<k$ with $i+j+k=T$, after
+nonzero row and column scalings, have entries
+$(k-j,i-k,j-i)$ at $i,j,k$. Multiplication of each row by
+$r_X x^{m_X}$ leaves a common Gaussian per column since
+$(3i-T)^2/12+(j-k)^2/4$ is symmetric at fixed $T$.
+The scaled columns annihilate $1,X,X^3$ by direct expansion,
+using the zero sum of the three $X$'s. Their ranks by elimination
+for $(T=0,T=1)$ are $(6,5)$ for $R=12$, $(10,9)$ for $R=18$,
+each equal to $|K_T|-3$. The moments are independent as these
+sets contain more than three points. Thus every row used is physical.
+
+\paragraph{Matching signed prices exactly.}
+Let $A$ be the sum of the $yy^{\mathsf T}$ averaged with their
+simultaneous reflections $X,Y\mapsto-X,-Y$, extended by zero.
+Use the following weights $w$ for marker tests, each shared equally
+by $J$ and $-J$.
+\[
+\begin{array}{r r|r r}
+ \multicolumn{2}{c|}{d=4}&\multicolumn{2}{c}{d=5}\\
+ w&J&w&J\\\hline
+512&(-12,-2,10)&552141&(-18,-6,8)\\
+643&(-11,-1,9)&742735&(-18,-6,10)\\
+159&(-11,-1,11)&1242554&(-16,-4,10)\\
+154&(-10,4)&2422409&(-14,-2,10)\\
+154&(-8,4)&639243&(-14,-2,12)\\
+247&(-8,6)&8066&(-17,-5,7)\\
+39&(-8,8)&5086552&(-17,-5,9)\\
+78&(-9,3)&1914614&(-17,-5,11)\\
+247&(-9,5)&449330&(-15,-3,11)\\
+49&(-7,5)&4475209&(-13,-1,11)\\
+464&(-5,5)&757123&(-8,8)
+\end{array}
+\]
+At each $i=0,\ldots,R$ add a singleton $\{i\}$ and its reflection
+of total weight
+$\sum_{|X|=i}A_{XX}-\sum_{(w,J)}w\#\{X\in J:|X|=i\}$.
+These differences are all nonnegative. Write $W_p$ for the resulting
+total weight of parity $p$. This matches the masses $A_{XX}$ at
+every signed site.
+
+\paragraph{Star bound.}
+Check positivity of
+\[
+ Z_{uv}=\delta_{uv}W_{\barp u}-A_{2u-v,2v-u}.
+\]
+Outside $|u|,|v|\le R$ the second term vanishes. The two reflection
+blocks use columns $e_i\pm e_{-i}$, $i=0,\ldots,R$ in the plus
+block and $i=1,\ldots,R$ in the minus block. The table gives floors
+of $W_p$ and of the smallest ordinary elimination pivot in each block.
+\[
+\begin{array}{c|rr|rr}
+ d&W_0&W_1&+&-\\\hline
+4&1137&1646&577&1124\\
+5&6360164&11934575&341141&4121743
+\end{array}
+\]
+
+\paragraph{One polynomial for all parity weights.}
+At general $t$, replace $y_X$ by $a_{\barp X}y_X$ (physical by
+definition of $g$) and each marker weight by $a_p^2 w$.
+The price equality persists. Since $2u-v\equiv v\ (2)$, the star
+bound transforms by congruence with $\operatorname{diag}a_{\barp u}$.
+When we add the weighted left sides of \eqref{tri} and weighted
+slacks (right minus left) of \eqref{bud}, the price terms cancel
+and the star contribution is nonpositive by this bound and $G\succeq0$.
+Consequently a necessary condition is
+\[
+0\le
+\sum_{X,Y} P_{XY}A_{XY}a_{\barp X}a_{\barp Y}
++\sum_p W_p a_p^2\lambda_p+
+\sum_{(w,J)}w\sum_{\substack{i,j\in J\\i<j}}a_p a_{\barp n}E(n),
+\quad p=\barp i,\quad n=(j-i)/2.
+\]
+Bound $\lambda_p$ by the first three shells plus
+$E(8-p)/(1-4x^{18-2p})$, using successive ratios from $8-p$ onward.
+The resulting coefficientwise upper bounds in increasing powers of $t$
+are
+\[
+\begin{array}{c|rrr}
+d&1&t&t^2\\\hline
+4&-76&41&-30\\
+5&-6673&1610&-2626
+\end{array}
+\]
+Both quadratics have negative discriminant and are strictly negative.
+All finite tests in this worksheet are reproduced with rational
+arithmetic by \texttt{python3 -B worksheet.py}. As a cross-check,
+\texttt{python3 -B independent.py} uses the same integers and row
+reconstruction but computes the trimer range and exchange directly
+with Slater annihilation matrices, eliminates the unreduced signed
+star matrix and evaluates the polynomial at $0,\pm1$. In this
+calculation only orbitals in $[-R,R]$ are needed for exchange.
+For distinct spectators $j,l$ the remaining site $T-j-l$ is in that
+interval, and so is $T-2j$ for the missing diagonal pair.
+Subtracting the repeated term computed in the same finite bank
+therefore gives the exact exchange.
+
+Finally shrink the listed nonsingleton weights by a common factor
+$1-\epsilon$ for sufficiently small $\epsilon>0$, recomputing the
+singletons. The star and strict quadratic signs persist, and the
+singleton mass is now positive wherever any nonsingleton test has support.
+At other sites the mass is automatically nonnegative. All pivots and
+coefficients are continuous in $x$ near the stated rational points.
+This proves the uniform open-neighborhood assertion.
+\hfill$\square$
+\end{document}

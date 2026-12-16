@@ -1,0 +1,1767 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.93in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{133F57}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={A gap for the fermionic V1 pseudopotential on the infinite cylinder}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\Tr}{\operatorname{Tr}}
+\setlength{\parskip}{2pt plus .5pt minus .4pt}
+\allowdisplaybreaks[2]
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} A gap for the fermionic \(V_1\) pseudopotential\\[3pt]
+on the infinite cylinder\par}
+\vspace{6pt}
+{\small Spectator formalism \quad $\cdot$ \quad Research draft \quad $\cdot$ \quad 15 December 2026}
+\end{center}
+\begin{abstract}
+We give a uniform lower bound on the gap of the full fermionic
+interaction on the infinite cylinder. At every circumference the
+bound is at least \(1/100\) of the exact two-particle gap.
+The two parity sectors of pair momentum have distinct interaction
+energies. Normalizing each to one gives a gap of at least \(1/100\)
+independent of both circumference and particle number.
+The argument uses exact sampled oscillator identities, three absent
+trimer moments and a four-fermion comparison. We include the finite
+certificates and a standalone exact-arithmetic verifier.
+A separate elementary argument shows that the bound relative to
+the two-particle gap can be taken to tend to one in the thin limit.
+\end{abstract}
+
+\begin{theorem}\label{thm}
+Set the magnetic length to one, let the circumference be \(2\pi/\kappa\)
+and use the full orbital lattice \(\Z\). On \(\bigwedge^N\ell^2(\Z)\)
+let \(c_j\) be the fermion annihilators. Use the plane unit-energy
+normalization of the contact derivative interaction,
+\[
+ Q_s=\sum_{i+j=s}(i-j)e^{-\kappa^2(i-j)^2/4}c_j c_i,\qquad
+ H=\frac{\kappa^3}{\sqrt{2\pi}}\sum_{s\in\Z} Q_s^\dagger Q_s .
+\]
+Here \(H=H_{N,\kappa}\) and the orbital sum in \(Q_s\) is ordered.
+Normalize each interacting pair direction to unit energy by setting
+\[
+ D_s=\kappa^{3/2}(2\pi)^{-1/4}Q_s,\qquad
+ L_s=\sqrt{2/\pi}\,\kappa^3\!\!\sum_{r\equiv s\ (2)}r^2e^{-\kappa^2 r^2/2},
+ \qquad
+ \widehat H=\sum_s \frac{D_s^\dagger D_s}{L_s}.
+\]
+Equivalently \(\widehat H=\widehat H_{N,\kappa}\) sums the orthogonal
+range projectors of the pair interactions with coefficient one per
+unordered particle pair.
+For every \(\kappa>0\) and every finite \(N\ge2\),
+\begin{equation}
+ \boxed{H^2\succeq \frac{\Lambda(\kappa)}{100}H,\qquad
+ \widehat H^2\succeq \frac{1}{100}\widehat H},\quad
+ \Lambda(\kappa)=8\sqrt{\frac2\pi}\kappa^3
+       \sum_{j\ge1} j^2 e^{-2\kappa^2j^2}.
+ \label{eq:theorem}
+\end{equation}
+The same conclusion holds in each total orbital momentum sector.
+An elementary lower bound on the physical gap is
+\begin{equation}
+ \boxed{\,d_{\rm el}(\kappa)=
+       \frac{(1+\kappa^2)^{3/2}e^{-2\kappa^2}}{100}\,}.
+ \label{eq:elementary}
+\end{equation}
+\end{theorem}
+
+Here the gap is the infimum of the positive spectrum, above the
+entire zero-mode space. The real-analytic function \(\Lambda\) is the
+two-particle gap. It tends to one as \(\kappa\downarrow0\) and is
+asymptotic to \(8\sqrt{2/\pi}\,\kappa^3 e^{-2\kappa^2}\) at small radius.
+In fact the two-sided comparison at each \(N\ge2\) is
+\[
+ \Lambda(\kappa)/100\le
+ \operatorname{gap}H_{N,\kappa}\le\Lambda(\kappa).
+\]
+For $x=e^{-\kappa^2}$, both normalized lower bounds
+$1/100$ in \eqref{eq:theorem} can simultaneously be replaced by
+the following elementary analytic function.
+\begin{equation}
+ b(x)=\frac{1+99(1-x^2)^{200}}{100}.
+ \label{eq:smooth}
+\end{equation}
+For $x\le3/20$ one may also replace $1/100$ in
+\eqref{eq:theorem} by \((1-42x^2)(1-9x^4)\). In particular the
+infimum over \(N\ge2\) of either normalized gap tends to one as
+\(\kappa\to\infty\).
+The result concerns the infinite axis with no orbital cuts.
+
+\paragraph{How to read the proof.}
+Sections~\ref{sec:normal}--\ref{sec:quartet} derive the common identities.
+For \(\kappa\le.70\) a polynomial in the excited pair index leaves
+only eight oscillator channels. At intermediate radii we use the
+integer lattice directly and control a continuous interval by
+polynomial interpolation with a rigorous remainder. At
+\(e^{-\kappa^2}\le13/32\) we use scalar row estimates, exclusion and four
+spectator contacts at each pair center. The middle calculation is the largest finite
+check. We state the sizes and the verification rules explicitly.
+All finite decimals specifying bounds and data are rational.
+The complete proof is computer-assisted. For hand calculations see
+Section~\ref{sec:thin} for the entire thin range,
+Appendix~\ref{app:elementarythin} for the thin limit and
+Appendix~\ref{app:planar} for the wide limit using the two-field
+inequalities of~\cite{ST}.
+
+\paragraph{Sources.}
+The extraction method is due to Seidel and Tang. We use the planar
+fermionic two-field construction, its four-body trace space and
+its degree-ten exchange polynomial from the supplied
+release~\cite{ST}. We give the derivation on the cylinder including
+the new sampled field coefficients, the fermionic contraction
+correction and the discrete center estimate. The accompanying bosonic
+cylinder argument motivated the use of a sampled exchange kernel.
+No planar or truncated-model gap is assumed.
+
+\section{The two normalizations and the kernel}\label{sec:normal}
+In coordinates \(x\in\R\), \(y\) periodic, the Landau orbitals are
+\[
+ \varphi_j(x,y)=\left(\frac{\kappa}{2\pi\sqrt\pi}\right)^{1/2}
+              e^{i\kappa j y-(x-\kappa j)^2/2}.
+\]
+This is the cylinder convention used in~\cite{NWY}. We keep all
+separations. The Hermite functions used below are
+\[
+ \phi_m(u)=\pi^{-1/4}(2^m m!)^{-1/2}
+ H_m(u)e^{-u^2/2},\qquad
+ \sum_{m\ge0}H_m(u)t^m/m!=e^{2ut-t^2}.
+\]
+Put \(a_*=\sqrt2\,\kappa\). For a square-summable insertion \(w\) on the
+ordered relative index define
+\[
+ (W_w e_s)_{ij}=\mathbf1_{i+j=s}\,w(i-j),\qquad
+ L_s(w)=\sum_{r\equiv s\ (2)}|w(r)|^2,\qquad
+ w_m(r)=\sqrt{a_*}\,\phi_m(\kappa r/\sqrt2).
+\]
+Use \(W_m=W_{w_m}\), \(L_s=L_s(w_1)\). Since \(W_w^*W_w\) is
+diagonal with entries \(L_s(w)\), the physical interaction and its
+projector on a single pair are
+\[
+ U=W_1W_1^*,\qquad
+ P=W_1\operatorname{diag}(1/L_s)W_1^*,\qquad
+ w_1(r)=(2/\pi)^{1/4}\kappa^{3/2}\,r\,e^{-\kappa^2r^2/4}.
+\]
+The matrix elements of \(U\) between orbitals of a given sum are
+\(w_1(i-j)w_1(l-m)\). To see the physical scale, use the
+lowest-Landau-level projection of \(4\pi\Delta_r\delta^{(2)}(r)\)
+on antisymmetric functions, \(r=r_1-r_2\), at fixed pair midpoint.
+The derivatives of an orbital product at coincidence are
+\(\kappa(i-j)(1,\mathrm i)/2\) times its coincident value, with \(\mathrm i\) denoting the imaginary unit. Antisymmetry leaves only
+twice the product of the two gradients in the Laplacian.
+The \(y\)-integral imposes equal pair sums and the \(x\)-integral
+of the four Gaussians gives
+\(\sqrt{\pi/2}\exp[-\kappa^2((i-j)^2+(l-m)^2)/4]\).
+Together with normalization and \(4\pi\) this gives exactly \(U\).
+Equivalently set
+\[
+ D_s=\frac1{\sqrt2}\sum_{i+j=s}w_1(i-j)c_j c_i .
+\]
+The identity \(\sum_s D_s^\dagger D_s=\sum_{e}U_e=H\) follows
+from the usual two-particle contraction, or by applying both
+quadratic forms to a fully alternating tensor. The index \(e\)
+runs over unordered particle pairs. The factor \(1/\sqrt2\)
+accounts for ordering in the orbital sum.
+
+Write \(L_{\min},L_{\max}\) for the smaller and larger of the two
+parity values \(L_0,L_1\). Both are strictly positive. Thus \(H\)
+and \(\widehat H=\sum_e P_e\) are bounded at fixed \(N\) and have
+the common kernel \(\bigcap_s\ker D_s\). This is precisely cubic
+vanishing at every coincidence. Indeed the alternating analytic
+factor already has a simple zero. Its relative derivative on the
+diagonal has Fourier coefficients in the common periodic coordinate
+proportional, at sum \(s\), to \(D_s\Psi\) times a nonzero Gaussian.
+If they vanish, oddness gives at least a cubic zero. The evaluation
+and derivative maps at a fixed point are bounded by Gaussian decay,
+so the argument extends to arbitrary square-summable states.
+For \(Z_j=e^{\kappa(x_j+iy_j)}\) the factor
+\(\prod_{i<j}(Z_i-Z_j)^3\) times the orbital Gaussian is a zero mode.
+Multiplication by \(\sum_j Z_j^m\), \(m\in\Z\), produces a nonzero
+example in every total momentum sector.
+
+We shall pass between normalizations on the common kernel complement
+using
+\begin{equation}
+ L_{\min}\widehat H\preceq H\preceq L_{\max}\widehat H .
+ \label{eq:comp}
+\end{equation}
+Explicitly \(\widehat H=\sum_s L_s^{-1}D_s^\dagger D_s\), so
+the two scalar divisors depend on the parity of the marker.
+For any bounded positive \(K\), the spectral theorem gives
+\(K^2\succeq dK\) if and only if
+\(K\succeq d(I-\Pi_{\ker K})\) when \(d>0\).
+This is how linear comparisons such as \eqref{eq:comp} will be used.
+
+\section{Extracting a pair on the orbital lattice}\label{sec:ex}
+Let \(n=N-2\), \(f=B\Psi=(D_s\Psi)_s\).
+This vector belongs to \(\ell^2(\Z)\otimes\bigwedge^n\ell^2(\Z)\).
+The first index \(s\) marks the pair. In labeled coordinates \(B\)
+is \(\sqrt{\binom N2} W_1^*\) applied to the first two labels.
+Let \(V\) be \(H\) on the spectators, and put
+\[
+ D=\sum_{e\cap e'=\varnothing}U_eU_{e'}
+  =\sum_{s,r}(D_rD_s)^\dagger(D_rD_s).
+\]
+The sum uses ordered choices of disjoint unordered pairs.
+Counting the initial pair shows \(B^*B=H,\ B^*VB=D\).
+Write \(\langle A\rangle_w=\langle w,Aw\rangle\).
+
+For any one-spectator kernel \(A^T\) acting at fixed marker plus
+spectator momentum \(T=s+j\), define its lifted form by
+\[
+ {\cal J}(A)=\sum_{T\in\Z}\sum_{j,l\in\Z} A^T_{jl}
+       \langle c_j f_{T-j},c_l f_{T-l}\rangle .
+\]
+The form is evaluated at the given \(\Psi\). It sums over spectator
+labels, including the multiplicity already encoded by \(c_j\).
+For \(N=2\) it is zero. The relative variable and its spacing are
+\[
+ X=3j-T=2j-s,\qquad h=\sqrt{3/2}\,\kappa,\qquad
+ r_X=hX/3,\qquad E_a(X)=\sqrt h\,\phi_a(r_X).
+\]
+A fixed \(T\) runs over \(X\equiv -T\pmod3\). Put
+\[
+ T_{a,T}=\sum_j E_a(3j-T)c_jD_{T-j},\qquad
+ J_a=\sum_T\|T_{a,T}\Psi\|^2.
+\]
+At fixed \(N\), the identity
+\(\sum_{T,j}\|c_jD_{T-j}\Psi\|^2=n\|f\|^2\) gives
+\(J_a\le n\|f\|^2\sup_T\sum_j |E_a(3j-T)|^2\).
+The sampled vectors \(E_a\) need not be orthogonal. Positivity of
+\(J_a\) suffices together with the exact constraints
+\begin{equation}
+ T_{0,T}=T_{1,T}=T_{3,T}=0 .
+ \label{eq:missing}
+\end{equation}
+Indeed, at total momentum \(T\), fusion and the Gaussian of \(E_a\)
+produce a symmetric Gaussian in the three centered momenta times
+a pair difference. For the Hermite polynomial the remaining moments
+to test are \(1,X,X^3\). The alternating sums for the first two have
+degree less than the Vandermonde degree three. At degree four division
+by that Vandermonde would leave a centered symmetric linear polynomial,
+which is zero. This argument works at each fixed choice of the other
+labels. The identities are constraints on physical extractions.
+There is no auxiliary-space gap assumption.
+
+\subsection{Exchange and the excited-pair squares}
+Use \(Y=3l-T\), \(u=(X+2Y)/3,\ v=(2X+Y)/3\). For a real insertion
+\(w\), let \(K_w^T(j,l)=w(-u)w(-v)\).
+We have the form identities
+\begin{align}
+ \langle H^2\rangle_\Psi
+   &=\langle L_s+V\rangle_f-2{\cal J}(K_{w_1}),\label{eq:raw}\\
+ 0\le X_w&=\tfrac12\sum_i
+       \Big\|\sum_{j\ne i}(W_w W_1^*)_{ij}\Psi\Big\|^2
+   =\langle L_s(w)\rangle_f-{\cal J}(K_w).
+ \label{eq:star}
+\end{align}
+In the labeled target orient every pair with \(i\) first. In a cross
+term interchange the two neighbors of \(i\). The incoming alternating
+tensor changes sign. For outgoing spectator indices \(j,l\) the
+common orbital is \(T-j-l\), so the two insertion arguments are
+\(T-j-2l=-u,\ T-2j-l=-v\). The diagonal of the square has
+\(N(N-1)\) terms and its cross part \(N(N-1)(N-2)\).
+The factor \(1/2\) leaves one marked pair, then one marked pair and
+one spectator, in precisely the stated normalization. No symmetry of
+the outgoing insertion is required. In \(H^2\) the overlapping
+contacts have twice the multiplicity of the cross part, and the
+disjoint terms give \(D\). This proves both identities.
+
+For \(w=w_m\) the exchange has an exact sampled expansion
+\begin{align}
+ K_{w_m}^T(j,l)&=\sum_{a\ge0}\ell_{ma} E_a(X)E_a(Y),\qquad
+ \ell_{ma}=\frac{(-1)^a}{2^{m+a}}\sum_i(-3)^i\binom mi\binom ai ,
+ \label{eq:osc}\\
+ \sum_{a\ge0}\ell_{ma}z^a&=\frac{(z+1/2)^m}{(1+z/2)^{m+1}} .
+ \nonumber
+\end{align}
+To verify this, reflect the continuous oscillator plane by
+\((q,r)\mapsto(q/2-\sqrt3r/2,-\sqrt3q/2-r/2)\). The Gaussian
+vacuum is fixed and creation operators transform by the same
+orthogonal reflection. Compressing the first oscillator to \(\phi_m\)
+gives a diagonal operator in the second by total degree conservation.
+Its diagonal is the coefficient of \(q^m r^a\) in
+\((q/2-\sqrt3r/2)^m(-\sqrt3q/2-r/2)^a\).
+Changing integration variable from \(q\) to the second reflected
+coordinate \(r'\) gives the kernel
+\[
+ (2/\sqrt3)\phi_m(-(r+2r')/\sqrt3)\phi_m(-(2r+r')/\sqrt3).
+\]
+Multiplying by \(h\) and evaluating at \(r_X,r_Y\) gives \(K_{w_m}^T\)
+because \(2h/\sqrt3=a_*\). This proves \eqref{eq:osc}. The power
+series follows by summing binomials.
+
+For clarity about convergence, for a smooth decaying density the
+error of a lattice quadrature at spacing \(b\) is at most \(b\)
+times the integral of its absolute derivative, by comparison with
+the cells. For \(\phi_a^2\) this integral, and hence also the
+supremum, is bounded by \(2\|\phi'_a\|_2\le2\sqrt{2a+1}\).
+Thus the sample squared norms grow at most as \(1+2b\sqrt{2a+1}\).
+At fixed \(m\) the kernel expansion converges uniformly. For double
+sums use \(|\ell_{ma}|\le1\) by compression and
+\(|\ell_{ma}|\le4\cdot8^m(2/3)^a\) by Cauchy's estimate at
+\(|z|=3/2\). Splitting at \(12(m+1)\) gives at most polynomial
+growth of \(\sum_a(1+a)|\ell_{ma}|\) in \(m\). This justifies
+all geometric-polynomial weights below at each fixed \(N\).
+
+\section{Translated fermion fields and their contractions}\label{sec:fields}
+For a cluster of mass \(M\) and a single orbital use the rotation
+\[
+ K_M(p,j;a)=[z^a](1-z)^p(1+Mz)^j,\qquad
+ U_M(p,j;a)=
+ \sqrt{\frac{\binom{p+j}p}{\binom{p+j}a}}\,
+ \frac{M^{(p-a)/2}}{(1+M)^{(p+j)/2}}K_M(p,j;a).
+\]
+Inadmissible entries are zero. This is the coefficient of relative
+degree \(a\) when expanding the normalized monomial with numerator
+\((\sqrt M C-r)^p(C+\sqrt M r)^j\) in normalized center and relative
+monomials. The same identity holds pointwise for normalized Hermite
+products, by applying the rotation to the creation operators.
+
+For real \(x\) and \(\theta\in[0,2\pi)\) use the sampled center
+coefficients
+\[
+ m^{(k)}_a(s)=\sqrt{\frac{\kappa}{\sqrt k}}\,
+     e^{-is\theta}\phi_a\left(\frac{\kappa s}{\sqrt k}-\sqrt k x\right),
+ \qquad d\nu=\frac2\kappa\,dx\,\frac{d\theta}{2\pi}.
+\]
+With \(s,s'\) integer,
+\begin{equation}
+ \int\overline{m^{(k)}_a(s)}\,m^{(k)}_b(s')\,d\nu
+       =\frac2k\,\delta_{ss'}\delta_{ab}.
+ \label{eq:center}
+\end{equation}
+Define \(d_j=\sum_l m^{(1)}_j(l)c_l\),
+\(D[t]=\sum_s m^{(2)}_t(s)D_s\) and
+\(T[a,p]=\sum_T m^{(3)}_p(T)T_{a,T}\).
+In particular \(d_jD[t]=\sum_a U_2(t,j;a)T[a,t+j-a]\). Indeed
+the relative variable is \(r_X\) and the scales agree because
+\(h\,\kappa/\sqrt3=\kappa^2/\sqrt2\).
+
+Each field \(\alpha\) uses a center order \(t=0\) or \(2\), a real
+number \(b\) and a real array \(v_{ja}\). Suppress the field label in
+individual summands. Set
+\[
+ F_j=\sum_a v_{ja}T[a,t+j-a],\qquad
+ {\cal Q}=bD[t]+\sum_j d_j^\dagger F_j,\qquad
+ S=\sum_\alpha\int\|{\cal Q}\Psi\|^2\,d\nu .
+\]
+The arrays are zero unless \(2-t\le j\le(16-t)/2\) and
+\(2\le a\le t+j,\ a\ne3\). All coefficients are in the appendix.
+Use of \(t\) in a field sum always counts repeated fields separately.
+
+\subsection{The correction from the emitted orbitals}
+The anticommutator \(\{d_j,d_k^\dagger\}\) is the sampled Gram,
+\[
+ \kappa\sum_i \phi_j(\kappa i-x)\phi_k(\kappa i-x)
+ =\sum_{l\in\Z}e^{-2\pi i lx/\kappa}M_{jk}(2\pi l/\kappa),
+ \quad M_{jk}(\xi)=\int_{\R}\phi_j(y)\phi_k(y)e^{-i\xi y}\,dy .
+\]
+Here and below Poisson summation follows by periodizing Schwartz
+functions and taking their absolutely convergent Fourier series.
+Use the trimer vector \(\mathcal T_T=(T_{a,T}\Psi)_a\).
+Anticommuting once and using \eqref{eq:center} gives
+\begin{align}
+ S&=\left(\sum_\alpha b^2\right)\|f\|^2
+        -\sum_T\langle {\cal T}_T,B^T{\cal T}_T\rangle
+        +\langle R\rangle_\Psi,\label{eq:S}\\
+ B^T_{ab}&=\delta_{ab}\sigma_a-E^T_{ab},\qquad
+ \sigma_a=-\frac23\sum_{\alpha,j}
+       (v_{ja}^2+2b_\alpha U_2(t,j;a)v_{ja}),\nonumber\\
+ E^T_{ab}&=\frac23\sum_{\alpha,j,k}v_{ja}v_{kb}
+   \sum_{l\ne0} e^{-2\pi i lT/3}
+   M_{jk}(\xi_l) M_{t+j-a,t+k-b}(-\xi_l/\sqrt3),\quad
+   \xi_l=2\pi l/\kappa,\label{eq:aliases}\\
+ \langle R\rangle_\Psi
+ &=-\sum_{\alpha,j,k}\int
+        \langle d_k F_j\Psi,d_j F_k\Psi\rangle\,d\nu .
+ \label{eq:R}
+\end{align}
+Here \(b\) as a second matrix index is an oscillator order and
+\(b_\alpha\) denotes the field coefficient.
+For the bare--emission cross term, expand \(d_jD[t]\) and integrate
+the centers. Only equal \(a\)'s survive. For the contraction
+\(F_j^\dagger\{d_j,d_k^\dagger\}F_k\), the zero harmonic gives the
+diagonal \(v^2\) term. At nonzero harmonics integration over
+\(\theta\) fixes \(T\). Substitution of
+\(x=\kappa T/3-C/\sqrt3\) gives \eqref{eq:aliases}, including the sign
+of its phase. The remaining normally ordered term is \eqref{eq:R}.
+Every finite window of orders yields bounded forms at fixed particle
+number. One can first perform the contractions on finite orbital
+support, then use the sample bounds and Gaussian Fourier decay.
+All the quartic terms reduce to finite center orders in the next
+section. These bounds extend the identities and positivity by
+continuity.
+
+Writing \(E\) for the analysis matrix \(E_{aX}=E_a(X)\) in each
+triple fiber, \eqref{eq:raw}, \eqref{eq:star} and \eqref{eq:S} now give
+the identity below for nonnegative star weights \(p_w\). We use
+finite sums or absolutely convergent families as justified after
+\eqref{eq:osc}.
+\begin{align}
+ \langle H^2\rangle_\Psi
+   &= S+\sum_w p_w X_w+\langle D-R\rangle_\Psi
+       +\langle l_s\rangle_f+{\cal J}(A+E^*B^T E+G),\label{eq:assemble}\\
+ l_s&=L_s-\sum_\alpha b^2-\sum_w p_w L_s(w),\quad
+ A=-2K_{w_1},\qquad G=\sum_w p_wK_w .\nonumber
+\end{align}
+Here \(B^T\) labels the fiber matrix from \eqref{eq:S}, distinct
+from the pair extraction \(B\). For a nonnegative sequence \(d_X\),
+the canonical anticommutation relations also give
+\begin{equation}
+ {\cal J}(\operatorname{diag}d_X)
+ =\sum_{s,j}d_{2j-s}\|c_j f_s\|^2
+ \le \sum_s \left(\sum_{X\equiv s\ (2)}d_X\right)\|f_s\|^2 .
+ \label{eq:pauli}
+\end{equation}
+This control on the sum over all spectators is uniform in \(N\).
+
+\section{Four particles and the double contact}\label{sec:quartet}
+We show \(D-R\succeq0\) for the three fields in Appendix~\ref{app:ints},
+used together in one sum. Both sides are lifts of normally ordered
+four-particle forms. In alternating coordinates a lift on \(N\)
+particles is the sum of the four-particle kernels over the four-subsets
+of labels. This follows by expanding the four annihilators, or by
+the factor \(N!/(N-4)!\) in the squared norm of an ordered contraction,
+compared with \(4!\) at \(N=4\). Thus it suffices to work on four
+particles. For \(N<4\) the comparison is empty.
+
+\subsection{The exact sampled trace}
+Fix total momentum \(T\) and use orthogonal Jacobi coordinates on
+\(\kappa(i_1,i_2,i_3,i_4)\) with intrinsic axes
+\[
+ p=\frac{x_1-x_2}{\sqrt2},\qquad
+ b=\frac{x_1+x_2-2x_3}{\sqrt6},\qquad
+ q=\frac{x_1+x_2+x_3-3x_4}{\sqrt{12}} .
+\]
+Here \(x_j=\kappa i_j\). The center coordinate is \(\kappa T/2\).
+For \(d\ge0\) define the column of moments
+\[
+ Y_{a,d}=\sqrt{2\kappa^3}\sum_{\sum i_j=T}\Psi_{i_1i_2i_3i_4}
+     \phi_1(p)\phi_a(b)\phi_{d-a}(q),\qquad 0\le a\le d .
+\]
+This normalization uses the intrinsic cell volume \(2\kappa^3\).
+The scale can also be read off from \(w_1,E_a\) and the final
+relative spacing \(\sqrt{4/3}\kappa\), whose squared sample
+prefactors multiply to \(2\kappa^3\).
+
+At any fixed total Hermite degree \(d+1\), take the entire array of
+such moments allowing all three orders to vary. Encode it in normalized
+Bargmann monomials, with squared norm \(n!\) for a one-variable
+monomial of degree \(n\). It is an alternating homogeneous polynomial
+in the three intrinsic modes. Indeed the lattice coset at fixed \(T\)
+is permutation invariant, the data are alternating and the Hermite
+products of fixed total degree transform pointwise by the same
+orthogonal substitution as the normalized monomials. The last fact
+follows from the invariant Gaussian vacuum and the transformation
+of the creation operators. This proves exact physical compatibility
+without an orthogonality assumption on the sampled functions.
+The coefficient of \(p^1\) has normalized \((b,q)\) coordinates \(Y_{a,d}\).
+
+Here is the resulting finite trace space, following~\cite{ST}.
+Write \(w\) for the common formal position of the first two particles
+at \(p=0\), \(x,y\) for the other two, and set
+\[
+ g=w-(x+y)/2,\qquad s=(y-x)/\sqrt2,\qquad X=s^2/g^2 .
+\]
+An alternating polynomial contains the Vandermonde. At the trace its
+factor after one derivative is proportional to \(s(g^2-s^2/2)^2\).
+The centered symmetric multiplier has degree \(r=d-5\). Its elementary
+generators \(e_2,e_3,e_2^2-4e_4\), evaluated on the four centered
+arguments, are proportional respectively to
+\(g^2(1+X),g^3 X,g^4 X(4+X)\).
+Each \(g^j A(X)\) satisfies \(6A'(2)=jA(2)\), and so do products.
+There is no trace for \(d<5\) or \(d=6\). Otherwise set
+\(\epsilon=r\bmod2\), \(m=(r-3\epsilon)/2\).
+Odd \(r\) requires at least one cubic generator. Consequently the
+trace belongs to the space
+\[
+ s^{1+2\epsilon} g^{d-1-2\epsilon}(X-2)^2 F(X),\qquad
+ \deg F\le m,\quad 3F'(2)=mF(2).
+\]
+Take \(F=(X+1)^m P((X-2)/(X+1))\). Then \(P'(0)=0\).
+Using \(g=(\sqrt2 b+q)/\sqrt3,\ s=(b-\sqrt2 q)/\sqrt3\)
+and \(u=\sqrt2 b/q\), we obtain the following spanning columns,
+up to a nonzero scalar for each column.
+\begin{align}
+ C_{ai}^{(d)}&=\sqrt{2^a a!(d-a)!/d!}\,[u^a]\,
+   (u-2)^{1+2\epsilon}[u(u+4)]^{2+i}
+         (1+u)^\epsilon(u^2+2)^{m-i},\label{eq:columns}\\
+ &\hspace{8em}i\in\{0\}\cup\{2,\ldots,m\}.\nonumber
+\end{align}
+Only containment of the physical moments in this span is needed.
+All formal quotients cancel upon multiplication.
+
+\subsection{The comparison on the trace}
+For a column \(Y=(Y_a)_{0\le a\le d}\) put
+\begin{align}
+ C_d(Y)&=\sum_a Y_a\sqrt{\frac{2^a a!(d-a)!}{2\,3^d(d-1)!}}
+        \left[\binom{d-1}{a-1}-2\binom{d-1}a\right],
+       \label{eq:contact}\\
+ L_{jk}(Y)&=\sum_{a\le d}v_{ja}\,U_3(t+j-a,k;d-a)\,Y_a,\qquad
+ M_d(Y)=\sum_{\alpha,j,k}\overline{L_{jk}(Y)}\,L_{kj}(Y).
+ \label{eq:quad}
+\end{align}
+In \eqref{eq:contact} use \(d\ge1\). Missing entries are zero.
+The contact row is the expansion of \(s g^{d-1}/\sqrt{(d-1)!}\)
+in normalized \((b,q)\) monomials. In particular it vanishes for
+even \(d\) on the column space. To see its sample meaning let
+\(g_s'=(W_1^*\otimes W_1^*\Psi)_{s,T-s}\) for the two labeled pairs.
+Up to a sign due to pair orientation,
+\[
+ C_d(Y_{\cdot,d})=\sqrt\kappa\sum_s\phi_{d-1}(\kappa(s-T/2))\,g_s',
+ \qquad \langle D\rangle_\Psi/6=\sum_{T,s}|g_s'|^2 .
+\]
+Indeed the two-pair relative variable is \(g=\kappa(s-T/2)\)
+and \(\sqrt\kappa\,a_*=\sqrt{2\kappa^3}\). Exchange of the two
+pairs is even, so \(g_s'=g_{T-s}'\).
+
+For the field term, applying \(d_k\) to \(T[a,t+j-a]\) couples
+its center and orbital \(k\) by \(U_3\). The two relative axes
+of the successive couplings in \(U_2,U_3\) are reversed from
+\(b,q\), giving a common phase \((-1)^d\).
+The fourth center order is \(t+j+k-d\) on both sides of the cross
+term. On four particles \(D_s\) supplies a factor \(\sqrt6\)
+and the next annihilation a factor \(\sqrt2\). The last factor
+squared cancels the \(2/4\) in \eqref{eq:center}.
+Equivalently \(d_k F_j\Psi\) is the sum of
+\(\sqrt{12}\,(-1)^d m_{t+j+k-d}^{(4)}(T)L_{jk}(Y_{\cdot,d})\)
+over \(d,T\). Therefore
+\begin{equation}
+ -\langle R\rangle_\Psi/6=\sum_{T,d} M_d(Y_{\cdot,d}).
+ \label{eq:R-trace}
+\end{equation}
+At \(d>16\) this term is zero and at \(d=16\) the only surviving
+terms have \(j=k\), hence are nonnegative.
+
+The finite quartet certificate is the following inequality for
+the fields together, in each of the ten listed degrees.
+\begin{equation}
+ \frac9{20}|C_d(Y)|^2+M_d(Y)\ \ge\ \frac{1}{40000}\|Y\|^2,
+ \qquad Y\in\operatorname{ran} C^{(d)} .
+ \label{eq:Qcheck}
+\end{equation}
+The table gives the numbers of strictly positive pivots.
+\[
+ \begin{array}{c|rrrrrrrrrr}
+ d&5&7&8&9&10&11&12&13&14&15\\\hline
+ \text{pivots}&1&1&1&2&1&3&2&4&3&5
+ \end{array}
+\]
+For a reproducible check, polarize the difference of the two sides
+in \eqref{eq:columns}. Multiply the resulting matrix of size \(n\)
+by \(10^{25}\). Enclose each entry by an integer and that integer
+plus two, consistently in symmetric positions. Subtract \(2nI\)
+from the lower matrix and eliminate in column order. Its strict
+positivity implies \eqref{eq:Qcheck} by the absolute row bound
+on the rounding error. The rounding convention and the integer
+elimination are given in Appendix~\ref{app:arith}.
+Appendix~\ref{app:rows} gives a second check by scalar row sums.
+
+To sum \eqref{eq:Qcheck}, the contact row requires a frame bound
+only for the even orders \(d-1\le14\). Write \(G_h\) for the
+Gram on these even Hermite orders with entries
+\(h\sum_{m\in\Z}\phi_i(h(m+\delta))\phi_j(h(m+\delta))\).
+
+\paragraph{A frame estimate from one Laguerre polynomial.}\label{par:scalar-hermite-frame}
+This argument works for every shift of the sampled Hermite functions
+and only requires the harmonic-oscillator Gaussian integral.
+For a nonzero Poisson harmonic $l$ of this Gram put
+$s=\sqrt2\pi |l|/h$. Up to a phase of absolute value one the entry is
+\[
+ H_{ij}(s)=\frac{e^{-s^2/2}}{\sqrt{i!j!}}
+ \sum_{a=0}^{\min(i,j)}(-1)^a a!\binom ia\binom ja
+ s^{i+j-2a}.
+\]
+In fact the Fourier transform at $\sqrt2s>0$ has phase $(-i)^{i+j}$,
+as follows by expanding the Hermite generating functions under the
+Gaussian integral. Alternatively, the coefficient of $u^iv^j$ in
+$e^{-s^2/2+s(u+v)-uv}$ equals $H_{ij}(s)/\sqrt{i!j!}$.
+Coefficient comparison gives, omitting terms with negative labels,
+\[
+ \sqrt i H_{ij}=sH_{i-1,j}-\sqrt j H_{i-1,j-1},\qquad
+ H'_{ij}=-sH_{ij}+\sqrt i H_{i-1,j}+\sqrt j H_{i,j-1}.
+\]
+Fix $i,j\le K$ and let $0<q<1$ satisfy
+$s\ge s_0\ge\sqrt K(q+q^{-1})$.
+Then $H_{ij}>0$ and $H_{i-1,j},H_{i,j-1}\le q H_{ij}$.
+Indeed this holds on the axes, and the first recurrence
+gives $\sqrt i H_{ij}\ge(s-\sqrt j q)H_{i-1,j}
+\ge(\sqrt K/q)H_{i-1,j}$ by induction on $i+j$.
+Transposing gives the other bound. In particular,
+\[
+ |H_{ij}(s)|\le q^{2K-i-j}H_{KK}(s),\qquad
+ H_{KK}(s)\le e^{-(1-2\sqrt Kq/s_0)(s^2-s_0^2)/2}H_{KK}(s_0).
+\]
+The second estimate integrates the derivative recurrence.
+Thus the absolute matrix of each alias is bounded entrywise by a
+rank-one matrix with vector entries $q^{K-i}$. For even orders
+and $K$ even the squared norm of this vector is at most
+$1/(1-q^4)$, and on all orders it is at most $1/(1-q^2)$.
+Poisson summation here follows by the Fourier series of a periodized
+Schwartz function. In particular it holds on any lattice coset.
+
+For $h\le1.061$, embed the lattice in the coset of spacing $h/2$
+and doubled shift, giving $G_h\preceq 2G_{h/2}$ by positivity of
+the unsummed sampled squares. In the finer grid
+$s^2=8\pi^2 l^2/h^2\ge70l^2$. Use $K=14$, $q=5/8$, $s_0=\sqrt{70}$.
+Then $1-2\sqrt K q/s_0>2/5$ and
+\[
+ H_{14,14}(\sqrt{70})=e^{-35}L_{14}(70)
+ =e^{-35}\frac{710433345298979779}{34749}<0.013 .
+\]
+The scalar is obtained by $P_0=1$, $P_1=z-1$,
+$P_{n+1}=(z-2n-1)P_n-n^2P_{n-1}$ with
+$P_n(z)=(-1)^n n!L_n(z)$. For the numerical inequality
+$e^5>148.4$ follows from its Taylor sum through order 16.
+Summing both signs and using $l^2-1\ge3(l-1)$ proves, for all shifts,
+\[
+ \|G_h|_{\{0,2,\ldots,14\}}\|
+ \le2\left(1+\frac{2(0.013)}{(1-(5/8)^4)(1-e^{-42})}\right)<2.062.
+\]
+The displayed norm denotes compression to the indicated orders.
+
+Applying this bound to the displayed contact rows at \(h=\kappa\)
+and using \eqref{eq:R-trace} and \eqref{eq:Qcheck} gives
+\[
+ R\preceq (9/20)\,2.062 D,\qquad
+ D-R\succeq .07 D\qquad(0<\kappa\le1.061)
+\]
+for the sum of the three fields. The coefficient \(.07\) is rounded down.
+The passage to general \(N\) is the normal-order lift from the
+beginning of this section.
+
+\section{Wide cylinders}\label{sec:wide}
+Use all three fields at weight one with the wide values of $b_t$
+specified below. For the stars in \eqref{eq:assemble} take
+\(w_m\) with weights \(t_m\) below. The exchange polynomial is
+the one in the planar two-field proof~\cite{ST}. Its use here
+requires a pair price in each parity and a correction to the
+emitted-orbital contraction.
+
+Use the three fields with direct rational emission coefficients $v_{tja}$
+listed in Appendix~\ref{app:ints} in units of $10^{-6}$.
+We count the two fields of laboratory center order $t=2$ separately
+in every sum over fields. Let
+\[
+ I=(0,2,4,5,7,8,13,14,22,23),\quad
+ G(k)=-4\prod_{r\in I}(k-r)/(1-r),\;
+ t_k=2\delta_{k1}+2^{-k}G(k),\quad g_j=\Delta^jG(0).
+\]
+Here $\Delta G(k)=G(k+1)-G(k)$. The weights $t_k$ are nonnegative on integer indices, since the only exception to
+$G(k)\ge0$ at nonnegative integers is $G(1)=-4$.
+The planar exchange and the zero Fourier harmonic of the emitted-orbital
+contraction leave the following diagonal trimer surplus.
+\[
+ s_a=\tfrac43\sum_{i=a}^{10}g_i\binom{i}{a}2^a3^{-i}
+ -\tfrac23\sum_{t,j}\big(v_{tja}^2+2b_tU_2(t,j;a)v_{tja}\big).
+\]
+Indeed the exchange generating function against
+$2^{-k}\binom{k}{i}$ is $\frac43((1+2z)/3)^i$. The first term is
+therefore the exchange remaining after the stars. In the second term
+the trimer center trace has factor $2/3$.
+The physical channels $a=0,1,3$ vanish. For $a>10$ the two terms are
+both zero and this index is absent from all fields. The remaining
+index set is $A=(2,4,5,6,7,8,9,10)$.
+
+With $10^6(b_t)=(787000,529600,0)$ in the order of the three fields, the
+lower bounds for $10^6s_a$ are $(1157474,513490,1739,9786,1625,1547,54,9239)$.
+We bound every nonzero trimer and pair harmonic for $\kappa\le.70$.
+Write $x=2\pi^2/\kappa^2\ge x_0=161/4$, $X=xl^2$, $y=X/3$ and $q=8/13$.
+Since $x_0\ge8(q+q^{-1})^2$, the frame recurrence gives
+$0<H_{i-1,j}/H_{ij}\le\sqrt i/(\sqrt X-q\sqrt j)\le q\sqrt{i/8}$
+for $i,j\le8$, $i\ge1$. By transposition and the frame derivative inequality,
+\[
+ |M_{jk}(\sqrt{2X})|\le H_0 e^{-(X-x_0)/6}f_jf_k,\quad
+ f_j=q^{8-j}\sqrt{\frac{8!}{8^{8-j}j!}},\quad
+ H_0=e^{-x_0/2}L_8(x_0).
+\]
+The decay rate follows from $32q^2\le(2/3)^2x_0$.
+
+Here and below $L_m^\alpha(y)=\sum_{r=0}^m\binom{m+\alpha}{m-r}(-y)^r/r!$
+is the associated Laguerre polynomial, with $L_m=L_m^0$ when the
+argument is a polynomial variable. For the other factor, by symmetry take $c\le d\le7$ and $\alpha=d-c$.
+The zeros $\lambda$ of $L_c^\alpha$ are the eigenvalues of the $c\times c$
+Jacobi matrix with diagonal $2i+\alpha+1$, $0\le i<c$, and
+superdiagonal $\sqrt{(i+1)(i+1+\alpha)}$, by expansion of its
+characteristic determinant. This matrix equals $BB^*$ for lower bidiagonal
+$B$ of diagonal $\sqrt{i+\alpha+1}$ and subdiagonal $\sqrt i$.
+The row sums, using $\sqrt{i(i+\alpha)}\le i+\alpha/2$, bound
+$\lambda$ by $\max(2(c+d)-6,3(c+d)/2-2)$, for the interior and final rows.
+The Hermite Fourier
+formula, obtained by collecting the powers in $H_{cd}$, gives
+\[
+ |M_{cd}(\sqrt{2y})|
+ =e^{-y/2}\sqrt{c!/d!}\, y^{(d-c)/2}|L_c^{d-c}(y)|
+ =\frac{e^{-y/2}y^{(c+d)/2}}{\sqrt{c!d!}}\prod_\lambda |1-\lambda/y|.
+\]
+We use $|M_{cd}(\sqrt{2y})|\le h_ch_d$, where $y_0=x_0/3$ and
+\[
+ h_c=e^{-y_0/4+\psi(c)/y_0}\,y_0^{c/2}/\sqrt{c!},\qquad
+ \psi(c)=5+c(c-9)/2.
+\]
+Indeed for $c+d\le9$ we have $0\le\lambda\le12<y_0$ and
+$\sum\lambda=cd$ by the matrix trace. Thus the product is at most
+$e^{-cd/y}$. Multiplying this by $e^{-y/2}y^{(c+d)/2}$ gives a
+decreasing function on $[y_0,\infty)$ since $y_0^2-9y_0-40>0$.
+Now $\psi(c)+\psi(d)+cd=(c+d-4)(c+d-5)/2\ge0$ for integer
+indices. For $c+d\ge10$ use $|M_{cd}|\le1$ by unitarity. The
+$h_c$ increase, and $h_3>.5$, $h_4>.88$, $h_5>1.4$, $h_6>2$,
+$h_7>3$, so $h_ch_d>1$ on these remaining indices.
+
+For each field and arbitrary sampled moments $u_a$, Cauchy--Schwarz
+bounds the contribution of the two signs of harmonic $l$ by
+$e^{-(X-x_0)/6} C_t \sum_a s_a\|u_a\|^2$, where
+\[
+ C_t=\frac43 H_0\sum_a\frac{1}{s_a}
+       \left(\sum_j |v_{tja}|f_jh_{t+j-a}\right)^2.
+\]
+Indeed the two Fourier factors are bounded entrywise by the two separated
+products above, and the factor $4/3$ includes both signs and the center trace.
+For a direct evaluation of the three sums of squares, upper bounds for
+$10^5H_0$, $10^3(f_j)_{j=0}^8$, $10^3(h_c)_{c=0}^7$ are
+$4060$, $(2,5,16,40,92,189,355,616,1000)$ and
+$(51,138,286,521,885,1449,2334,3751)$.
+These give $10^3 C_t\le(614,213,32)$ for the three fields.
+Since $X-x_0\ge3x_0(l-1)$, all harmonics cost a fraction at most
+$.859/(1-e^{-x_0/2})<1$ of the angular surplus.
+
+For the pair prices put $A(X)=2e^{-X/4}(X/2-1)$.
+For the pair lattice of spacing $\sqrt2\kappa$ the Fourier argument
+is $2\pi l/(\sqrt2\kappa)$. Use
+$M_{kk}(\xi)=e^{-\xi^2/4}L_k(\xi^2/2)$ and
+$\sum_k2^{-k}\binom{k}{i}L_k(z)=2e^{-z}L_i(2z)$, the latter
+by differentiating the Laguerre generating function. Mehler's
+formula gives a Gaussian majorant since $t_k$ is bounded by a geometric
+sequence of rate between $1/2$ and one.
+The two-sign harmonic before its common parity phase is
+$A(X)-4e^{-3X/4}\sum_{i=0}^{10}g_i L_i(X)$ by the Laguerre generating
+function. From the star polynomial, $(-1)^i g_i\ge0$.
+The same root bound for $L_i$ gives $\lambda\le34<x_0$, so
+$0\le (-1)^iL_i(X)\le X^i/i!$. Thus the absolute harmonic is bounded by
+$\max(A(X),B(X))$ where
+\[
+ B(X)=4e^{-3X/4}\sum_{i=0}^{10}|g_i|X^i/i!.
+\]
+At $x_0$ the respective upper bounds are $.001632$ and $.001311$,
+with $B(x_0)<A(x_0)$.
+Both envelopes decay at logarithmic rate at least $1/5$ on $[x_0,\infty)$ since $1/4-1/(x_0-2)$ and $3/4-10/x_0$ both exceed $1/5$.
+Hence the pair loss is at most $A(x_0)/(1-e^{-3x_0/5})$.
+After subtraction from $1-(2+2\sum_i g_i)-\sum_t b_t^2=56654850619/4729725000000$,
+the residue exceeds $.010347$.
+The optional scalar replay \texttt{wide.py} bounds square roots
+in $s_a$ by a grid of spacing $2^{-160}$ and otherwise uses
+a grid of $10^{-12}$ for upper square roots and positive Taylor sums
+through degree 160 for exponential lower bounds.
+For upper exponential bounds, add the next term divided by
+$1-u/162$ for argument $0\le u<100$.
+
+It follows from \eqref{eq:assemble} that
+\begin{equation}
+ H^2\succeq .010347 H+.07 D\qquad(0<\kappa\le .70).
+ \label{eq:wide}
+\end{equation}
+
+\section{Intermediate radii}\label{sec:middle}
+Use the same emissions, now with the three bare coefficients $b_t$
+printed in Appendix~\ref{app:ints}. The quartet form $R$ only uses
+emission coefficients, so its comparison is unchanged. Let \(w=(1000\kappa-700)/250\)
+and \(\omega=((1-w)^2,2w(1-w),w^2)\). In this section a triple
+\((\tau,G,d)\) is the weighted sum, with weights \(\omega_i\), of
+the three rows \((\tau_i,G_i,d_i)\) in Appendix~\ref{app:ints}.
+Each printed star \(p\) is real with definite reflection parity,
+supported on \([-7,7]\), and \(G_i=\sum_p pp^{\mathsf T}\).
+Use its square \eqref{eq:star} with weight \(\omega_i\).
+Its kernel is \(p(-u)p(-v)=p(u)p(v)\) at arguments \(u,v\).
+Each Pauli diagonal is even and nonnegative.
+Multiply the field square \(S\) in \eqref{eq:assemble} and every
+contribution of those fields, including \(R\), by \(\tau\).
+As \(0\le\tau\le1\), we still have \(D-\tau R\succeq.07D\).
+Thus the matrix on one triple fiber to test is
+\begin{equation}
+ A_{XY}+G_{uv}+\tau\sum_{a,b}E_a(X) B^T_{ab} E_b(Y)
+       +\delta_{XY}d_X,\qquad
+ A_{XY}=-2\sqrt{2/\pi}\,\kappa^3uv e^{-\kappa^2(u^2+v^2)/4}.
+ \label{eq:mid-mat}
+\end{equation}
+Here \(d_X\ge0\) depends only on \(|X|\). Its cost is given by
+\eqref{eq:pauli}. We set aside one percent of the
+repeated-pair term
+$J=\sum_s L_s D_s^\dagger D_s=B^*L B$. The remaining scalar at
+parity $p=0,1$ is bounded below by keeping only $|r|\le12$
+in the positive sum for $.99L_s$. Explicitly,
+\begin{equation}
+ m_p=.99\cdot2\sqrt{2/\pi}\,\kappa^3
+   \sum_{\substack{1\le r\le12\\ r\equiv p\ (2)}}r^2e^{-\kappa^2r^2/2}
+  -\tau\sum_\alpha b_\alpha^2-\sum_{u\equiv p\ (2)}G_{uu}
+  -\sum_{X\equiv p\ (2)}d_X .
+ \label{eq:mp}
+\end{equation}
+The next two steps prove the matrix inequality on the full
+lattice, with an additional cost less than \(10^{-5}\), and prove
+\(m_p>.00026\). We carry out the finite comparison on the exact
+moment subspace required by physical extraction. In particular no inverse Gram matrix
+of sampled Hermites occurs.
+
+\subsection{Infinite trimer tails on the intermediate interval}
+\label{sec:mid-trimer-tail}
+In this subsection $R$ denotes a cutoff and $B$ the scaled fiber coefficient $\tau B^T$. Let $17/25\le\kappa\le1.061$, set $h=\sqrt{3/2}\,\kappa$, and use the triple-fiber coordinate $x=3j-T$, where $j$ is the ordinary orbital and $T$ is the three-particle momentum. In a fiber $x\equiv -T\pmod3$. Write $E_a(x)=\sqrt h\,\phi_a(hx/3)$ for normalized Hermite functions and $E(x)$ for the vector of active orders $a\le9$. The raw exchange in the trimer inequality has entries
+\[
+ A_{xy}=-2\sqrt{2/\pi}\,\kappa^3 uv\exp[-\kappa^2(u^2+v^2)/4],
+ \qquad u=(x+2y)/3,\quad v=(2x+y)/3.
+\]
+Denote the trimer field contribution by $E^* B E$. Here the scaled field rows have $t=0,2$, $0\le j\le8,7$ respectively, with coefficients $b_t$ and $v_{t,j,a}$. These coefficients may be vectors in a real or complex Gram factor space for each $t$. Assume $\sum_t\|b_t\|^2\le1$, $\sum_{t,j,a}\|v_{t,j,a}\|^2\le10$. Let the star Gram have support $|u|,|v|\le8$ and trace $m$, and let $d_x\ge0$ be the Pauli diagonal, with $m+\max d_x\le100$. In the scalar bound below $d$ is supported on $|x|\le R$.
+
+Suppose the trimer matrix with aliases $|l|\le2$, restricted to $|x|\le R$ and compressed to the orthogonal complement of the rows $E_0,E_1,E_3$ on that finite set, is positive semidefinite in each fiber. Then the full infinite trimer inequality on the physical extraction space holds with the following additional scalar Pauli cost per marker, uniformly in particle number.
+\[
+\begin{array}{c|rrrrr}
+R&29&30&31&32&35\\\hline
+\text{cost less than}&0.00024&0.00004&0.00001&0.000002&0.00000002 .
+\end{array}
+\]
+The cost bounds apply independently for every choice of field Grams at every $\kappa$ satisfying these hypotheses. A nonnegative reserve outside this stated head comparison can be kept.
+
+\paragraph{Physical elimination.}
+Use $P=\{-3,0,6\}$ in the residue $0$, $P=\{-4,-1,2\}$ in the residue $-1$, and its reflection in the residue $1$. For $p\in P$, with $P\setminus\{p\}=\{i,j\}$, put
+\[
+ L_p(x)=\frac{(x-i)(x-j)(x+i+j)}{(p-i)(p-j)(p+i+j)}
+         \exp[-\kappa^2(x^2-p^2)/12].
+\]
+The polynomial belongs to $\operatorname{span}\{1,x,x^3\}$, takes value 1 at $p$, and vanishes at both other pivots. The three physical Hermite constraints therefore give
+$f_p=-\sum_{x\notin P}L_p(x)f_x$ even for vector-valued $f_x$. In this subsection and the next, let $S$ map the nonpivot vector to this physical vector. Its nonpivot rows are identity rows and its pivot rows are $-L_p$. The same construction restricted to $|x|\le R$ gives all of the finite moment subspace. Thus the finite head check proves exactly the nonpivot head block of $S^*(A+E^* B E+\mathrm{star}+d)S$ is positive with aliases through 2.
+
+The row sums satisfy $\|S\|_\infty<6$ and $\sum_{p\in P,x\notin P}|L_p(x)|<14$ in each residue. For explicit bounds define $k_0=17/25$, $a=k_0^2/4$, $n=R+1$ and
+\[
+ {\cal T}(F,d,c)=\frac{2F}{1-(1+1/n)^d e^{-c(2n+1)}}.
+\]
+This bounds the two tails starting at $\pm n$ for a polynomial with nonnegative coefficients of degree $d$ times $e^{-cx^2}$, given the first bound $F$. The total pivot tail, with each $x$ taken in its own residue, is at most
+\[
+ P_R={\cal T}\left(\frac{3(n+12)^3}{27}e^{-a(n^2-36)/3},3,a/3\right).
+\]
+Indeed each pivot denominator has modulus at least 27. For the finite row-sum check, bound each $|L_p(x)|$ at $k_0$ if $x^2\ge p^2$ and at $1.061$ otherwise. Sum over $|x|\le35$ in the specified residue, excluding all pivots, and add $P_{35}$.
+
+\paragraph{Raw exchange and compact terms.}
+Write $z=y+4x/5$. Then $u^2+v^2=x^2/5+5z^2/9$. We use $2|uv|\le u^2+v^2$ and $\sqrt{2/\pi}\,\kappa^3<1$ on the stated interval. For $b=5a/9$, the unit-lattice shifted Gaussian sum is at most $1+\sqrt{\pi/b}<9$, by unimodality and integration. The sum with $z^2$ inserted is bounded by $b^{-1}(1+\sqrt{2\pi/b})$, using $bz^2 e^{-bz^2/2}\le1$. Hence, even summing all integer $y$, the raw exchange absolute row sum at $x$ is at most $(9x^2/5+150)e^{-ax^2/5}$. Define
+\[
+ X_R={\cal T}\left((9n^2/5+150)e^{-an^2/5},2,a/5\right).
+\]
+The row sum of $A$ at each pivot is $<220$. The star vanishes for $|x|>24$ because $x=2v-u$. On a fixed fiber, $y\mapsto u$ and $y\mapsto v$ are injective. Cauchy--Schwarz on the Gram factors bounds every absolute row sum of the star by its trace. The combined pivot row sums of the exchange, star and diagonal are therefore $<320$. After both physical substitutions their combined sum over all $|x|>R$ and all $y$ is at most $6(X_R+320P_R)$. Here and below summation over $x$ automatically assigns it to its unique residue. For the right substitution one uses $\sum_y|(DS)_{xy}|\le\|S\|_\infty\sum_z|D_{xz}|$.
+
+\paragraph{Fields and aliases.}
+The coefficient matrix $B^{(2)}$ of the CAR bilinear and the $b$--$v$ cross term, including only the five aliases $|l|\le2$, satisfies $\|B^{(2)}\|<50$. To see this, at fixed $t$ label the rows by the distinct oscillator pairs $(j,t+j-a)$. The matrix for one alias is a compression of $M(2\pi l/\kappa)\otimes M(-2\pi l/(\sqrt3\kappa))$ multiplied by $e^{-2\pi i lT/3}$. Both $M$ factors are matrix elements of multiplication by $e^{-igx}$ on $L^2(\mathbb R)$ in the Hermite basis and have norm 1 as infinite matrices. The map $q\mapsto(q_a v_{t,j,a})_{t,j,a}$ has squared norm at most 10. Including the factor $2/3$, the five CAR aliases contribute at most $100/3$. The remaining diagonal cross term has norm at most $(4/3)\sqrt{9\cdot 10}$ by Cauchy--Schwarz, since $|U_2(t,j;a)|\le1$ and each $b_t$ occurs at most nine times for fixed $a$. This proves the bound.
+
+Mehler's positive diagonal identity~\cite{mehler} gives, for $z=\kappa x/\sqrt6$ and $0<r<1$,
+\[
+ \|E(x)\|_2^2\le \frac{h r^{-9}}{\sqrt{\pi(1-r^2)}}\exp\bigl[-(1-r)z^2/(1+r)\bigr].
+\]
+With $r=19/20$ the pointwise norm is $<2$. With $r=6/7$ the norm is $<(5/2)e^{-k_0^2 x^2/156}$. Thus its sum over any step-three residue is $<31$, and
+$\sum_{y\notin P}\|ES e_y\|_2<31+2\cdot14=59$ in each fiber. For the tail use the normalized Hermite polynomial formula and $\kappa x$ monotonicity of each positive majorant term once $\kappa^2x^2/6\ge9$. Since $k_0/\sqrt3<2/5$,
+\[
+ H_R={\cal T}\left(e^{-an^2/3}\sum_{m=0}^9\sqrt{m!}
+       \sum_{j=0}^{\lfloor m/2\rfloor}
+        \frac{(2n/5)^{m-2j}}{2^j j!(m-2j)!},9,a/3\right)
+\]
+bounds $\sum_{|x|>R}\|E(x)\|_2$ over all integer $x$. The transformed field entries with $|x|>R$ have total absolute sum at most $50\cdot 59(H_R+2P_R)$.
+
+For the omitted aliased part of the exact coefficient matrix use $|M_{ij}(-g/\sqrt3)|\le1$. At $l\ge3$, $g=2\pi l/\kappa\ge5.9l$. For $m,n'\le8$, the other factor is bounded by
+\[
+ e^{-g^2/4}\sqrt{m!n'!}\sum_{j=0}^{\min(m,n')}
+ \frac{(g/\sqrt2)^{m+n'-2j}}{j!(m-j)!(n'-j)!}.
+\]
+All terms decrease at $g\ge17.7$. Evaluate the first upper bound at 17.7, replacing $17.7/\sqrt2$ by 13, and sum a geometric series of ratio $(4/3)^{16}\exp[-7(5.9)^2/4]$. The paired total is $<10^{-20}$. Each compressed matrix has fewer than 100 rows, so its norm is bounded by 100 times that entry bound. Using the field trace and the $31$ raw sample sum in each of three fibers bounds the full unprojected entrywise sum of this omission by $3\cdot31^2\cdot100\cdot10\cdot10^{-20}<10^{-12}$.
+
+\paragraph{Uniform Pauli bound.}
+Bound each omitted matrix by minus its diagonal absolute row sums, using $2|\langle f_x,f_y\rangle|\le\|f_x\|^2+\|f_y\|^2$. For the physically transformed head-tail comparison the total charge over all three residues is at most twice the estimated one-sided sum. In the extraction form the entries are $f_x=c_j f_s$ with $x=2j-s$, $T=s+j$, where $c_j$ annihilates an ordinary fermion. For fixed $s$ each $x$ occurs at most once. Therefore $c_j^*c_j\le I$ bounds the total additional cost per marker by
+\[
+ 2\{6(X_R+320P_R)+50\cdot59(H_R+2P_R)\}+10^{-12}.
+\]
+Absolute convergence justifies truncation and passage to the limit for vector-valued fibers. The accompanying \texttt{tail\_bounds.py} verifies the displayed table with rational upper bounds, using Taylor sums for the exponential and integer square roots. This argument allows unbounded particle number.
+
+\subsection{A continuous-interval certificate}\label{sec:interp}
+Take $R=31$. Compress \eqref{eq:mid-mat}, with $|l|\le2$ in the
+contraction, on the indices $|X|\le31$ by the columns
+\[
+ \exp\big((\kappa^2-4/5)\min(X^2,100)/24\big) S e_X,
+ \qquad X\notin P.
+\]
+The extra positive diagonal factor improves the polynomial interpolation
+and preserves the range at every real $\kappa$. Write $F_T(\kappa)$
+for this congruence. All three classes have 21 indices before compression
+and 18 after it. Reflection changes $T$ to $-T$,
+$E_a(-X)=(-1)^a E_a(X)$, and $B^{-T}_{ab}=(-1)^{a+b}B^T_{ab}$
+by \eqref{eq:aliases}. Thus $F_0,F_1$ and the two scalars $m_p$
+suffice. Every evaluation uses just exponentials, square roots,
+$\pi$ and rational operations.
+
+\paragraph{Uniform analytic error.}
+Extend the formulas holomorphically to $|z-c|\le r$, $c=.825$,
+$r=.44$, replacing $\kappa$ by $z$. Use transpose in the congruence,
+the positive-real branch of $\sqrt z$ and combine Fourier signs
+before continuation. We will use the loose modulus bound $10^{30}$
+for all entries. In this disk
+\[
+ |z|\le1.265,\quad
+ \Re z^2\ge c^2/2-r^2>1/7,\quad
+ |\sin(\arg z)|\le r/c=8/15,\quad \cos(2\arg z)>.4.
+\]
+The real part estimate follows by completing the square in $\Re z$.
+The pivot coefficients for $|X|\ge6$ are bounded by
+$(|X|+6)^3e^{-(X^2-36)/84}/27<200$ by differentiation.
+For smaller nonpivot indices the only potentially growing exponential
+has a zero cardinal polynomial. Thus $\|Se_X\|_1\le601$.
+The extra column factor has modulus below
+$\exp((1.265^2-.8)100/24)<30$.
+
+The complex Mehler identity at ratio $1/6$ gives
+$|E_a(X)|\le2\cdot6^{a/2}$. In fact for $w=zX/\sqrt6$ the
+exponent in the weighted sum of squares is
+$-5(\Re w)^2/7+7(\Im w)^2/5\le0$, since
+$|\tan(\arg z)|<5/7$. The prefactor
+$\sqrt{3/2}|z|/\sqrt{\pi(1-1/36)}$ is below four.
+For each Fourier factor write $y=\xi/\sqrt2$. Direct Gaussian
+integration of the Hermite generating functions gives
+\begin{equation}
+ M_{mn}(\xi)=e^{-y^2/2}\sqrt{m!n!}
+ \sum_{j=0}^{\min(m,n)}\frac{(-iy)^{m+n-2j}}
+ {j!(m-j)!(n-j)!}.
+ \label{eq:fourier}
+\end{equation}
+For both frequencies in \eqref{eq:aliases} one has
+$\Re(y^2)\ge.4|y|^2$. With $d=m+n-2j$ use
+$(d/e)^{d/2}\le\sqrt{d!}$, including the limiting value one at
+$d=0$, to bound the $j$th summand with its prefactor by
+\[
+ \sqrt{\binom mj\binom nj\binom d{m-j}}\,(.4)^{-d/2}.
+\]
+As $\binom d{m-j}\le2^d$, summation by Cauchy--Schwarz gives
+$|M_{mn}(\xi)|\le6^{(m+n)/2}$.
+
+For a field summand with the two $E$ factors and the two $M$ factors,
+the sum of the six orders is $2(t+j+k)\le32$. Thus its absolute
+value before the coefficients is at most $4\cdot6^{16}$.
+The sum of the $|v_{ja}v_{kb}|$ over indices in the same field
+and over fields is at most $100\sum v^2\le1000$ since each field has
+fewer than 100 entries. The sum of $|2b U_2 v|$ is below $100$
+by the same inequality. The quadratic weights satisfy
+$\sum_i|\omega_i|\le(1+2r/.25)^2<21$. Using the five Fourier
+indices, $|u|,|v|\le31$, $\operatorname{Tr}G_i\le2$ and
+$\max_X(d_i)_X\le2$, the modulus of each compressed entry is below
+\[
+ (30\cdot601)^2\left(21\cdot5100\cdot4\cdot6^{16}
+         +2\cdot1.265^3\cdot31^2+84\right)<10^{30}.
+\]
+The scalars \eqref{eq:mp} are smaller by direct absolute summation.
+
+Interpolate on the single interval $[.70,.95]$ of length $L=.25$
+at $z_j=.70+Lj/n$ for $j=0,\ldots,n$, $n=60$.
+Write $h=L/2$, $P(z)=\prod_j(z-z_j)$.
+At real $\kappa$ in the interval,
+$|P(\kappa)|\le(n!/4)(L/n)^{n+1}$ since in mesh units the two
+bounding distances have product at most $1/4$ and the remaining
+ones have product at most $n!$. On the complex circle $|z-c|=r$
+the symmetric pairs about $c$ give $|P(z)|\ge(r^2-h^2)^{(n+1)/2}$.
+Indeed each paired product has modulus at least $r^2-h^2$ and the
+central distance is $r$. Integrating
+$F(z)P(\kappa)/(P(z)(z-\kappa))$ around this circle and summing
+residues gives the interpolation remainder, after division by $2\pi i$.
+Consequently the uniform error per entry is at most
+\begin{equation}
+ 10^{30}\frac{r}{r-h}\frac{60!}{4}
+       \left(\frac{.25}{60\cdot.421}\right)^{61}
+       <2\cdot10^{-11},
+ \qquad \sqrt{r^2-h^2}>.421 .
+ \label{eq:remainder}
+\end{equation}
+
+\paragraph{Finite arithmetic.}
+Use $t=(\kappa-.70)/.25$. The coefficient of index \(i\) in the Bernstein basis
+\(\binom ni t^i(1-t)^{n-i}\) of the interpolant is
+\(\sum_{j=0}^n W_{ij}F(z_j)\), with the same formula for the
+scalars. Homogenizing the Lagrange polynomials gives
+\[
+ W_{ij}=\frac{(-1)^{n-j}\binom nj}
+ {n!\binom ni}[z^i]\prod_{r\ne j,\,0\le r\le n}((n-r)z-r).
+\]
+The absolute row sums of this array are below \(10^{45}\). For example the
+sum of absolute polynomial coefficients in each product is at
+most \(n^n\), giving the bound \(2^n n^n/n!\).
+The minimum rounded scalar coefficient over both parities,
+rounded down in millionths, is $263$. There are $2\cdot61=122$
+positive matrices.
+Here is a precise rule for reproducing this test. For each node
+round the entries down on the \(10^{-62}\) grid using the lower
+end of the enclosure in Appendix~\ref{app:arith}, checking error
+at most two grid units. Multiply by \(W\), rounding down on the
+same grid. For matrices take the entrywise floor after scaling by
+\(10^{12}\), subtract \(10^6 I\), and check that all integer
+elimination pivots are strictly positive. The total rounding error
+per entry before this diagonal subtraction in original units is
+less than \(1.1\cdot10^{-12}\).
+The Bernstein basis functions are nonnegative and sum to one.
+Consequently every matrix interpolant has a lower bound
+\(10^{-6}I\) up to the rounding allowance. The norm error is at
+most 18 times the maximum entry error. Even after adding
+\eqref{eq:remainder} this leaves strictly positive matrices on the
+entire interval. The same scalar argument gives \(m_p>.00026\).
+
+Combining the additional \(10^{-5}\) allowance for all omitted terms
+with \eqref{eq:assemble} and \eqref{eq:pauli} proves
+\begin{equation}
+ H^2\succeq .01J+.00025 H+.07D\qquad(.70\le\kappa\le.95).
+ \label{eq:mid}
+\end{equation}
+
+\section{A four-contact thin-cylinder estimate}\label{sec:thin}
+In this section and Appendix~\ref{app:elementarythin}, put $x=e^{-\kappa^2}$
+and use $r_s=2-(s\bmod 2)$ for the shortest allowed separation,
+including $r_X$ at $s=X$. Use the ordered-pair insertion
+\[
+(W'e_s)_{ij}=\mathbf{1}_{i+j=s}\frac{i-j}{\sqrt 2\,r_s}
+             x^{((i-j)^2-r_s^2)/4}.
+\]
+Let $H'$ sum $W'W'^*$ over unordered particle pairs and let $D'$ sum
+ordered products on disjoint unordered pairs. The ambient space is
+$\bigwedge^N\ell^2(\mathbb Z)$.
+\begin{proposition}
+For $0<x\le13/32$ and every $N\ge2$ one has
+$(H')^2\succeq H'/24+D'/3$.
+\end{proposition}
+
+\paragraph{The tagged pair.}
+The square on the extraction $B'\Psi$ has a repeated-pair diagonal $\lambda_s=\|W'e_s\|^2$,
+a spectator contact Hamiltonian $V'$, and one exchange for each spectator.
+Here $B'=\sqrt{\binom N2}(W')^*$ on a tagged pair, so $B'^*B'=H'$ and
+$B'^*V'B'=D'$. At fixed triple sum $T=s+j$ label the spectator $j$ by
+$X=2j-s$. For $X,Y\equiv -T\ (3)$ put $u=(2X+Y)/3$, $v=(X+2Y)/3$.
+Write $f_X=c_j(B'\Psi)_{T-j}$ within this fiber. The two possible partner exchanges give the signed kernel
+\[
+ P_{XY}=-\frac{uv}{r_Xr_Y}x^{(u^2+v^2-r_X^2-r_Y^2)/4},
+ \qquad P_{XY}=0\quad(uv=0).
+\]
+In the notation of Section~\ref{sec:ex} the extra term in the square is
+$\mathcal J(P)$ with $B'$ in place of $B$. The physical slice satisfies $\sum X^l r_X x^{m_*(X)}f_X=0$ for
+$l=0,1,3$, $m_*(X)=X^2/12+r_X^2/4$. Indeed after fusion the Gaussian
+is symmetric in the three momenta. Antisymmetrizing a pair difference
+times the centered cubic gives the Vandermonde times a centered
+symmetric linear function, hence zero. The two lower moments have
+degree below the Vandermonde. A nonnegative diagonal in $X$ costs, at fixed
+marker $s$, at most its sum over $X\equiv s\ (2)$, because orbital
+occupations satisfy $n_j\le1$.
+
+\paragraph{Reduction for $|X|\le14$.}
+First assume $|X|\le14$. Let $R$ denote the following three reduced
+matrices. In residue $-1$ use pivots $L=(-1,2,-4)$. For each free $X$
+put $C_X=e_X+\sum_{p\in L}c_{pX}e_p$, where, for $\{i,j\}=L\setminus\{p\}$,
+\begin{equation}
+ c_{pX}=-\frac{r_X(X-i)(X-j)(X+i+j)}{r_p(p-i)(p-j)(p+i+j)}
+            x^{m_*(X)-m_*(p)}.\label{eq:pivot}
+\end{equation}
+The three cubics in this formula have zero quadratic coefficient, so the
+three moments give $f=\sum C_Xf_X$. Take $R_{XY}=C_X^*PC_Y$ and use
+reflection for the other nonzero residue. In the zero residue take
+normalized reflection-even and reflection-odd combinations of $X,-X$.
+Write $X=3j>0$ and $m=m_*(X)-1$. On the even block the zeroth moment
+eliminates $0$, giving
+\[
+ R_{XY}=P_{XY}+P_{X,-Y}-r_X x^{m_*(X)-1}P_{0Y}
+                             -r_Y x^{m_*(Y)-1}P_{0X}.
+\]
+The odd moments eliminate $3,6$. Write
+$R_{XY}=C_X^*(P_{UV}-P_{U,-V})_{U,V>0}C_Y$, with
+\[
+ C_X=e_X+r_X(j^3-4j)x^m e_3/3-r_X(j^3-j)x^{m-3} e_6/12.
+\]
+The nonzero, even and odd free lists and their respective positive
+weights are
+\[
+\begin{array}{c|l|l}
+ &X&w\\\hline
+ 1&5,-7,8,-10,11,-13,14&43,158,200,71,34,160,230\\
+ 0+&3,6,9,12&1,1,1,1\\
+ 0-&9,12&1,2
+\end{array}
+\]
+Write $b=13/32$ and $z=x/b$. We claim that the weighted row estimate
+\[
+ -R_{ii}+\sum_{j\ne i} \frac{w_j}{w_i}|R_{ij}|
+                 \le z h_{|X_i|}
+\]
+holds with just the following nonzero entries.
+\[
+\begin{array}{c|rrrrrrrr}m&7&8&9&10&11&12&13&14\\\hline
+ 1000h_m&586&482&272&451&312&30&10&3
+\end{array}
+\]
+Then $2|u v|\le(w_j/w_i)|u|^2+(w_i/w_j)|v|^2$ gives the matrix bound
+$R\succeq-z\operatorname{diag}(h_{|X_i|})$. This is also valid in the
+original constrained coordinates since reflection preserves the prices
+and all pivot prices are zero.
+
+\paragraph{Scalar arithmetic for the rows.}
+For $p(x)=\sum_{j=0}^D c_j x^j$ put $A_n=\sum_{j\le n}c_j b^j$ and
+$k=\min\{j:c_j\ne0\}$. Use
+\[
+ p(bz)=(1-z)\sum_{n=k}^{D-1} A_n z^n+A_D z^D,
+ \qquad S(p)=\min_{k\le n\le D} A_n/|A_k|.
+\]
+For each nonzero table entry $v$, take $e=\operatorname{sgn}v$.
+Its magnitude $|v|$ is a lower bound on $1000S(eR_{ij})$. The entries are in
+upper-triangular order with the diagonal omitted, one line per row.
+A nonzero number certifies $|R_{ij}|=eR_{ij}$. At a zero replace
+$|R_{ij}|$ by $\sum|c_n|x^n$.
+\[
+\begin{array}{c|l@{\qquad}c|l}
+1&-903,1000,-1000,1000,-1000,1000&0+&988,-938,-992\\
+ &928,1000,1000,877,0&&1000,1000\\
+ &986,-204,991,0&&1000\\
+ &1000,0,999&0-&-999\\
+ &1000,-684&&\\
+ &999&&
+\end{array}
+\]
+For example $R_{5,-7}=-54x^6+24x^8+45x^{10}-15x^{14}$, so
+$S(-R_{5,-7})=1-(24b^2+45b^4)/54>.903$.
+Call the resulting upper polynomial for the left side of the row
+estimate $q_i$. In the next table the first column of numbers gives
+lower bounds on $1000S(xq_i'-q_i)$. When positive they show that
+$q_i(bz)/z$ is increasing, with maximum $q_i(b)$. For the single
+asterisk $q_i$ has no constant term and one simply sums the positive
+terms of $q_i$ at $b$. The last column bounds $10^4 q_i(bz)/z$.
+\[
+\begin{array}{c|l|l}
+&\text{derivative test}&\text{row ceilings}\\\hline
+1&1000,101,1000,1000,1000,1000,1000&-553,5851,4815,4503,3114,98,29\\
+0+&1000,1000,*,1000&-24727,-6359,1754,47\\
+0-&1000,1000&2718,293
+\end{array}
+\]
+This proves the stated row prices by scalar arithmetic. Each input
+entry uses at most sixteen products in the nonzero residue, four
+in the even block or nine differences of products in the odd block.
+
+\paragraph{All omitted rows.}
+Define $U_m=(m/r_m)b^{(m^2-r_m^2)/4}$ for $m>0$. Then
+$|P_{XY}|\le U_{|u|}U_{|v|}$ for nonzero distances.
+The signed distance mass from magnitude eight onward is at most
+\[
+ E=2U_8/(1-2b^9)+2U_9/(1-2b^{10}),\qquad
+ S=2\sum_{m=1}^{7}U_m+E<5.31,
+\]
+by consecutive ratios in each parity. Outside the square,
+$\max(|2u-v|,|2v-u|)>14$. When both magnitudes are at most seven
+the signs must be opposite. Since $X=2u-v\equiv v\pmod2$, the
+sum of discarded absolute row sums at fixed marker parity $p$ is bounded by
+\[
+ 2SE+2\!\!\sum_{\substack{1\le i,j\le7,\ j\equiv p\ (2)\\
+                  \max(2i+j,2j+i)>14}} U_i U_j < .005 .
+\]
+The finite sum with its factor two is less than $.00383$ for even
+and $.00450$ for odd $p$. Both signs and all triple residues are
+included. Absolute row sums are valid prices by \eqref{eq:pauli}.
+
+Correct the actual head vector $f^h$ to satisfy its three finite
+moments by writing $g=f^h-\Delta$ with $\Delta$ on the pivots only.
+Its coefficients from the exterior coordinates are \eqref{eq:pivot},
+using $(-3,0,6)$ in the zero residue. Their combined absolute sum is
+bounded by
+\[
+ e=125 b^{18}+20 b^{15}
+ +\frac{2(22^3/25)b^{20}}{1-(23/22)^3b}<.000063.
+\]
+Indeed the triples at $X=\pm15$ have magnitudes
+$(35x^{18},27x^{18},10x^{15})$ and $(35x^{18},28x^{18},10x^{15})$.
+For $n=|X|\ge16$ the exponent $m_*(X)-\max_Lm_*$ is at least $n+4$
+(check $n=16,17$ separately). After extracting that power, the three
+absolute rational prefactors total at most $(n+6)^3/25$, since the
+pivot denominators are $(27,108,108)$ or $(81,108,324)$ and the
+additional powers are $(x^2,x,1)$ or $(x^3,x^3,1)$, respectively.
+The raw head matrix has absolute row sums at most $S$ and absolute entries at most one.
+Expanding $2\Re\langle\Delta,P^h f^h\rangle-\langle\Delta,P^h\Delta\rangle$
+and summing the absolute entries therefore costs at most
+$2Se+e^2<.00067$. The correction leaves all priced coordinates unchanged.
+
+\paragraph{Four spectator contacts per marker.}
+Fix the marker and a side of $X=0$. A pair of orbital sites at distance
+$d=1$ or $2$ is the shortest pair at its sum. Let $q_r$ be the spectator pair annihilator
+of $W'$ at sum $r$, so $V'=\sum_r q_r^*q_r$. Here the full fusion at
+the chosen sum
+$q=B_0+\sum_{l\ge1}c_l B_l$ annihilates that pair via $B_0$, or the
+pair extended by $l$ sites at both ends via $B_l$. A common sign is
+irrelevant and $c_l=(1+2l/d)x^{l(l+d)}$. For its root sites $i,j$ put
+$H_{00}=(1-n_i)(1-n_j)$. Then $H_{00}q=B_0+\sum c_l B_l H_{00}$.
+The sum of the absolute nonroot coefficients has the bound
+\[
+ \rho_d=(1+2/d)b^{1+d}+(1+4/d)b^{2(2+d)}/(1-2b^{5+d})<.52.
+\]
+For $\eta=2/3$ and $0\le h\le .451<\eta(1-\rho_d^2)$, Young's
+inequality applied to these two output vectors gives
+\begin{equation}
+ zh n_i n_j \preceq \eta q^*q+
+ z\frac{h\eta}{\eta-h}\rho_d^2 H_{00}
+ \preceq \eta q^*q+zh H_{00} .\label{eq:twosites}
+\end{equation}
+Indeed Young's inequality bounds $zh\|B_0\xi\|^2$ by
+$\eta\|H_{00}q\xi\|^2+
+ (zh\eta/(\eta-zh))\|\sum c_l B_l H_{00}\xi\|^2$.
+The estimate uses $\|\sum c_lB_lH_{00}\xi\|\le\rho_d\|H_{00}\xi\|$.
+
+Take site $m=8$ with neighbors $10,12$ if $X$ is even, or site $7$
+with neighbors $9,11$ if odd, where $m=|X|$. Each of the four edges
+has orbital distance one or two. For center $c$ and leaves $l$ the
+binary inequality
+\[
+ h_c n_c+\sum_l h_l\big[n_l-n_c n_l+(1-n_c)(1-n_l)\big]
+ =h_c n_c+(1-n_c)\sum_l h_l
+ \le\max\big(h_c,\textstyle\sum_l h_l\big)
+\]
+pays for all their prices by \eqref{eq:twosites} with $h=h_l$.
+The remaining site, $14$ or $13$ according to parity, costs its price directly. The pair sums used on both
+sides are distinct at fixed marker (they have offsets $\pm9,\pm10$
+for even and $\pm8,\pm9$ for odd), so their $q^*q$ sum is at most
+$V'$. Thus all the prices in the finite comparison cost at most
+$2V'/3$ plus $.970 z$ at even markers or $1.192 z$ at odd markers.
+The repeated-pair eigenvalues are at least $1+4x^6$ and $1+9x^4$
+respectively. Subtracting the corresponding scalar prices gives
+decreasing functions of $z\in[0,1]$ in both cases. The two differences
+at $z=1$ exceed $.0479$ and $.0531$. After the extra costs $.005+.00067$
+the tagged form dominates $I/24+V'/3$, proving the proposition.
+The optional arithmetic replay is \texttt{narrow.py}.
+
+\section{Gap constants and the two-particle scale}
+Here is a useful weighted version of the gap comparison.
+If $H^2\succeq d J$ with $J=B^*LB$ as above, then
+\begin{equation}
+ H^2\succeq d L_{\min} H,\qquad
+ \widehat H^2\succeq d\widehat H .
+ \label{eq:weighted}
+\end{equation}
+The physical inequality follows from $J\succeq L_{\min} H$.
+For the second, take $\xi=H\eta$. Weighted Cauchy--Schwarz gives
+\[
+ \|\xi\|^4=|\langle B\xi,B\eta\rangle|^2
+ \le \langle\widehat H\rangle_\xi\langle J\rangle_\eta
+ \le d^{-1}\langle\widehat H\rangle_\xi\|\xi\|^2 .
+\]
+The range of $H$ is dense in the common kernel complement.
+This proves \eqref{eq:weighted} without assuming that a change in
+the marker weights preserves the physical extraction constraints.
+
+Poisson summation of $|\phi_1|^2$ gives
+\[
+ L_s=1+2\sum_{l\ge1}(-1)^{ls}(1-yl^2)e^{-yl^2/2},
+ \qquad y=\pi^2/\kappa^2 .
+\]
+For $\kappa\le .95$, $y>10.9$, so $L_0<L_1$, $L_0<1$,
+and $L_1<1.1$. Indeed the absolute sum is at most
+$2\cdot10.9e^{-10.9/2}/(1-4e^{-3\cdot10.9/2})<.1$ by consecutive
+ratios. For $\kappa\le.70$ we have $y>20$ and the same bound
+with $20$ in place of $10.9$ gives $L_1<1.005$. Thus
+$L_{\min}=L_0=\Lambda$ and \eqref{eq:wide}, \eqref{eq:mid} imply
+\[
+ H^2\succeq .0102 J+.07D\qquad(0<\kappa\le.95)
+\]
+since $.010347/1.005$ and $.01+.00025/1.1$ both exceed $.0102$.
+Inequality \eqref{eq:weighted} gives the desired gap bounds.
+
+Section~\ref{sec:thin} applies for $\kappa\ge.95$, since
+$e^{.95^2}>32/13$ already in the Taylor sum through degree six.
+For $x\le b=13/32$ its two-particle energies satisfy
+\[
+ \lambda_0=\sum_{j\ge1} j^2 x^{2(j^2-1)},\qquad
+ \lambda_1=\sum_{j\ge0}(2j+1)^2x^{2j(j+1)},\qquad
+ 1\le\lambda_p<5/4.
+\]
+The respective upper bounds from consecutive ratios are
+$1/(1-4x^6)$ and $1+9x^4+25x^{12}/(1-9x^4)$.
+On marker parity $p$ the physical pair interaction is
+$a_p U'$ and the projector is $U'/\lambda_p$, with
+\[
+ a_0=8\sqrt{2/\pi}\,\kappa^3 e^{-2\kappa^2},\qquad
+ a_1=2\sqrt{2/\pi}\,\kappa^3 e^{-\kappa^2/2}.
+\]
+Here
+\[
+ \frac{L_0}{L_1}
+ =4x^{3/2}\frac{\lambda_0}{\lambda_1}
+ \le \frac{4x^{3/2}}{(1-4x^6)(1+9x^4)} < 1.
+\]
+Indeed $x^{3/2}/(1+9x^4)$ is increasing on this interval since
+$45b^4<3$, and substitution of $b$ suffices. Thus $L_0=\Lambda$
+throughout. On the common kernel complement
+$\widehat H\succeq(4/5)H'$ implies a projector gap at least
+$(4/5)/24=1/30$. The operator $H\succeq\Lambda\widehat H$ then
+gives the physical bound in \eqref{eq:theorem}. This establishes
+the stronger factor $1/30$ whenever $x\le13/32$.
+The expression for $\Lambda$ converges locally uniformly in a complex
+neighborhood of each positive real $\kappa$. Its limits follow from
+the two formulas for $L_0$.
+
+For $\kappa\le.70$, $(1+\kappa^2)^{3/2}\le e^{3\kappa^2/2}$
+and \eqref{eq:wide} give \eqref{eq:elementary}. For $\kappa\ge.70$
+use $(1+\kappa^2)^{3/2}<8\sqrt{2/\pi}\,\kappa^3$ and $\Lambda\ge a_0$.
+
+To verify \eqref{eq:smooth}, if $x\ge13/32$, then
+$(1-x^2)^{200}<10^{-5}$, so $b(x)<.0102$. If $3/20\le x\le13/32$,
+then $(1-x^2)^{200}\le(1-9/400)^{200}<1/80$, so $b(x)<1/30$.
+Finally $0<x\le3/20$ gives
+\[
+ \frac{1-b(x)}{x^2}=.99\sum_{i=0}^{199}(1-x^2)^i
+ \ge .99\frac{1-1/80}{9/400}>43>42+9x^2 .
+\]
+Appendix~\ref{app:elementarythin} gives the result in this case.
+All inequalities restrict to each momentum
+sector since the original Hamiltonians commute with total orbital
+momentum. This proves Theorem~\ref{thm}.\hfill$\square$
+
+\subsection*{An upper bound at each particle number}
+Here is a useful matching upper bound that does not need the
+certificates. For every fixed \(\kappa>0\), \(N\ge3\), and total
+orbital momentum \(K\), the spectrum of \(H\) in that sector contains
+\(\Lambda\). The spectrum of \(\widehat H\) contains one there.
+In particular the normalized lower bound from
+Appendix~\ref{app:elementarythin} tends to the exact limiting value
+uniformly in both \(N\) and \(K\) for \(N\ge3\).
+
+Indeed take an integer \(L\to+\infty\), choose \(N-2\) spectator
+orbitals \(j_a=2aL\), \(1\le a\le N-2\), and add 1 to the last
+orbital for odd \(K\). Set \(s=K-\sum_a j_a\), so \(s\) is even.
+Put a normalized contacting pair \(W_1e_s/\sqrt{L_0}\) on the
+first two labels, with the indicated spectator basis vectors on
+the others. This labeled product is an exact eigenvector for its
+first pair. Its other pair interactions tend to zero in norm.
+To see this, first truncate the first pair to \(|i-j|\le M\).
+The error is bounded by a Gaussian tail independent of \(s\).
+All cross distances and spectator distances now diverge, and the
+norm of \(U\) on a pair of orbital basis vectors of indices \(u,v\)
+is \(|w_1(u-v)|\sqrt{L_{u+v}}\), which tends to zero.
+The projector version divides this norm by \(L_{u+v}\).
+Remove the truncation by boundedness at fixed \(N,\kappa\).
+
+The orthogonal antisymmetrizer commutes with the Hamiltonian.
+Its image on these products has squared norm tending to \(2/N!\).
+For the truncated pair and large \(L\) only the identity and the
+exchange of the two initial labels contribute to the overlap,
+each with positive sign after antisymmetrization. Passing to the
+limit proves the stated norm. Normalizing these images thus gives
+approximate eigenvectors of exactly the required momentum. For
+\(N=2\), the sector energy is \(L_K\) or one, respectively, so the
+unrestricted upper bounds hold at every \(N\ge2\).
+
+\appendix
+\section{An elementary thin-cylinder bound}
+\label{app:elementarythin}
+For $x=e^{-\kappa^2}\le3/20$ the root-normalized interaction obeys
+\begin{equation}
+ (H')^2\succeq(1-42x^2)H'+D',\qquad N\ge2.
+ \label{eq:elementarythin}
+\end{equation}
+In particular the gap of the unit-projector Hamiltonian, and the gap of
+the physical Hamiltonian divided by its smaller two-particle eigenvalue
+$\Lambda$, are both at least $(1-42x^2)(1-9x^4)$. They exceed $1/2$
+for $x\le1/10$. The infimum over $N\ge2$ of either normalized gap tends
+to one as $\kappa\to\infty$, since $N=2$ realizes one. We give a proof
+using sums of geometric series.
+
+On a physical tagged extraction, the square is the form of
+$\lambda_s+V'$ and the one-spectator exchanges $P$. Here $X=2j-s$,
+$T=s+j$, $r_m=2-(m\bmod2)$, and $X\equiv-T\pmod3$. Write
+$u_m=(|m|/r_m)x^{(m^2-r_m^2)/4}$ for $m\ne0$, $u_0=0$.
+Each exchange entry has magnitude $u_a u_c$, where
+$X=2a-c$, $Y=2c-a$, and sign $-\operatorname{sgn}(ac)$.
+Keep the entries with $|a|=r_a$ and $|c|=r_c$, calling this matrix
+$P_0$. If $S_p=\sum_{m\equiv p\ (2)}u_m$, the sum of the discarded
+absolute row sums over $X$ of parity $p$ equals
+$(S_0+S_1)S_p-8$. Indeed the map $(a,c)\mapsto(X,Y)$ is bijective onto all
+admissible entries and $c\equiv X\ (2)$. At fixed marker $s$ the
+Pauli bound $n_j\le1$ pays each distinct row $X=2j-s$ at most once.
+The same argument pays a negative squared linear functional
+$-|\sum_X d_X f_X|^2$ at cost at most $(\sum_X|d_X|)^2$, by its
+absolute row sums. These observations apply also to vector-valued
+spectator slices. By consecutive ratios,
+\[
+ S_1\le2+\frac{6x^2}{1-2x^4},\qquad
+ S_0\le2+\frac{4x^3}{1-2x^5}.
+\]
+In particular the discarded cost is below $38.2x^2$ for $x\le3/20$
+(substitute $S_1\le2+6.01x^2$, $S_0\le2+4.01x^3$).
+
+The remaining calculation uses three pivot coordinates per residue. On
+$X\equiv-1\ (3)$ the root form is
+$-|f_{-1}|^2-|f_2|^2+2\operatorname{Re}\langle f_{-4},f_5\rangle$.
+On $X\equiv0\ (3)$ it consists of the edge $(-6,6)$ and the matrix
+of ones minus the identity on $(-3,0,3)$ after changing the sign of
+$f_0$. Thus $P_0\succeq-I$. Replacing the three entries $f_L$ by the
+column $g_L$ below puts the vector in its nonnegative spectral
+subspace. Hence the negative cost is at most $\|f_L-g_L\|^2$. For the
+listed free indices $I$, the last column sums the absolute values of
+all their coefficients in $f_L-g_L$.
+\[
+\begin{array}{c|c|c|c|c}
+ X\bmod3 & L & g_L & I & \text{coefficient sum} \\ \hline
+ -1&(-1,2,-4)&(0,0,f_5)&5,-7&6x^2+2x^3+9x^4\\
+ 0&(-3,0,6)&(f_3,-f_3,f_{-6})&3,-6,\pm9&6x^3+19x^6
+\end{array}
+\]
+Here is the calculation of the last column and its tail. The physical
+moments are $\sum_X X^l r_X x^{m(X)}f_X=0$ for $l=0,1,3$, where
+$m(X)=X^2/12+r_X^2/4$. For $a\in L$, $\{j,k\}=L\smallsetminus\{a\}$,
+the cubic $(X-j)(X-k)(X+j+k)$ has zero quadratic coefficient. Its
+moment gives the coefficient of the free $f_X$ in $f_a$ as
+\[
+ -\frac{r_X (X-j)(X-k)(X+j+k)}{r_a(a-j)(a-k)(a+j+k)}
+     x^{m(X)-m(a)}.
+\]
+Substituting the listed first indices and subtracting $g_L$ gives
+the displayed sums. For $n=|X|$ beyond these indices, summing this
+coefficient in absolute value over $a$ costs at most
+$(n+6)^3 x^{m(X)-\max_L m}/40$. Indeed the three absolute
+denominators are $(27,108,108)$ and $(81,108,324)$ in the two rows. After factoring the common power the numerator factors in $x$ are
+$(x^2,x,1)$ and $(x^3,x^3,1)$, and $r_X\le2$.
+In the first row the remaining indices have $n\ge8$ and
+$m(X)-\max_L m\ge n-4$, with at most one sign for each $n$.
+In the second row $n\ge12$ and $m(X)-\max_L m\ge n-3$, with at
+most two signs. The consecutive majorant ratio is below $1/5$.
+The full absolute coefficient masses are therefore bounded by
+\[
+ E_1=6x^2+2x^3+95x^4,\qquad
+ E_0=6x^3+19x^6+365x^9<7x^3.
+\]
+
+The other nonzero residue is the reflection of the first. Thus all three
+residues cost at most $2E_1^2+E_0^2$ by the squared-functional estimate.
+Adding the discarded cost gives
+\[
+ 38.2x^2+2(6x^2+2x^3+95x^4)^2+49x^6<42x^2.
+\]
+Since $\lambda_s\ge1$, the tagged square identity yields
+\eqref{eq:elementarythin}. Finally the pair norm bound
+$\lambda_p\le1/(1-9x^4)$ follows by summing the squared radial
+amplitudes by consecutive ratios. On each parity both the normalized
+projector and the physical interaction divided by $\Lambda$ dominate
+$(1-9x^4)U'$ and have the same kernel. This gives the stated gap bounds.
+
+\section{A wide-cylinder estimate from the planar two-field proof}\label{app:planar}\label{par:fan2-wide-transfer}
+Let $x=2\pi^2/\kappa^2$, and let $d_0=8292073/774918144$.
+This appendix is independent of the new finite matrices.
+Using the original two fields of~\cite{ST} and the contact
+inequalities proved there gives
+\[
+ H^2\succeq(d_0-\varepsilon(x))H+D/100\qquad
+ (x\ge64,\text{ i.e. }0<\kappa\le\sqrt2\pi/8),
+\]
+where
+\[
+ \varepsilon(x)=\frac{2}{1-e^{-3x/5}}
+ \left(\frac{x}{2}e^{-x/4}+\frac{300(x+10)^{10}}{10!}e^{-3x/4}\right).
+\]
+In particular the scalar coefficient exceeds $1/94$ on the whole
+interval, and tends to $d_0$ as $\kappa\to0$. For sufficiently small
+$\kappa$ the coefficient $1/100$ of $D$ can be replaced by $1/14$.
+The argument requires two short contraction estimates, using only the
+previous scalar Laguerre frame bound.
+
+The frozen v0.4-draft release indexes the planar input as
+\textbf{F-AN2} in \texttt{RESULTS.md}. Its combined reading copy
+\emph{Fermionic $V_1$: two human-checkable planar gap proofs},
+Section~1, gives the $128p_{tja}$ in the table just below Eq.\ (T.4),
+the coefficient $h$ and trimer in Eq.\ (T.5), and the angular margin
+vector just before Eq.\ (T.6). Eq.\ (T.9) gives the contact covector.
+The orderwise contact reserves are from Appendix~C, paragraph
+\emph{Retaining $D/14$}, specifically the table of
+$\lfloor10^4\alpha_d\rfloor$ and the next sentence for $d=15$.
+The source is
+\texttt{fermionic\_v1/analytic/Fermionic\_V1\_Human\_Checkable\_Proofs.tex},
+with labels \texttt{two:4}, \texttt{two:5}, \texttt{two:6},
+\texttt{two:9} and \texttt{app:contact}.
+In \texttt{fermionic\_v1/analytic/two\_field/} these are Eqs.~(4)--(6)
+and (9) of \emph{Two fields for the planar fermionic $V_1$ gap}
+(\texttt{two\_field\_proof.tex}) and the table in
+\emph{Two-field proof supplement: A two-dimensional block test and the
+retained double contact} (\texttt{two\_field\_addendum.tex}).
+Let $s_a$ be the planar trimer slack and
+$S_a=\sum_{t,j}v_{tja}^2$. The reading copy gives lower bounds
+$10^6s_a\ge(36859,3714,58,160,364,114,178,9239)$ in order
+$a=(2,4,5,6,7,8,9,10)$. The original field coefficients
+$v_{tja}=\sqrt{t!/2^t}\,U_2(t,j;a)p_{tja}$ give upper bounds
+$S_a<(1.416,0.332,0.469,0.205,0.268,0.067,0.017,0.001)$
+by summing at most eight rational squares per column (the last is zero).
+Orders $0,1,3$ vanish on physical extractions. At $a>10$ the coefficients in this comparison vanish. No new fields are needed.
+The Appendix~C table bounds the signed quartet term $R$ from above by
+the sampled double-contact squares of even relative pair-center
+orders $e=10,12,14$, weighted respectively by
+$\beta=(0.015,0.9266,1-11911/65536)$. This follows by applying its
+planar form to each physical sampled intrinsic moment, as in the
+quartet transfer. The residual at every other degree has the
+favorable sign. The corresponding planar retained contact fractions
+at $d=11,13,15$ are at least $0.985$, $0.0734$, $11911/65536$.
+
+Both bare Gram matrices, with spacing $\kappa$, have $s^2=xl^2$ on
+harmonic $l$. Use $s_0=8$ in the recurrence bound. For
+$(K,q)=(8,1/2)$ and $(14,3/4)$ its Gaussian factor is bounded by
+$\exp(-(s^2-64)/8)$. The only new scalar evaluations are
+\[
+ H_{8,8}(8)=e^{-32}\frac{99804972589}{45}<29\cdot10^{-6},\qquad
+ H_{14,14}(8)=e^{-32}\frac{151212013221005155813}{42567525}<0.046.
+\]
+Both follow from the 14-step recurrence and $e^4>54.59$ (Taylor
+sum through order 14). The tail factor
+$\sum_{l\ge1}\exp[-(xl^2-64)/8]\le
+e^{-(x-64)/8}/(1-e^{-24})$ bounds all harmonics uniformly.
+
+For the emitted orbitals ($K=8$) this gives
+$G_{\kappa}\preceq(1+\eta)I$, where
+$\eta=2(29\cdot10^{-6})/[(1-1/4)(1-e^{-24})]<0.00008$.
+Apply this at each translation coordinate to the list of vectors
+$F_j\Psi$. The upper error in the integrated CAR term is bounded by
+$\frac23\eta\sum_a S_aJ_a$. The continuous center integral kills
+every cross coordinate of the same $j$ and unequal $a$. The displayed
+planar margins show this error is absorbed on each angular order.
+
+For the quartet put $B=\operatorname{diag}\beta$ on orders
+$10,12,14$, $q=3/4$. The entrywise rank-one bound and
+Cauchy--Schwarz give
+\[
+ B^{1/2}G_\kappa B^{1/2}\preceq B+\zeta(I-B),\quad
+ \zeta=\frac{2(0.046)e^{-(x-64)/8}}{1-e^{-24}}
+       \sum_{e\in\{10,12,14\}}\frac{\beta_e q^{2(14-e)}}{1-\beta_e}
+       <0.8 .
+\]
+Indeed the three ratios $\beta_e/(1-\beta_e)$ are bounded by
+$0.016,12.63,4.51$. The squared-norm estimate on the sampling operator
+and its adjoint therefore bounds $R$ by
+$[1-(1-\max\beta)(1-\zeta)]D$. Since $\max\beta=0.9266$ and
+$\zeta\to0$ the stated contact conclusions follow.
+
+Finally the original exchange weights use
+$G(k)=-4\prod_{r\in\{0,2,4,5,7,8,13,14,22,23\}}(k-r)/(1-r)$,
+$g_i=\Delta^iG(0)$. Their one-sign nonzero price harmonic at
+$y=xl^2$ is
+$e^{-y/4}(y/2-1)-2e^{-3y/4}\sum_{i=0}^{10}g_i L_i(y)$,
+by the Laguerre generating function.
+Here $g_0=0$ and $|g_i|<15$ directly from the ten differences.
+For $1\le i\le10$, $y\ge64$,
+$|L_i(y)|\le(y+i)^i/i!\le(y+10)^{10}/10!$ by the binomial
+formula. The two corresponding positive envelopes decrease at
+logarithmic rate at least $1/5$ for $y\ge64$, by differentiation.
+Thus the paired sum of all nonzero harmonics is at most
+$\varepsilon(x)$. In particular $\varepsilon(64)<9\cdot10^{-6}$.
+This is below $d_0-1/94$. These estimates are independent of the
+particle number and use the physical extraction space throughout.
+
+\section{An alternative scalar check of the quartet}\label{app:rows}
+
+One can verify \eqref{eq:Qcheck} without elimination. This appendix
+gives a second certificate based on row sums and four-place square
+roots. The only input from Appendix~\ref{app:ints} is the first table.
+
+Let \(W_a=2^a/\binom da\) and strip \(\sqrt{W_a}\) off each row
+of \eqref{eq:columns} to get integer polynomials. Replace these
+polynomials, in their given order, by the combinations shown below.
+Each parenthesis specifies one new polynomial. Use the identity
+in degrees not shown. Denote the resulting coefficient of \(u^a\)
+in polynomial \(i\) by \(P_{ai}\).
+\[
+\begin{array}{c|l}
+d&\text{coefficients of the combinations}\\\hline
+9 &(1,0),\ (3,-1)\\
+11&(23,-2,-2),\ (12,-1,-1),\ (19,-1,-2)\\
+13&(10,2,2,-2),\ (2,2,3,-2),\ (9,-1,-5,2),\ (14,-2,-3,1)\\
+14&(2,1,-1),\ (1,0,0),\ (4,2,0)\\
+15&(8,-4,1,0,0),\ (11,-1,-1,-2,1),\ (5,-3,7,-3,0),\\
+  & (12,-3,4,-4,1),\ (6,0,-5,0,1)
+\end{array}
+\]
+For each field suppress its index and set
+\begin{align*}
+ \rho_{ja}&=v_{ja}\sqrt{\frac{t!\,j!\,2^a3^{t+j}}{a!\,(t+j-a)!\,2^t}},
+ &T_i&=\frac1d\sum_a 2^a(3a-2d)P_{ai},\\
+ Z_{jk,i}&=\sum_a h_{jka,i}\rho_{ja},
+ &h_{jka,i}&=W_aP_{ai}[z^{d-a}](1-z)^{t+j-a}(1+3z)^k .
+\end{align*}
+Use only \(a\le d\) with \(v_{ja}\ne0\) in \(Z\). For \(n=t+j+k\ge d\)
+put \(\omega_{jk}=2^t d!(n-d)!/(3^d4^n t!\,j!\,k!)\).
+By substitution in \eqref{eq:contact} and \eqref{eq:quad},
+\(C_d=\sqrt{d/(2\,3^d)}\,T_i\) and \(L_{jk}=\sqrt{\omega_{jk}}Z_{jk,i}\)
+on column \(i\). Thus the difference in \eqref{eq:Qcheck} has matrix
+\[
+ G_{il}=\frac{9d}{40\,3^d}T_iT_l
+ -\frac{\sum_a W_a P_{ai}P_{al}}{40000}
+ +\sum_{\alpha,j,k:\,n\ge d}\omega_{jk} Z_{jk,i} Z_{kj,l}.
+\]
+Truncate \(\rho\) toward zero to four decimal places, obtaining
+\(\widetilde Z,\widetilde G\). Bound the error in each \(Z\) by
+\(e=10^{-4}\sum_a |h_{jka,i}|\) over the same support.
+In the last sum replace the product of two entries \(Z,Z'\)
+by \(|\widetilde Z|e'+|\widetilde Z'|e+ee'\) to obtain an entrywise
+error bound \(E_{il}\).
+The floors of
+\(\widetilde G_{ii}-\sum_{l\ne i}|\widetilde G_{il}|-\sum_l E_{il}\)
+are as follows.
+\[
+\begin{array}{r|l@{\qquad}r|l@{\qquad}r|l}
+5&143&10&478&13&421,\ 1119,\ 378,\ 1112\\
+7&419&11&128,\ 488,\ 579&14&90,\ 93,\ 136\\
+8&276&12&412,\ 26181&15&1842,\ 1890,\ 1462,\ 1825,\ 2706\\
+9&298,\ 2578&&&&
+\end{array}
+\]
+These rational sums can be reproduced by
+\texttt{independent/quartet\_rows.py}. Thus \(G\) is strictly
+positive by \(2|uv|\le |u|^2+|v|^2\). This also proves independence
+of the new columns, so the change of basis covers the full span.
+
+\section{Finite arithmetic and verification}\label{app:arith}
+The finite arithmetic is specified below to separate it from the
+unbounded Hilbert-space argument. The angular and narrow estimates
+use scalar comparisons. The intermediate and quartet portions have
+more arithmetic. The standard-library verifier is recommended for
+those portions. Discovery used numerical semidefinite optimization,
+but no numerical optimizer or floating-point sign decision is used
+in verification.
+
+\paragraph{Outward bounds.}
+For the quartet and intermediate tests, use endpoints on the
+\(10^{-100}\) grid. Enclose each rational by floor and ceiling,
+and each operation by the enclosing endpoints, rounding outwards.
+For a square root take the integer square root after rescaling,
+adding one grid unit on the upper side. For \(\pi\) use
+\(16\arctan(1/5)-4\arctan(1/239)\), the first 80 terms of each
+alternating series and one grid unit for each omitted remainder.
+For exponentials divide the argument by a power of two until its
+absolute value is at most \(1/4\). Evaluate the series through degree
+59 by the recursion \(v\leftarrow1+v u/k\), \(v=1\), \(k=59,\ldots,1\).
+Allow one grid unit on both sides since
+\(2/(4^{60}60!)<10^{-100}\), then square back.
+The elementary recurrence for the polynomial part of
+\(\pi^{1/4}\phi_a(\kappa X/\sqrt6)\) is
+\[
+ p_0=1,\quad p_1=\kappa X/\sqrt3,\qquad
+ p_{a+1}=(p_1p_a-\sqrt a\,p_{a-1})/\sqrt{a+1}.
+\]
+The product of two sampled functions carries the additional factor
+\(h e^{-\kappa^2(X^2+Y^2)/12}/\sqrt\pi\).
+In \eqref{eq:fourier} the two powers for an alias of positive
+index \(l\) may be combined using \(u=\sqrt2\pi l/\kappa\).
+If their exponents are \(r,s\) the phase and power for the paired
+signs are
+\[
+ 2\Re(e^{-2\pi i lT/3}i^{r+s})\,(-1)^r u^{r+s}3^{-s/2}.
+\]
+Thus only real arithmetic is needed. The checker verifies the final
+rounding widths before using the coarser integer grids.
+
+\paragraph{Positive pivots.}
+For a symmetric integer matrix \(A\) initialize \(d=1\). At step
+\(i\) require \(p=A_{ii}>0\), replace the upper triangle of the
+trailing block by
+\[
+ A_{jk}\leftarrow(p A_{jk}-A_{ij}A_{ik})/d\quad(i<j\le k),
+\]
+and set \(d=p\). Each division is checked to be exact. This is a
+positive multiple of a Schur complement, so completion proves strict
+positivity. Rows in the intermediate test are in ascending order of
+the nonpivot index. The check comprises 23 quartet pivots of matrices
+of order at most five and 122 intermediate matrices of order 18.
+It is a finite arithmetic certificate with a continuous interpolation
+proof. No statement about convergence of finite-size spectra is used.
+
+\paragraph{Reproduction and scope.}
+Run \texttt{python3 -B verify.py} in the supplied directory.
+The checker reconstructs the matrices from the integers in the
+following appendix. It uses only the Python standard library.
+The proof was developed with AI assistance and checked by exact
+arithmetic and further AI-assisted mathematical review. It has not
+been externally peer reviewed or formalized in a proof assistant.
+The result gives a finite-particle spectral bound uniform in particle
+number. A cut in the orbital lattice would change the argument.
+No statement about a particular infinite-particle representation
+is made here.
+
+\begin{thebibliography}{9}
+\bibitem{ST}
+A. Seidel and X. Tang, \emph{Spectator methods for Laughlin
+spectral gaps}, \href{https://github.com/aseidelusa/laughlin-spectator-formalism/releases/tag/v0.4-draft}{v0.4-draft},
+5 December 2026. Supplied release, in particular
+\emph{Two fields for the planar fermionic \(V_1\) gap} and
+\emph{A planar fermionic \(V_1\) gap with retained double contact}.
+\bibitem{NWY}
+B. Nachtergaele, S. Warzel and A. Young, \emph{Spectral gaps and
+incompressibility in a \(\nu=1/3\) fractional quantum Hall system},
+\href{https://doi.org/10.1007/s00220-021-03997-0}{Commun. Math. Phys. 383 (2021), 1093--1149}.
+See the introduction for the full cylinder orbital representation.
+No gap estimate for a truncated interaction is used.
+\bibitem{mehler}
+NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/18.18.E28}{Eq.~18.18.28}, Mehler's formula.
+\end{thebibliography}
+
+\clearpage
+\section{Integer data for the certificate}\label{app:ints}
+\paragraph{Three common fields.}
+All field entries are in units of \(10^{-6}\).
+For a field of order \(t\) the first number is \(b\). The others are the
+\(v_{ja}\) in increasing \(j=2-t,\ldots,(16-t)/2\), then in increasing
+order of \(a\) from 2 to \(t+j\) except 3.
+Use the rows as printed with common weight $\tau$ in Section~\ref{sec:middle}.
+For Section~\ref{sec:wide} use weight one and replace just the first
+number in each row by $787000,529600,0$, respectively.
+\begingroup\small
+\begin{verbatim}
+t=0   787385     -21    1346   53315   41947 -369132   40507 -327657
+       20818   84756 -287042  -68763   38669   22928 -295814  166940
+     -331424  -30626  102073  -97991  253053 -345904  231741
+t=2   530139      -8      12  -17604   -9780    7608    3282 -297082
+       85712  -24347   17293 -216259  145359   -5360  123929 -212294
+     -148021   35399  -55920  111826  -98779  -56226 -172059   38560
+       43702   89126   24408   45558   21787 -136891
+t=2        0       0       0   16997    9159   -6699  -18926    -556
+      -88067   18905  -22125  -27783 -149982   -5949  -23817   11462
+        4371  -17197   67583   49215   24883  -24132   90017   54404
+       37143   16985    6852   19935 -127962  102223
+\end{verbatim}
+\endgroup
+\paragraph{Quadratic interpolation in Section~\ref{sec:middle}.}
+Here all entries, including \(\tau_i\), are in units of \(10^{-5}\).
+Each star is specified at \(r=0,\ldots,7\), extended by the printed
+parity and set to zero beyond its support. Form the Gram \emph{after}
+scaling the stars. For \(d_i\), the printed row starts at
+\(|X|=8\) and ends at 24. Fill missing values with zero and add
+\(2\) to every entry at \(0\le |X|\le31\) before applying the unit.
+All further entries vanish. Use the three blocks in this order with
+weights \((1-w)^2,2w(1-w),w^2\) from Section~\ref{sec:middle}.
+\begingroup\small
+\begin{verbatim}
+i = 0        tau = 99779
+odd       0   -318    523    -79   -112    597   -660    -83
+even   1704   -491    849   -572   1240  -1014   1588  -1766
+odd       0   1990    913   4168     66   -495  -1446   1981
+even    473  -2248   1300    807  -2725   1861   3204   1115
+odd       0 -10594  -7949   9141  15190  12520   6180   2209
+d     0 33 0 101 113 0 129 119 225 154 138 108 80 64 27 15 10
+
+i = 1        tau = 100000
+even   -475    344   -437   -203    737   -204    -81   1146
+odd       0    756   1372   1209   -308    -56  -1497   1473
+even    929  -1741    981  -1653   2295  -3699   1575  -1226
+odd       0    857    157   3102  -1222  -2451   3502     80
+even   3446   -407    264  -1940   2834   5758   5894    214
+odd       0 -10324   2504  12518  17293   7320   2500   -876
+d     0 0 267 628 0 0 251 0 38 11 0 0 0 0 0 0 0
+
+i = 2        tau = 96491
+even    -85     -9   -123    171     67   -265   -243    693
+odd       0   -623    351    202   -639   -968   1522    -51
+even  -2141  -1398     36    -77   -822  -5418   -345  -2238
+odd       0   1047   3430  -2091   5426  -3740   -237  -1586
+odd       0  -5506   5466  22291   9653   4259    345   1721
+d     0 878 0 554 0 1051 28 192 41 303 59 24 2 0 0 0 0
+\end{verbatim}
+\endgroup
+\end{document}

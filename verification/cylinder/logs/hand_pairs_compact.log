@@ -1,0 +1,12 @@
+Command: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B -E -u pairs/check.py compact.json
+Working directory: /workspace/scratch/779c02bdb03f/cylinder_update_verification/fermionic/run_20261216T170549Z/work/fermion_hand
+Started UTC: 2026-12-16T17:06:07.441365+00:00
+
+price margins in millionths 141 197
+row margins in trillionths 1086693 1505164 1052678
+polynomial row margins in trillionths 4306853 5959961 2078980
+maximum updates 62 18 144 maximum weights 168 20 129
+
+Finished UTC: 2026-12-16T17:06:22.694660+00:00
+Exit status: 0
+Elapsed seconds: 15.253237

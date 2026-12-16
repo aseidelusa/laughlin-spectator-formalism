@@ -1,0 +1,8 @@
+physical incidence ranks: 6 7
+reference parity scale 1/2 quadratic deficit coefficient bounds in 1e-6 units -202746 -528015 926726
+reference parity scale 1 quadratic deficit coefficient bounds in 1e-6 units 208843 -561335 325716
+reference parity scale 133/100 quadratic deficit coefficient bounds in 1e-6 units 313112 -471540 172316
+reference parity scale 8/5 quadratic deficit coefficient bounds in 1e-6 units 343768 -387417 101567
+reference parity scale 2 quadratic deficit coefficient bounds in 1e-6 units 379601 -320374 54836
+reference parity scale 5 quadratic deficit coefficient bounds in 1e-6 units 370672 -90125 -10757
+PASS: no separated trimer-star and diagonal-contact estimate at x=1/2 for any positive parity scaling.

@@ -1,0 +1,9 @@
+Command: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B -E -u printed.py
+Working directory: /workspace/scratch/779c02bdb03f/cylinder_update_verification/fermionic/run_20261216T170549Z/work/fermion_hand
+Started UTC: 2026-12-16T17:05:56.570498+00:00
+
+The one-star and compact controls and the cubic witness match the LaTeX tables.
+
+Finished UTC: 2026-12-16T17:05:56.600713+00:00
+Exit status: 0
+Elapsed seconds: 0.030135

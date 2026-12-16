@@ -1,0 +1,751 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.92in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{133F57}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={A spectator bound for the bosonic contact interaction on the infinite cylinder}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newtheorem{theorem}{Theorem}
+\setlength{\parskip}{2.5pt plus .8pt minus .4pt}
+\setlength{\parindent}{1em}
+\allowdisplaybreaks[2]
+\begin{document}
+\begin{center}
+{\color{ink}\LARGE\bfseries A spectator bound for the bosonic contact\\[3pt]
+interaction on the infinite cylinder\par}
+\vspace{6pt}
+{\small Research draft \quad 15 December 2026}
+\end{center}
+\begin{abstract}
+The gap of the full lowest-Landau-level bosonic contact Hamiltonian
+on the cylinder is at least one thousandth of its exact two-particle
+gap, uniformly in particle number and circumference. The proof samples
+the continuous oscillator exchange kernel exactly. On wide cylinders
+a degree-six polynomial controls the entire oscillator sum.
+On narrow cylinders a change of pair normalization reduces the
+compatibility equation to a Gaussian moment, and a four-row
+comparison handles the most delicate momentum class. All
+arithmetic needed for the bound is given here.
+\end{abstract}
+
+\begin{theorem}\label{thm:main}
+Let the magnetic length be one and the circumference be
+\(2\pi R=2\pi/\kappa\). Use the full orbital lattice \(\mathbb Z\).
+For each \(N\ge2\) let \(H\) be the lowest-Landau-level projection
+of \(4\pi\sum_{i<j}\delta^{(2)}(r_i-r_j)\) on bosons.
+Let \(\widehat H\) instead use the orthogonal projector onto the
+range of each pair interaction with coefficient one per unordered pair.
+For every \(\kappa>0\), on the whole physical space and in each total
+orbital momentum sector,
+\begin{equation}
+ \boxed{ H^2\succeq\frac{\Lambda(\kappa)}{1000}\, H ,\qquad
+         \widehat H^2\succeq\frac{1}{1000}\,\widehat H ,}
+ \qquad
+ \Lambda(\kappa)=\sqrt{\frac2\pi}\,\kappa
+       \sum_{m\in\mathbb Z} e^{-2\kappa^2(m+1/2)^2}.
+ \label{eq:main}
+\end{equation}
+An elementary analytic lower bound on the physical gap is
+\[
+ \boxed{\displaystyle d_{\rm el}(\kappa)=
+            \frac{\sqrt{1+\kappa^2}}{1000}\,e^{-\kappa^2/2}.}
+\]
+The gap is measured above the full zero-mode subspace, with no
+restriction on bosonic occupations.
+\end{theorem}
+
+The two-particle energy \(\Lambda\) tends to one as \(\kappa\downarrow0\)
+and is asymptotic to \(\sqrt{8/\pi}\,\kappa e^{-\kappa^2/2}\) as
+\(\kappa\to\infty\). Thus the bound has the correct exponential
+scale even for the narrowest cylinders. The theorem concerns the
+infinite axis. Cutting the orbital lattice at an edge changes the
+pair contractions used here.
+
+\paragraph{Strategy and provenance.}
+We use the extraction, partner exchange, excited pair squares and
+coherent occupation method of the supplied Seidel--Tang
+spectator work~\cite{release}. That work credits the coherent
+occupation observation to the note curated by Xin Shen~\cite{shen}.
+We derive the identities needed on the cylinder. Sampled Hermite vectors on the cylinder need
+not be orthogonal. Their rank-one forms remain positive, and one
+linear moment vanishes for every physical extraction. We make no
+gap assertion on the full auxiliary spectator space.
+
+\section{Contact on the infinite cylinder}
+The axial coordinate \(x\) runs through \(\mathbb R\), and \(y\) has period \(2\pi/\kappa\). We set the magnetic length to one. The Landau-gauge orbitals are
+\[
+ \varphi_j(x,y)=\left(\frac{\kappa}{2\pi\sqrt\pi}\right)^{1/2}
+       e^{i\kappa jy-(x-\kappa j)^2/2},\qquad j\in\mathbb Z.
+\]
+We work in \(\mathcal H_N=\Sym^N\ell^2(\mathbb Z)\), for arbitrary finite \(N\).
+The orbital convention agrees with~\cite[Eq.~(1.1)]{orbital}. We derive the prefactor because its two parity sectors have different energies.
+
+Write \(\phi_k\) for the real normalized Hermite functions,
+\[
+ \phi_k(u)=\pi^{-1/4}(2^kk!)^{-1/2}H_k(u)e^{-u^2/2},
+ \qquad \sum_{k\ge0}H_k(u)t^k/k!=e^{2ut-t^2}.
+\]
+Put \(a=\sqrt2\kappa\), and in the ordered tensor product define
+\[
+ (W_k e_s)_{ij}=\mathbf1_{i+j=s}\sqrt a\,\phi_k(\kappa(i-j)/\sqrt2),\qquad
+ L_{s,k}=a\sum_{m\in\mathbb Z}\phi_k(a(m-s/2))^2.
+\]
+Then \(W_k^* W_k=\operatorname{diag} L_{s,k}\), with just two possible values, indexed by \(s\bmod 2\). Write \(L_s=L_{s,0}\), \(L_-=\min_s L_s>0\), \(L_+=\max_s L_s\).
+The contact \(U=W_0 W_0^*\) has matrix
+\[
+ U_{ij,lm}=\mathbf1_{i+j=l+m}\sqrt{2/\pi}\,\kappa
+   \exp\left[-\frac{\kappa^2}4\{(i-j)^2+(l-m)^2\}\right].
+\]
+This is the projection of \(4\pi\delta^{(2)}\) to the lowest Landau level. Indeed the integral over \(y\) enforces momentum conservation and the remaining Gaussian integral is \(\sqrt{\pi/2}\) times the displayed exponential. We treat both
+\[
+ H=\sum_{e}U_e,\qquad \widehat H=\sum_e P_e,\qquad
+ P=W_0\,\operatorname{diag}(1/L_s)\,W_0^* ,
+\]
+where \(e\) runs over unordered particle pairs. Sum labeled operators before restricting to bosons.
+Equivalently, for bosonic annihilators \(a_j\), using all ordered indices,
+\[
+ Q_s=\sum_{i+j=s}e^{-\kappa^2(i-j)^2/4}a_i a_j,\qquad
+ H=\frac{\kappa}{\sqrt{2\pi}}\sum_s Q_s^\dagger Q_s .
+\]
+The factor includes \(1/2\) for unordered pairs. The sum is understood
+as a bounded positive form on each fixed particle sector.
+
+Write \(D=\sum_{e\cap e'=\varnothing}U_eU_{e'}\), with ordered choices of the two pairs, and define \(\widehat D\) analogously. They are positive. On each \(N\)-particle sector the operators are bounded. The common kernel of \(H\) and \(\widehat H\) consists exactly of states annihilated by every pair fusion \(W_0^*\), equivalently those vanishing on every coincidence diagonal. For this last equivalence, evaluation at coincident points gives Fourier modes labeled by \(s=i+j\) with a common nonvanishing Gaussian in \(x-\kappa s/2\) and coefficient proportional to \((W_0^* f)_s\) for each \(s\). Gaussian evaluation is bounded at fixed position. No finite-support assumption is needed.
+
+For example, writing \(Z_j=e^{\kappa(x_j+iy_j)}\), the Gaussian
+\(e^{-\sum x_j^2/2}\) times
+\(\prod_{i<j}(Z_i-Z_j)^2\) is a normalizable zero mode. Multiplying by
+\(\sum_j Z_j^m\), \(m\in\mathbb Z\), gives a nonzero Laurent-polynomial
+example in total momentum \(N(N-1)+m\).
+
+Gaussian Poisson summation gives, with \(\rho=e^{-\pi^2/(2\kappa^2)}\),
+\[
+ L_s=1+2\sum_{\ell\ge1}(-1)^{s\ell}\rho^{\ell^2}.
+\]
+Throughout, Poisson summation for a Schwartz function follows by
+periodizing it and taking its absolutely convergent Fourier series.
+Consequently \(L_0>L_1=\Lambda=L_->0\) and \(L_1\le1\) by
+alternation. Both the plane limit and the two-particle gap claim
+follow. The original sum for \(\Lambda\) gives the narrow asymptotic
+from \(m=0,-1\), and extends holomorphically to a neighborhood of
+every positive real \(\kappa\) by local uniform convergence.
+
+We use the spectral theorem in the form \(K^2\succeq dK\) if and only if \(K\succeq d(I-\Pi_{\ker K})\) for bounded \(K\succeq0\), \(d>0\). Thus a bound for either Hamiltonian converts to the other using
+\begin{equation}
+ L_-\,\widehat H\preceq H\preceq L_+\,\widehat H .
+ \label{eq:comparison}
+\end{equation}
+
+\section{Exact spectator identities}
+Let \(N=n+2\), \(c_N=\binom N2\), and mark the last two particles. For a bosonic vector \(F\), set \(f=BF=\sqrt{c_N}\,W_0^*F\) on the marked pair. Then \(f\) belongs to
+\(\mathcal A_n=\ell^2(\mathbb Z)\otimes\Sym^n\ell^2(\mathbb Z)\), with marker momentum \(s\) first. Denote the spectator Hamiltonians by \(V,\widehat V\). Counting initial pairs gives \(B^*B=H\), \(B^*VB=D\). Write \(\langle X\rangle_f=\langle f,Xf\rangle\) without normalization.
+For one spectator of index \(j\) and fixed triple momentum \(T=s+j\) put
+\[
+ r_j=h(j-T/3),\qquad h=\sqrt{3/2}\,\kappa .
+\]
+The remaining spectator indices are passive. Single-label
+operators act on the ambient labeled tensor product. Their sums
+preserve spectator symmetry. In each \(T\)-fiber define
+\[
+ E_q^T(j,l)=h\,\phi_q(r_j)\phi_q(r_l),\qquad
+ K_k^T(j,l)=a\,\phi_k\left(-\frac{r_j+2r_l}{\sqrt3}\right)
+                \phi_k\left(-\frac{2r_j+r_l}{\sqrt3}\right).
+\]
+Use \(E_{q,i},K_{k,i}\) for the direct sums acting on the marker and spectator \(i\). The \(E_q^T\) are positive rank-one forms and generally fail to be orthogonal projections. We use their positivity together with the identities below.
+Empty spectator sums are zero, including when \(N=2\).
+\begin{align}
+ E_{1,i} BF&=0,\label{eq:linear}\\
+ \langle H^2\rangle_F
+ &= \left\langle L_s+V+2\sum_i K_{0,i}\right\rangle_f ,\label{eq:raw}\\
+ 0\le X_k(F)&=\left\langle L_{s,k}+\sum_i K_{k,i}\right\rangle_f .
+ \label{eq:star}
+\end{align}
+In \eqref{eq:linear}, the sum against \(\phi_1(r_j)\) after fusion is proportional to the sum of the original triple coefficients times
+\[
+ (j-T/3)\exp\left[-\tfrac{\kappa^2}2
+               \sum_{b\in\{i,j,l\}}(b-T/3)^2\right],\qquad i+j+l=T ,
+\]
+where the three entries are counted with multiplicity. Averaging the linear factor over the three labels gives zero. All sums converge by Cauchy--Schwarz.
+
+For \eqref{eq:raw} expand \(H^2\) into repeated, disjoint and overlapping contacts. The repeated pair gives \(L_s\) by \(W_0^*W_0\). Each spectator overlaps the initial pair in two ways. The common particle has momentum \(T-j-l\), and the two relative coordinates on inserting the pairs are \(\kappa(T-j-2l)/\sqrt2\) and \(\kappa(T-2j-l)/\sqrt2\). This gives the stated kernel and its factor two. For \eqref{eq:star} set
+\[
+ X_k(F)=\tfrac12\sum_{b=1}^N
+       \left\|\sum_{c\ne b}(W_k W_0^*)_{bc}F\right\|^2 .
+\]
+The orientation uses \(b\) first in every term. Expanding gives the same overlap contraction with \(k\) in the inserted pair, and the factor \(1/2\) cancels the two choices of common label. Indeed there are \(N(N-1)\) diagonal terms and
+\(N(N-1)(N-2)\) off-diagonal terms. This proof applies also to odd
+\(k\) in the labeled target.
+
+\subsection{Sampling the oscillator expansion}
+We will use
+\begin{equation}
+ K_{k,i}=\sum_{q\ge0}\ell_{kq} E_{q,i},\qquad
+ \sum_{q\ge0}\ell_{kq}z^q=\frac1{1+z/2}
+       \left(\frac{z+1/2}{1+z/2}\right)^k .
+ \label{eq:exchange}
+\end{equation}
+For completeness, take the orthogonal reflection on the continuous relative coordinates
+\((u,r)\mapsto(u/2-\sqrt3\,r/2,-\sqrt3\,u/2-r/2)\).
+Compress its pullback on \(L^2(\mathbb R^2)\) to \(\phi_k\) in \(u\).
+Changing variables from \(u\) to the second reflected coordinate \(r'\) gives kernel
+\[
+ \tfrac{2}{\sqrt3}\,
+ \phi_k(-(r+2r')/\sqrt3)\phi_k(-(2r+r')/\sqrt3).
+\]
+The joint Gaussian vacuum is fixed, and the creation operators
+\((u-\partial_u)/\sqrt2\) and \((r-\partial_r)/\sqrt2\)
+transform by this same real reflection. Hence total Hermite degree is conserved and the compression is diagonal in \(\phi_q\). Its diagonal entry is the coefficient of \(u^kr^q\) in
+\((u/2-\sqrt3 r/2)^k(-\sqrt3 u/2-r/2)^q\), namely
+\[
+ \ell_{kq}=(-1)^q2^{-k-q}\sum_{j=0}^{\min(k,q)}
+                 (-3)^j\binom kj\binom qj .
+\]
+The binomial series gives \eqref{eq:exchange}. For fixed \(k\) the coefficients decay geometrically times a polynomial, so the expansion is pointwise by uniform convergence and continuity. Multiplying the kernel by \(h\) and sampling at \(r_j,r_l\) gives exactly \(K_k^T\), since \(2h/\sqrt3=a\). In particular \(\ell_{0q}=(-1/2)^q\).
+
+Here and below the infinite identities hold at each fixed particle number. For a smooth integrable density with integrable derivative the error of any shifted lattice quadrature of spacing \(b\) is bounded by \(b\) times the integral of the absolute derivative, by comparing each sample to its cell. For \(\phi_q^2\) that integral is bounded by \(2\|\phi'_q\|_2\le 2\sqrt{2q+1}\) by the oscillator ladder formulas. This also bounds the supremum of \(\phi_q^2\). In particular
+\(\|E_{q,i}\|\le1+2h\sqrt{2q+1}\), and \(L_{s,k}\le1+2a\sqrt{2k+1}\).
+For the double series below, \(|\ell_{kq}|\le1\) by unitary compression, and Cauchy's estimate in \eqref{eq:exchange} on \(|z|=3/2\) gives \(|\ell_{kq}|\le 4\cdot8^k(2/3)^q\). Splitting the \(q\)-sum at \(12(k+1)\) makes \(\sum_q(1+q)|\ell_{kq}|\) at most polynomial in \(k\). This justifies all exchanges of sums for the polynomial times \(2^{-k}\) weights used below.
+
+\subsection{Occupations from a coherent orbital}
+For an integer \(p\ge0\), \(x\in\mathbb R\), \(0\le\theta<2\pi\), put
+\[
+ g_{x,\theta}(j)=\sqrt\kappa\,e^{ij\theta}\phi_0(\kappa j-x),\qquad
+ m_{x,\theta}(s)=2^{1/4}e^{is\theta}\phi_p(\kappa s/\sqrt2-\sqrt2 x).
+\]
+Write \(d\mu=dx\,d\theta/(2\pi)\). Then \(\int |m\rangle\langle m|d\mu=I\).
+Gaussian Poisson summation gives
+\[
+ \|g_{x,\theta}\|^2\le A_\kappa=
+ 1+2\sum_{\ell\ge1}\exp(-\pi^2\ell^2/\kappa^2).
+\]
+For \(e=g/\|g\|\), the product \(e\otimes e\) is in the contact space, by completing the squares at fixed total index. Consequently the occupation \(n_e=\sum_i |e\rangle\langle e|_i\) satisfies
+\(\binom{n_e}2\preceq\widehat V\), and \(n_e\preceq I+\widehat V\) by its integer spectrum. This gives the full-space estimate
+\begin{equation}
+ \sum_i\!\int |m\rangle\langle m|\otimes |g\rangle\langle g|_i\,d\mu
+ =\sum_{q=0}^p b_{p,q}\sum_i E_{q,i}
+ \preceq A_\kappa(I+V/L_-).
+ \label{eq:coherent}
+\end{equation}
+Here \(b_{p,q}=\tfrac23\binom pq\,2^{p-q}/3^p\) for \(0\le q\le p\)
+and zero above \(p\). To verify the equality, integration over \(\theta\) fixes \(T\). In orthogonal common and relative coordinates \(c=(\kappa T-3x)/\sqrt3\), \(r=r_j\), the marker argument is \((\sqrt2 c-r)/\sqrt3\). The same creation-operator rule now gives
+\[
+ \phi_p\left(\frac{\sqrt2 c-r}{\sqrt3}\right)
+ \phi_0\left(\frac{c+\sqrt2 r}{\sqrt3}\right)
+ =\sum_{q=0}^p\sqrt{\binom pq}\,
+   \frac{2^{(p-q)/2}(-1)^q}{3^{p/2}}\phi_{p-q}(c)\phi_q(r).
+\]
+Integration in \(c\) kills cross entries and leaves the squared binomial amplitudes. The prefactor is \(\sqrt2\kappa/\sqrt3=2h/3\). The positive integral is understood weakly. The bound follows first
+on finite-support inputs and extends by continuity to arbitrary
+entangled inputs. Indeed the occupation inequality applies after
+contracting the marker against each \(m\), and integration uses the
+marker resolution. No bound on individual occupations enters.
+
+\section{A degree-six wide-cylinder certificate}
+\label{sec:wide-six}
+
+Use \(S_q=\sum_i E_{q,i}\) and write
+\(\mathcal L_k(z)=\sum_q\ell_{kq}z^q\) as in \eqref{eq:exchange}.
+For each marker parity define
+\[
+ d_s=L_{s,0}-\sum_{k\ge0}t_k L_{s,k}-w A_\kappa .
+\]
+Choose the coherent level and the weights for \eqref{eq:star}
+and \eqref{eq:coherent} by
+\[
+ p=9,\quad w=\frac{8}{35},\quad
+ t_k=2\delta_{k0}+2^{-k}G(k),
+ \quad G(k)=\frac{(k-1)(k-7)(k-8)(k-14)(k-15)(k+3)}{17640}.
+\]
+Every \(t_k\) is nonnegative. Indeed \(G(0)=-2\), and each of the two
+consecutive-root quadratics is nonnegative on integer \(k\).
+For \(r_q=2\ell_{0q}-\sum_k t_k\ell_{kq}+w b_{p,q}\),
+substitution gives the following decomposition of \eqref{eq:raw} using \eqref{eq:star}.
+\begin{align}
+ \langle H^2\rangle_F
+ &=\langle d_s+(1-w A_\kappa/L_-)\, V\rangle_f
+       +\sum_k t_k X_k(F)+\sum_q r_q\langle S_q\rangle_f \nonumber\\
+ &\qquad +w\left\langle A_\kappa(I+V/L_-)-\sum_q b_{p,q}S_q\right\rangle_f .
+ \label{eq:assembly}
+\end{align}
+We first check the signs in the oscillator sum, then bound the two
+coefficients in the first expectation.
+\paragraph{Angular coefficients.}
+The Newton coefficients $a_j=(\Delta^jG)(0)$, in increasing order, are
+\[
+ (a_0,\ldots,a_6)=(-98,98,-33,-9,17,-9,2)/49 .
+\]
+The Newton expansion \(G(k)=\sum_{j=0}^6a_j\binom kj\) and binomial series give
+\[
+ \sum_q r_qz^q=2\mathcal L_0(z)-\sum_k t_k \mathcal L_k(z)+w\sum_q b_{p,q}z^q
+ =w\frac23\left(\frac{2+z}{3}\right)^p
+ -\frac43\sum_{j=0}^6 a_j\left(\frac{1+2z}{3}\right)^j .
+\]
+Indeed, summing the $j$th Newton term uses
+$\sum_{k\ge0}\binom kj u^k=u^j/(1-u)^{j+1}$ at $u=(z+1/2)/(2+z)$. In ascending powers of $z$ the numerator coefficients of the right side, with common denominator $14467005$, are
+\[
+ 27281984,\ -19428192,\ 6399936,\ 1632,\ 36864,\ 484992,\ 6144,\ 16128,\ 2016,\ 112 .
+\]
+All higher coefficients vanish. The only negative coefficient
+is at \(q=1\), and \(S_1 f=0\) by \eqref{eq:linear}. At zero reciprocal lattice vector the margin is
+\[
+ \gamma=1-w-\sum_{k\ge0}t_k=1-w-\left(2+2\sum_{j=0}^6a_j\right)
+ =\frac{19}{245} .
+\]
+
+\paragraph{Poisson sum with the full Hermite tail.}
+In the Fourier convention $\widehat f(\xi)=\int e^{-i\xi u}f(u)\,du$,
+\[
+ \widehat{|\phi_k|^2}(\xi)=e^{-\xi^2/4}\mathsf L_k(\xi^2/2),
+\]
+where $\mathsf L_j(y)=\sum_i\binom ji(-y)^i/i!$ is the ordinary Laguerre polynomial. For example, summing in $k$ with weight $z^k$ reduces this identity by Mehler's formula~\cite{mehler} to the Fourier transform of
+$[\pi(1-z^2)]^{-1/2}\exp[-(1-z)u^2/(1+z)]$.
+From the finite formula,
+\(\sum_{k\ge0}z^k\mathsf L_k(y)=(1-z)^{-1}e^{-yz/(1-z)}\).
+Differentiating \(j\) times at \(z=1/2\), or taking the coefficient
+of \(u^j\) at \(z=(1+u)/2\), gives
+\[
+ \sum_{k\ge0}\binom kj2^{-k}\mathsf L_k(y)=2e^{-y}\mathsf L_j(2y).
+\]
+The diagonal combination $|\phi_0|^2-\sum_k t_k|\phi_k|^2$ is Schwartz. The generating function above and its first six $z$-derivatives at $1/2$ are Gaussians times polynomials. Indeed \(t_k\le C(3/4)^k\), so the Mehler kernel at \(3/4\)
+dominates both the integral and the lattice sum up to a constant. Therefore, with $X=2\pi^2/\kappa^2$,
+\begin{align*}
+ d_s&=\gamma-2\sum_{l\ge1}\cos(\pi ls)\,J(l^2X)
+               -2w\sum_{l\ge1}e^{-l^2X/2},\\
+ J(x)&=e^{-x/4}+2e^{-3x/4}P(x),\\
+ P(x)&=\sum_{j=0}^6a_j\mathsf L_j(x)
+ =\frac{x^6-9x^5+30x^4-540x^3-3240x^2-14400x-11520}{17640}.
+\end{align*}
+This expression accounts for every oscillator level and every reciprocal lattice vector.
+
+\paragraph{Scalar bounds.}
+Suppose \(\kappa^2\le1.456\). Then \(X\ge h_0=13.55\)
+by \(\pi>3.1415\). Set \(v_j=[y^j]P(h_0+y)\), with \(v_7=0\).
+Binomial expansion gives \(v_j>0\) for \(0\le j\le6\),
+\(v_0<53.56\), and the following integer upper bounds.
+\[
+\begin{array}{c|rrrrrrr}
+j&0&1&2&3&4&5&6\\\hline
+4\cdot 2^j j! v_j&215&510&526&374&190&63&11\\
+8\cdot 2^j j![(j+1)v_{j+1}-3v_j/4]&188&-238&-414&-370&-221&-83&-15
+\end{array}
+\]
+The exponential series through degree eleven gives
+\(e^{h_0/4}>29.58\), so every entry is below \(e^{h_0/2}\).
+Comparison of coefficients in \(y\ge0\) therefore proves
+\[
+ 0\le4P(u)\le e^{u/2},\qquad
+ 8(P'(u)-3P(u)/4)\le e^{u/2}\quad (u=h_0+y).
+\]
+Thus \(J\) is decreasing with \(0\le J(u)\le(3/2)e^{-u/4}\).
+In particular,
+\[
+ J(h_0)<1/29.58+2(53.56)/29.58^3<.03795 .
+\]
+For both parities it follows that
+\begin{align*}
+ d_s&\ge\gamma-2J(h_0)
+       -\frac{3e^{-h_0}}{1-e^{-5h_0/4}}
+       -\frac{2w e^{-h_0/2}}{1-e^{-3h_0/2}}
+ \\ &>\frac{19}{245}-2(.03795)-.000004-.000523>.0011 .
+\end{align*}
+The denominators use \(l^2\ge4+5(l-2)\) for \(l\ge2\) and
+\(l^2\ge1+3(l-1)\) for \(l\ge1\). All numerical bounds here use
+only \(e^{h_0/4}>29.58\). The same estimates give
+\[
+ |L_s-1|\le\frac{2e^{-h_0/4}}{1-e^{-3h_0/4}}<.07,\qquad
+ w A_\kappa\le w+.000523<.23 .
+\]
+In particular \(w A_\kappa/L_-<1/4\). Using the signs just proved
+in \eqref{eq:assembly}, and \(B^*VB=D\), we conclude
+\begin{equation}
+ H^2\succeq \tfrac{11}{10000}H+\tfrac34 D
+        \qquad(\kappa^2\le1.456).
+ \label{eq:wide-final}
+\end{equation}
+One can replace \(11/10000\) here by \(\min_s d_s\),
+which tends to \(19/245\) as \(\kappa\downarrow0\).
+
+\section{A direct comparison for narrow cylinders}\label{sec:narrow}
+We now assume
+\[
+ x=e^{-\kappa^2}\le b=\frac7{30},\qquad t=x^{1/4},\qquad
+ p_s=s\bmod 2\in\{0,1\}.
+\]
+Here \(x\) denotes the Gaussian parameter. Define
+\[
+ A_s=(1+p_s)t^{2p_s},\qquad
+ z_p=\sum_{r\equiv p\ (2)}t^{2(r^2-p)},\qquad
+ \lambda_p=\frac{z_p}{1+p}.
+\]
+The rescaled pair insertion \(W'e_s\) has entries
+\(\mathbf1_{i+j=s}t^{(i-j)^2}/\sqrt{A_s}\).
+Let \(U'=W'W'^*\) and use primes for the associated
+Hamiltonian, spectator contact, disjoint-contact sum and extraction.
+In particular \(B'=\sqrt{c_N}\,(W')^*\) on the marked pair,
+\(B'^*B'=H'\) and \(B'^*V'B'=D'\). The reason for this choice is that the linear constraint below has monomial coefficients. The elementary bounds
+\begin{equation}
+ 1\le\lambda_p\le1+3x^2,\qquad z_0\ge1+2x^2,\qquad z_1\ge2
+ \label{eq:prices-z}
+\end{equation}
+follow by summing geometric majorants in \(z_0=1+2\sum_{j\ge1}x^{2j^2}\),
+\(z_1=2\sum_{j\ge0}x^{2j(j+1)}\).
+Indeed \(\lambda_0-1\le2x^2/(1-x^6)\) and
+\(\lambda_1-1\le x^4/(1-x^8)\).
+On pair sum \(s\), \(U'=\lambda_{p_s}P\) and \(U=\sqrt{2/\pi}\,\kappa A_s U'\).
+
+\subsection{Local matrix and exact constraint}
+Use \(f=B'F\) in this section. In the one-spectator fiber \(T=s+j\) let
+\[
+ X=3j-T=2j-s,\quad p_X=X\bmod2=p_s,\qquad
+ y_X=\frac{f_{s,j}}{\sqrt{1+p_X}} .
+\]
+Here \(X\) runs through a single residue class modulo three. Write
+\begin{equation}
+ E(X,Y)=\frac{5X^2+8XY+5Y^2}{36}-\frac{p_X+p_Y}{4},
+ \qquad M_{XY}=2x^{E(X,Y)} .
+ \label{eq:thin-M}
+\end{equation}
+In fact \(4E(X,Y)=((2X+Y)/3)^2+((X+2Y)/3)^2-p_X-p_Y\), an integer multiple of four which is nonnegative by parity. The same labeled-pair count as in \eqref{eq:raw} gives
+\begin{equation}
+ \langle(H')^2\rangle_F=\langle\lambda_{p_s}+V'\rangle_f
+    +\sum_i\sum_{T,\mathrm{rest}}\langle y,M y\rangle .
+ \label{eq:thin-square}
+\end{equation}
+Indeed each exchanged pair gives a product of two insertion amplitudes, and the two factors \(t^{p_X},t^{p_Y}\) in their denominators account for the last term of \(E\).
+The physical moment \eqref{eq:linear} becomes
+\begin{equation}
+ \sum_{X\equiv-T\ (3)} X(1+p_X)t^{X^2/3+p_X}\,y_X=0 .
+ \label{eq:thin-moment}
+\end{equation}
+In fact \(BF=(\sqrt{2/\pi}\,\kappa A_s)^{1/2}B'F\)
+at marker \(s\). The triple Gaussian supplies \(e^{-r_j^2/2}=t^{X^2/3}\).
+
+\subsection{Controlling diagonal terms by occupations}
+For \(p=0,1\) use weights \(c_{p\ell}\) from this table, splitting each weight equally between the two signs.
+\[
+\begin{array}{c|rrrrr}
+ &4&5&6&8&9\\\hline
+ p=0 &.680&.220&0&.075&0\\
+ p=1 &0&.800&.160&0&.015
+\end{array}
+\]
+With \(U_0^{\rm bd}=1.48,\ U_1^{\rm bd}=2.11\), put
+\begin{align}
+ h_X&=\sum_\ell\frac{c_{p_X\ell}}{2U^{\rm bd}_{\epsilon}}
+                x^{\lfloor(|X|-\ell)^2/4\rfloor},
+       \qquad \epsilon=(p_X+\ell)\bmod 2,\nonumber\\
+ \tau_X&=.003\cdot 2^{10-|X|}\,\mathbf1_{\{|X|\ge10\}},\qquad
+ d_X=z_{p_X}h_X+\tau_X .\label{eq:diag}
+\end{align}
+All finite decimals in this proof denote rationals. We claim that the total diagonal cost of \(d_X\) in \eqref{eq:thin-square} is at most
+\begin{equation}
+ \sum_i\sum_{T,\mathrm{rest}}\sum_X d_X|y_X|^2
+ \le .99\,\langle\lambda_{p_s}+V'\rangle_f .
+ \label{eq:total-cost}
+\end{equation}
+
+To prove this let \(\xi\) be an integer or half-integer and take the unit coherent orbital with coefficients
+\(e^{ij\theta} t^{2(j-\xi)^2}/\sqrt{S_\xi}\) where
+\(S_\xi=\sum_j t^{4(j-\xi)^2}\).
+Writing \(\epsilon=2\xi\bmod 2\), we have \(S_\xi/t^\epsilon\le U_\epsilon^{\rm bd}\), since the two sums are
+\(1+2\sum_{m\ge1}x^{m^2}\) and \(2\sum_{m\ge0}x^{m(m+1)}\).
+At \(b=7/30\) the first has upper bound \(1+2b+2b^4/(1-b^5)\) and the second \(2+2b^2+2b^6/(1-b^6)\).
+For its occupation \(n_\xi(\theta)\) use \(n_\xi\le I+\binom{n_\xi}2\) and average over phase. At any pair sum \(r\), the phase-averaged doubled orbital projection equals
+\[
+ \frac{t^{2(r-2\xi)^2} A_r}{S_\xi^2}\,U' .
+\]
+This follows by multiplying the two orbital coefficients and completing the square. At integer centers the ratio is at most \((1+2x)^{-2}\) because \(A_r\le1\). At half-integer centers its numerator is at most \(2t^2\) and its denominator at least \(4t^2\). Both bounds are at most \((1+3x^2)^{-1}\). Thus for the ordinary orbital occupations \(n_j\),
+\[
+ \sum_j \frac{t^{4(j-\xi)^2}}{S_\xi} n_j
+ \preceq I+\frac{V'}{1+3x^2}.
+\]
+For fixed marker \(s\) use centers \(\xi=(s\pm\ell)/2\), retaining just the nearer sign at each index. The nearest sign gives
+\(t^{(|2j-s|-\ell)^2}/S_\xi
+\ge x^{\lfloor(|2j-s|-\ell)^2/4\rfloor}/U^{\rm bd}_\epsilon\)
+since the square is congruent to \(\epsilon\) modulo four.
+Summing over both centers with weights \(c_{p_s\ell}/2\)
+and then over \(\ell\) bounds \(\sum_j h_{2j-s} n_j\) by
+\(.975(I+V'/(1+3x^2))\). In addition \(n_j\preceq1.48(I+V'/(1+3x^2))\) by the integer center \(j\). For each \(s\),
+\(\sum_j \tau_{2j-s}\le 2\cdot.003/(1-1/4)=.008\).
+For each \(s\) we therefore have the operator bound
+\[
+ \sum_j\frac{d_{2j-s}}{1+p_s}n_j
+ \preceq \lambda_{p_s}\sum_j(h_{2j-s}+\tau_{2j-s})n_j
+ \preceq .99(\lambda_{p_s}I+V'),
+\]
+since \(.975+1.48\cdot.008<.99\) and \(\lambda_{p_s}\le1+3x^2\).
+Taking expectations in the marker slices of \(f\) gives
+\eqref{eq:total-cost}, because \(n_j\) counts spectator labels of index \(j\).
+
+It remains to prove the following constrained quadratic inequality in each residue class.
+\begin{equation}
+ \langle y,M y\rangle+\sum_X d_X|y_X|^2\ge0
+ \qquad\text{whenever \eqref{eq:thin-moment} holds}.
+ \label{eq:thin-target}
+\end{equation}
+The matrices and the moment coefficients are real, so it suffices to work with real vectors. Reflection \(X\mapsto-X\) reduces the question to the classes \(0,-1\). All Gaussian kernels below have absolutely summable entries at each fixed parameter, and the moment defines a bounded functional. The argument applies to square-summable vectors by continuity, or by truncating and adjusting one fixed nonzero index to restore the moment equation. For clarity, the row test used below is
+\(2|u v|\le u^2+v^2\). A real symmetric matrix with nonnegative
+diagonal dominating the absolute off-diagonal row sums is positive
+semidefinite.
+
+\paragraph{Useful tail estimate.}
+In any row of \(M\) the exponent can be written
+\[
+ E(X,Y)=X^2/20+(5/36)(Y+4X/5)^2-(p_X+p_Y)/4.
+\]
+For \(Y\) in steps of three its second difference is \(5/2\pm1/2\). Hence any integer exponent occurs at most twice. For \(m=|X|\ge12\) the absolute row sum is bounded by
+\begin{equation}
+ \frac{4b^{\lceil m^2/20-1/2\rceil}}{1-b}
+ <.001\cdot 2^{10-m}.
+ \label{eq:tail-bound}
+\end{equation}
+The inequality starts at \(m=12\) and each subsequent increase of \(m\) raises the exponent by at least one.
+
+\subsection{The class \texorpdfstring{\(X\equiv0\bmod3\)}{X = 0 mod 3}}
+Use \(X=3j\) and \(p_j=j\bmod2\). On reflection-even vectors the exchange is positive semidefinite, since
+its kernel is a positive diagonal congruence of $x^{2jk}$, whose
+even part is $\cosh(2\log(x)jk)$. Its power series there is a sum
+of positive rank-one forms. Work in the reflection-odd orthonormal
+basis \((\delta_{3j}-\delta_{-3j})/\sqrt2\), \(j\ge1\). The exchange matrix is $-A$, where
+\[
+ A_{jk}=2(1-x^{4jk})x^{e(j,k)},\qquad
+ e(j,k)=(5j^2+5k^2-8jk-p_j-p_k)/4 .
+\]
+Writing \(u_j\) for the odd coordinates,
+\eqref{eq:thin-moment} eliminates $u_1=-\sum_{j\ge2}v_j u_j$ with
+\[
+ v_j=\tfrac12j(1+p_j)x^{(3j^2+p_j-4)/4}.
+\]
+In particular $v_2=x^2$ and $v_3=3x^6$. The remaining exchange has entries
+\[
+ B_{jk}=-A_{jk}+v_j A_{1k}+v_k A_{1j}-v_jv_k A_{11},\qquad j,k\ge2 .
+\]
+We discard the nonnegative diagonal term at the eliminated coordinate.
+It suffices to cover each absolute row sum of $B$ by the retained diagonal term.
+
+For $(j,k)=(2,2),(2,3)$ the corrections to $-A_{jk}$ are respectively
+$2x^4(1+x^4-2x^8)$ and $2x^8(1+3x^4-3x^8-x^{12})$.
+Both are nonnegative. The second parenthesis is
+$(1-x^4)(1+4x^4+x^8)$. They are at most $2x^2$ and $2x^4$,
+respectively, giving $|B_{22}|\le2x^2$, $|B_{23}|\le2x^4$.
+Also $|B_{33}|\le 2x^4+30x^{12}$ directly.
+For $k\ge4$, the exponents $e(1,k),e(2,k),e(3,k)$ begin at
+$13,9,7$ and increase by at least one each step. Thus
+$\sum_{k\ge4}A_{ik}\le3x^{13},3x^9,3x^7$ for $i=1,2,3$, respectively.
+Starting at $v_4=2x^{11}$ the ratios are bounded by $3x^6$,
+so $\sum_{k\ge4}v_k\le3x^{11}$. For \(j=2,3\) the tail beyond column three costs at most
+\[
+ \sum_{k\ge4} A_{jk} + 3v_jx^{13}+3x^{11}(A_{1j}+2v_j).
+\]
+The complete absolute row sums at
+$j=2,3$ are therefore at most
+\[
+ 2x^2+2x^4+3x^9+15x^{13},
+ \qquad 4x^4+30x^{12}+3x^7+33x^{17}.
+\]
+The retained entries \(d_6,d_9\) are at least
+$(.22/4.22+.755x/2.96)(1+2x^2)$ and $.015/1.48+.16x^2/2.11$.
+For a short rational check, divide by $x^2$ and $x^4$ respectively.
+The two lower bounds divided by these powers decrease on $(0,b]$ and
+exceed $2.25$ and $4.80$ at $b$. The divided row sums increase there
+and remain below $2.11$ and $4.04$.
+
+For \(j\ge4\), \(\sum_{k\ge2}A_{jk}\le .001\cdot 2^{10-3j}\)
+by \eqref{eq:tail-bound} applied to \(X=3j\) and the opposite
+indices \(Y=-3k\).
+Since $\sum_{k\ge2}v_k\le2x^2$, $\sum_{k\ge2}A_{1k}\le3x^2$ and
+\[
+ A_{1j}/v_j\le \frac{4}{j(1+p_j)}
+     x^{((j-2)^2-p_j)/2}\le1\quad (j\ge4),
+\]
+the absolute row sum of all correction terms is at most
+$9b^2 j b^{(3j^2-4)/4}$. At \(j=4\) the latter is \(36 b^{13}<.002\cdot 2^{10-12}\).
+It decreases by a factor of at least eight each step, so the term
+\(\tau_{3j}=.003\cdot 2^{10-3j}\) covers the entire remaining row.
+This proves \eqref{eq:thin-target} in the zero class.
+\subsection{The class \texorpdfstring{\(X\equiv-1\bmod3\)}{X = -1 mod 3}}
+The two central indices are \(-1,2\). On the remaining set
+\(\mathcal J=\{-4,5,-7,8,-10,11,\ldots\}\) define the real columns
+\[
+ A_X=M_{-1,X},\qquad B_X=M_{2,X},\qquad
+ v_X=-\tfrac12 X(1+p_X)x^{(X^2-1)/12+(p_X-1)/4},\qquad
+ S=2v+A+B .
+\]
+These capitals denote local columns only. The moment gives
+\(y_2=y_{-1}+v^{\mathsf T}y_{\mathcal J}\).
+Drop the nonnegative central terms \(d_{-1},d_2\) and the diagonal exchange at \(2\).
+The other central entries are \(M_{-1,-1}=M_{-1,2}=2\). After substitution the part depending on \(u=y_{-1}\) is
+\(6u^2+2uS^{\mathsf T}y_{\mathcal J}\). Completing its square leaves the following lower matrix, to which the entries \(d_X\) are still to be added.
+\begin{equation}
+ R=M_{\mathcal J}^{\rm off}+vB^{\mathsf T}+Bv^{\mathsf T}
+                       -SS^{\mathsf T}/6 .
+ \label{eq:reduced}
+\end{equation}
+Here we also dropped the nonnegative diagonal of \(M_{\mathcal J}\).
+Set \(z=x/b\le1\). The first four rows \(a,b',c,d\) of \(\mathcal J\) mean \(-4,5,-7,8\), respectively.
+
+\smallskip
+\noindent\emph{Tail charges.}
+On these four rows the input data for \eqref{eq:reduced} are
+\[
+\begin{array}{c|rrrr}
+ &a&b'&c&d\\\hline
+ v&2x&-5x^2&7x^4&-4x^5\\
+ A&2x^3&2x^2&2x^8&2x^7\\
+ B&2x&2x^6&2x^4&2x^{13}
+\end{array}
+\]
+For \(Y\in\mathcal J\), \(m=|Y|\ge10\), let \(u_m=2^{10-m}\).
+Then
+\[
+ |v_Y|\le .00005 z^2u_m,\qquad
+ A_Y+B_Y\le .000002 z^2u_m .
+\]
+Indeed the first two magnitudes for \(v\) are \(5x^8,11x^{10}\). Thereafter the exponent increases by at least two per step
+and the absolute prefactor grows by at most three. Since \(3b^2<1/4\)
+and the index magnitude rises by at most two per step, this suffices. For \(A+B\), at \(m=10\) the two powers are \(16,10\), at \(11\) they are \(14,22\), and at \(m\ge13\) both exponents are at least \(m\), by \eqref{eq:thin-M}. Here \(4b^{13}<.000002/8\) and
+\(b<1/2\). These bounds and the four displayed rows give
+\(\|v\|_1<.8,\ \|B\|_1<.5,\ \|S\|_1<2.2\).
+The correction to \(M^{\rm off}_{\mathcal J}\) in tail row \(Y\) thus costs in absolute row sum at most
+\[
+ (.00005\cdot.5+.000002\cdot.8+.000102\cdot2.2/6)z^2u_m
+ <.000065z^2u_m.
+\]
+In row \(X=-10\) the exponent is five at \(Y=8\) and at least six elsewhere. In row \(X=11\) all exponents are at least six. These minima follow by testing the lattice points next to
+\(-4X/5\) in the completed square. Each exponent occurs
+at most twice by strict convexity. Thus these raw rows cost at most \(2b^5+4b^6/(1-b)<.00223\) and \(4b^6/(1-b)<.00085\). With \eqref{eq:tail-bound}, all tail rows including the corrections are covered by \(\tau_Y=.003u_m\). In any of the four retained rows the raw sum against the tail is at most \(.00223 z^2\) by the same exponent count, since exponent five can occur only at \(Y=-10\). The correction costs at most \(.00013z^2\) by summing the tail-row estimates. Using \(2|uv|\le u^2+v^2\) on all entries touching the tail, we need only subtract \(.0024z^2\) on each of the four retained diagonals.
+
+\smallskip
+\noindent\emph{Four scalar row tests.}
+For the four remaining indices let
+\(D_z=\operatorname{diag}(\sqrt z,1,\sqrt z,1)\).
+After subtracting the tail charges, the matrix \(R+\operatorname{diag}d_X\) on these indices has diagonal entries at least those of \(D_z C D_z\) and off-diagonal moduli at most the opposite of its off-diagonal entries, where
+\[
+ C=10^{-3}\begin{pmatrix}
+ 406&-444&-1.6&-6\\
+ -444&579&-111&-.5\\
+ -1.6&-111&200&-25.5\\
+ -6&-.5&-25.5&25
+ \end{pmatrix}.
+\]
+We give details for checking this small constant matrix.
+In order \(ab',ac,ad,b'c,b'd,cd\), the raw off-diagonal powers \(E\) are
+\(1,15,4,2,21,3\).
+The two entries requiring cancellation with a leading term are
+\begin{align*}
+ R_{aa}&=2x^2-4x^4-\tfrac23 x^6\ \ge .0969z^2,\\
+ R_{ab'}&=2x-2x^3+\tfrac83 x^5+2x^7-\tfrac23x^9
+           \ \in [0,.444\sqrt z].
+\end{align*}
+For the second upper bound omit the last term and divide by \(\sqrt z\). The result increases up to \(z=1\) since \(5b^2<1\).
+For all other entries the table gives upper bounds for
+\(\sum_n |[x^n]R_{ij}|b^n\). Every power there is at least two,
+so multiply each bound by \(z^2\).
+\[
+\begin{array}{c|rrrrrrrr}
+ ij&ac&ad&b'c&b'd&cd&b'b'&cc&dd\\\hline
+ \text{bound}&.0016&.006&.111&.0005&.0255&.032&.00014&.000006
+\end{array}
+\]
+These eight entries use just the three input rows above and
+\(R_{ij}=2(1-\delta_{ij})x^{E(i,j)}+v_iB_j+B_iv_j-S_i S_j/6\).
+For ease of checking, the following are the expanded entries multiplied
+by three, in the same order.
+\begin{align*}
+ 3R_{ac}&=6x^5-16x^7-6x^9-2x^{11}+6x^{15},\\
+ 3R_{ad}&=6x^4+2x^8-2x^{10}+6x^{14}-2x^{16},\\
+ 3R_{b'c}&=6x^2+34x^6+34x^{10}-2x^{14},\\
+ 3R_{b'd}&=-32x^7+8x^9-16x^{11}-2x^{13}-22x^{15}-2x^{19}+6x^{21},\\
+ 3R_{cd}&=6x^3+40x^9-16x^{11}+8x^{13}-2x^{15}+26x^{17}-2x^{21},\\
+ 3R_{b'b'}&=-32x^4-44x^8-2x^{12},\\
+ 3R_{cc}&=-44x^8-32x^{12}-2x^{16},\\
+ 3R_{dd}&=-32x^{10}+16x^{12}-2x^{14}-32x^{18}-4x^{20}-2x^{26}.
+\end{align*}
+For the four diagonal entries, keeping only the indicated terms of \eqref{eq:diag} gives
+\begin{align*}
+ d_a&\ge (.68/2.96+.22/4.22)(1+2x^2),&
+ d_{b'}&\ge .8/1.48+.16/2.11,\\
+ d_c&\ge .16/2.11+.815x/1.48,&
+ d_d&\ge (.075/2.96)(1+2x^2).
+\end{align*}
+For \(a\) the lower bound after adding \(R_{aa}\) and subtracting \(.0024 z^2\) has the form \(p+qz^2\) with \(p>q>0\), so it is at least \((p+q)z\). For \(c\) use \(z^2\le z\), and for \(d\) the positive \(x^2\) term covers both losses. These substitutions prove the stated diagonal estimates.
+
+Finally
+\[
+ 1000\, C(112,100,71,104)^{\mathsf T}
+       =(334.4,239,268.8,67.5)^{\mathsf T}.
+\] Congruence by \(\operatorname{diag}(112,100,71,104)\) makes \(C\) strictly diagonally dominant with positive diagonal. Thus \(C\) is positive definite. Comparing on the componentwise absolute values of \(D_z y\) proves \eqref{eq:thin-target} on this residue class.
+
+\section{From the two estimates to the gap}
+On the narrow branch \(x=e^{-\kappa^2}\le7/30\),
+combining \eqref{eq:thin-square}, \eqref{eq:total-cost} and
+\eqref{eq:thin-target} gives
+\[
+ \langle(H')^2\rangle_F\ge .01\langle\lambda_{p_s}+V'\rangle_{B'F}
+                 \ge .01\langle H'+D'\rangle_F .
+\]
+All three Hamiltonians have the same kernel, and
+\[
+ H\succeq \sqrt{8/\pi}\,\kappa e^{-\kappa^2/2}H',\qquad
+ \widehat H\succeq(1+3b^2)^{-1}H',
+\]
+because \(2t^2\le1\) and \eqref{eq:prices-z} holds. Thus on the
+common kernel complement the respective gap bounds are
+\(.01\sqrt{8/\pi}\,\kappa e^{-\kappa^2/2}\) and
+\(.01/(1+3b^2)\). The first is at least
+\(.01\Lambda/(1+3b^2)\), since
+\(L_1=\sqrt{8/\pi}\,\kappa e^{-\kappa^2/2}\lambda_1\).
+Here \(1+3b^2<1.2\).
+
+On the wide branch \(\kappa^2\le1.456\), \eqref{eq:wide-final}
+gives a physical gap of at least \(11/10000\). By
+\eqref{eq:comparison} the projector gap is at least
+\(11/(10000 L_+)>1/1000\) since \(L_+<1.07\).
+Since \(\Lambda\le1\), these estimates give \eqref{eq:main} wherever the two branches apply.
+There is overlap because \(e^{1.456}>30/7\), already by the
+exponential series through degree seven. The elementary bound follows
+on the wide branch from \(1+\kappa^2\le e^{\kappa^2}\) and on the
+narrow branch from \(\kappa>1\) and \(\sqrt{1+\kappa^2}\le\sqrt2\kappa\).
+All comparisons were made on the common kernel complement before
+returning to the squared inequalities. This avoids squaring an order
+relation between noncommuting operators. Total orbital momentum is
+conserved in every pair contraction, so the conclusions restrict to
+each sector. This proves Theorem~\ref{thm:main}.\hfill\(\square\)
+
+\paragraph{Verification and scope.}
+Every finite decimal used as a bound is rational. The optional
+standard-library script \texttt{verify.py} recomputes the arithmetic
+of the two comparisons with rational numbers. The argument requires
+no spectral truncation, numerical diagonalization, optimization output
+or interpolation in the radius. In particular, both estimates hold for
+arbitrary sequences of finite particle numbers at fixed circumference.
+This draft was developed and checked with AI assistance. It has not
+undergone external peer review or formal proof-assistant verification.
+
+\begin{thebibliography}{9}
+\bibitem{release}
+A. Seidel and X. Tang, \emph{Spectator methods for Laughlin spectral gaps},
+\href{https://github.com/aseidelusa/laughlin-spectator-formalism/releases/tag/v0.4-draft}{v0.4-draft},
+5 December 2026. See the supplied bosonic analytic manuscript,
+\emph{The bosonic Laughlin gap on the plane and the sphere},
+Sections II--III, for the planar construction.
+
+\bibitem{shen}
+X. Shen (curator), \emph{The bosonic Laughlin spectral gap, a candidate proof},
+\href{https://github.com/Shencongli/bosonic-laughlin-spectral-gap/releases/tag/v0.1}{v0.1}.
+Attribution follows the discussion of coherent occupations in~\cite{release}.
+
+\bibitem{orbital}
+S. Warzel and A. Young, \emph{A bulk spectral gap in the presence
+of edge states for a truncated pseudopotential},
+\href{https://doi.org/10.1007/s00023-022-01210-z}{Ann. Henri Poincar\'e \textbf{24} (2023), 133--178},
+Eq.~(1.1) for the orbital convention. No truncated-model gap estimate
+is used here.
+
+\bibitem{mehler}
+NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/18.18.E28}{Eq.~18.18.28}, Mehler's formula.
+\end{thebibliography}
+\end{document}

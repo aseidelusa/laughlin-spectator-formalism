@@ -1,5 +1,15 @@
 # AI assistance and research provenance
 
+## Pending cylinder update
+
+The bosonic and fermionic cylinder packages record AI-assisted mathematical research: adapting the spectator construction to the full infinite orbital lattice, developing sampled oscillator and lattice comparisons, proving tail estimates, finding and checking finite certificates, and drafting the proofs and research logs. The later fermionic reduction records a further search for a shorter manual treatment of the intermediate interval, with successful alternative computer-assisted comparisons and signed obstructions to particular proposed simplifications. The supplied sources do not establish a precise model-and-settings attribution for every step.
+
+ChatGPT (OpenAI), including the Codex archive workflow, assisted in reading and comparing the supplied materials, preserving their contents, running selected exact checks, integrating their verification commands, and preparing the repository guides and metadata. Fresh replays are recorded separately in [verification/cylinder/](verification/cylinder/README.md). The original proofs, programs, coefficient data, README/report files, journals, and supplied transcripts are preserved.
+
+The bosonic cylinder argument prints all required arithmetic and is presented for direct human verification; its exact checker is optional. The all-circumference fermionic proof and both later intermediate-interval replacements remain computer-assisted. The reduction's weaker $10^{-4}$ fallback does not supersede the original $1/100$ result. Its negative tests concern stated proof methods and do not establish a general obstruction to a hand proof.
+
+The fresh runs verify the specified finite arithmetic. They do not replace the written analytic reductions and infinite-tail estimates, and this update does not claim a new complete proof audit, completed independent human review, or proof-assistant certification. The authors retain responsibility for the mathematical claims and their presentation.
+
 ## Spherical bosonic physical half-gap update
 
 The supplied `spherical-transfer.zip` records an AI-assisted research investigation directed toward transferring the authors' frozen planar witnesses to the sphere. The package includes its written proof, exact arithmetic programs, original replay, and timestamped research journal. It develops conditional spherical heat bounds, angular-channel estimates, and finite-flux certification using the existing v0.4-draft integer factors. The precise model and settings used to generate this package are not identified in the supplied files.
@@ -34,6 +44,9 @@ Exact deployed model identifiers and settings are not consistently established a
 
 | Material | Role of AI assistance and supporting record |
 | --- | --- |
+| [Bosonic infinite-cylinder proof](bosonic_v0/cylinder/README.md) | AI-assisted proof development, Gaussian and oscillator estimates, finite scalar arithmetic, and drafting. The supplied source/PDF and all arithmetic are preserved; the present update adds a reading guide and an optional exact replay. |
+| [Fermionic infinite-cylinder proof](fermionic_v1/cylinder/README.md) | AI-assisted derivation, certificate development, exact verification code, supplementary investigations, and writing. The all-circumference result is computer-assisted; the present update preserves the full supplied package and records selected fresh replays. |
+| [Fermionic cylinder reduction](fermionic_v1/cylinder_hand_reduction/ARCHIVE_GUIDE.md) | A further AI-assisted search for a shorter manual comparison. Two affirmative reductions remain computer-assisted, and the negative results are scoped to specified methods. Original sources, data, baseline material, logs, and README are preserved. |
 | [Bosonic analytic proof manuscript](bosonic_v0/analytic/README.md) | Includes Tang-supplied AI-assisted proof development and drafting, followed by the mathematical reviews and archive preparation recorded here. The PDF and LaTeX source are provided together. Tang's model is recorded as Astra 6.2 Ultra. |
 | [Whole-space spectator note](spectator_formalism/whole_space_corollary/README.md) | An additional derivation developed and reviewed in the ChatGPT collaboration, using the planar bosonic construction and the tagged-pair Gram identity. It includes the operator argument and finite scalar data. |
 | [Bosonic computational package](bosonic_v0/computational/README.md) | AI-assisted rederivation and verification of a stronger planar bound. The certificate record was reconstructed from the included historical tables; the provenance document explains the relationship to the original research materials. |
@@ -58,6 +71,8 @@ The available drafting record does not establish the source of every expository 
 ## Meaning of the verification statements
 
 **Human-checkable** describes the form of the final analytic argument: its stated inequalities, identities, and finite arithmetic are presented for direct mathematical inspection. It does not mean that the argument was discovered without AI or that an independent human has already checked every step.
+
+The bosonic cylinder proof has this intended form. The all-circumference fermionic cylinder result uses exact computational certificates, and its later reduction package still leaves a substantial finite calculation. Its worksheet and scoped obstruction results are progress toward a shorter manual proof, with the remaining work stated explicitly.
 
 The new compact rational fermionic manuscript is labeled partial review, not as another completed slim hand worksheet. Its printed inputs specify a larger finite calculation; the scalar check included here does not verify the matrix certificate.
 

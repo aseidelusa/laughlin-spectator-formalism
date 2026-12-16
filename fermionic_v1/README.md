@@ -1,12 +1,36 @@
 # Fermionic V1 materials: reading guide and AI assistance
 
-The fermionic materials include the original two uniform planar proofs with slim hand worksheets, a newer compact rational plane-and-sphere manuscript under partial review, and the stronger bounds supported by exact computational certificates. The research and documentation used substantial AI assistance, including the ChatGPT (OpenAI) collaboration, in mathematical exploration, certificate and code development, verification, exposition, and review. [AI_ASSISTANCE.md](../AI_ASSISTANCE.md) records the known roles and the limits of the model history.
+The fermionic materials include the original two uniform planar proofs with slim hand worksheets, a compact rational plane-and-sphere manuscript under partial review, stronger planar bounds supported by exact computational certificates, and the full infinite-cylinder proof at every circumference. A later cylinder reduction is included as supplementary progress toward a shorter manual argument. The research and documentation used substantial AI assistance, including the ChatGPT (OpenAI) collaboration, in mathematical exploration, certificate and code development, verification, exposition, and review. [AI_ASSISTANCE.md](../AI_ASSISTANCE.md) records the known roles and the limits of the model history.
 
 ## Human-checkable planar proofs
 
 Start with the [merged reading copy](analytic/Fermionic_V1_Human_Checkable_Proofs.pdf) and [matching self-contained LaTeX source](analytic/Fermionic_V1_Human_Checkable_Proofs.tex). Section 1 and Appendix A give the two-field proof with `c > 1/94`; Section 2 and Appendix B give the seven-field proof with `c > 1/50` and retained `3 D_N/20`. Appendix C records the optional two-field `D_N/14` refinement. The [analytic package guide](analytic/README.md) links the original source/PDF pairs and exact-check programs.
 
 The merged document is a research reading copy, not the final joint manuscript. Its finite arithmetic inputs are printed in full. The original two proof packages retain their source bytes and checksum manifests; the [new verification record](../verification/analytic/fermionic_v1_planar/README.md) describes the packaged checks and the scope of the AI-assisted review. Neither planar argument imports a spherical result or a larger SDP certificate.
+
+## Full infinite-cylinder interaction at every circumference
+
+The [cylinder package](cylinder/README.md) proves
+
+$$
+H^2\succeq\frac{\Lambda_F(\kappa)}{100}H,
+\qquad
+\widehat H^2\succeq\frac1{100}\widehat H
+$$
+
+for every $\kappa>0$ and every finite $N\ge2$ on the full orbital lattice $\mathbb Z$, also in each total momentum sector. The circumference is $2\pi/\kappa$ in units of magnetic length one. The physical interaction keeps every Gaussian hopping term and is normalized to unit planar two-particle energy; $\Lambda_F$ is its exact cylinder two-particle gap. The coefficient-one Hamiltonian $\widehat H$ uses one range projector per unordered pair, normalizing the two pair-momentum parities separately. See the [report](cylinder/REPORT.md) and [result index](../RESULTS.md#cylinder-normalization-and-scope) for the explicit formulas.
+
+The [main proof](cylinder/fermion_cylinder.pdf) and matching [LaTeX source](cylinder/fermion_cylinder.tex) give a **computer-assisted all-circumference argument**. The finite quartet and intermediate-interval certificates accompany analytic reductions and tail estimates. The 56 supplied files are preserved, including the exact verifier, F11 wide-cylinder transfer, few-particle improvements, limitation note, coefficient data, attribution, journals, and historical logs. The [fresh verification record](../verification/cylinder/README.md) records successful main and F11 replays and states which supplemental checks remain historical.
+
+The gap is above the entire zero-mode space on the infinite axis. The theorem does not cover finite orbital windows with edges, a specified finite-cylinder boundary, a particular infinite-particle representation, or a torus. The stated constants do not assert a gap on the whole auxiliary spectator space.
+
+## Supplementary reduction of the intermediate comparison
+
+The later [reduction package](cylinder_hand_reduction/ARCHIVE_GUIDE.md) supplies two replacements for the comparison on $0.70\le\kappa\le0.95$, retaining the original quartet estimate, analytic tails, and outer regimes. Its [proof](cylinder_hand_reduction/reduction.pdf), [source](cylinder_hand_reduction/reduction.tex), and [arithmetic worksheet](cylinder_hand_reduction/worksheet.pdf) reduce the shape of the intermediate certificate. One construction still requires 122 matrices of order 18; the other requires 2,484 scalar row inequalities involving 18,078 triangular entries. **Both remain computer-assisted.**
+
+Together with the original outer proofs, either replacement gives the weaker uniform physical bound $10^{-4}\Lambda_F(\kappa)$ and projector bound $10^{-4}$. The original $1/100$ theorem remains available. A short fully manual proof throughout the intermediate interval remains open.
+
+All 64 supplied files, including the original README, baseline archive, positive certificates, scoped obstruction notes, and logs, are preserved. The repository adds an [archive guide](cylinder_hand_reduction/ARCHIVE_GUIDE.md). The [fresh verification record](../verification/cylinder/README.md) reports successful one-star and pair replays. The negative tests exclude specified simplification methods; they do not imply a general impossibility of a hand proof or a failure of the physical gap.
 
 ## Compact rational plane-and-sphere progress
 

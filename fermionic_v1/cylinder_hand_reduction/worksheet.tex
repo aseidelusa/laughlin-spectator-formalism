@@ -1,0 +1,81 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.8in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,xcolor}
+\definecolor{ink}{HTML}{154E63}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\pagestyle{empty}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink} Fermionic cylinder \(\boldsymbol{V_1}\) \quad Arithmetic guide}\\[4pt]
+{\large What can be checked by hand, and what still takes a program}
+\end{center}
+This page uses the notation of \emph{Two reductions of the fermionic cylinder comparison}.
+The endpoint bounds displayed here are outward roundings from the exact programs. The
+short deductions from them can be checked by hand. Producing all the input bounds still
+requires computer-assisted arithmetic.
+
+{\large\bfseries\color{ink} 1 \quad The extra contact payment}
+
+For $e^{-\kappa^2}\le.613$, use $2(.613)^3+3(.613)^8/(1-2(.613)^7)<.54$ and
+$8\sqrt{2/\pi}\kappa^3e^{-2\kappa^2}>.8$ on $[.70,.95]$. The latter has a single
+interior maximum. If $h\le 1/40$, then $h/[.8(1-.54^2)]<.045$.
+At one marker $s$, prices $h$ at signed offsets $\pm m,\pm(m+4)$ cost $2h$
+in scalar budget and at most $.045$ times the contacts at $s\pm(m+2)$.
+The sums are distinct across the table, so at least $.07-.045=.025$ of $D$ survives.
+
+{\large\bfseries\color{ink} 2 \quad Why one fixed scaling fails}
+
+Let $M$ be the even compression for the compact three-star controls, with columns
+indexed by $3,6,9,\dots$ as in Section 4. The two columns at issue, on nonnegative
+sites $(0,3,6,9)$ and extended evenly, are
+\[
+ v_6=(2e_6/e_0,-2e_6/e_3,1,0),\qquad
+ v_9=(-2e_9/e_0,3e_9/e_3,-3e_9/e_6,1),\qquad
+ e_x=e^{-\kappa^2x^2/12}.
+\]
+The four bounds from \texttt{pairs/constant.py} are in millionths.
+\[
+\begin{array}{c|cc|l}
+ \kappa&10^6 M_{ii}\text{ at most}&10^6|M_{6,9}|\text{ at least}&
+     \text{necessary for row }i\\\hline
+ .70\quad(i=6)&892527&303862 & a_6>.34a_9\\
+ .95\quad(i=9)&20426&131117 & a_9>6.41a_6
+\end{array}
+\]
+Their product exceeds two. No positive pair of weights works at both endpoints.
+
+{\large\bfseries\color{ink} 3 \quad Small negative directions in the archived Schur test}
+
+For the archived $T=1$ head at $.70$ include the archived exponential column scaling.
+Eliminate $h$ coordinates of $5,-7,8,-10,11,-13,14,-16$ in order. On the
+listed sites take the displayed vector $v$ and set the other entries to zero.
+For the Schur complement $S_h$ compare $D_v=10^6\sum_i (S_h)_{ii}v_i^2$
+with $F_v=2\cdot10^6\sum_{i<j}|(S_h)_{ij}|v_iv_j$.
+\[
+\begin{array}{r|l|l|rr}
+h&\text{sites}&v&D_v\text{ at most}&F_v\text{ at least}\\\hline
+0&-7,-10,-13&1,2,2&555128&594398\\
+1&-7,8,-10&1,1,1&153751&207635\\
+2&8,14,-16&1,2,2&4253&4783\\
+3&-10,11,-16&1,1,1&1376&1556\\
+4&11,-16,17,20&1,1,1,1&481&514\\
+5&14,-16,-19,20&1,1,2,2&776&816\\
+6&14,-16,-19,20&1,1,1,1&350&380\\
+7&-16,-19,20&1,1,1&197&227
+\end{array}
+\]
+Every $D_v-F_v$ is strictly negative. Thus the comparison matrices fail positivity,
+even allowing arbitrary positive scaling. The eighth elimination passes.
+The exact bounds are in \texttt{blocks/schur.py}. This test concerns a particular
+comparison and order.
+
+{\large\bfseries\color{ink} 4 \quad From the positive checks to the gap}
+
+For the larger-margin controls the certified scalar coefficients after reserving
+$10^{-4}J$ exceed $.000839$ after rounding and interpolation losses. The
+cost of all omitted terms is below $.000010$. Thus the comparison gives
+$H^2\succeq10^{-4}J+.0008H+.025D$. The positivity check in Section 5 still
+uses $69(10+8+18)=2484$ scalar row inequalities.
+\end{document}

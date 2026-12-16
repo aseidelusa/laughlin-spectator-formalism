@@ -1,0 +1,13 @@
+Command: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B -E -u checks/tail_bounds.py
+Working directory: /workspace/scratch/779c02bdb03f/cylinder_update_verification/fermionic/run_20261216T170549Z/work/fermion_hand
+Started UTC: 2026-12-16T17:05:56.601548+00:00
+
+R 29 certified Pauli cost < 3/12500 computed ceiling in 1e-12 units 220404169
+R 30 certified Pauli cost < 1/25000 computed ceiling in 1e-12 units 34154213
+R 31 certified Pauli cost < 1/100000 computed ceiling in 1e-12 units 5625832
+R 32 certified Pauli cost < 1/500000 computed ceiling in 1e-12 units 1006165
+R 35 certified Pauli cost < 1/50000000 computed ceiling in 1e-12 units 7360
+
+Finished UTC: 2026-12-16T17:05:56.926427+00:00
+Exit status: 0
+Elapsed seconds: 0.324325

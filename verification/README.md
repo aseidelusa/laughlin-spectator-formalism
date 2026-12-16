@@ -1,5 +1,17 @@
 # Verification and mathematical audit records
 
+## Cylinder update prepared for version 0.6
+
+The [cylinder verification record](cylinder/README.md) documents fresh
+exact arithmetic runs for the bosonic hand proof, the full fermionic
+all-circumference certificate and F11 transfer, and the affirmative
+checks in the later fermionic reduction package. All selected direct
+runs and the checksum-checked wrapper group passed. Run
+`python3 scripts/verify_all.py cylinder` to reproduce that selection.
+The original package logs are retained unchanged; the new run does
+not claim a new independent review of every analytic reduction or
+replay of optional obstruction and diagnostic studies.
+
 ## Spherical bosonic physical half-gap in version 0.5
 
 Run `python3 scripts/verify_all.py boson_sphere` from the repository root. The wrapper checks the supplied package's SHA-256 manifest and runs its complete verifier in a temporary copy. This target is also included in the default `all` run. It uses only Python's standard library and runs serially by default; the package's standalone verifier additionally supports `--workers 4` on systems with the `fork` multiprocessing method.

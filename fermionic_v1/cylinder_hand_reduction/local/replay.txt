@@ -1,0 +1,6 @@
+x 3/5 diameter 4 ranks [6, 5] star pivot floors [577, 1124]
+parity mass floors [1137, 1646] quadratic upper bounds [-76, 41, -30]
+x 49/80 diameter 5 ranks [10, 9] star pivot floors [341141, 4121743]
+parity mass floors [6360164, 11934575] quadratic upper bounds [-6673, 1610, -2626]
+3/5 direct Slater ranks passed, full pivot floor 366 coefficient ceilings [-76, 41, -30]
+49/80 direct Slater ranks passed, full pivot floor 222512 coefficient ceilings [-6673, 1610, -2626]

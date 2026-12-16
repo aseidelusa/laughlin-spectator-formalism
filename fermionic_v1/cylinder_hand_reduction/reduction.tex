@@ -1,0 +1,721 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.92in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,booktabs,microtype,xcolor}
+\definecolor{ink}{HTML}{154E63}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Two reductions of the fermionic cylinder comparison}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\half}{\tfrac12}
+\newcommand{\Cyl}{\textup{[C]}}
+\newcommand{\dd}{\delta}
+\setlength{\parskip}{2pt plus .5pt minus .4pt}
+\allowdisplaybreaks[2]
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Two reductions of the fermionic cylinder comparison\par}
+\medskip
+{\large Physical spectator space, $0.70\le\kappa\le0.95$}\\[4pt]
+15 December 2026
+\end{center}
+
+\begin{abstract}
+The intermediate comparison for the full fermionic $V_1$ interaction can
+be made with a single odd star on seven positive differences. A different
+choice, using both star parities, replaces all large trimer positivity
+tests by scalar inequalities on a basis built from at most five earlier
+sites. Both arguments are rigorous and computer-assisted.
+A signed functional excludes odd stars alone through radius eight in
+this five-point row test, even with zero gap reserved. We identify the residual arithmetic
+and give small tests any further simplification must pass.
+\end{abstract}
+
+\section{Result and scope}
+We take the quartet comparison, field identities, analytic tail lemma,
+and outer intervals from the supplied all-circumference proof \Cyl.
+They are included with this note. Neither proof below uses its intermediate
+positivity certificate. In units of magnetic length one, on the infinite
+orbital lattice $\Z$ put
+\[
+ w(r)=(2/\pi)^{1/4}\kappa^{3/2}r e^{-\kappa^2r^2/4},\qquad
+ D_s=2^{-1/2}\sum_{i+j=s}w(i-j)c_jc_i,\qquad
+ L_s=\sum_{r\equiv s\ (2)}w(r)^2.
+\]
+The sum defining $D_s$ is ordered. We use both the physical Hamiltonian
+and the projector normalization, one projector per unordered pair,
+\[
+ H=\sum_sD_s^\dagger D_s,\quad
+ \widehat H=\sum_s L_s^{-1}D_s^\dagger D_s,\quad
+ J=\sum_s L_sD_s^\dagger D_s,\quad
+ D=\sum_{s,r}(D_rD_s)^\dagger D_rD_s .
+\]
+In particular $D$ counts ordered choices of disjoint pairs.
+
+\begin{theorem}\label{thm}
+On $\bigwedge^N\ell^2(\Z)$, for all finite $N\ge2$, throughout the closed
+intermediate interval, the two-coordinate comparison gives
+\[
+ \boxed{H^2\succeq10^{-4}J+0.0008 H+0.025D.}
+\]
+A separate single-star comparison gives
+$H^2\succeq10^{-4}J+0.00016 H+0.07D$.
+Using either replacement with the two outer intervals of \Cyl,
+for every $\kappa>0$ one obtains
+\[
+ H^2\succeq10^{-4}\Lambda(\kappa)H,\qquad
+ \widehat H^2\succeq10^{-4}\widehat H,\qquad
+ \Lambda(\kappa)=8\sqrt{2/\pi}\,\kappa^3
+       \sum_{j\ge1} j^2e^{-2\kappa^2j^2}.
+\]
+\end{theorem}
+
+The larger $1/100$ in \Cyl\ remains available. Here we spend some of its
+margin to simplify the arithmetic. On the middle interval
+$L_{\min}=L_0=\Lambda$ and $L_{\max}<1.1$ by the Poisson bound of
+\Cyl, Section 8. In particular the first estimate also gives
+$H^2\succeq0.00082 J$. For the conversion, write $B\Psi=(D_s\Psi)_s$.
+When $H^2\succeq dJ$, on $\xi=H\eta$ weighted Cauchy--Schwarz gives
+\[
+ \|\xi\|^4=|\langle B\xi,B\eta\rangle|^2
+ \le\langle\xi,\widehat H\xi\rangle\langle\eta,J\eta\rangle
+ \le d^{-1}\langle\xi,\widehat H\xi\rangle\|\xi\|^2 .
+\]
+The closure of this range is the common kernel complement.
+No trimer condition is imposed on $L^{-1}B\Psi$.
+The outer estimates in \Cyl, Sections 5, 7 and 8, exceed the stated
+target and include the endpoints. At $\kappa=.95$ one has
+$e^{-\kappa^2}<13/32$.
+
+\section{The physical comparison}
+Write $f_s=D_s\Psi$, $g_X=c_jf_{T-j}$ at $X=3j-T=2j-s$ and $T=s+j$.
+Thus $X\equiv-T\bmod 3$ and the entries may be vectors. The trimer form
+$\JJ(M)$ sums $\sum_{X,Y} M^T_{XY}\langle g_X,g_Y\rangle$ over $T$.
+For fixed $T$ put $e_x=\exp(-\kappa^2 x^2/12)$. One has exactly
+\begin{equation}\label{eq:physical}
+ \sum_X e_X X^q g_X=0,\qquad q=0,1,3 .
+\end{equation}
+Indeed the three Gaussian factors combine symmetrically after centering
+the momenta. The remaining alternant has a pair difference times a
+power of the centered spectator coordinate. Degrees one and two are
+below the Vandermonde degree. Degree four leaves a symmetric centered
+linear polynomial after dividing by the Vandermonde, hence vanishes.
+For $N=2$ all these entries vanish. This calculation applies with each
+choice of the remaining spectators.
+
+Put $u=(X+2Y)/3$, $v=(2X+Y)/3$, and
+\[
+ A_{XY}=-2w(u)w(v),\quad
+ E_a(X)=\sqrt{\sqrt{3/2}\,\kappa}\,\phi_a(\kappa X/\sqrt6),\quad
+ F_T=E^*B^T E .
+\]
+Here $\phi_a$ are real $L^2$-normalized oscillator functions,
+$\phi_0=\pi^{-1/4}e^{-x^2/2}$. The fixed arrays $(t,b_\alpha,v_{ja})$
+are the three middle fields in \Cyl, Appendix E, reproduced as
+\texttt{checks/data.json}, key \texttt{q}, in millionths. Within a
+field, after $b_\alpha$ the order is increasing $j$ then $a$, with
+$2-t\le j\le8-t/2$, $2\le a\le t+j$, $a\ne3$. In particular the three
+bare coefficients are $(787385,530139,0)/10^6$.
+For clarity the contraction used here is
+\begin{align*}
+ B^T_{ab}&=-\tfrac23\dd_{ab}\sum_{\alpha,j}
+ (v_{ja}^2+2b_\alpha U_2(t,j;a)v_{ja})\\
+ &\quad-\tfrac23\sum_{\alpha,j,k}v_{ja}v_{kb}
+   \sum_{\ell\ne0} e^{-2\pi i\ell T/3}
+    M_{jk}(\xi_\ell)M_{t+j-a,t+k-b}(-\xi_\ell/\sqrt3),
+ \quad \xi_\ell=2\pi\ell/\kappa .
+\end{align*}
+The rotation $U_2$ is the coefficient on normalized
+$C^{t+j-a}r^a$ in $(\sqrt2 C-r)^t(C+\sqrt2r)^j/
+\sqrt{3^{t+j}t!j!}$, with normalized monomials obtained by dividing by square roots
+of factorials. For $y=\xi/\sqrt2$ the Fourier integral of
+$\phi_m\phi_n$ is
+\[
+ M_{mn}(\xi)=e^{-y^2/2}\sqrt{m!n!}
+ \sum_{j=0}^{\min(m,n)}
+ \frac{(-iy)^{m+n-2j}}{j!(m-j)!(n-j)!}.
+\]
+
+\paragraph{Sufficient tests.}
+Let $G=\sum_p p p^{\mathsf T}$ be a Gram of stars of definite reflection
+parity on signed differences. For $0\le\tau\le1$ and an even nonnegative
+diagonal $d_X$ supported on $|X|\le31$, form
+\begin{equation}\label{eq:M}
+ M^T_{XY}=A_{XY}+\tau(F_T)_{XY}+G_{uv}+\dd_{XY}d_X .
+\end{equation}
+The physical identity of \Cyl, Sections 2--4, gives the sum of
+nonnegative field and star squares, $D-\tau R$, the trimer
+$\JJ(M)-\JJ(\diag d)$ and the marker scalar
+$L_s-\tau\sum b_\alpha^2-\sum_{r\equiv s(2)}G_{rr}$.
+Indeed each star square has scalar $\sum_{r\equiv s(2)}p(r)^2$
+and exchange $-p(-u)p(-v)$, which explains the plus sign in
+\eqref{eq:M}. The retained quartet bound is
+$D-\tau R=(1-\tau)D+\tau(D-R)\succeq.07D$.
+
+Suppose the diagonal can be paid at cost
+$\JJ(\diag d)\le\sum_s P_{s\bmod2}\|f_s\|^2+\gamma\langle D\rangle_\Psi$.
+For $p=0,1$ put
+\begin{equation}\label{eq:cost}
+ m_p=(1-10^{-4})\,2\!\!\sum_{\substack{1\le r\le12\\r\equiv p(2)}}w(r)^2
+ -\tau\sum b_\alpha^2-\!\!\sum_{r\equiv p(2)}G_{rr}-P_p .
+\end{equation}
+Check positivity of \eqref{eq:M} on \eqref{eq:physical} on the head
+$|X|\le31$, using $|\ell|\le2$ in the contraction. Then
+\begin{equation}\label{eq:finish}
+ H^2\succeq10^{-4}J+(\min_p m_p-10^{-5})H+(.07-\gamma)D .
+\end{equation}
+Here the tail estimate is precisely \Cyl, Section 6.1. Its hypotheses
+hold for both tables below. The star support radius is at most 8,
+$\tr G<2$, $\max d_X<1$, $\tau\sum b_\alpha^2<1$ and
+$\tau\sum v_{ja}^2<10$. For perspective the infinite physical substitution
+uses the three pivots $(-3,0,6)$ or $(-4,-1,2)$ or their reflection.
+It inserts minus the cardinal interpolants in $\{1,x,x^3\}$ times
+$e_x/e_p$ at pivot $p$. The finite head in this substitution is the
+whole finite moment space. A different basis of it is legitimate.
+The tail cost bounds the absolute row sums after substitution, including
+all omitted aliases. Since at fixed $s$ each $X=2j-s$ occurs at most
+once and $c_j^\dagger c_j\le I$, the cost is per marker, uniformly in
+$N$. Simply truncating a physical vector could violate
+\eqref{eq:physical} and would not justify \eqref{eq:finish}.
+
+\section{A single affine star}\label{sec:one}
+Use $t=(\kappa-.70)/.25$ in control formulas, independent of the field
+order also denoted by $t$ above. Write
+$\omega=((1-t)^2,2t(1-t),t^2)$. Let $\tau=1-t^2/40$ and $G=pp^{\mathsf T}$.
+The star $p$ is odd, zero past 7, with
+\[
+ 1000(p(1),\ldots,p(7))=
+ (1-t)(-116,-72,78,154,127,58,18)
+ +t(-122,39,183,115,23,2,-14).
+\]
+Interpolate the vector before taking its square. On $|X|\le31$ take
+$d_X=1/8000+\sum_i\omega_i d_{i,|X|}/1000$ with
+\[
+\begin{array}{c|rrrrrrrrrrrrrr}
+ |X|&8&9&10&11&12&13&14&15&16&17&18&19&20&21\\\hline
+ d_0&0&4&0&3&1&0&5&1&3&2&3&1&1&1\\
+ d_1&5&1&14&6&10&6&2&0&2&2&0&0&0&0\\
+ d_2&0&20&0&6&0&7&1&7&0&5&1&0&0&1
+\end{array}
+\]
+and all other entries of the table zero. Take $\gamma=0$ and
+$P_p=\sum_{X\equiv p(2)}d_X$ by Pauli exclusion. The replay in
+Section~\ref{sec:arith} gives $m_p>.000177$ and positivity. This
+proves the single-star assertion by \eqref{eq:finish}. The two-page
+note \texttt{dual/support.pdf} shows that radius seven is sharp
+at $\kappa=.70$ for Pauli payment with these emissions. Even with free
+bare coefficients, the signs of a single real odd star at this radius
+are forced up to overall sign.
+
+\section{Two-coordinate squares}\label{sec:small}
+This second construction changes both the trimer basis and the diagonal
+payment.
+
+\subsection{An occupation price with a shared contact bound}
+Here $x=e^{-\kappa^2}<.613$. Place equal prices $h\le1/40$ at
+the two offsets $m,m+4$ for a fixed marker $s$ of parity $m$.
+Take $m\ge4$ and include the reflected edge separately. On either side
+the two orbitals $i<j$ are a distance two apart and $r=i+j=s\pm(m+2)$.
+Up to an overall sign, the spectator annihilator at this sum is
+$\sqrt{a_0}\,q$ with
+\[
+ a_0=8\sqrt{2/\pi}\,\kappa^3 e^{-2\kappa^2}>.8,\quad
+ q=c_j c_i+\sum_{u\ge2}u x^{u^2-1}c_{r/2+u}c_{r/2-u}=:A_0+B_0 .
+\]
+The minimum of $a_0$ is at an endpoint. Consecutive ratios give
+$\|B_0\|\le \rho=2x^3+3x^8/(1-2x^7)<.54$.
+Let $n_i=c_i^\dagger c_i$ and $P=(1-n_i)(1-n_j)$.
+Then $PA_0=A_0$ and $PB_0=B_0P$, so
+$\|A_0\xi\|\le\|q\xi\|+\rho\|P\xi\|$.
+The scalar inequality $(a+\rho b)^2\le a^2/(1-\rho^2)+b^2$ yields
+\begin{equation}\label{eq:vac}
+ h(n_i+n_j-I)=h(A_0^\dagger A_0-P)
+ \preceq\frac{h D_r^\dagger D_r}{a_0(1-\rho^2)}
+ \preceq .045D_r^\dagger D_r .
+\end{equation}
+This uses the full spectator pair, including its nonroot terms.
+All sums $s\pm(m+2)$ are distinct at fixed marker, even when edges share
+sites. Thus the scalar price is $h$ per sign and the additional charge
+for all edges together is at most $.045D$.
+
+\subsection{Five-point columns}
+Split the $T=0\bmod 3$ head into reflection-even and reflection-odd
+parts. Reflection exchanges the other two residues, so keep $T=1$.
+The three ordered lists, each cut at $|x|\le31$, are
+\[
+ W_+=(0,3,6,\ldots),\qquad W_-=(3,6,9,\ldots),\qquad
+ W_1=(-1,2,-4,5,-7,8,-10,11,\ldots).
+\]
+Use respectively $s=1,2,3$ initial pivots. Number from zero.
+For each $x=W_j$, $j\ge s$, put a 1 at $x$.
+Use the first $\min(j,5)$ sites as $P$. At $p\in P$ put
+\begin{equation}\label{eq:col}
+ -\frac{e_x}{e_p}\prod_{\substack{r\in P\\r\ne p}}
+           \frac{x-r}{p-r}\ \cdot\ c(p,x).
+\end{equation}
+On $W_+$ take $c=2$ at zero and $1$ elsewhere, then reflect evenly.
+On $W_-$ take $c=x/p$, multiplying it at $j=2$ only by
+$\prod_{r\in P\setminus\{p\}}(x+r)/(p+r)$, then reflect oddly.
+On $W_1$ take $c=1$, except at $j=3$, where
+$c=(x+\sum_{r\in P}r-p)/\sum_{r\in P}r$.
+
+After stripping the Gaussian, the even formula reproduces the constant
+with the correct multiplicity. The first odd column interpolates in $p^2$.
+Its entries at $3,6,9$ are
+$(5e^{-6\kappa^2},-4e^{-15\kappa^2/4},1)$.
+Later odd columns reproduce $1,p^2$ by ordinary interpolation and the
+factor $x/p$ supplies the first power. The exceptional $W_1$ column uses
+the cardinal cubic with no quadratic coefficient. Later columns reproduce
+every polynomial through degree three, then through degree four.
+Triangularity gives bases of the three finite moment spaces, of
+dimensions $10,8,18$. In particular the two extra moments $2,4$ on
+$W_1$ are free. They are confined to the first two columns and vanish
+in every later column. Setting them to zero throughout would be an
+invalid extra physical constraint.
+
+\subsection{Compact controls}
+For each row of the following table use one even star on $0,\dots,8$
+and two odd stars on $1,\dots,8$, extended by parity. Divide all star
+entries by 3000. The three values of $10^4\tau_i$ are $9954,9860,9659$.
+Form the Gram separately in each row, then use the convex combination
+with weights $\omega$ on the Grams, the field multipliers and the edge prices.
+\[
+\begin{array}{cc|rrrrrrrrr}
+ i& &0&1&2&3&4&5&6&7&8\\\hline
+0&+&138&-9&38&124&-51&64&37&84&-142\\
+ &-&0&69&54&97&-15&36&-23&90&-141\\
+ &-&0&-294&-217&281&439&370&195&56&17\\\hline
+1&+&-56&-25&45&-50&-25&-249&-105&-82&189\\
+ &-&0&-28&97&20&64&-130&-32&-30&206\\
+ &-&0&253&-72&-451&-488&-337&-44&-29&40\\\hline
+2&+&-133&-94&36&63&-75&-224&-66&0&0\\
+ &-&0&127&79&11&10&-159&-38&0&24\\
+ &-&0&-42&154&666&333&104&23&40&0
+\end{array}
+\]
+The rows of $20000 h_{i,m}$ are
+\[
+\begin{array}{c|rrrrrrrrrrrrr}
+ m&8&9&10&11&12&13&14&15&16&17&18&19&20\\\hline
+0&0&56&88&86&50&51&34&13&59&29&20&9&1\\
+1&42&0&164&102&0&0&0&0&6&3&38&4&18\\
+2&53&135&7&344&8&9&8&0&2&100&2&19&3
+\end{array}
+\]
+with all other entries zero. Put $h_m=\sum_i\omega_i h_{i,m}$ and
+$\pi_X=34\cdot10^{-6}\mathbf1_{4\le |X|\le31}$. Then
+\[
+ d_X=\pi_X+h_{|X|}+h_{|X|-4},\quad
+ P_p=\sum_{X\equiv p(2)}\pi_X+2\sum_{m\equiv p(2)}h_m,\quad
+ \gamma=.045 .
+\]
+These are the charges of \eqref{eq:vac}. The compact row test below
+gives $\min m_p>.000140$, hence
+$H^2\succeq10^{-4}J+.00013H+.025D$.
+The alternative controls \texttt{pairs/data.json}, audited in
+\texttt{pairs/audit.md}, use the same formulas, a uniform pad
+$115\cdot10^{-6}$ on the same sites, stars in units of $1/2000$ and
+$\tau_i$ in thousandths. Edge units stay $1/20000$. They give
+$\min m_p>.000839$, yielding the stronger first line of
+Theorem~\ref{thm}. Neither uses the archived intermediate control rows.
+
+\section{Arithmetic worksheet and error bounds}\label{sec:arith}
+For the one-star proof use the two three-pivot compressions of \Cyl,
+Section 6.2, including its factor
+$\exp((\kappa^2-.8)\min(X^2,100)/24)$ per column. Take $n=60$.
+For the other proofs take $n=68$ and use \eqref{eq:col} directly,
+without the extra scaling. All congruences use transpose. Evaluate
+\eqref{eq:cost} and the compressed \eqref{eq:M} with $|\ell|\le2$
+at $\kappa_j=.70+.25j/n$, $0\le j\le n$.
+Use the Bernstein coefficients of the Lagrange interpolant,
+\begin{equation}\label{eq:bern}
+ C_i=\sum_j W_{ij}C(\kappa_j),\qquad
+ W_{ij}=\frac{(-1)^{n-j}\binom nj}{n!\binom ni}
+ [z^i]\prod_{0\le a\le n,\ a\ne j}((n-a)z-a).
+\end{equation}
+This follows by homogenizing the cardinal polynomials.
+The Bernstein basis is nonnegative with sum one.
+
+\paragraph{Uniform remainder.}
+For completeness we detail the changes to the contour bound in \Cyl.
+On $|z-.825|\le .44$, $\Re z^2>1/7$, $|z|\le1.265$ and
+$\cos(2\arg z)>.4$. The Mehler and Fourier estimates in \Cyl,
+Section 6.2, give $|E_a|\le2\cdot6^{a/2}$ and
+$|M_{ab}|\le6^{(a+b)/2}$ for the required arguments.
+In a field summand the total of the orders is at most 32.
+The sum of the absolute quadratic control weights is less than 21.
+The affine star has endpoint norm below one, hence the modulus of a
+continued Gram entry is also bounded by 21, using
+$(|1-t|+|t|)^2<21$. The other star control traces are below two.
+A bound for the modulus of any raw entry is thus
+\[
+ U=21\cdot5100\cdot4\cdot6^{16}+2(1.265)^3\cdot31^2+84 .
+\]
+Here $5100$ bounds the five contractions and the bare cross terms
+as in \Cyl. In the one-star case $(30\cdot601)^2 U<10^{30}$.
+For \eqref{eq:col} all $|e_x/e_p|\le1$.
+The rational part has at most five factors bounded by 16, since
+$|x|\le31$, $|r|\le15$, the spacing is three and the exceptional
+cubic uses $x=5$. The first odd column also obeys this bound.
+Consequently $(2+10\cdot16^5)^2 U<2\cdot10^{32}$.
+Either bound covers the scalars as well.
+
+For $U_n=10^{30}$ or $2\cdot10^{32}$ respectively the entrywise
+error of interpolation is at most
+\[
+ U_n\frac{.44}{.315}\frac{n!}{4}
+ \left(\frac{.25}{.421 n}\right)^{n+1}
+ <\begin{cases}2\cdot10^{-11}& n=60,\\
+                1.6\cdot10^{-14}&n=68.
+   \end{cases}
+\]
+Indeed in the Cauchy remainder the nodal product on the real interval
+has at most $(n!/4)(.25/n)^{n+1}$ by taking the two bounding nodes
+first. On the contour, pair nodes across the center, giving lower bound
+$.44^2-.125^2>.421^2$ per pair and $.44$ for the central node.
+
+\paragraph{Integer rules.}
+The rational interval operations in \texttt{checks/arith.py}
+use grid $10^{-100}$, integer square roots, Machin's formula with
+alternating series, and a Taylor enclosure of the exponential after
+halving the argument to modulus $\le1/4$. Round each input to
+\eqref{eq:bern} down on the $10^{-62}$ grid, checking error at most
+two units. Round the transformed values down on this grid too.
+The absolute row sums of $W$ are bounded by
+$(2n)^n/n!<10^{49}$, or $<10^{45}$ at $n=60$.
+For a matrix coefficient let $Q$ be its entrywise floor after multiplying
+by $10^{12}$. The total entry error after restoring units, interpolation
+included, is below $2.2\cdot10^{-11}$. It costs at most 18 times that
+in operator norm. For the scalars we use the finer grid without the
+final matrix rounding.
+
+For the one-star proof check positive integer elimination pivots of
+$Q-10^6 I$. For both two-coordinate proofs check, with positive weights $a$,
+\begin{equation}\label{eq:row}
+ Q_{ii}-\sum_{j\ne i}|Q_{ij}|a_j/a_i\ge 10^6 .
+\end{equation}
+For every unordered pair this spends
+$|Q_{ij}|(a_j/a_i,a_i/a_j)$ on the two diagonal entries. The resulting
+two-by-two block with off-diagonal $Q_{ij}$ has determinant zero
+and is positive semidefinite. This proves the same bound $10^6 I$,
+with room for all the analytic and rounding errors. In fact the
+error matrix plus $10^{-6}I$ is itself diagonally dominant, so the
+entire finite comparison admits a two-coordinate decomposition.
+This also explains
+why the comparison works with vector-valued entries.
+
+\paragraph{How to reproduce the weights.}
+For the compact proof one can use either of these two prescriptions.
+\begin{enumerate}
+\item For coefficient number $i$ take $y=(i-34)/34$ and evaluate the
+three tables \texttt{pairs/weights.json} in the Chebyshev basis
+$T_0=1,T_1=y,T_{j+1}=2yT_j-T_{j-1}$. Rows run from degree zero up.
+The degrees are $3,4,7$, with $7,5,13$ columns respectively.
+Extend the last value of each weight vector through the end of the
+block. Clear denominators by $34^{\deg}$. Positivity is checked at
+each of the 69 indices.
+\item A table-free alternative starts with all $a_i=1$ and replaces
+all entries simultaneously by
+\[
+ a_i\longleftarrow
+ \max\left(a_i,\left\lceil
+ \frac{\sum_{j\ne i}|Q_{ij}|a_j}{Q_{ii}-10^6-1}
+ \right\rceil\right).
+\]
+The denominators are positive. The maximum counts of simultaneous updates before equality
+in the three blocks are $62,18,144$, and the largest weights are
+$168,20,129$. Stopping at a fixed point implies \eqref{eq:row}.
+These counts are finite checks, with no convergence assumption.
+\end{enumerate}
+For the larger-margin proof use the positive rows at the supplied
+indices \texttt{ix} in \texttt{pairs/data.json}. Interpolate them
+linearly in the coefficient number, repeating the last column as above.
+The following are lower bounds from the integer replay. Row margins
+are in the units of $Q$.
+\[
+\begin{array}{l|rr|rrr}
+ &\multicolumn{2}{c|}{10^6\min_i(m_p)_i}&
+ \multicolumn{3}{c}{\text{row margins}}\\
+ &p=0&p=1&+&-&1\\ \hline
+ \text{one star}&178&510&\multicolumn{3}{c}{122\text{ positive matrices}}\\
+ \text{compact, polynomial}&141&197&4306853&5959961&2078980\\
+ \text{compact, iteration}&141&197&1086693&1505164&1052678\\
+ \text{larger margin}&840&845&4996737&18767715&1377025
+\end{array}
+\]
+This completes the proofs. The cheaper block size still entails
+$69(10+8+18)=2484$ scalar row tests, using
+$69(55+36+171)=18078$ upper triangular matrix entries.
+This many entry evaluations still makes a manual check impractical.
+
+\section{What obstructs shorter comparisons}
+These tests concern sufficient conditions for \eqref{eq:M} and its
+payment. They give no upper bound on the physical spectral gap.
+
+\subsection{The separated-price obstruction}
+At $x=e^{-\kappa^2}=1/2$, the limitation note of \Cyl\ rules out the
+following two requirements together, even at zero target and for any
+positive parity ratio. In its shortest-pair units, use a positive
+semidefinite star Gram and nonnegative separation prices to make the
+raw physical trimer positive. Require those prices and the parity star
+traces to be paid at each marker from the repeated pair and the full
+spectator interaction at the corresponding parity scaling. This drops
+the joint fields. Neither a smaller target nor spending more of the
+same spectator energy can repair this separation.
+Both proofs above retain the delocalized fields, including their trimer
+contractions and their quartet comparison. Equation~\eqref{eq:vac}
+is an additional use of spectator energy.
+
+\subsection{A signed test for small positive blocks}\label{sec:dual}
+Fix $\kappa=.70$. Keep the three emissions. Allow freely variable
+bare coefficients $b$ and unbounded star support unless restricted
+below. Write $F(b)=F(0)+2\sum_\alpha b_\alpha F_\alpha$.
+In all cases the Pauli payment allows one diagonal unit at one site
+for unit cost. If edge lengths are listed, also allow one unit at both
+ends of any one such edge for unit cost. Take arbitrary nonnegative
+superpositions without caps or any contact charge. These are
+relaxations for impossibility proofs. Only bounded prices at
+$|\Delta X|=4$ with contact charge were used positively.
+The budget at zero target is
+\begin{equation}\label{eq:dualfee}
+ \tau\|b\|^2+\sum_{r\equiv p(2)}G_{rr}+P_p\le L_p,\qquad p=0,1.
+\end{equation}
+A block means a positive semidefinite quadratic form in the stated
+coordinates. Allow any number of overlapping blocks.
+
+\paragraph{Physical domain.}
+The finite tests use $|X|\le R_0$ in the indicated fibers. Every
+moment vector tested here is in the three-fermion extraction range.
+Take the sites $j=(X+T)/3$ and all distinct triples $i<j<k$ of those
+sites with sum $T$. A Slater column has entries proportional to
+$(k-j,i-k,j-i)$ on the three spectator rows after multiplying
+each row by $e_X$ and removing a common nonzero Gaussian from
+the column. This follows by centering the three momenta at $T/3$.
+Integer elimination in \texttt{dual/check.py}, function
+\texttt{physical}, gives rank equal to the number of sites minus three
+on each tested fiber. For example at $T=1$, $R_0=11,14,17,23$
+the ranks are $5,7,9,13$. Reflection gives the other residue.
+The witnesses hence test identities on actual physical vectors.
+
+Let $V$ be the columns of the chosen physical basis and $Y$ a real
+symmetric signed matrix on its coordinates. Put $Z=VYV^{\mathsf T}$,
+extend by zero, sum over blocks and average with simultaneous reflection.
+For a test on original sites require positive principal submatrices of
+$Z$ on all allowed sets. For a test in physical coordinates require
+them of $Y$. Then pairing the proposed identity with $Z$, or with
+$Y$ after compression, gives a nonnegative number on any sum of the
+specified blocks. This works modulo the exact moment constraints, and
+also for limits of such sums by continuity. The bases are nested with
+the cutoff, so testing on these finite physical vectors sets later
+coordinates to zero. The signed test need not be positive on its full
+space.
+
+\paragraph{Dual prices.}
+Write $w_0,w_1>0$ for dual prices, $W=\diag(w_{u\bmod2})$ on signed
+differences. Check
+\[
+ \Gamma(Z)_{uv}=Z_{2v-u,2u-v},\qquad
+ W-\Gamma(Z)\succeq0,\qquad Z_{XX}\le w_{X\bmod2}.
+\]
+For each allowed edge additionally check $Z_{XX}+Z_{YY}\le w_{X\bmod2}$.
+The star formula follows by inverting $(X,Y)\mapsto(u,v)$.
+Only $|u|,|v|\le R_0$ matter since both are convex combinations of
+$X,Y$. A prescribed support or parity restriction on stars permits the
+corresponding compression of $W-\Gamma(Z)$.
+
+Use the entrywise pairing $:$, $h_\alpha=F_\alpha:Z$ and $w_*=w_0+w_1$.
+By \eqref{eq:dualfee} the trimer pairing is at most
+\begin{equation}\label{eq:test}
+ A:Z+\sum_p w_pL_p+
+ \tau\left(F(0):Z+2b\cdot h-w_*\|b\|^2\right).
+\end{equation}
+The parenthesis is at most $F(0):Z+\|h\|^2/w_*$. For fixed $b$
+evaluate it directly. For $0\le\tau\le1$ take its positive part.
+Bound $L_p$ from above by keeping $|r|\le16$ and adding $10^{-20}$
+by consecutive ratios. The omitted Fourier aliases change the
+parenthesis by at most $100\cdot10^{-12}$ because
+$\max |Z_{XY}|\le100$ and the absolute sum in \Cyl, Section 6.1,
+is below $10^{-12}$. The omitted part uses emissions alone.
+The deficits below therefore apply to either contraction.
+
+\paragraph{Consequences.}
+The numbers below are lower bounds in millionths on the negative of
+\eqref{eq:test}. In the first table $T=1$ and reflection suffice, with
+arbitrary stars, free $b$, and any $\tau\ge0$. The corrected
+parenthesis is strictly negative. The standard coordinates use the
+pivots $(-4,-1,2)$ with no further column changes. Four-point columns
+use \eqref{eq:col} with at most four earlier sites. Sites means the
+original $g_X$ themselves on the physical range.
+\[
+\begin{array}{lcclrr}
+ \text{coordinates}&R_0&|\Delta X|&\text{allowed block}&
+ \#\text{ sets}&\text{deficit}\\ \hline
+ \text{sites}&11&2,4&\text{any two}&28&55407\\
+ \text{standard}&14&2,4&\text{any four}&35&17934\\
+ \text{sites}&17&4&\text{any three}&220&11215\\
+ \text{four-point}&11&2,4&\text{any two}&10&83888\\
+ \text{standard}&14&2,4&\{5,-7\}\text{ plus any two}&10&39500
+\end{array}
+\]
+In particular, changing representatives of three-site squares by
+adding missing moments cannot evade row three.
+In the four-point case the standard free coordinates change only in
+row $5$. Its coefficient in the column for $x\ne5$ is
+$-(e_x/e_5)\prod_{p\in\{-4,-1,2\}}[(x-p)/(5-p)]$, so inversion
+changes the sign of that off-diagonal row.
+The witnesses and checks are in \texttt{blocks/cases.json} and
+\texttt{blocks/separation.py}.
+
+The second table uses \eqref{eq:col} exactly as in the positive result,
+$R_0=23$, both reflection blocks at $T=0$ and the $T=1$ block
+with its reflection. Each allowed block uses at most two coordinates,
+and $0\le\tau\le1$. See \texttt{blocks/odd.py} and its four JSON files.
+\[
+\begin{array}{lclcr}
+ \text{star parity}&\text{radius at most}&b&
+ |\Delta X|&\text{deficit}\\\hline
+ \text{odd only}&8&\text{free}&4&335\\
+ \text{both}&6&\text{free}&2,4&2778\\
+ \text{both}&7&\text{free}&\text{none}&11294\\
+ \text{both}&7&\text{archived}&4&817
+\end{array}
+\]
+For the principal matrix tests the programs floor at a declared integer
+scale and subtract twice the dimension in grid units from the diagonal
+before fraction-free elimination. The interval enclosure costs at most
+two units per entry. In particular radius eight is sharp for the
+five-point pair test with the archived $b$ and distance-two orbital
+payment. Even an arbitrary collection of odd stars through eight fails.
+This is the specific obstruction to combining the two reductions.
+
+\subsection{What a Schur complement does and does not settle}
+The journal of \Cyl\ at 16:23:24 UTC reports that diagonal dominance
+of the outer Schur complement still needed about nine or ten central
+coordinates. We checked the following precise instance using the
+final archived comparison. Use its $T=1$, $\kappa=.70$, $|X|\le31$,
+$|\ell|\le2$ compressed matrix in standard coordinates. Eliminate $h$
+coordinates in order
+\[
+  5,-7,8,-10,11,-13,14,-16 .
+\]
+Let $S_h$ be the remaining Schur complement, and let
+$C(S_h)$ have the same diagonal and the negatives of the absolute
+off-diagonal entries. Then
+\[
+ C(S_h)\ \text{has a negative direction for }0\le h\le7,\qquad
+ C(S_8)\succ0 .
+\]
+The exact interval elimination in \texttt{blocks/schur.py} finds strictly
+positive pivots up to a strictly negative pivot in each failure case.
+If a positive scaling made the matrix diagonally dominant, its comparison
+matrix would be positive semidefinite by the same two-coordinate argument.
+Thus even optimized diagonal scaling cannot work for these first eight
+attempts. Positive diagonal changes of the archived columns commute with
+this test up to congruence. The companion sheet
+\texttt{worksheet.pdf} lists an explicit negative direction supported
+on at most four sites for each $h<8$.
+
+The last row of the first table in Section~\ref{sec:dual} has a
+different scope. Allocating a core and at most two outer coordinates per
+square is subject to that row. Eliminating a dense core first can
+create a square involving every outer coordinate. The signed block test
+does not exclude that operation. Nor does the direct Schur calculation
+exclude different pivot orders, or a redesign of the comparison.
+
+\subsection{A short obstruction to cubic weights}
+For the compact comparison, the even block alone requires different
+weights at the two endpoints. Its rows at sites 6 and 9 respectively
+force $a_6>.34a_9$ at $.70$ and $a_9>6.41a_6$ at $.95$.
+The four rounded entries are in \texttt{worksheet.pdf} and
+\texttt{pairs/constant.py}. A stronger failure occurs on another block.
+Consider the $W_1$ matrix at the actual parameter values
+$\kappa=.70+.25i/68$ with
+\[
+ i\in I=(0,8,17,26,34,42,51,60,68).
+\]
+Use the first ten columns of the five-point compression and the five
+retained aliases. Write $M$ for this principal compression.
+Let $C_{ii}=1$ and $C_{ij}=-|M_{ij}|/M_{ii}$ off the diagonal.
+Weighted diagonal dominance of the full matrix requires
+$C a\ge0$ on these first ten coordinates. The requirement already fails
+if the ten positive weights, up to a common positive multiplier, are
+polynomials of degree at most three in $\kappa$.
+
+Here is the arithmetic witness. Use rows in the order $I$ and columns
+in the order of the first ten free sites.
+{\small
+\[
+ Z=\begin{pmatrix}
+15096&7393&0&3587&2642&0&0&865&0&199\\
+0&0&0&0&0&2546&2989&1148&609&132\\
+0&0&4538&0&1292&0&0&0&823&0\\
+10835&4165&0&4972&2807&0&0&968&0&0\\
+17549&5445&0&0&0&0&0&0&0&191\\
+0&0&403&0&405&0&151&0&0&0\\
+0&0&2200&0&0&2591&1901&0&548&0\\
+0&0&0&0&27&0&0&490&1472&0\\
+18324&7624&1367&987&948&725&141&0&0&56
+\end{pmatrix}.
+\]}
+For $r\in\{0,26,42,68\}$ let $\ell_r$ be the ordinary cubic cardinal
+polynomial on those four indices. All forty entries of the four rows
+\[
+ \sum_{i\in I} \ell_r(i) Z_{i,\cdot} C(i)
+\]
+are below $-7.90$, by \texttt{pairs/cubic.py}. Multiplying the
+putative row inequalities by the nonnegative entries of $Z$ and
+interpolating the weights would therefore give a strictly negative
+sum. These are point values of the trimer, distinct from the
+Bernstein coefficient matrices of Section~\ref{sec:arith}.
+
+\section{Remaining problem and provenance}
+For a short manual proof with the compact data, a precise sufficient
+task remains. For every real $.70\le\kappa\le.95$ and each of the
+three five-point blocks prove that the matrix $V^*M^TV$ of
+\eqref{eq:M}, with the finite head and five aliases, is positive
+semidefinite by a short set of inequalities. One sufficient stronger
+test is to give positive weights $a_i(\kappa)$ with
+\[
+ a_i(\kappa)(V^*M^TV)_{ii}
+ \ \ge\ \sum_{j\ne i}a_j(\kappa)|(V^*M^TV)_{ij}|
+ \quad\text{for every row.}
+\]
+The scalar budgets also need a short uniform check of
+$\min m_p>10^{-5}$ with the $10^{-4}$ reserve already taken.
+These sign claims have finite rigorous proofs above. The missing step
+is a practical manual evaluation. A short comparison need not factor
+through these row tests. In particular the single-star data might
+allow a different sparse basis or a direct estimate of the correlated
+part of the trimer.
+
+Two independent notes narrow other approaches. At $x=49/80$ a
+separated marker budget with local output windows of diameter five
+fails even at zero target under the hypotheses of
+\texttt{local/local.pdf}, including its version with a guaranteed
+fraction of double contact. At $\kappa=23/25$ even a surplus consisting
+of nonnegative individual Hermite squares of all orders and simultaneous
+positive blocks on $\{2,4\},\{5,7,8\},\{7,8,9\},\{5,9\}$ fails
+with the three emissions and Pauli payment. See
+\texttt{angular/angular.pdf}. Its signed test permits the difference
+of orders 2 and 6 as a new direction. It gives no positive certificate
+for that direction.
+
+\paragraph{Source.}
+\Cyl\ is the user-supplied verified all-circumference package,
+\emph{A gap for the fermionic $V_1$ pseudopotential on the infinite
+cylinder}, including its limitation note and research journal.
+The original archive, main paper and limitation note are in
+\texttt{baseline/}. The field arrays, Fourier normalization, physical
+identity, quartet, tails, outer intervals, and analytic interpolation
+method are taken from it. The two-coordinate price is an application
+of its simultaneous vacancy argument. The original references for
+the cylinder normalization and oscillator identities are given there.
+No new external spectral input is used. Numerical optimization produced
+candidate tables only. All reported sign tests can be reproduced by
+integer arithmetic without an optimization package.
+\end{document}

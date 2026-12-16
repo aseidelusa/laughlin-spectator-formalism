@@ -1,0 +1,107 @@
+--- checks/tail_bounds.py
+R 29 certified Pauli cost < 3/12500 computed ceiling in 1e-12 units 220404169
+R 30 certified Pauli cost < 1/25000 computed ceiling in 1e-12 units 34154213
+R 31 certified Pauli cost < 1/100000 computed ceiling in 1e-12 units 5625832
+R 32 certified Pauli cost < 1/500000 computed ceiling in 1e-12 units 1006165
+R 35 certified Pauli cost < 1/50000000 computed ceiling in 1e-12 units 7360
+--- one/check.py
+122 positive matrices, budget coefficients in millionths 178 510
+--- pairs/check.py compact.json
+price margins in millionths 141 197
+row margins in trillionths 1086693 1505164 1052678
+polynomial row margins in trillionths 4306853 5959961 2078980
+maximum updates 62 18 144 maximum weights 168 20 129
+--- pairs/check.py
+price margins in millionths 840 845
+row margins in trillionths 4996737 18767715 1377025
+--- pairs/cubic.py
+maximum among 40 coefficients (upper bound in millionths) -7905919
+--- pairs/constant.py
+kappa times 100 70 diagonal ceiling, absolute off-diagonal floor, in millionths 892527 303862
+kappa times 100 95 diagonal ceiling, absolute off-diagonal floor, in millionths 20426 131117
+--- blocks/separation.py
+raw 11 0 2 2 28 deficits in millionths 55407 60544
+plain 14 0 4 2 35 deficits in millionths 17934 89
+raw 17 0 3 1 220 deficits in millionths 11215 90
+four 11 0 2 2 10 deficits in millionths 83888 109830
+plain 14 7 2 2 10 deficits in millionths 39500 85
+--- blocks/odd.py
+odd 23 8 1 deficit in millionths 335 field fee upper 47235
+all6 23 6 2 deficit in millionths 2778 field fee upper 60859
+all7 23 7 0 deficit in millionths 11294 field fee upper 50877
+fixed 23 7 1 deficit in millionths 817 field fee upper 0
+--- blocks/schur.py
+0 [] False
+1 [5] False
+2 [5, -7] False
+3 [5, -7, 8] False
+4 [5, -7, 8, -10] False
+5 [5, -7, 8, -10, 11] False
+6 [5, -7, 8, -10, 11, -13] False
+7 [5, -7, 8, -10, 11, -13, 14] False
+8 [5, -7, 8, -10, 11, -13, 14, -16] True
+short 0 diag ceiling 555128 offdiagonal floor 594398
+short 1 diag ceiling 153751 offdiagonal floor 207635
+short 2 diag ceiling 4253 offdiagonal floor 4783
+short 3 diag ceiling 1376 offdiagonal floor 1556
+short 4 diag ceiling 481 offdiagonal floor 514
+short 5 diag ceiling 776 offdiagonal floor 816
+short 6 diag ceiling 350 offdiagonal floor 380
+short 7 diag ceiling 197 offdiagonal floor 227
+--- dual/check.py
+70 7 1 1 1 1306980
+70 7 2 2 1 298540
+70 7 3 3 1 1366020
+70 7 4 -4 -1 6108530
+70 7 4 -3 -1 3813510
+70 7 4 -1 1 4995090
+70 7 4 1 -1 1769160
+70 7 4 4 1 12873700
+70 7 5 -5 -1 2742160
+70 7 5 -4 -1 9905610
+70 7 5 -3 -1 3241830
+70 7 5 -2 1 15470
+70 7 5 1 -1 1421600
+70 7 5 3 1 1205680
+70 7 5 4 1 4035050
+70 7 5 5 1 7333020
+70 7 6 -5 -1 340550
+70 7 6 -4 -1 3124140
+70 7 6 4 1 563690
+70 7 6 6 1 1231130
+70 7 7 7 1 20
+70 20 3 3 1 175370
+70 20 4 4 1 7847130
+70 20 5 5 1 4436520
+70 20 6 6 1 106710
+70 20 5 -4 -1 5504310
+80 18 3 3 1 995700
+80 18 4 4 1 3419190
+80 18 5 5 1 31920
+80 18 4 -3 -1 1271570
+70 7 odd G74+G75-G72 100000
+--- local/worksheet.py
+x 3/5 diameter 4 ranks [6, 5] star pivot floors [577, 1124]
+parity mass floors [1137, 1646] quadratic upper bounds [-76, 41, -30]
+x 49/80 diameter 5 ranks [10, 9] star pivot floors [341141, 4121743]
+parity mass floors [6360164, 11934575] quadratic upper bounds [-6673, 1610, -2626]
+--- local/independent.py
+3/5 direct Slater ranks passed, full pivot floor 366 coefficient ceilings [-76, 41, -30]
+49/80 direct Slater ranks passed, full pivot floor 222512 coefficient ceilings [-6673, 1610, -2626]
+--- angular/escape.py ..
+T=1 and T=-1, (E2-E6)^2 pairing strictly between -0.426774 and -0.426770.
+--- angular/obstruction.py ..
+physical rank 0 12
+physical rank 1 12
+star and diagonal signs passed
+raw dual upper bound in millionths -384
+allowed mixed blocks passed
+field dual upper bound in millionths -40
+large-order polynomial pieces 0 12 10
+large-order polynomial pieces 1 5 4
+Hermite signs through 590001 minimum in 10^-18 units 5650688983
+large-order polynomial pieces 0 12 10
+large-order polynomial pieces 1 12 9
+Hermite signs through 590001 minimum in 10^-18 units 5419786316
+PASS. Scalar oscillator reductions with four mixed blocks, all orders, fail at kappa=23/25.
+All new comparisons and obstructions passed.

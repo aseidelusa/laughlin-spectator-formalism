@@ -1,0 +1,138 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.94in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,microtype,hyperref}
+\begin{document}
+\begin{center}
+\Large\bfseries A limitation of diagonal trimer prices on the cylinder
+\end{center}
+\noindent
+This note uses the definitions and exchange identity in Sections 1, 2
+and 7 of the accompanying fermionic cylinder paper.
+It is independent of the proof of the gap.
+The ordinary one-particle orbital lattice is \(\mathbb Z\).
+For clarity, the pair mode at sum \(s\) has ordered entries
+\((i-j)x^{((i-j)^2-r_s^2)/4}/(\sqrt2 r_s)\), \(i+j=s\), where \(r_j=2-(j\bmod2)\), and
+\(\lambda_p\) is its squared norm for parity \(p\). Write \(U'\)
+for the sum of their outer products, and \(B'\) for the corresponding
+pair annihilation map with the usual factor \(1/\sqrt2\) on the
+ordered sum. The interaction \(V_t\) sums \(a_p U'\) (with \(a_p\)
+applied at each pair parity) over spectator pairs.
+
+
+At the single width $x=e^{-\kappa^2}=1/2$, consider a proof that first pays
+for the trimer exchange by excited-pair stars and a diagonal orbital
+price, then pays for that price by the repeated pair and the entire
+spectator Hamiltonian. The following result pinpoints a limitation of
+this particular separation. The four-particle field contractions of
+the cylinder theorem use the joint trimer and spectator information.
+
+Allow
+an arbitrary positive multiplier $a_0=t$, $a_1=1$ on the two parities.
+The overall normalization is immaterial. On the target coordinate
+$g_s=a_{s\bmod2}(B'\Psi)_s$ the repeated pair is $\lambda_p$, the
+spectator contact is $V_t/a_p$, and the exchange has the usual matrix
+\[
+ P_{XY}=-\frac{ac}{r_X r_Y}x^{(a^2+c^2-r_X^2-r_Y^2)/4},\qquad
+ a=(2X+Y)/3,\quad c=(X+2Y)/3,
+\]
+with zero for $ac=0$. Here $X=2j-s=3j-T$, $T=s+j$, $p=s\bmod2$.
+Every collection of excited-pair stars contributes a positive
+semidefinite Gram matrix $G$ on signed integer differences, with
+trimer term $G_{ac}$ and scalar price $\sum_{a\equiv p\ (2)}G_{aa}$.
+The rescaling can be absorbed in its vectors by division by
+$\sqrt{a_{r\bmod2}}$ at index $r$, since $c\equiv X$ and $a\equiv Y$
+modulo two.
+
+\textbf{Proposition.} For every $t>0$ there are no such $G$ and
+nonnegative prices $h_X$ depending on separation alone satisfying the
+following inequalities on all physical trimer slices and all fixed-marker
+spectator spaces, respectively.
+\begin{align*}
+ &P+(G_{ac})+\operatorname{diag}(h_X)\succeq0,\\
+ &\sum_{X\equiv p\ (2)}h_X n_{(s+X)/2}+
+   \sum_{a\equiv p\ (2)}G_{aa}\, I\preceq\lambda_p I+V_t/a_p.
+\end{align*}
+This includes arbitrary star support. Reflection and complex conjugation
+allow $h_X=h_{-X}$ and real reflection-invariant $G$ without altering
+feasibility. Slater tests with at most four spectators suffice. The
+budget tests can also be taken at any common fixed spectator number
+at least four by filling widely separated distant sites and taking a limit.
+
+\paragraph{Dual certificate.}
+A witness consists of real trimer vectors $u$ on $|X|\le14$ and
+weights $w_{p,I}\ge0$ on Slater configurations indexed by finite sets
+$I$ of signed separations, all of parity $p$. Average the trimer
+densities with their reflections and denote their sum by $A_{XY}$,
+understood residue by residue. Put $w_p=\sum_Iw_{p,I}$ and
+$\Gamma_{ac}=A_{2a-c,2c-a}$ (zero off its finite support). The two
+dual conditions are
+\begin{align*}
+ \sum_{p,I}w_{p,I}\#\{i\in I:|i|=m\}&\ge\sum_{|X|=m}A_{XX},\\
+ \operatorname{diag}(w_{a\bmod2})-\Gamma&\succeq0.
+\end{align*}
+Testing the two proposed inequalities and adding then requires,
+with $d=|i-j|/2$ in each summand,
+\begin{equation}
+ 0\le\sum_{X,Y}P_{XY}A_{XY}
+     +\sum_{p,I}w_{p,I}\left[\lambda_p+
+       \sum_{\{i,j\}\subset I}\frac{a_{d\bmod2}}{a_p}
+             \frac{d^2}{r_d^2}x^{(d^2-r_d^2)/2}\right].\label{eq:dualblocking}
+\end{equation}
+The bracket is the exact Slater contact expectation including the
+repeated pair. In the certificate take rational upper bounds
+$\lambda_0<1.063$, $\lambda_1<1.569$. The radial shells are
+$(1+(1+p)h)^2 2^{-2h(h+2-p)}$, and successive ratios are below
+$1/1000$ for $h\ge2$.
+
+At a reference scale $b$, reconstruct each trimer vector from the
+listed free coordinates by the three physical moments
+$\sum_X X^l r_X x^{(X^2+3r_X^2)/12}u_X/a_{X\bmod2}=0$,
+$l=0,1,3$. Use the pivots $(-3,0,6)$ if $T=0$ and $(-1,2,-4)$ if
+$T=1$ and the free coordinates in increasing $X$. These vectors are
+actual three-particle extractions. To see this use the finite orbital
+set $J_T=\{j:|3j-T|\le14\}$. Removing the nonzero radial row and
+column scalings in the extraction matrix leaves a column with entries
+$(k-j,i-k,j-i)$ at $(i,j,k)$ for each $i<j<k$ in $J_T$ summing to
+$T$. Their ranks are $6,7$ at $T=0,1$, respectively, exactly
+$|J_T|-3$. The three moments therefore specify the whole range.
+
+Scale $u_X$ by $t/b$ for even $X$ and scale all even-marker weights
+by $(t/b)^2$. The two dual conditions persist, the second by diagonal
+congruence, and the new trimer vectors are physical at $t$. The
+right side of \eqref{eq:dualblocking} is now bounded above by a
+quadratic $C_0+C_1t+C_2t^2$. The spectator-contact coefficient for
+parities $p,d$ scales as $a_p a_{d\bmod2}$. The following are
+coefficientwise upper bounds in units of $10^{-6}$.
+\[
+\begin{array}{c|c|rrr}
+ b & t\text{ interval} & C_0 & C_1 & C_2\\\hline
+ 1/2 &[0,4/5]       &-202746&-528015&926726\\
+ 1 &[4/5,23/20]     &208843&-561335&325716\\
+ 133/100 &[23/20,3/2]&313112&-471540&172316\\
+ 8/5 &[3/2,2]       &343768&-387417&101567\\
+ 2 &[2,7/2]         &379601&-320374&54836\\
+ 5 &[7/2,\infty)    &370672&-90125&-10757
+\end{array}
+\]
+Each upper polynomial is negative on its interval, by convexity and
+the two endpoint values in the first five rows, and by monotone
+decrease in the last. This contradicts \eqref{eq:dualblocking}.
+The file \texttt{obstruction.json} gives the vectors and configurations
+with denominator $10^5$.\par
+The verifier \texttt{obstruction\_check.py} reconstructs vectors, checks the
+incidence ranks, and adds the positive shortfall in each orbital
+mass as a single-site test, together with two vacant tests of weight
+$10^{-4}$. It then verifies the two reflection blocks of the star
+condition by integer elimination and computes the displayed bounds.
+
+The obstruction also holds on an open interval of widths containing
+$\sqrt{\log2}$. At the same six reference scales, keep the free
+coordinates and initial Slater weights fixed and reconstruct the pivots
+and the orbital-mass shortfalls at the perturbed $x$. All resulting
+entries are continuous. The star blocks are strictly positive definite,
+the bounds on $\lambda_p$ are strict, and the six quadratic endpoint
+and curvature signs used above are strict. These finitely many strict
+inequalities persist on one common neighborhood for all $t>0$.
+
+\end{document}

@@ -1,0 +1,5 @@
+even order 6 degree 248 det(0) -818358654038016 negative 1 min sixth sum 1.0 endpoint min 71.74308939197957
+odd order 5 degree 242 det(0) 298638138368 negative 2 min sixth sum 1.0 endpoint min 1.603954828933728
+other order 10 degree 370 det(0) -247361442266452696498176 negative 3 min sixth sum 1.0 endpoint min 75.61927224176742
+residue 0 tail squares < [0.00022519, 0.00063962]
+residue 2 tail squares < [0.00160881, 0.00414945]
