@@ -1,6 +1,14 @@
 # Changes between research snapshots
 
-## 0.7-draft — prepared 17 December 2026
+## Publication follow-up for v0.7-draft
+
+- Recorded version DOI [10.5281/zenodo.25360643](https://doi.org/10.5281/zenodo.25360643), publication date 17 December 2026, and release commit `1515efecee24ed342d11167340f3c84114f300c9`.
+- Verified the downloaded Zenodo ZIP against its advertised MD5 checksum and the published tag: all 373 repository files match byte for byte, and the archived root SHA-256 manifest passes.
+- Updated citation and published-status metadata, release notes, provenance, the current branch inventory, and checksums. This documentation follow-up preserves the release tag and research files; it does not rerun mathematical certificates.
+
+## 0.7-draft - published 17 December 2026
+
+Published on GitHub and Zenodo on 17 December 2026. [DOI 10.5281/zenodo.25360643](https://doi.org/10.5281/zenodo.25360643).
 
 - Added an independent hand-checkable fermionic cylinder proof based on inward pair flow, transport of exact annihilation constraints, conjugation estimates, and angles between constraint spaces. The proof gives a uniform norm cost on the full physical Hilbert space, including every finite particle number and total momentum.
 - Preserved all six files from each of the successful continuation and its preceding criterion/obstruction package. The earlier unresolved status remains historical; the continuation supplies the missing independent estimate.
@@ -8,7 +16,7 @@
 - The new constant is extremely small. The stronger all-circumference `1/100` fermionic result remains computer-assisted; the earlier bosonic and fermionic numerical bounds are retained.
 - Credited the motivating Moore–Read exact-zero-mode handoff, which grew from Xiang Tang's particle-loss argument, while identifying the inward-flow and projection-angle construction as subsequent proof development. The private handoff itself is not imported.
 - Added the optional `fermion_cylinder_zero_mode` replay target to `cylinder` and `all`, source-preservation records, a bounded review note, and current release metadata. The new checker tests finite algebra/sign identities and exact overlap arithmetic; it does not machine-prove the uniform estimates.
-- Based on public main `2446a8dcd4999275042e037da0dba544d9c69d03`, including the v0.6 publication metadata. This preparation does not publish a release or assign a new DOI. The v0.6 DOI continues to identify its original archived tag.
+- Prepared from public main `2446a8dcd4999275042e037da0dba544d9c69d03`, including the v0.6 publication metadata. The subsequent v0.7 publication is recorded above. The v0.6 DOI continues to identify its original archived tag.
 
 ## Publication follow-up for v0.6-draft
 

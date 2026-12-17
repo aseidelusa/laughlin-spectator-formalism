@@ -1,6 +1,6 @@
 # v0.7-draft: independent hand-checkable Laughlin cylinder proof
 
-Prepared 17 December 2026. These notes are ready for a new release; this preparation does not publish the tag or assign a DOI. The preceding archived release is [v0.6-draft](https://doi.org/10.5281/zenodo.25302360).
+Published 17 December 2026 as [v0.7-draft](https://github.com/aseidelusa/laughlin-spectator-formalism/releases/tag/v0.7-draft), [DOI 10.5281/zenodo.25360643](https://doi.org/10.5281/zenodo.25360643). The preceding archived release is [v0.6-draft](https://doi.org/10.5281/zenodo.25302360).
 
 ## Main addition
 
@@ -26,8 +26,8 @@ Start with [the package guide](fermionic_v1/cylinder_zero_mode/README.md) and [c
 ## Sources and verification
 
 - Preserves all 12 files from the successful continuation and its predecessor, including proof source/PDF, criterion and obstruction notes, exact checkers, expected outputs, and research logs.
-- Credits the motivating Moore–Read exact-zero-mode handoff and its origin in Xiang Tang's particle-loss argument, while identifying the subsequent flow and angle proof as new development within that program.
+- Credits the motivating Moore-Read exact-zero-mode handoff and its origin in Xiang Tang's particle-loss argument, while identifying the subsequent flow and angle proof as new development within that program.
 - Adds `python3 scripts/verify_all.py fermion_cylinder_zero_mode`, also included in `cylinder` and `all`. The finite checks compare exact outputs and verify the rational endpoint arithmetic; the written arguments establish uniformity.
 - Retains all earlier research sources, stronger numerical bounds, source-specific status notices, published tags, and DOIs. The new theorem does not establish a torus gap or a particular infinite-particle representation.
 
-The research and review used substantial AI assistance. “Hand-checkable” describes the form of the argument, not completed external human review or formal proof-assistant certification. See [the disclosure](AI_ASSISTANCE.md), [provenance](PROVENANCE.md), and [verification record](verification/cylinder_zero_mode/README.md).
+The research and review used substantial AI assistance. "Hand-checkable" describes the form of the argument, not completed external human review or formal proof-assistant certification. See [the disclosure](AI_ASSISTANCE.md), [provenance](PROVENANCE.md), and [verification record](verification/cylinder_zero_mode/README.md).

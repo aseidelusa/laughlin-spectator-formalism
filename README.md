@@ -1,11 +1,11 @@
 # Spectator methods for Laughlin spectral gaps
 
-**Latest archived release (`v0.6-draft`):** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25302360.svg)](https://doi.org/10.5281/zenodo.25302360)
+**Latest archived release (`v0.7-draft`):** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25360643.svg)](https://doi.org/10.5281/zenodo.25360643)
 
 **Alexander Seidel and Xiang Tang**  
-Prepared research snapshot: **v0.7-draft**, 17 December 2026 · Manuscript in preparation
+Published research snapshot: **v0.7-draft**, 17 December 2026 · Manuscript in preparation
 
-**New in this prepared update:** an independent hand-checkable fermionic cylinder proof, completing analytic positive-gap coverage at every circumference. The new version has not yet been published or assigned a version DOI; the badge above identifies the preceding archived release.
+**New in v0.7-draft:** an independent hand-checkable fermionic cylinder proof, completing analytic positive-gap coverage at every circumference. The badge above identifies this archived release, published on 17 December 2026.
 
 [GitHub repository](https://github.com/aseidelusa/laughlin-spectator-formalism)
 
@@ -138,17 +138,15 @@ The [verification guide](verification/README.md) links the successful checks, ex
 
 ## Citation and versions
 
-The working tree prepares **v0.7-draft**; [proposed release notes](RELEASE_NOTES_v0.7-draft.md) describe the new analytic fermionic cylinder proof. Its release date and version DOI will be recorded after publication. The v0.6 DOI does not identify these new proof files.
+Version **v0.7-draft** was published on **17 December 2026** and archived by Zenodo. The [release notes](RELEASE_NOTES_v0.7-draft.md) describe the independent analytic fermionic cylinder proof. The associated author-edited manuscript is in preparation. Author and version metadata are provided in [CITATION.cff](CITATION.cff). Cite the specific archived release used in your work:
 
-Version **v0.6-draft** was published on **16 December 2026** and archived by Zenodo. The [release notes](RELEASE_NOTES_v0.6-draft.md) summarize the cylinder additions. The associated author-edited manuscript is in preparation. Author and version metadata are provided in [CITATION.cff](CITATION.cff). Cite the specific archived release used in your work:
+Seidel, Alexander, and Xiang Tang (2026). *Spectator methods for Laughlin spectral gaps: research materials*, v0.7-draft. Zenodo. [DOI 10.5281/zenodo.25360643](https://doi.org/10.5281/zenodo.25360643).
 
-Seidel, Alexander, and Xiang Tang (2026). *Spectator methods for Laughlin spectral gaps: research materials*, v0.6-draft. Zenodo. [DOI 10.5281/zenodo.25302360](https://doi.org/10.5281/zenodo.25302360).
+GitHub published the release at 16:45:51 on 17 December 2026 in Chicago (`2026-12-17T22:45:51Z`). The Zenodo citation date is also 17 December 2026. The archived tag identifies commit `1515efecee24ed342d11167340f3c84114f300c9`. [GitHub release](https://github.com/aseidelusa/laughlin-spectator-formalism/releases/tag/v0.7-draft)
 
-GitHub published the release at 11:55:05 on 16 December 2026 in Chicago (`2026-12-16T17:55:05Z`). The Zenodo citation date is also 16 December 2026. The archived tag identifies commit `2f48d5772e9becb0ebdbe65e80d6fefe2ddab121`. [GitHub release](https://github.com/aseidelusa/laughlin-spectator-formalism/releases/tag/v0.6-draft)
+The preceding [v0.6-draft](https://doi.org/10.5281/zenodo.25302360), published on 16 December 2026, contains the earlier cylinder packages. [v0.5-draft](https://doi.org/10.5281/zenodo.25131865), published on 12 December 2026, includes the bosonic spherical half-gap. [v0.4-draft](https://doi.org/10.5281/zenodo.24886288) contains the planar half-gap. Earlier snapshots are available at [v0.3-draft](https://doi.org/10.5281/zenodo.24770781) and [v0.2-draft](https://doi.org/10.5281/zenodo.24739419). The [all-versions DOI](https://doi.org/10.5281/zenodo.24739418) groups the archived versions.
 
-The preceding [v0.5-draft](https://doi.org/10.5281/zenodo.25131865), published on 12 December 2026, includes the bosonic spherical half-gap but predates the cylinder additions. [v0.4-draft](https://doi.org/10.5281/zenodo.24886288) contains the planar half-gap. Earlier snapshots are available at [v0.3-draft](https://doi.org/10.5281/zenodo.24770781) and [v0.2-draft](https://doi.org/10.5281/zenodo.24739419). The [all-versions DOI](https://doi.org/10.5281/zenodo.24739418) groups the archived versions.
-
-The publication follow-up records the v0.6 DOI and dates in the default-branch metadata and refreshes its inventory and checksums. The version DOI identifies the preserved release tag; the branch includes these later documentation changes. The cylinder update was prepared from the corrected v0.5 main branch and preserves all previously released research sources and certificate data. [PROVENANCE.md](PROVENANCE.md) records the historical correction, cylinder imports, and publication follow-up separately.
+The publication follow-up records the v0.7 DOI and dates in the default-branch metadata and refreshes its inventory and checksums. The version DOI identifies the preserved release tag; the branch includes these later documentation changes. [PROVENANCE.md](PROVENANCE.md) records the research imports and publication follow-ups separately.
 
 ## Licensing
 

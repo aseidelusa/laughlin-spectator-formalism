@@ -1,8 +1,8 @@
 # Provenance and version relationships
 
-## Prepared v0.7-draft: independent fermionic cylinder proof
+## Archived v0.7-draft: independent fermionic cylinder proof
 
-Prepared on **17 December 2026 (America/Chicago)** from public main commit `2446a8dcd4999275042e037da0dba544d9c69d03`, including the v0.6 publication follow-up. The preceding archived DOI is [10.5281/zenodo.25302360](https://doi.org/10.5281/zenodo.25302360). No new version DOI or publication date is assigned in this preparation.
+Prepared on **17 December 2026 (America/Chicago)** from public main commit `2446a8dcd4999275042e037da0dba544d9c69d03`, including the v0.6 publication follow-up. GitHub published **v0.7-draft** at `2026-12-17T22:45:51Z` (17 December 2026, 16:45:51 in Chicago), from tag commit `1515efecee24ed342d11167340f3c84114f300c9`. Zenodo assigns the publication date **2026-12-17** and [DOI 10.5281/zenodo.25360643](https://doi.org/10.5281/zenodo.25360643). The preceding [v0.6-draft archive](https://doi.org/10.5281/zenodo.25302360) predates the independent fermionic cylinder proof.
 
 The [new package](fermionic_v1/cylinder_zero_mode/README.md) preserves all six files from `fermion-zero-mode-continuation.zip` under `continuation/` and all six files from `fermion-zero-mode.zip` under `predecessor/`. Their archive hashes and individual file identities are in [SOURCE_RECORD.json](fermionic_v1/cylinder_zero_mode/SOURCE_RECORD.json). Original reports, logs, proof source/PDF, checker programs, and expected outputs remain byte-for-byte copies. The predecessor's open-problem language records its status before the successful continuation.
 
@@ -11,6 +11,14 @@ The motivating Moore–Read handoff explicitly credited Xiang Tang's particle-lo
 The additive [coverage note](fermionic_v1/cylinder_zero_mode/RANGE_COROLLARY.pdf), with matching source and Markdown text, makes an editorial corollary explicit. The original theorem states `[0.70,0.95]` and chooses `b=2/3`; every estimate remains valid with `b=3/4`, with all constants reevaluated. This overlaps the existing hand-checkable wide-cylinder appendix and yields the all-circumference positive bound. The note preserves the stronger, separately computer-assisted `1/100` result and does not claim a torus theorem.
 
 The [new verification record](verification/cylinder_zero_mode/README.md) and [update record](verification/v0.7_update.json) distinguish the finite replay, parameter-range checks, source preservation, and mathematical review. Older certificate transcripts retain their original dates and are not relabeled as fresh runs. The author-edited joint manuscript remains in preparation.
+
+### Publication follow-up
+
+The downloaded Zenodo ZIP passes its advertised MD5 check, and all **373 repository files** match the published tag byte for byte after removing the ZIP's top-level directory. The archived root SHA-256 manifest passes. The ZIP has SHA-256 `8efeb9ea42a3caac72ca5f3a85694d9a5d29d4eaa1486a1048886e1eb6231941`.
+
+This documentation follow-up starts from the published tag commit `1515efecee24ed342d11167340f3c84114f300c9`. It records the assigned DOI, release date, and archive identity, updates the current citation and release-status wording, and refreshes the branch inventory and checksums. The source metadata and archive checks are recorded in `MANIFEST.json` under `publication_record`.
+
+The archived tag and deposited files retain their published contents. All research files and historical preparation and verification records are preserved. The root inventory describes the branch after this documentation follow-up. No mathematical certificates are rerun.
 
 ## Archived v0.6-draft: full infinite-cylinder interactions
 
@@ -40,7 +48,7 @@ Previously released research documents, coefficient data, and programs are retai
 
 The downloaded Zenodo ZIP passes its advertised MD5 check, and all **348 repository files** match the published tag byte for byte after removing the ZIP's top-level directory. The root SHA-256 manifest, file inventory, and all nine nested checksum manifests pass. The ZIP has SHA-256 `8f38bb81c6e1bb00b8b399fc0ef11431ae1f68a1e8ed4a595bed4aeca07c7eb5`.
 
-The publication metadata follow-up starts from the published tag commit [`2f48d5772e9becb0ebdbe65e80d6fefe2ddab121`](https://github.com/aseidelusa/laughlin-spectator-formalism/tree/2f48d5772e9becb0ebdbe65e80d6fefe2ddab121). It records the assigned DOI, release dates, and archive identity in the current branch and replaces the prepublication notices in the root documentation. The source URLs, timestamps, and archive checks are recorded in `MANIFEST.json` under `publication_record`.
+The publication metadata follow-up starts from the published tag commit [`2f48d5772e9becb0ebdbe65e80d6fefe2ddab121`](https://github.com/aseidelusa/laughlin-spectator-formalism/tree/2f48d5772e9becb0ebdbe65e80d6fefe2ddab121). It records the assigned DOI, release dates, and archive identity in the current branch and replaces the prepublication notices in the root documentation. The v0.6 source URLs, timestamps, and archive checks are retained in `MANIFEST.json` under `archived_v0_6_metadata.publication_record`.
 
 The archived `v0.6-draft` tag and its Zenodo ZIP remain unchanged. The root inventory and checksums describe the branch after this documentation follow-up. All research documents, programs, coefficient data, and historical preparation and replay records retain their released contents. This follow-up verifies publication metadata and archive integrity; it does not rerun mathematical certificates or extend the scope of the release-preparation checks.
 

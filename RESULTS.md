@@ -1,6 +1,6 @@
 # Results and their supporting files
 
-Prepared research snapshot **v0.7-draft**, 17 December 2026. The new independent analytic fermionic cylinder proof is not yet assigned a version DOI. The preceding archived release is [v0.6-draft](https://doi.org/10.5281/zenodo.25302360), published 16 December 2026; its DOI identifies the earlier cylinder snapshot.
+Published research snapshot **v0.7-draft**, 17 December 2026, [DOI 10.5281/zenodo.25360643](https://doi.org/10.5281/zenodo.25360643). This version includes the independent analytic fermionic cylinder proof. The preceding [v0.6-draft](https://doi.org/10.5281/zenodo.25302360), published 16 December 2026, identifies the earlier cylinder snapshot.
 
 The plane and sphere results use unit coefficients for unordered-pair projectors. Cylinder results distinguish the physical Hamiltonian `H` from the coefficient-one projector Hamiltonian `Hhat`; their normalization is specified below. Here the gap is the bottom of the positive spectrum. When the Hamiltonian has zero modes, this is the gap above the entire zero-mode space. On the sphere below the zero-mode flux threshold, it is the ground-state energy.
 
