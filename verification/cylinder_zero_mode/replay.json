@@ -1,0 +1,21 @@
+{
+  "prepared_date": "2026-12-17",
+  "started_at_utc": "2026-12-17T19:31:48.194928+00:00",
+  "finished_at_utc": "2026-12-17T19:31:48.653155+00:00",
+  "command": [
+    "python3",
+    "scripts/verify_all.py",
+    "fermion_cylinder_zero_mode"
+  ],
+  "python": "3.12.16",
+  "exit_code": 0,
+  "elapsed_seconds": 0.458,
+  "stdout_sha256": "b869bfd31764c8d008354c12cd5a3fd4964eab4404c2212cd2283d53135c934c",
+  "scope": [
+    "Original predecessor finite scalar/sign checks; stdout matches supplied transcript exactly",
+    "Original continuation finite transport/zero-mode checks; stdout matches supplied transcript exactly",
+    "Exact rational endpoint arithmetic"
+  ],
+  "analytic_uniform_estimates": "Established in written proofs and additive coverage note, not machine-proved by this finite checker",
+  "older_matrix_certificates_replayed": false
+}

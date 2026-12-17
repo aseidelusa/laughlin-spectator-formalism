@@ -1,9 +1,9 @@
 {
-  "version": "0.6-draft",
-  "snapshot_date": "2026-12-16",
+  "version": "0.7-draft",
+  "snapshot_date": "2026-12-17",
   "date_timezone": "America/Chicago",
-  "publication_status": "Published v0.6-draft release; this default-branch follow-up records the assigned DOI and publication metadata.",
-  "supersedes": "v0.5-draft (DOI 10.5281/zenodo.25131865)",
+  "publication_status": "Prepared for review; no v0.7 release or version DOI has been published by this update.",
+  "supersedes": "v0.6-draft (DOI 10.5281/zenodo.25302360)",
   "source_materials": [
     {
       "source_name": "bosonic_v0_two_tag_gap_rederivation.zip",
@@ -153,6 +153,20 @@
       "destination": "fermionic_v1/cylinder_hand_reduction/",
       "preservation": "All 64 supplied files retained byte for byte; archive guide added separately.",
       "input_manifest": "fermionic_v1/cylinder_hand_reduction/SHA256SUMS"
+    },
+    {
+      "source_name": "fermion-zero-mode-continuation.zip",
+      "source_sha256": "daeef99ef41b5aa8b917cec568a57d3aa9ffe75800e2ab8a22bbdeff9f08245e",
+      "source_bytes": 287140,
+      "destination": "fermionic_v1/cylinder_zero_mode/continuation/",
+      "preservation": "All six source files preserved byte for byte; new coverage note and guides are separate."
+    },
+    {
+      "source_name": "fermion-zero-mode.zip",
+      "source_sha256": "9e5e450b26486ce29cd8076955a131482a2ca7ae7a262ff8031277a222aa5f56",
+      "source_bytes": 19418,
+      "destination": "fermionic_v1/cylinder_zero_mode/predecessor/",
+      "preservation": "All six source files preserved byte for byte; new coverage note and guides are separate."
     }
   ],
   "generated_materials": [
@@ -261,7 +275,19 @@
     {
       "path": "AI_ASSISTANCE.md, CHANGELOG.md, CITATION.cff, MANIFEST.json, PROVENANCE.md, README.md, RELEASE_NOTES_v0.6-draft.md, RESULTS.md, SHA256SUMS",
       "method": "Recorded the assigned v0.6 DOI, publication date and release identity; updated published-status wording and verified the deposited ZIP against the preserved release tag. Refreshed the current branch inventory and checksums. No research files or historical verification records changed.",
-      "record": "MANIFEST.json: publication_record"
+      "record": "MANIFEST.json: archived_v0_6_metadata.publication_record"
+    },
+    {
+      "path": "fermionic_v1/cylinder_zero_mode/RANGE_COROLLARY.tex, RANGE_COROLLARY.pdf, RANGE_COROLLARY.md",
+      "method": "Additive analytic coverage corollary with b=3/4, all constants reevaluated, exact overlap arithmetic, and a shared all-circumference normalized constant."
+    },
+    {
+      "path": "fermionic_v1/cylinder_zero_mode/verify.py, verification/cylinder_zero_mode/",
+      "method": "Optional exact output comparisons and scalar endpoint checks, separately recorded from the analytic proof."
+    },
+    {
+      "path": "RELEASE_NOTES_v0.7-draft.md",
+      "method": "Proposed release notes; no release or DOI publication."
     }
   ],
   "pending_original_source": [
@@ -289,7 +315,8 @@
       "boson_sphere",
       "boson_cylinder",
       "fermion_cylinder",
-      "fermion_cylinder_reduction"
+      "fermion_cylinder_reduction",
+      "fermion_cylinder_zero_mode"
     ],
     "source_preservation_record": "verification/v0.6_update.json",
     "spherical_mathematical_audit": "verification/analytic/bosonic_sphere/bosonic_spherical_audit.txt",
@@ -297,12 +324,12 @@
     "manuscript_build": "verification/disclosure_update.json",
     "original_manuscript_build": "verification/manuscript_build.json",
     "editorial_revision": "verification/disclosure_update.json",
-    "computational_replay_in_this_update": false,
-    "computational_evidence_note": "Cylinder checks and the complete cylinder wrapper group passed during preparation on 2026-12-16. Earlier planar and spherical evidence retains its original dates. This publication follow-up checks archive identity, metadata, inventory, and checksums only.",
+    "computational_replay_in_this_update": true,
+    "computational_evidence_note": "The new v0.7 preparation replays only the two zero-mode finite checkers and endpoint arithmetic. Existing v0.6 certificate runs and publication-integrity checks retain their historical dates and scope. Uniform analytic estimates are established in the written proofs, not by the finite replays.",
     "planar_fermionic_status": "PASS",
     "planar_fermionic_checks": "verification/analytic/fermionic_v1_planar/verification.json",
     "planar_fermionic_script_count": 7,
-    "update_record": "verification/v0.6_update.json",
+    "update_record": "verification/v0.7_update.json",
     "inventory_refresh_command": "python3 scripts/refresh_inventory.py",
     "inventory_check_command": "python3 scripts/refresh_inventory.py --check",
     "earlier_v03_preparation_record": "verification/v0.3_update.json",
@@ -311,13 +338,13 @@
     "compact_rational_fermionic_status": "PARTIAL_REVIEW",
     "compact_rational_fermionic_scalar_record": "verification/compact_rational/fermionic_v1/scalar_budget_checks.json",
     "compact_rational_fermionic_full_certificate_replayed": false,
-    "computational_replay_scope_in_this_update": "No arithmetic replay for this publication follow-up. The successful cylinder replays remain the historical v0.6 preparation evidence.",
+    "computational_replay_scope_in_this_update": "Only the new zero-mode package finite algebra/sign and endpoint checks; no replay of earlier full matrix certificates.",
     "spherical_half_gap_status": "PASS (historical v0.5 preparation): exact arithmetic replay and accompanying AI-assisted mathematical review; no new spherical replay in this cylinder update.",
     "spherical_half_gap_replay": "verification/bosonic_v0_spherical_half_gap.txt",
     "spherical_half_gap_replay_metadata": "verification/bosonic_v0_spherical_half_gap.json",
     "spherical_half_gap_mathematical_review": "verification/bosonic_v0_spherical_half_gap_review.md",
-    "publication_followup_record": "MANIFEST.json: publication_record",
-    "historical_preparation_record_scope": "verification/v0.6_update.json describes the cylinder preparation tree before the publication metadata follow-up. verification/v0.5_update.json describes the earlier preparation tree before its publication metadata and nested README checksum correction. Both records remain unchanged.",
+    "publication_followup_record": "MANIFEST.json: archived_v0_6_metadata.publication_record",
+    "historical_preparation_record_scope": "Existing preparation and publication records retain their original dates and scope; see verification/v0.7_update.json for this update.",
     "cylinder_update": {
       "record": "verification/cylinder/README.md",
       "commands": "python3 scripts/verify_all.py cylinder",
@@ -328,11 +355,18 @@
     },
     "earlier_source_preservation_record": "verification/release_verification.json",
     "computational_replay_scope_at_v06_preparation": "Bosonic cylinder optional arithmetic; full base fermionic cylinder certificate and F11 transfer; affirmative reduction checks and printed inputs; complete checksum-checked cylinder wrapper group. Optional supplemental obstruction and diagnostic programs not rerun.",
-    "earlier_publication_followup_record": "MANIFEST.json: archived_v0_5_metadata.publication_record"
+    "earlier_publication_followup_record": "MANIFEST.json: archived_v0_5_metadata.publication_record",
+    "cylinder_zero_mode": {
+      "package": "fermionic_v1/cylinder_zero_mode/",
+      "guide": "verification/cylinder_zero_mode/README.md",
+      "replay": "verification/cylinder_zero_mode/replay.json",
+      "target": "fermion_cylinder_zero_mode",
+      "scope": "Exact finite identities and transcript comparisons; uniform bounds established in the analytic proof and coverage note."
+    }
   },
   "current_results_index": "RESULTS.md",
   "change_log": "CHANGELOG.md",
-  "files_including_manifest_and_checksums": 348,
+  "files_including_manifest_and_checksums": 373,
   "file_inventory_excludes": [
     "MANIFEST.json",
     "SHA256SUMS"
@@ -341,18 +375,18 @@
   "file_inventory": [
     {
       "path": "AI_ASSISTANCE.md",
-      "bytes": 15023,
-      "sha256": "bc3831c5e3125857c1aa609e1d516569b615d0e42a4c5b398bbec144518e9513"
+      "bytes": 17335,
+      "sha256": "8930141bc90b3447de35e2e120e7b524c28bd66bff53eb8f4c7f6f4f88f9665d"
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 16203,
-      "sha256": "c0d5128801405e01a6a50e6d7d18fc597e803d12b48e88353e1a73ef70e01544"
+      "bytes": 18170,
+      "sha256": "fe16eed933775589ed388a3b8ff8aa581e5af94ef9ba6ba7b03ad5072fec153c"
     },
     {
       "path": "CITATION.cff",
-      "bytes": 3517,
-      "sha256": "d38dea850c47eae85f8430571c662e7b9b347932f124dfff866504bf437f744a"
+      "bytes": 3824,
+      "sha256": "9513483e6cfb635675556905a8e4a2ea756c4fbf005fd376471b6c256460e38a"
     },
     {
       "path": "LICENSE-CC-BY-4.0",
@@ -371,13 +405,13 @@
     },
     {
       "path": "PROVENANCE.md",
-      "bytes": 31478,
-      "sha256": "b7f19f19ae04e201f3c5b6f9da4b5c7e7b85b414189bd71d8a6a690c9e0a531b"
+      "bytes": 33963,
+      "sha256": "186fa2b6462333f63af2e99ea39e317d329c0bb34906a80b8bf04fca9e6b0fd8"
     },
     {
       "path": "README.md",
-      "bytes": 24046,
-      "sha256": "1299de5dabd4c1d0d398c07961c442f7e9967f8112d074c63045fd1d599a7996"
+      "bytes": 27496,
+      "sha256": "00724763c22e34e611f0674d7fb0f90fb071c4f7814ad45559330572b035cc33"
     },
     {
       "path": "RELEASE_NOTES_v0.6-draft.md",
@@ -385,9 +419,14 @@
       "sha256": "0e8826bb71b4a703a25db1e0c4b3f91843b8bca278ae551b5c16e206ee708c27"
     },
     {
+      "path": "RELEASE_NOTES_v0.7-draft.md",
+      "bytes": 3392,
+      "sha256": "58e88d770a61216a71adbb52b28e265d8d511e91e09c9ef4b3585dd445f8c096"
+    },
+    {
       "path": "RESULTS.md",
-      "bytes": 19218,
-      "sha256": "50dcefef8554e562331ed038e52371db92c8a2640eeded1ae9f337a6f9358982"
+      "bytes": 21093,
+      "sha256": "7f02eabf9d470ce602ea0879501f5b055fdd7c4d0b874ae5eb1168a075a74d45"
     },
     {
       "path": "bosonic_v0/README.md",
@@ -701,8 +740,8 @@
     },
     {
       "path": "fermionic_v1/README.md",
-      "bytes": 8100,
-      "sha256": "c89bd17246003a1f640372744802052ab58bb997ad6338c0eebe342f46de24c6"
+      "bytes": 9244,
+      "sha256": "2de5424b23ef8544b2bbdab41a6f38f164db1ad8b543371aaded20973243fd70"
     },
     {
       "path": "fermionic_v1/analytic/Fermionic_V1_Human_Checkable_Proofs.pdf",
@@ -1061,8 +1100,8 @@
     },
     {
       "path": "fermionic_v1/cylinder/README.md",
-      "bytes": 7921,
-      "sha256": "1e400ba814cfc991b927d80fccd1c5783787c7af6affd263c9a9221ed18ef38c"
+      "bytes": 8334,
+      "sha256": "5e9c7e243c78c6c8a7da7626311f48d27e3e0abc9c18c704ee19d80b8e045ba4"
     },
     {
       "path": "fermionic_v1/cylinder/REPORT.md",
@@ -1341,8 +1380,8 @@
     },
     {
       "path": "fermionic_v1/cylinder_hand_reduction/ARCHIVE_GUIDE.md",
-      "bytes": 7749,
-      "sha256": "4c284413e58928f61d76a4651723881f9deab1accaeba97b766ce2661389c3f5"
+      "bytes": 8162,
+      "sha256": "2bd4cf7b855ea2ee7b0903eabdf7075e0302472e0f4711fa54b75eaa0cd0dfe2"
     },
     {
       "path": "fermionic_v1/cylinder_hand_reduction/JOURNAL.md",
@@ -1665,6 +1704,106 @@
       "sha256": "1061c29818ed09a51df14785c8ab77a1f83049b4d109ea82e72ee27d438136b4"
     },
     {
+      "path": "fermionic_v1/cylinder_zero_mode/RANGE_COROLLARY.md",
+      "bytes": 6592,
+      "sha256": "8a06dc53447256d8cdd43458b40e27f49e1886ed4e3ad82dd03fb205b913c8c6"
+    },
+    {
+      "path": "fermionic_v1/cylinder_zero_mode/RANGE_COROLLARY.pdf",
+      "bytes": 218954,
+      "sha256": "cf1b4f338c76d24f320da5e2e148f71791d1295e3fc8708bfb2af1965674b6f8"
+    },
+    {
+      "path": "fermionic_v1/cylinder_zero_mode/RANGE_COROLLARY.tex",
+      "bytes": 8173,
+      "sha256": "d143ff9da3b1d9e2a6bb83a196dc8683d7a71eb70147a3fdac7eb9a34a5f61a0"
+    },
+    {
+      "path": "fermionic_v1/cylinder_zero_mode/README.md",
+      "bytes": 5162,
+      "sha256": "c3a83c28ef97e1a3e1326d0b9de33d4bd8d62fec039778e588d1534ea5d5ab64"
+    },
+    {
+      "path": "fermionic_v1/cylinder_zero_mode/REVIEW.md",
+      "bytes": 3200,
+      "sha256": "165a18844a6ea69c9ff9c63638daa95488c2c4cf9aa461fa78d4650672226956"
+    },
+    {
+      "path": "fermionic_v1/cylinder_zero_mode/SHA256SUMS",
+      "bytes": 1682,
+      "sha256": "d75e95ae181176d01144d58ddfddb225488d08337c00d8b76daa17b2b45111ea"
+    },
+    {
+      "path": "fermionic_v1/cylinder_zero_mode/SOURCE_RECORD.json",
+      "bytes": 3461,
+      "sha256": "8ae690b76d2bed1f7439c5cb9868f59ab5938c7b09f13a491f59c879018564be"
+    },
+    {
+      "path": "fermionic_v1/cylinder_zero_mode/continuation/CONTINUATION_DERIVATION.pdf",
+      "bytes": 272298,
+      "sha256": "003b30aa546d8ef3fc375117257eb7a84667774d03bbf2c33b30fbf34609c985"
+    },
+    {
+      "path": "fermionic_v1/cylinder_zero_mode/continuation/CONTINUATION_DERIVATION.tex",
+      "bytes": 23613,
+      "sha256": "690cd41c15cc065120d38727ede5793d5f3a711440ad6fe88df056b1c2fbb2a9"
+    },
+    {
+      "path": "fermionic_v1/cylinder_zero_mode/continuation/CONTINUATION_REPORT.md",
+      "bytes": 3749,
+      "sha256": "b7eae52ce009f98003fae98510fb4aee465f8b2d78cb2b1a1aa22d0012b33ace"
+    },
+    {
+      "path": "fermionic_v1/cylinder_zero_mode/continuation/LOG.md",
+      "bytes": 3155,
+      "sha256": "6be13691992730af1ef5736ab8fd034569339bd83ef993a0e539a740afce9c60"
+    },
+    {
+      "path": "fermionic_v1/cylinder_zero_mode/continuation/check.py",
+      "bytes": 4395,
+      "sha256": "809f4b726ac4e1c53444601e9781dc0645bfcb26e2a5e2d09cd7fb80b905d34a"
+    },
+    {
+      "path": "fermionic_v1/cylinder_zero_mode/continuation/check.txt",
+      "bytes": 497,
+      "sha256": "5cdf56174d10e8cb188dde18c0bb118bd19a5ada7fcf2a5bf3b2c300c98b622c"
+    },
+    {
+      "path": "fermionic_v1/cylinder_zero_mode/predecessor/DERIVATION.md",
+      "bytes": 17852,
+      "sha256": "abdb4bfe4e3b14387f545edbdd571a2f810ae8737d2200b08b1b871b2d8a56b4"
+    },
+    {
+      "path": "fermionic_v1/cylinder_zero_mode/predecessor/LOG.md",
+      "bytes": 4813,
+      "sha256": "d8c497a84902588e63c7a163fc5564dc9f2460dd4c7dadaf1108bc35277f7df9"
+    },
+    {
+      "path": "fermionic_v1/cylinder_zero_mode/predecessor/OBSTRUCTION.md",
+      "bytes": 8262,
+      "sha256": "8de01412b0500fd5dbfa15aac67108ac8e1fe733bf4db8dc5df4f119a472a880"
+    },
+    {
+      "path": "fermionic_v1/cylinder_zero_mode/predecessor/REPORT.md",
+      "bytes": 5827,
+      "sha256": "96cb6b2e1cec0eda90132b69eea036d0a1b8f6ea3da41abe4df1ab42401241a0"
+    },
+    {
+      "path": "fermionic_v1/cylinder_zero_mode/predecessor/check.py",
+      "bytes": 3441,
+      "sha256": "6e5179c1905df9fdf53ce61538087870faf9ca58e3bdc36286e3d61cd50218f3"
+    },
+    {
+      "path": "fermionic_v1/cylinder_zero_mode/predecessor/check.txt",
+      "bytes": 318,
+      "sha256": "29f582bad3293d7fd1c4217d599b16e0016264580f0419e205a88e6e825bcdb1"
+    },
+    {
+      "path": "fermionic_v1/cylinder_zero_mode/verify.py",
+      "bytes": 1278,
+      "sha256": "e3dd0a188bb0a61d3acd93c4c26e72bc90cc507eacbb801e9aeebe86f0673af7"
+    },
+    {
       "path": "fermionic_v1/overview/Fermionic_V1_Two_Certificate_Memorandum.pdf",
       "bytes": 391734,
       "sha256": "a8ead6d21c46dcef90e059598904efcba9f7641c32325829eed18dbb33c0e9c5"
@@ -1681,8 +1820,8 @@
     },
     {
       "path": "scripts/verify_all.py",
-      "bytes": 3426,
-      "sha256": "a2342597be51cd524c72d0bf238bef6115c555c68bb3e02b07189d993c98559a"
+      "bytes": 3567,
+      "sha256": "380bf3ecd6be3be34788e70f2dae1574deb1b4e8e4624b551b3070986d19d16c"
     },
     {
       "path": "spectator_formalism/background/Laughlin_Gap_Memorandum_Expanded.pdf",
@@ -1716,8 +1855,8 @@
     },
     {
       "path": "verification/README.md",
-      "bytes": 9461,
-      "sha256": "a25661662dbe882aa0479566bf8d8f9273ae749cdcde6384a17d9d4295c5ec78"
+      "bytes": 10100,
+      "sha256": "964981a7d80a27689ca1ccf825d51a5aba4873eb02cce34872593e08b9f34446"
     },
     {
       "path": "verification/all_verification.txt",
@@ -1941,8 +2080,8 @@
     },
     {
       "path": "verification/cylinder/README.md",
-      "bytes": 6353,
-      "sha256": "a161d7042b115e5206fc65624d40c27137e1f372f826728bc4d928f5679274bf"
+      "bytes": 6737,
+      "sha256": "fa97d6b16ed17c44467acac6b042dcf2fb26805023494268dd63cbd2225bd23b"
     },
     {
       "path": "verification/cylinder/logs/base_proof.log",
@@ -2010,6 +2149,21 @@
       "sha256": "29185ad0da5143b75bbfaa336da4a4a244c56a2497375f853b92a99aff0f1f5d"
     },
     {
+      "path": "verification/cylinder_zero_mode/README.md",
+      "bytes": 2109,
+      "sha256": "44609bb9429ee5b90772d8ca78120eb1a4114f6f8ee4fff6e5c475bf4334e2b3"
+    },
+    {
+      "path": "verification/cylinder_zero_mode/replay.json",
+      "bytes": 848,
+      "sha256": "d9dcc52559292260c44411ef40872a3217ec5d08abdf391f722d79547e495419"
+    },
+    {
+      "path": "verification/cylinder_zero_mode/wrapper.log",
+      "bytes": 415,
+      "sha256": "b869bfd31764c8d008354c12cd5a3fd4964eab4404c2212cd2283d53135c934c"
+    },
+    {
       "path": "verification/disclosure_update.json",
       "bytes": 15757,
       "sha256": "4d901dccc52338b185c829bedf076166fd18715fba23fc029f5856ddba82d388"
@@ -2068,9 +2222,14 @@
       "path": "verification/v0.6_update.json",
       "bytes": 24634,
       "sha256": "94dfe4aa4298e405aa2ab86493751dd5d5ae508cbd77f056cdffd1306ea72211"
+    },
+    {
+      "path": "verification/v0.7_update.json",
+      "bytes": 6370,
+      "sha256": "4d6ac91301a485191f5651e08a20dc56c60500f10c91b19233b249dc5c724f0c"
     }
   ],
-  "documentation_revision": "v0.6 publication metadata, verified archive identity, and refreshed branch inventory and checksums; research files and archived tag preserved.",
+  "documentation_revision": "New analytic cylinder coverage, provenance, verification target, and proposed release metadata; prior research files and archived tags retained.",
   "repository_url": "https://github.com/aseidelusa/laughlin-spectator-formalism",
   "licensing": {
     "scope_document": "LICENSE.md",
@@ -2094,10 +2253,11 @@
     "new_fermionic_planar_scope": "AI-assisted proof development, recovery, finite checking, targeted mathematical review, and reading-copy preparation; full earlier model/settings history not reconstructed.",
     "compact_rational_fermionic_scope": "The supplied PDF acknowledges ChatGPT. This revision adds AI-assisted structural review and limited exact scalar checks; no exact model/settings attribution for this specific PDF is inferred.",
     "spherical_half_gap_scope": "AI-assisted development in supplied package; precise source model/settings not specified. ChatGPT assisted mathematical review, independent checks, code integration, and archive preparation.",
-    "cylinder_scope": "Supplied AI-assisted research packages; precise model/settings are not inferred. Cylinder archive preparation included reading guides, preservation checks, selected exact arithmetic replays, and wrapper integration, without a new independent full analytic review. The publication follow-up checks archive identity and updates citation metadata and documentation; no new arithmetic replay."
+    "cylinder_scope": "Supplied AI-assisted research packages; precise model/settings are not inferred. Cylinder archive preparation included reading guides, preservation checks, selected exact arithmetic replays, and wrapper integration, without a new independent full analytic review. The publication follow-up checks archive identity and updates citation metadata and documentation; no new arithmetic replay.",
+    "cylinder_zero_mode_scope": "AI-assisted proof development, bounded review, exact checks, coverage corollary, and archive integration; research direction credits the Moore-Read handoff and Xiang Tang particle-loss argument. No unsupported precise model attribution."
   },
-  "upstream_base_commit": "2f48d5772e9becb0ebdbe65e80d6fefe2ddab121",
-  "upstream_base_url": "https://github.com/aseidelusa/laughlin-spectator-formalism/tree/2f48d5772e9becb0ebdbe65e80d6fefe2ddab121",
+  "upstream_base_commit": "2446a8dcd4999275042e037da0dba544d9c69d03",
+  "upstream_base_url": "https://github.com/aseidelusa/laughlin-spectator-formalism/tree/2446a8dcd4999275042e037da0dba544d9c69d03",
   "new_planar_fermionic_results": {
     "normalization": "H_N is the sum of unit unordered-pair relative-degree-one projectors on antisymmetric planar Bargmann space; monomial norm squared j!.",
     "double_contact": "D_N is the sum of projector products over ordered choices of disjoint unordered pairs.",
@@ -2161,7 +2321,7 @@
     },
     "review_classification": "Exact finite arithmetic and targeted AI-assisted review; no formal proof-assistant certification or completed external peer review."
   },
-  "preparation_revision": "v0.6-draft cylinder update",
+  "preparation_revision": "v0.7-draft independent analytic fermionic cylinder proof",
   "new_compact_rational_fermionic_results": {
     "status": "PARTIAL_REVIEW; reported manuscript claims, full finite-certificate replay pending",
     "source": "fermionic_v1/compact_rational/Spectator_Estimates_Plane_and_Sphere.pdf",
@@ -2453,7 +2613,6 @@
       "historical_preparation_record_scope": "verification/v0.5_update.json describes the archived preparation tree, before this publication metadata and README checksum correction."
     }
   },
-  "doi_status": "Assigned version-specific DOI for the published v0.6-draft tag.",
   "new_cylinder_results": {
     "bosonic": {
       "physical_bound": "Lambda_B(kappa)/1000",
@@ -2474,70 +2633,90 @@
     },
     "common_scope": "All kappa > 0; circumference 2*pi/kappa; every finite N >= 2; full Gaussian interaction on all integer orbitals, above the full zero-mode space and in every total momentum sector.",
     "exclusions": [
-      "Finite orbital windows or boundary-specific neutral gaps",
+      "A torus gap",
       "A particular infinite-particle representation",
       "Coercivity on the entire auxiliary spectator space"
     ],
-    "verification": "verification/cylinder/README.md"
+    "verification": "verification/cylinder/README.md",
+    "fermionic_analytic": {
+      "id": "F-CYL-AN",
+      "package": "fermionic_v1/cylinder_zero_mode/",
+      "physical_bound": "Lambda_F(kappa)/M(3/4)",
+      "pair_projector_bound": "1/M(3/4)",
+      "M_definition": "Continuation Eq. (finalM), all preceding constants evaluated at b=3/4; see RANGE_COROLLARY.",
+      "M_scope": "Finite absolute constant independent of kappa, particle number, and total momentum; extremely large.",
+      "transport_range": "kappa >= sqrt(log(4/3))",
+      "wide_analytic_range": "0 < kappa <= sqrt(2)*pi/8",
+      "wide_physical_bound": "strictly above 1/94",
+      "proof_status": "Independent hand-checkable analytic positive-gap proof at every circumference; not the earlier 1/100 matrix certificate.",
+      "verification": "verification/cylinder_zero_mode/README.md"
+    },
+    "finite_box_note": "The new continuation derives coercivity for its explicitly restricted finite-box rows before passing to the full lattice; the all-circumference headline concerns the full infinite orbital lattice."
   },
-  "release_tag": "v0.6-draft",
-  "release_commit": "2f48d5772e9becb0ebdbe65e80d6fefe2ddab121",
-  "release_url": "https://github.com/aseidelusa/laughlin-spectator-formalism/releases/tag/v0.6-draft",
-  "release_date": "2026-12-16",
-  "release_date_status": "Canonical citation date follows Zenodo publication_date; UTC and Chicago release timestamps are recorded separately.",
-  "release_date_local": "2026-12-16",
-  "release_date_local_timezone": "America/Chicago",
-  "doi": "10.5281/zenodo.25302360",
-  "publication_record": {
-    "github_release_url": "https://github.com/aseidelusa/laughlin-spectator-formalism/releases/tag/v0.6-draft",
-    "github_metadata_source": "https://api.github.com/repos/aseidelusa/laughlin-spectator-formalism/releases/tags/v0.6-draft",
-    "github_published_at_utc": "2026-12-16T17:55:05Z",
-    "github_published_at_local": "2026-12-16T11:55:05-06:00",
-    "local_timezone": "America/Chicago",
+  "archived_v0_6_metadata": {
     "release_tag": "v0.6-draft",
     "release_commit": "2f48d5772e9becb0ebdbe65e80d6fefe2ddab121",
-    "commit_verification": "Resolved the public GitHub tag and main at publication; all 348 archived files match the tagged tree byte for byte.",
-    "version_doi": "10.5281/zenodo.25302360",
-    "concept_doi": "10.5281/zenodo.24739418",
-    "zenodo_record_id": 25302360,
-    "zenodo_metadata_source": "https://zenodo.org/api/records/25302360",
-    "zenodo_publication_date": "2026-12-16",
-    "zenodo_created_at_utc": "2026-12-16T17:55:14.121460+00:00",
-    "zenodo_archive": {
-      "name": "aseidelusa/laughlin-spectator-formalism-v0.6-draft.zip",
-      "download_url": "https://zenodo.org/api/records/25302360/files/aseidelusa/laughlin-spectator-formalism-v0.6-draft.zip/content",
-      "zip_root_prefix": "aseidelusa-laughlin-spectator-formalism-2f48d57/",
-      "bytes": 11600947,
-      "advertised_checksum": "md5:5dba4027868a429f24a5e6001ad90bd5",
-      "independently_computed_sha256": "8f38bb81c6e1bb00b8b399fc0ef11431ae1f68a1e8ed4a595bed4aeca07c7eb5",
-      "advertised_checksum_verified": true,
-      "file_count": 348,
-      "contents_match_release_tag": true,
-      "root_checksums_verified": true,
-      "root_checksum_entries": 347,
-      "inventory_verified": true,
-      "inventory_entries": 346,
-      "nested_package_checksums_all_verified": true,
-      "nested_package_checksum_manifests": 9
+    "release_url": "https://github.com/aseidelusa/laughlin-spectator-formalism/releases/tag/v0.6-draft",
+    "release_date": "2026-12-16",
+    "release_date_status": "Canonical citation date follows Zenodo publication_date; UTC and Chicago release timestamps are recorded separately.",
+    "release_date_local": "2026-12-16",
+    "release_date_local_timezone": "America/Chicago",
+    "doi": "10.5281/zenodo.25302360",
+    "doi_status": "Assigned version-specific DOI for the published v0.6-draft tag.",
+    "publication_record": {
+      "github_release_url": "https://github.com/aseidelusa/laughlin-spectator-formalism/releases/tag/v0.6-draft",
+      "github_metadata_source": "https://api.github.com/repos/aseidelusa/laughlin-spectator-formalism/releases/tags/v0.6-draft",
+      "github_published_at_utc": "2026-12-16T17:55:05Z",
+      "github_published_at_local": "2026-12-16T11:55:05-06:00",
+      "local_timezone": "America/Chicago",
+      "release_tag": "v0.6-draft",
+      "release_commit": "2f48d5772e9becb0ebdbe65e80d6fefe2ddab121",
+      "commit_verification": "Resolved the public GitHub tag and main at publication; all 348 archived files match the tagged tree byte for byte.",
+      "version_doi": "10.5281/zenodo.25302360",
+      "concept_doi": "10.5281/zenodo.24739418",
+      "zenodo_record_id": 25302360,
+      "zenodo_metadata_source": "https://zenodo.org/api/records/25302360",
+      "zenodo_publication_date": "2026-12-16",
+      "zenodo_created_at_utc": "2026-12-16T17:55:14.121460+00:00",
+      "zenodo_archive": {
+        "name": "aseidelusa/laughlin-spectator-formalism-v0.6-draft.zip",
+        "download_url": "https://zenodo.org/api/records/25302360/files/aseidelusa/laughlin-spectator-formalism-v0.6-draft.zip/content",
+        "zip_root_prefix": "aseidelusa-laughlin-spectator-formalism-2f48d57/",
+        "bytes": 11600947,
+        "advertised_checksum": "md5:5dba4027868a429f24a5e6001ad90bd5",
+        "independently_computed_sha256": "8f38bb81c6e1bb00b8b399fc0ef11431ae1f68a1e8ed4a595bed4aeca07c7eb5",
+        "advertised_checksum_verified": true,
+        "file_count": 348,
+        "contents_match_release_tag": true,
+        "root_checksums_verified": true,
+        "root_checksum_entries": 347,
+        "inventory_verified": true,
+        "inventory_entries": 346,
+        "nested_package_checksums_all_verified": true,
+        "nested_package_checksum_manifests": 9
+      },
+      "post_publication_update_scope": {
+        "base_commit": "2f48d5772e9becb0ebdbe65e80d6fefe2ddab121",
+        "changed_files": [
+          "AI_ASSISTANCE.md",
+          "CHANGELOG.md",
+          "CITATION.cff",
+          "MANIFEST.json",
+          "PROVENANCE.md",
+          "README.md",
+          "RELEASE_NOTES_v0.6-draft.md",
+          "RESULTS.md",
+          "SHA256SUMS"
+        ],
+        "research_contents_changed": false,
+        "historical_verification_records_changed": false,
+        "archived_tag_changed": false,
+        "current_inventory_scope": "Default branch after publication metadata edits; its updated root documentation and integrity files differ from the preserved archived ZIP.",
+        "mathematical_verification_scope": "No new theorem audit or arithmetic replay. Archive identity, citation metadata, inventory, and checksum consistency only."
+      }
     },
-    "post_publication_update_scope": {
-      "base_commit": "2f48d5772e9becb0ebdbe65e80d6fefe2ddab121",
-      "changed_files": [
-        "AI_ASSISTANCE.md",
-        "CHANGELOG.md",
-        "CITATION.cff",
-        "MANIFEST.json",
-        "PROVENANCE.md",
-        "README.md",
-        "RELEASE_NOTES_v0.6-draft.md",
-        "RESULTS.md",
-        "SHA256SUMS"
-      ],
-      "research_contents_changed": false,
-      "historical_verification_records_changed": false,
-      "archived_tag_changed": false,
-      "current_inventory_scope": "Default branch after publication metadata edits; its updated root documentation and integrity files differ from the preserved archived ZIP.",
-      "mathematical_verification_scope": "No new theorem audit or arithmetic replay. Archive identity, citation metadata, inventory, and checksum consistency only."
-    }
-  }
+    "version": "0.6-draft"
+  },
+  "planned_release_tag": "v0.7-draft",
+  "doi_status": "Not assigned to the prepared v0.7 snapshot; preceding archived DOI is recorded under archived_v0_6_metadata."
 }

@@ -1,6 +1,14 @@
 # AI assistance and research provenance
 
-## Cylinder update: v0.6-draft
+## Independent fermionic cylinder proof: v0.7 preparation
+
+The zero-mode research was directed by Alexander Seidel through a Codex investigation. Its starting direction came from a Moore–Read handoff explicitly building on Xiang Tang's particle-loss argument and the authors' spectator framework. The first cylinder run established a sufficient insertion criterion and a physical finite-center inverse obstruction. The continuation developed a different proof mechanism within that program: inward pair flow, exact row transport from cubic coincidence zeros, conjugation estimates, and angles between transported constraint spaces. It proves coercivity directly for all physical states and does not assume a Moore–Read gap theorem.
+
+ChatGPT (OpenAI) assisted substantially with this proof development, its exact-check program, drafting, subsequent mathematical review, and the archive integration. The supplied continuation log records one worker for that research run; later AI-assisted reviews are separate. The present update adds the explicit `b=3/4` coverage corollary, rechecks its parameter and normalization comparisons, and preserves the supplied proof and logs unchanged. No precise source model/settings are inferred from the filenames or informal model names.
+
+The new argument is presented for direct human checking. Its optional rational checks corroborate finite algebra and signs; the written proof establishes the uniform estimates. The `1/100` fermionic cylinder constant still uses the earlier computational certificates. “Independent” here means independent of those finite matrix gap certificates, not independent discovery by human reviewers or completed external peer review. See the [package guide](fermionic_v1/cylinder_zero_mode/README.md) and [verification record](verification/cylinder_zero_mode/README.md).
+
+## Earlier cylinder update: v0.6-draft
 
 The bosonic and fermionic cylinder packages record AI-assisted mathematical research: adapting the spectator construction to the full infinite orbital lattice, developing sampled oscillator and lattice comparisons, proving tail estimates, finding and checking finite certificates, and drafting the proofs and research logs. The later fermionic reduction records a further search for a shorter manual treatment of the intermediate interval, with successful alternative computer-assisted comparisons and signed obstructions to particular proposed simplifications. The supplied sources do not establish a precise model-and-settings attribution for every step.
 
@@ -46,6 +54,7 @@ Exact deployed model identifiers and settings are not consistently established a
 
 | Material | Role of AI assistance and supporting record |
 | --- | --- |
+| [Independent fermionic cylinder proof](fermionic_v1/cylinder_zero_mode/README.md) | AI-assisted zero-mode/transport proof development, finite exact checks, bounded mathematical review, and the separate all-circumference coverage corollary. Motivated by the Moore–Read handoff and Tang’s particle-loss argument; final proof mechanism and verification scope are identified separately. |
 | [Bosonic infinite-cylinder proof](bosonic_v0/cylinder/README.md) | AI-assisted proof development, Gaussian and oscillator estimates, finite scalar arithmetic, and drafting. The supplied source/PDF and all arithmetic are preserved; the present update adds a reading guide and an optional exact replay. |
 | [Fermionic infinite-cylinder proof](fermionic_v1/cylinder/README.md) | AI-assisted derivation, certificate development, exact verification code, supplementary investigations, and writing. The all-circumference result is computer-assisted; the present update preserves the full supplied package and records selected fresh replays. |
 | [Fermionic cylinder reduction](fermionic_v1/cylinder_hand_reduction/ARCHIVE_GUIDE.md) | A further AI-assisted search for a shorter manual comparison. Two affirmative reductions remain computer-assisted, and the negative results are scoped to specified methods. Original sources, data, baseline material, logs, and README are preserved. |
@@ -74,7 +83,7 @@ The available drafting record does not establish the source of every expository 
 
 **Human-checkable** describes the form of the final analytic argument: its stated inequalities, identities, and finite arithmetic are presented for direct mathematical inspection. It does not mean that the argument was discovered without AI or that an independent human has already checked every step.
 
-The bosonic cylinder proof has this intended form. The all-circumference fermionic cylinder result uses exact computational certificates, and its later reduction package still leaves a substantial finite calculation. Its worksheet and scoped obstruction results are progress toward a shorter manual proof, with the remaining work stated explicitly.
+Both the bosonic cylinder argument and the new fermionic zero-mode transport argument have this intended hand-checkable form. The stronger all-circumference fermionic constant `1/100` and the earlier reduction package retain their computational dependencies. Those earlier worksheets and scoped obstructions are preserved as historical research; they do not describe the status of the new independent analytic proof.
 
 The new compact rational fermionic manuscript is labeled partial review, not as another completed slim hand worksheet. Its printed inputs specify a larger finite calculation; the scalar check included here does not verify the matrix certificate.
 

@@ -1,0 +1,5 @@
+Pair-scale, Gaussian and marked second-moment bounds pass.
+First-crossing capture ceiling 3913/2048 < 2.
+Two- and three-particle CAR signs, full off-diagonal overlaps and moment samples pass.
+Band amplification exceeds 10^38 already at m=4, uniformly in the interval.
+Uniform additive-error prefactor is at least one.

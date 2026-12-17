@@ -1,0 +1,7 @@
+Verifying fermion_cylinder_zero_mode in a temporary copy
+predecessor: PASS (finite algebra/sign checks; exact stdout match)
+continuation: PASS (finite algebra/sign checks; exact stdout match)
+PASS: exact range endpoint arithmetic (using the supplied fact pi > 31/10).
+Finite checks passed. This verifier does not prove uniform analytic constants.
+fermion_cylinder_zero_mode: PASS
+All requested exact checks passed.

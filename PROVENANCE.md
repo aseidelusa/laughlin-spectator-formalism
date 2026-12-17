@@ -1,5 +1,17 @@
 # Provenance and version relationships
 
+## Prepared v0.7-draft: independent fermionic cylinder proof
+
+Prepared on **17 December 2026 (America/Chicago)** from public main commit `2446a8dcd4999275042e037da0dba544d9c69d03`, including the v0.6 publication follow-up. The preceding archived DOI is [10.5281/zenodo.25302360](https://doi.org/10.5281/zenodo.25302360). No new version DOI or publication date is assigned in this preparation.
+
+The [new package](fermionic_v1/cylinder_zero_mode/README.md) preserves all six files from `fermion-zero-mode-continuation.zip` under `continuation/` and all six files from `fermion-zero-mode.zip` under `predecessor/`. Their archive hashes and individual file identities are in [SOURCE_RECORD.json](fermionic_v1/cylinder_zero_mode/SOURCE_RECORD.json). Original reports, logs, proof source/PDF, checker programs, and expected outputs remain byte-for-byte copies. The predecessor's open-problem language records its status before the successful continuation.
+
+The motivating Moore–Read handoff explicitly credited Xiang Tang's particle-loss argument and earlier spectator-formalism developments. It directed attention to exact zero modes, insertion/removal, and controlled multipliers. The first cylinder investigation adapted that direction; the successful continuation subsequently developed inward pair flow, exact constraint transport, and estimates on projection angles. This is substantial research influence, not a claim that the final proof is an application of a proved Moore–Read gap theorem. The private handoff is described for attribution and is not republished here.
+
+The additive [coverage note](fermionic_v1/cylinder_zero_mode/RANGE_COROLLARY.pdf), with matching source and Markdown text, makes an editorial corollary explicit. The original theorem states `[0.70,0.95]` and chooses `b=2/3`; every estimate remains valid with `b=3/4`, with all constants reevaluated. This overlaps the existing hand-checkable wide-cylinder appendix and yields the all-circumference positive bound. The note preserves the stronger, separately computer-assisted `1/100` result and does not claim a torus theorem.
+
+The [new verification record](verification/cylinder_zero_mode/README.md) and [update record](verification/v0.7_update.json) distinguish the finite replay, parameter-range checks, source preservation, and mathematical review. Older certificate transcripts retain their original dates and are not relabeled as fresh runs. The author-edited joint manuscript remains in preparation.
+
 ## Archived v0.6-draft: full infinite-cylinder interactions
 
 The cylinder update was prepared on **16 December 2026 (America/Chicago)** from public main commit [`785a0d23b8afc1647f2395a469e9e530339219bf`](https://github.com/aseidelusa/laughlin-spectator-formalism/tree/785a0d23b8afc1647f2395a469e9e530339219bf), which includes the v0.5 publication metadata and the corrected nested README checksum described below. GitHub published **v0.6-draft** at `2026-12-16T17:55:05Z` (16 December 2026, 11:55:05 in Chicago), from tag commit `2f48d5772e9becb0ebdbe65e80d6fefe2ddab121`. Zenodo assigns the publication date **2026-12-16** and [DOI 10.5281/zenodo.25302360](https://doi.org/10.5281/zenodo.25302360). The preceding [v0.5-draft archive](https://doi.org/10.5281/zenodo.25131865) predates the cylinder additions.

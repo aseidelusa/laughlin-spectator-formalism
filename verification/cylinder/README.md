@@ -1,5 +1,7 @@
 # Cylinder verification records
 
+**v0.7 addition:** the current `cylinder` group also includes `fermion_cylinder_zero_mode`. Its new replay and analytic scope are documented [separately](../cylinder_zero_mode/README.md). The three-target transcripts below remain the historical v0.6 preparation records; they are not relabeled as four-target runs.
+
 Prepared on 16 December 2026 for the pending `v0.6-draft` update.
 
 **All selected direct checks and the complete cylinder wrapper run passed.**
@@ -16,8 +18,9 @@ From the repository root, run:
 python3 scripts/verify_all.py cylinder
 ```
 
-The wrapper verifies each supplied `SHA256SUMS`, copies the corresponding
-package to a temporary directory, and runs these three targets:
+The v0.6 wrapper verified each supplied `SHA256SUMS`, copied each package
+to a temporary directory, and ran the following three targets. The current
+command also runs the new zero-mode target linked above:
 
 | Target | Included programs | Scope |
 | --- | --- | --- |

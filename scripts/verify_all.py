@@ -19,6 +19,7 @@ JOBS = {
         ['printed.py'], ['checks/tail_bounds.py'], ['one/check.py'],
         ['pairs/check.py', 'compact.json'], ['pairs/check.py'],
     ]),
+    'fermion_cylinder_zero_mode': ('fermionic_v1/cylinder_zero_mode', [['verify.py']]),
     'boson_sphere': ('bosonic_v0/spherical_half_gap', [['verify.py']]),
     'boson_half_gap': ('bosonic_v0/physical_half_gap', [
         ['root/exact_physical.py', 'gram_next/successor/eff14b.js', 'gram_next/successor/effHalf12a.js'],
@@ -38,7 +39,10 @@ JOBS = {
     ]),
 }
 GROUPS = {
-    'cylinder': ['boson_cylinder', 'fermion_cylinder', 'fermion_cylinder_reduction'],
+    'cylinder': [
+        'boson_cylinder', 'fermion_cylinder', 'fermion_cylinder_reduction',
+        'fermion_cylinder_zero_mode',
+    ],
     'fermion_planar': ['fermion_two_field', 'fermion_seven_field'],
 }
 

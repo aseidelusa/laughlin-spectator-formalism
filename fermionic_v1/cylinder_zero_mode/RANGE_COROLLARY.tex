@@ -1,0 +1,192 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{17,65,92}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\newtheorem{corollary}{Corollary}
+\newcommand{\HH}{\widehat H}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Mnew}{M_{3/4}}
+\newcommand{\kapzero}{\kappa_0}
+\newcommand{\kapwide}{\kappa_{\rm w}}
+\renewcommand{\theequation}{R.\arabic{equation}}
+\setlength{\parskip}{3pt}
+\allowdisplaybreaks
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink} A range corollary for the cylinder zero-mode proof}\\[5pt]
+{\large An independent analytic route at every circumference}\\[5pt]
+{\small Editorial research note \quad 17 December 2026}
+\end{center}
+
+The unchanged continuation states its main theorem on
+$0.70\le\kappa\le0.95$. This note records a consequence of its displayed
+parameter estimates and combines it with the previously archived
+wide-cylinder argument. The original proof, report, checks and log retain
+their original statements and provenance.
+
+\section{Statement and normalization}
+Use the full orbital lattice $\mathbb Z$, the physical fermionic $V_1$
+Hamiltonian $H=H_{N,\kappa}$ in the cylinder paper's plane unit-energy
+normalization, and its pair-projector normalization $\HH=\HH_{N,\kappa}$.
+Let $Q_N$ be the orthogonal projection onto the complement of their entire
+common zero-mode space. Put
+\begin{equation}
+ \kapzero=\sqrt{\log(4/3)},\qquad
+ \kapwide=\frac{\sqrt2\,\pi}{8},\qquad
+ \Lambda_F(\kappa)=8\sqrt{\frac2\pi}\,\kappa^3
+       \sum_{j\ge1}j^2\e^{-2\kappa^2j^2}.
+\end{equation}
+The elementary parity estimates in the original cylinder paper give
+$L_{\min}=L_0=\Lambda_F$ for every $\kappa>0$ and
+$L_{\min}\HH\preceq H\preceq L_{\max}\HH$.
+
+\begin{corollary}
+There is an explicit finite constant $\Mnew$, defined below, independent
+of particle number, total momentum and circumference, such that for every
+$\kappa>0$ and every finite $N\ge2$,
+\begin{equation}\label{eq:global}
+ \HH\succeq \Mnew^{-1}Q_N,\qquad
+ \HH^2\succeq \Mnew^{-1}\HH,\qquad
+ H^2\succeq\frac{\Lambda_F(\kappa)}{\Mnew}H.
+\end{equation}
+A sharper physical bound is $H^2\succeq d_{\rm an}(\kappa)H$, where
+\begin{equation}\label{eq:piecewise}
+ d_{\rm an}(\kappa)=
+ \begin{cases}
+  1/94, &0<\kappa\le\kapwide,\\[2pt]
+  \Lambda_F(\kappa)/\Mnew, &\kappa>\kapwide.
+ \end{cases}
+\end{equation}
+All statements hold in each total orbital momentum sector. On
+$\kappa\ge\kapzero$ the continuation alone gives its full multiplier
+assertion with cost $\Mnew$, as well as the stated gap bounds.
+\end{corollary}
+
+\section{Changing the cap and retaining every constant}
+All equation numbers in this section refer to the unchanged
+\href{continuation/CONTINUATION_DERIVATION.pdf}{continuation derivation}.
+Replace its chosen cap $b=2/3$ by $b=3/4$ in the estimates, and reevaluate
+the entire chain of constants:
+\[
+ P_*,S,D_*,Z_*,J,A_0,\eta,\delta,C_0,k,(N_i),K,B,c,C_*,G.
+\]
+In particular $P_*$ is from (2); $S,D_*,Z_*$ are from (6); $J$ is defined
+in Section~3; $A_0$, the recursive scales and $K$ are in (7)--(8) and
+the intervening definitions; $B=JK$; and $c,C_*,G$ are given in
+(12), (13), and (15). Define the new constant by (16):
+\begin{equation}\label{eq:M}
+ \Mnew=P_*G K^2\exp(2KZ_*),\qquad
+ \text{every quantity evaluated at }b=3/4.
+\end{equation}
+This is a new constant, not the original cost evaluated at $b=2/3$.
+For example the pair-norm majorant becomes $P_*=102400/3087$.
+The recursive definitions specify a finite value; no useful numerical
+size is claimed.
+
+Here are all restrictions on the cap used by the proof. The pair-norm,
+triple-row and generator coefficient estimates use $0<t\le b<1$.
+Their polynomially weighted geometric sums converge for $b<1$.
+The weighted interaction sum is
+\[
+ J=1+48\sum_{R\ge3}R^3b^{R-2}\e^{(R+1)/4},
+\]
+and requires $b\e^{1/4}<1$. The ordered time integrals and the evolution
+bounds use $b\le1$. The triangular inverse estimate is bounded by
+$\e^S$ and requires no smallness of $S$; the subsequent recursion and
+angle estimates require only that these constants are finite. The
+transport identities are algebraic, including their extension to $t=0$.
+There is no additional threshold at $b=2/3$.
+
+For $b=3/4$ the stronger convergence condition follows exactly from
+\[
+ \e^{1/4}<\sum_{n\ge0}4^{-n}=\frac43,
+ \qquad \frac34\e^{1/4}<1.
+\]
+Consequently the proof applies uniformly for
+$0<t=\e^{-\kappa^2}\le3/4$, or $\kappa\ge\kapzero$.
+It gives $\HH\succeq\Mnew^{-1}Q_N$ there. The conversion to the physical
+Hamiltonian uses the same pair normalization and common kernel as in the
+original papers.
+
+\section{Exact overlap and the wide interval}
+The existing appendix
+\emph{A wide-cylinder estimate from the planar two-field proof} in
+\href{../cylinder/fermion_cylinder.tex}{the cylinder source}
+gives, with $x=2\pi^2/\kappa^2$,
+\[
+ H^2\succeq(d_0-\varepsilon(x))H+D/100,\qquad
+ d_0-\varepsilon(x)>1/94\quad(x\ge64),
+\]
+where $D\succeq0$. This is the physical normalization used above and
+applies on $0<\kappa\le\kapwide$. The appendix uses the original
+hand-checkable planar two-field input, indexed as \textbf{F-AN2}; it is
+independent of the new cylinder finite matrices.
+
+The overlap does not rely on rounded endpoints. Taylor's formula gives
+\[
+ \e^{29/100}>
+ 1+\frac{29}{100}+\frac{29^2}{2\cdot100^2}
+       +\frac{29^3}{6\cdot100^3}
+ =\frac{8016689}{6000000}>\frac43.
+\]
+Using $\pi>31/10$ therefore yields
+\[
+ \log(4/3)<\frac{29}{100}<\frac{961}{3200}<\frac{\pi^2}{32},
+ \qquad \kapzero<\kapwide.
+\]
+For a rational check of the stated bound on $\pi$, use
+$\pi=4(\arctan(1/2)+\arctan(1/3))>505/162>31/10$, from
+$\arctan x>x-x^3/3$. Numerically the overlapping endpoints are
+$0.5363600213$ and $0.5553603673$.
+
+The same constant also covers the normalized wide interval. The original
+paper's elementary Poisson estimates in Section~8 give
+$L_{\max}<1.1<2$ throughout this interval. By the common-kernel spectral
+comparison,
+\[
+ H\succeq Q_N/94,\qquad H\preceq2\HH,
+ \qquad \HH\succeq Q_N/188.
+\]
+The definitions give $P_*\ge1$, $K\ge1$ and $G>512$, hence
+$\Mnew>512>188$. This proves the first inequality in
+\eqref{eq:global} also on the wide interval. The spectral theorem and
+$H\succeq\Lambda_F\HH$ give the other two. The direct wide estimate
+retains the sharper first branch of \eqref{eq:piecewise}.
+
+\section{Scope, sources and research credit}
+This establishes a uniform positive fraction $\Mnew^{-1}$ in both the
+pair-projector normalization and relative to the exact two-particle
+scale. The physical scale $\Lambda_F(\kappa)$ tends to zero in the thin
+limit $\kappa\to\infty$; there is no circumference-independent positive
+lower bound on the physical energy. The continuation assumes no archived
+middle-interval or quartet finite-matrix inequality. The global conclusion
+does retain the analytic planar input of the archived wide appendix.
+
+The original all-circumference factor $1/100$ remains the stronger
+computer-assisted result, with its existing certificate dependencies.
+The continuation's exact finite check at $t=1/2$ checks signs and transport
+identities; the uniform bounds and this range corollary are analytic.
+
+The research route was inspired by the Moore--Read exact-zero-mode
+handoff originating in Xiang Tang's particle-loss argument. The final
+cylinder proof developed a separate inward-flow, constraint-transport
+and angle argument; it inherits no Moore--Read gap theorem.
+This editorial corollary was prepared with AI assistance on
+17 December 2026.
+
+\paragraph{Reading sources.}
+The unchanged
+\href{continuation/CONTINUATION_DERIVATION.tex}{continuation source} and
+\href{continuation/CONTINUATION_REPORT.md}{report} record the original
+theorem and verification. The
+\href{../cylinder/fermion_cylinder.tex}{cylinder paper}, Section~8 and
+the wide appendix quoted above, supplies the parity and wide estimates.
+The planar input is
+\href{../analytic/Fermionic_V1_Human_Checkable_Proofs.tex}{\emph{Fermionic
+$V_1$: two human-checkable planar gap proofs}}, Section~1 and Appendix~C,
+indexed as F-AN2 in the
+\href{../../RESULTS.md}{repository result index}.
+\end{document}

@@ -1,0 +1,525 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[left=0.94in,right=0.94in,top=0.88in,bottom=0.86in]{geometry}
+\usepackage{xcolor}
+\definecolor{blueblack}{RGB}{17,65,92}
+\usepackage[colorlinks,allcolors=blueblack]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\HH}{\widehat H}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Ran}{\operatorname{ran}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\e}{\mathrm e}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\bbZ}{\mathbb Z}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks
+\begin{document}
+\begin{center}
+{\Large\bfseries A uniform cylinder bound by transporting pair constraints}\\[4pt]
+{\large Fermionic Laughlin zero modes on the orbital lattice}\\[5pt]
+{\small Continuation of the full-lattice multiplier argument \quad 16 December 2026}
+\end{center}
+
+Use the projector rows $A_s$ of the preceding derivation, with $s$ the sum
+of the two orbitals. Write $A=(A_s)_s$, $\HH_N=A^*A$,
+$K_N=\ker A$, $P_N$ its orthogonal projection and $Q_N=1-P_N$.
+The space is $\mathcal H_N=\bigwedge^N\ell^2(\bbZ)$.
+
+\begin{theorem}\label{main}
+There is a finite absolute constant $M$, specified in \eqref{finalM},
+such that for $0.70\le\kappa\le0.95$, every finite $N\ge2$ and
+$u\in\mathcal H_N$ there exists $y\in\ell^2(\bbZ;\mathcal H_{N-2})$ with
+\[
+ A^*y=Q_N u,\qquad \|y\|^2\le M\|u\|^2,\qquad
+ \HH_N\succeq M^{-1} Q_N.
+\]
+In particular this gives (10) of the preceding derivation with the
+unnormalized $u=c_0^\dagger g$, $g\in K_{N-1}$, and cost $M\|g\|^2$.
+The physical bound is $H_N^2\succeq (L_{\min}/M)H_N$.
+All statements hold in each total momentum sector.
+\end{theorem}
+
+The construction uses the cubic zero of exact states twice. It gives an
+inward pair flow and makes the error in transporting the rows a combination
+of the rows themselves. A counting argument controls conjugation by this
+nonunitary flow on a line. Across a cut the change of metric then has
+bounded condition number. This gives a gap for the transported exclusion
+constraints. The constants are deliberately very large.
+
+\section{Boxes and rows}
+Put $t=\exp(-\kappa^2)$ and $b=2/3$, so $0<t\le b$ on the stated interval.
+Work first on the whole fermionic Fock space $\cF_I$ of a finite integer
+interval $I$. All indices in a monomial belong to $I$.
+For $s=x+y$, $x<y$, set $r=y-x$, $h_s=2-(s\bmod 2)$, and use
+\begin{equation}\label{C}
+ C_s(t)=\sum_{\substack{x<y\\x+y=s}}
+ \frac{r}{h_s}\,t^{(r^2-h_s^2)/4}c_y c_x,\qquad
+ C(t)=(C_s(t))_s .
+\end{equation}
+Use only sums admitting a pair. Their shortest pair always belongs to $I$.
+At $t=0$ use the constant term. Then $\Pi_s=C_s(0)^* C_s(0)$ is the
+occupation product on that shortest pair. These are exactly the constraints
+on all pairs at distance one or two, once each.
+
+On the full lattice put
+\[
+ w(r)=(2/\pi)^{1/4}\kappa^{3/2}r\,t^{r^2/4},\qquad
+ L_s=\sum_{r\equiv s\ (2)}w(r)^2,\qquad
+ a_s^2=\sum_{r>0,\ r\equiv s\ (2)}(r/h_s)^2 t^{(r^2-h_s^2)/2}.
+\]
+Thus $A_s=-C_s(t)/a_s$ in the sign convention
+$A_s=\frac12\sum_{i+j=s}\sqrt{2/L_s}\,w(i-j)c_jc_i$.
+The restriction to $I$ retains the full divisor $a_s$. We will use
+\begin{equation}\label{pair}
+ 1\le a_s^2\le P_*:=\sum_{r\ge1}r^2 b^{2(r-2)}.
+\end{equation}
+Indeed $(r^2-h_s^2)/4\ge r-2$. At $N=2$ the normalized rows on
+different sums are mutually orthogonal unit vectors, so the gap is one.
+
+\section{Transport on the physical rows}
+For $R=y-x$ and $1\le l<R/2$ put
+\begin{equation}\label{X}
+ X(t)=-6\sum_{x<y}\ \sum_{1\le l<R/2}
+ l\,t^{l(R-l)-1}c_{x+l}^\dagger c_{y-l}^\dagger c_y c_x .
+\end{equation}
+Write $W(t,s)$ for the finite-dimensional evolution with
+$\partial_t W(t,s)=X(t)W(t,s)$ and $W(s,s)=1$. Set $W=W(t,0)$.
+It is invertible and preserves number and momentum. Its norm on the
+whole box will never be used as a uniform bound.
+
+\begin{lemma}\label{transport}
+There is a matrix $Z(t)$ on the marked space $\bigoplus_s\cF_I$ such that
+\begin{equation}\label{transporteq}
+ C'+CX-XC=ZC .
+\end{equation}
+Here $X$ on the left of $C$ acts entrywise on spectators.
+Each block $Z_{sr}$ is a sum of scalar multiples of $c_j^\dagger c_k$.
+The sums of absolute coefficients along any block row or column are at most
+$Z_*$ from \eqref{Zstar}, uniformly in $I$ and $0\le t\le b$.
+\end{lemma}
+
+\begin{proof}
+On normal ordering the commutator the terms with no contractions cancel.
+Those with two contractions cancel $C'$ since at separation $R$
+\[
+ 6\sum_{1\le l<R/2} l(R-2l)=R(R^2-h_{x+y}^2)/4
+\]
+and the powers of $t$ agree by
+$l(R-l)+(R-2l)^2/4=R^2/4$. Hence $Y=C'+CX-XC$ has just one creation
+and three annihilations. It is determined by its action on triples.
+
+\paragraph{Why $Y$ kills every exact triple.}
+For $t>0$ write a state as an alternating Laurent polynomial
+\[
+ F(z)=\sum_{k_1<k_2<k_3} f_k\,t^{\sum_i k_i^2/2}\det(z_i^{k_j}).
+\]
+The coefficient of $z^s w^j$ in
+$[(z_2\partial_2-z_1\partial_1)F](z,z,w)$ is
+$2h_s t^{(s^2+h_s^2)/4+j^2/2}(C_s f)_j$ by expanding the determinant.
+Thus $Cf=0$ means vanishing of the relative derivative at every
+coincidence. Alternation makes this equivalent to cubic vanishing.
+If $f'=Xf$ at this instant and $Cf=0$, then
+\begin{equation}\label{calogero}
+ t F'=\left(\tfrac12\sum_i(z_i\partial_i)^2
+       -6\sum_{i<j}\frac{z_i z_j}{(z_i-z_j)^2}\right)F .
+\end{equation}
+For a given pair the product with the rational factor is a Laurent polynomial
+by divisibility. For output exponents $a<d$, expand the factor as
+$\sum_{l\ge1} l(z_i/z_j)^l$. This takes the input $a-l,d+l$
+whose half sum of squares exceeds that of $a,d$ by $l(d-a+l)$.
+The opposite order follows
+by antisymmetry in the pair. On summing over pairs these are exactly
+the Slater signs of \eqref{X}, with repeated indices zero. Inward moves
+stay in the box.
+
+At $z_i=z_j$, write $F=(z_i-z_j)^3G$. The possible linear term
+from the derivatives is $3(z_i^2+z_j^2)(z_i-z_j)G$ and the potential
+contributes $-6z_i z_j(z_i-z_j)G$. The sum has zero linear coefficient.
+Other pair factors are regular at generic points of this diagonal.
+Alternation and polynomiality give cubic vanishing everywhere.
+The relative derivative of $F'$ therefore vanishes.
+In differentiating the relation to $C_s f$, the derivative of the
+nonzero common Gaussian prefactor multiplies $C_s f=0$.
+Hence $C'f+CXf=0$ and $Yf=0$.
+This only uses an instantaneous tangent calculation on exact states.
+
+\paragraph{Choosing the rows.}
+Fix the sum $T$ of a triple. Call a triple bad if it contains a pair
+at distance one or two. For each bad triple choose one such pair.
+The corresponding row of $C$ is indexed by the spectator $k$
+and has pair sum $T-k$. Its shortest pair, together with $k$,
+recovers that triple. Thus the selected rows are distinct.
+Orient their signs to have leading coefficient $1$. On the bad columns
+their matrix is $1+U$ with $U$ strictly upper triangular in order of
+increasing $\sum k_i^2$, since a longer pair increases this sum.
+
+These rows span the contact row space. In fact for each good triple
+$r_1<r_2<r_3$ there is a kernel polynomial
+\[
+ \prod_{i<j}(z_j-z_i)^2\det(z_i^{r_j-2(j-1)}) .
+\]
+It has cubic zeros, since the determinant is alternating. All
+exponents are in $[r_1,r_3]$, and the leading ordered tuple is $r$
+with coefficient one. To see this, expand the squared Vandermonde as two determinants.
+The exponents are a sum of permutations of the three strictly increasing
+lists $(r_j-2(j-1))$, $(0,1,2)$, $(0,1,2)$. By rearrangement the
+largest squared length occurs only when aligned. This proves independence
+at fixed $T$ and gives the matching dimension bound.
+
+Consequently $Y$ on triples is a combination of the selected rows.
+Its coefficient matrix on the oriented rows is
+$Y_{\rm bad}(1+U)^{-1}$, where the subscript restricts columns.
+Restore the row signs and insert zeros on unused rows to get $z^T_{jk}$.
+This formula is polynomial in $t$ and the identity extends to $t=0$.
+
+\paragraph{Uniform absolute bounds.}
+Use the weight $p_j=1+(3j-T)^2$. For $U$ and $Y_{\rm bad}$ label
+a bad column by the spectator of its selected pair. The following
+constants suffice:
+\begin{align}
+ S&=\sum_{r\ge3}(2r+9)\big(1+4(r+2)^2\big)^2\, r b^{r-2},\nonumber\\
+ D_*&=24\sum_{R\ge3,\ r\ge1} R^2 r\, b^{R+r-4}
+                 \big(1+4(R+r)^2\big)^2,\qquad Z_*=5D_*\e^S .\label{Zstar}
+\end{align}
+Indeed $\sum_{j,k}p_j p_k|U_{jk}|\le S$. For a longer pair of
+length $r$ giving a bad triple the spectator must be within two of an
+endpoint, hence $|3j-T|\le r+4$. For each $j,r$ there is at most one
+pair. The diameter of the triple is at most $r+2$.
+Likewise $\sum_{j,k}p_jp_k|(Y_{\rm bad})_{jk}|\le D_*$.
+For each single contraction choose $R,l$ in \eqref{X}, the length $r$
+in \eqref{C}, and one of four endpoint identifications. Their translation
+is fixed by $T$ if it exists. All indices lie in an interval of diameter
+at most $R+r$. Use $l(R-l)-1\ge R-2$, at most $R$ choices of $l$
+and $6l\le6R$.
+
+For clarity, a row of $(1+U)^{-1}$ has weighted absolute sum
+at most $p_j\e^S$. Expand in powers of $U$ and bound along increasing
+paths. The weighted absolute row sums of
+$\diag(p)^{-1}U\diag(p)$ total at most $S$. Paths of length $m$
+visit $m$ distinct starting rows in increasing order, so the maximum
+absolute row sum of the $m$th power is at most $S^m/m!$.
+Multiplying the resulting bound
+$\sum_k p_k|(1+U)^{-1}_{ik}|\le p_i\e^S$ by
+$p_j|(Y_{\rm bad})_{ji}|$ and summing gives
+$\sum_{j,k}p_jp_k|z^T_{jk}|\le D_*\e^S$.
+
+Finally put
+\[
+ Z_{sr}=\sum_T z^T_{T-s,T-r}\,c_{T-s}^\dagger c_{T-r}.
+\]
+Then $ZC$ has one creation followed by three annihilations and agrees
+with $Y$ on triples, proving \eqref{transporteq} on every sector.
+For fixed $s$, sum absolute values first over $r$ and use
+$\sum_T(1+(2T-3s)^2)^{-1}<5$. The column estimate is identical.
+\end{proof}
+
+\section{A one-dimensional conjugation estimate}\label{sec:line}
+The longest moves in \eqref{X} with $l=1$ have only exponential decay.
+We give the counting argument that permits a full finite time interval.
+It matters that the support of a move consists of at most four sites.
+All supports are in the fermionic algebra, where even operators on
+disjoint sets commute.
+
+Write $X=\sum_e X_e$ as in \eqref{X}, with support $S_e$ and span
+length $r_e=\max S_e-\min S_e+1$. Set
+\[
+ d_e=2\sup_{0\le t\le b}\|X_e(t)\|,\qquad
+ J=1+48\sum_{R\ge3}R^3 b^{R-2}\e^{(R+1)/4}<\infty .
+\]
+Then $\sup_x\sum_{e:x\in S_e}d_e\e^{r_e/4}\le J$.
+Also $\sum_{e\text{ crossing a given cut}}d_e\e^{r_e/4}\le J$.
+There are at most four placements per $R,l$ containing a given site
+and at most $R$ placements straddling a cut. Use
+$d_e\le12R b^{R-2}$ and $b\e^{1/4}<1$.
+
+\begin{lemma}\label{locality}
+For any even $O$ supported on at most four sites, and $s,t\in[0,b]$,
+the iterated commutator series of
+$\Ad_{W(t,s)} O=W(t,s)O W(s,t)$ has sum of term norms at most
+$K\|O\|$ even after weighting each term by
+$\exp(\sum_i r_{e_i}/8)$. The finite constant $K$ below is independent
+of the box and the separation of the starting sites.
+\end{lemma}
+
+\begin{proof}
+Conjugation satisfies $O'(t)=[X(t),O(t)]$. Iterate this integral
+equation with the individual moves in the commutator. At order $n\ge1$
+grow a visited set from the support of $O$.
+Each successive $S_e$ must meet it and is then added to it.
+There are at most $4n$ visited sites before any step.
+Give a permitted step mass $d_e\e^{r_e/4}/(4nJ)$,
+so each conditional mass totals at most one. Products of these masses
+give a subprobability on paths. The ordered time integral is at most
+$1/n!$. By the commutator norm bound and $n!\ge(n/\e)^n$, the weighted
+order-$n$ sum divided by $\|O\|$ is at most
+\begin{equation}\label{mass}
+ A_0^n \sum_{\rm paths}\mathrm{mass}(\mathrm{path})\,\e^{-L/8},
+ \qquad L=\sum_i r_{e_i},\qquad A_0=12J.
+\end{equation}
+
+Choose $\eta=1/(8A_0)$, $\delta=\eta$, $C_0=8/\eta$ and
+$k=\lceil4C_0/\delta\rceil$. Choose $N_0=1$ and successively
+\[
+ N_i=\left\lceil\max\left\{16 C_0/\delta,\,
+  2(1+C_0)N_{i-1}\eta^{-4N_{i-1}/\delta}\right\}\right\rceil
+ \quad(1\le i\le k).
+\]
+Suppose $n\ge N_k$. Paths with $L>C_0 n$ contribute at most
+$\eta^n$ to the sum in \eqref{mass} before the prefactor.
+Paths visiting at most $\delta n$ sites have mass at most
+$(\delta/4)^n$ by the step bound.
+
+On every other path there is an $i$ with total length of steps in
+$(M_0,N_i]$ at most $\delta n/4$, where $M_0=N_{i-1}$.
+Track a set of sites starting at the original support. For steps of
+length at most $N_i$ add the whole integer span. For longer steps
+add just their support sites. This set contains all visited sites.
+It has at most $4(1+C_0 n/N_i)$ interval components at every time,
+since a short span touches the previous set. The starting sites,
+the steps longer than $N_i$, and the steps in $(M_0,N_i]$ each
+account for at most $\delta n/4$ sites. Thus at least
+$\delta n/(4M_0)$ steps of length at most $M_0$ must enlarge the set.
+
+Each such step has to touch a site within $M_0$ sites of an interval
+end on the inside. As long as the length already spent is at most
+$C_0n$, the conditional mass of these choices is at most
+\[
+ \frac{2M_0\cdot4(1+C_0 n/N_i)}{4n}
+ \le 2(1+C_0)M_0/N_i\le\eta^{4M_0/\delta}.
+\]
+Choose the times of those growth steps in at most $2^n$ ways
+and sum over $i$. This gives at most $k(2\eta)^n$.
+The estimate uses only successive conditional upper bounds.
+In particular it needs no independence of the steps.
+For $n\ge N_k$ the full bound in \eqref{mass} is therefore at
+most $2(1/8)^n+k(1/4)^n$. Using $A_0^n$ at lower orders and
+including order zero, one may use
+\begin{equation}\label{K}
+ K=3+k+\sum_{n=1}^{N_k}A_0^n .
+\end{equation}
+\end{proof}
+
+\paragraph{Consequence for the marked evolution.}
+Write $\mathbb W$ for $W$ acting entrywise on markers.
+By \eqref{transporteq},
+\[
+ \mathbb W^{-1} C(t) W=\mathcal U(t) C(0),\qquad
+ \mathcal U'=\mathbb W^{-1} Z(t)\mathbb W \mathcal U,\quad \mathcal U(0)=1 .
+\]
+For fixed final time $t$ conjugate this evolution at each intermediate
+time $v$ by $\mathbb W(t,0)$. Its generator becomes
+$\Ad_{\mathbb W(t,v)}Z(v)$, whose norm is at most $K Z_*$ by
+Lemma~\ref{locality} and the block row and column sums
+(Cauchy--Schwarz). Thus
+\[
+ \mathbb W C(0)W^{-1}=\mathbb W \mathcal U(t)^{-1}\mathbb W^{-1} C(t),
+ \qquad \|\mathbb W \mathcal U(t)^{-1}\mathbb W^{-1}\|\le \e^{K Z_*}.
+\]
+In particular $W\ker C(0)=\ker C(t)$ by invertibility.
+For the commuting idempotents $B_s=W \Pi_s W^{-1}$, conjugate also the
+creation $C_s(0)^*$ in $\Pi_s$. More explicitly, $B_s\psi$ equals
+$\Ad_W(C_s(0)^*)$ applied to the $s$ entry of
+$\mathbb W C(0)W^{-1}\psi$. This gives
+\begin{equation}\label{compare}
+ \sum_s\|B_s\psi\|^2\le K^2\e^{2K Z_*}\|C(t)\psi\|^2,\qquad
+ \bigcap_s\ker B_s=\ker C(t).
+\end{equation}
+
+\paragraph{Consequence at a spatial cut.}
+Remove the moves crossing one or two specified cuts to give $X_0$
+with evolution $W_0$. The remaining evolutions on separate pieces
+factor. Put $B=JK$ and $V=W(t,0)W_0(0,t)$. For $q=1,2$ cuts,
+\begin{equation}\label{interface}
+ \|V^{\pm1}\|\le\e^{qB}.
+\end{equation}
+Indeed $W(t,v)W_0(v,t)$ evolves backwards from the identity at $v=t$
+with left generator $-\Ad_{W(t,v)}(X-X_0)(v)$.
+The generator norm is bounded by $qB$ by the crossing sum and
+Lemma~\ref{locality}. Integrating for time at most one gives
+\eqref{interface} in both directions.
+
+For one cut between $x$ and $x+1$, there is an invertible even $V_m$
+supported on $[x-m+1,x+m]\cap I$, for $m\ge1$, with
+\begin{equation}\label{localV}
+ \|V_m^{\pm1}\|\le\e^B,\qquad \|V-V_m\|\le B\e^{2B-m/8}.
+\end{equation}
+In the generator keep only terms whose starting crossing span length
+plus all subsequent span lengths is at most $m$. Every retained term
+has the required support because each added span touches the previous
+union. The omitted norm is at most $B\e^{-m/8}$ by the weighted sums.
+Integrating the difference of evolutions gives \eqref{localV}.
+
+\section{Angles between the transported constraint spaces}
+Group the $\Pi_s$ by the \emph{left endpoint} of their pair.
+For an interval $J_0\subset I$ let $P(J_0)$ be the orthogonal
+projection onto the common kernel of the $B_s$ in those groups.
+Thus its range is $W$ times the corresponding classical allowed subspace.
+Everything in this section is on the finite Fock space. Empty groups
+are allowed and $P(\varnothing)=1$.
+
+Fix $[u,v]\subset I$ and abbreviate
+\[
+ E_i=P([u,i]),\qquad F_j=P([j,v]),\qquad P=P([u,v]).
+\]
+For $m\ge0$ let $f(m)$ be the supremum of
+$\|(E_i-P)(F_j-P)\|$ for $i-j+1\ge m$, over all these intervals,
+boxes and parameters. We allow empty prefixes or suffixes at the
+endpoints. The two ranges have intersection $\Ran P$.
+The angle norm is the supremum of the absolute inner products of
+unit vectors in the two ranges orthogonal to $\Ran P$. In particular
+it decreases under shrinking either range with fixed intersection.
+
+\paragraph{A bound strictly below one.}
+It suffices to consider $j=i+1$ to bound $f(0)$.
+Isolate the shared sites $i+1,i+2$ by cutting immediately before and
+after them, ignoring missing sites at an end of $I$. After the decoupled
+map $W_0$, the two allowed subspaces have commuting orthogonal projections.
+Indeed no squeeze fits on the two shared sites. Conditioned on the two
+occupations, the left constraints act only on the left, and the right
+constraints only on the right. The decoupled evolutions preserve this
+description. This argument can use the ordered occupation tensor basis,
+since all local operators in question are even.
+
+The true spaces are obtained by applying the same $V$.
+For a unit vector $z$ in the transformed left space perpendicular to
+the transformed intersection, its preimage has distance to the
+decoupled intersection equal to its distance to the decoupled right
+space, by commutation. Transporting distances gives
+\[
+ 1\le \|V\|\,\|V^{-1}\|\,\dist(z,\text{transformed right space}).
+\]
+Thus \eqref{interface} gives
+\begin{equation}\label{c}
+ f(0)\le c:=\sqrt{1-\e^{-8B}}<1 .
+\end{equation}
+
+\paragraph{Distant commutation.}
+The projection $E_l$ is within $2 B\e^{3B-m/8}$ of an orthogonal
+projection supported on sites at most $l+2+m$.
+Cut just after $l+2$. Under $W_0$ its allowed space is unrestricted
+to the right of the cut. In taking the image of this space replace
+$V$ by $V_m$ of \eqref{localV}. For any subspace $S$ the directed
+distance from unit vectors in $VS$ to $V_m S$ is at most
+$\|V-V_m\|\|V^{-1}\|$, and the reverse uses $\|V_m^{-1}\|$.
+Their sum bounds the norm difference of orthogonal projections.
+The same argument cutting just before $r$ approximates $F_r$ on
+sites at least $r-m$. If a cut lies outside the box the support
+assertion is immediate. The approximations are even. Hence for
+$r-l\ge 2m+3$,
+\begin{equation}\label{comm}
+ \|[E_l,F_r]\|\le C_* \e^{-m/8},\qquad C_*=8 B\e^{3B}.
+\end{equation}
+
+\paragraph{Squaring the angle.}
+For $a\ge8$ an integer and $i-j+1\ge4a$ take
+$l=j+a-1$ and $r=i-a+1$. For unit vectors $z\in\Ran(E_i-P)$
+and $w\in\Ran(F_j-P)$, we have $E_l z=z$, $F_r w=w$.
+In $\langle z,E_lF_r w\rangle$ commute the two middle projections.
+Using \eqref{comm} with $m=a-1$ gives
+\[
+ |\langle z,w\rangle|
+ \le \|F_r z\|\,\|E_l w\|+C_*\e^{-a/16}
+ \le f(a)^2+C_*\e^{-a/16}.
+\]
+Indeed each remaining overlap has length $a$ and $r-l\ge2a+1$.
+As $f(a)\le c$, iteration gives
+\begin{equation}\label{sumf}
+ f(4a)\le c f(a)+C_*\e^{-a/16},\qquad
+ \sum_{j\ge0} f(8\cdot4^j)\le\frac{c+2C_*}{1-c}.
+\end{equation}
+Here $\sum_{j\ge0}\exp(-4^j/2)<2$.
+
+\section{Uniform norm cost and the full lattice}
+Let $\mathcal E(J_0,\psi)=\sum_{s\text{ in groups }J_0}\|B_s\psi\|^2$.
+We claim
+\begin{equation}\label{poincare}
+ \|(1-P(J_0))\psi\|^2\le G\,\mathcal E(J_0,\psi),\qquad
+ G=512(1+K)^{1024}
+ \exp\!\left(1+\frac{8(c+2C_*)}{(1-c)^2}\right).
+\end{equation}
+For length at most 256 there are at most 512 idempotents.
+The product of their complements maps into the common kernel because
+they commute. Telescope the difference from the identity and use
+$\|B_s\|\le K$ and Cauchy--Schwarz. This gives the prefactor in $G$.
+
+For an overlap of length at least $h$, one has
+\[
+ (1-f(h))(1-P)\preceq (1-E_i)+(1-F_j).
+\]
+Indeed on the complement of $P$ the sum of the two projections has
+norm at most $1+f(h)$. The addition map from their two reduced
+ranges has Gram matrix with identity diagonal and cross norm at most
+$f(h)$.
+
+Use scales $n_p=256\cdot 2^{p/2}$ and $h_p=8\cdot4^{\lfloor p/8\rfloor}$,
+so $h_p\le\sqrt{n_p}/2$. To pass from length $\le n_p$ to length
+$L$ with $n_p<L\le n_{p+1}$, split into a prefix of length $d$ and
+a suffix of length $L-d+h_p$. Average over all integers
+\[
+ L-\lfloor n_p\rfloor+h_p\le d\le\lfloor n_p\rfloor .
+\]
+The number of choices is at least
+$(2-\sqrt2)n_p-1-\sqrt{n_p}/2\ge n_p/2$.
+Each group is counted twice
+for at most $h_p$ choices. Applying the projection inequality and the
+preceding length bound, the constant need only be multiplied by
+$(1+2h_p/n_p)/(1-f(h_p))$. The logarithms sum to at most the exponent
+in \eqref{poincare}, by $\sum_p 1/\sqrt{n_p}<1$,
+$-\log(1-x)\le x/(1-c)$ for $0\le x\le c$, and \eqref{sumf}.
+This proves \eqref{poincare}.
+
+Apply this with $J_0=I$. All projections preserve particle count and
+total momentum since the constraints $B_s$ do. Combining
+\eqref{pair}, \eqref{compare} and \eqref{poincare} gives the explicit cost
+\begin{equation}\label{finalM}
+ \boxed{\quad M=P_* G K^2 \exp(2 K Z_*) .\quad}
+\end{equation}
+All series defining constants are polynomially weighted geometric
+series, evaluable by applying $x\partial_x$ to the geometric formula.
+For a vector $\psi$ supported on $I$, its normalized contact vector on the full
+lattice is exactly the box contact vector with the full divisors and
+zeros elsewhere. Any box kernel vector extended by zero is a true
+full-lattice zero mode. Therefore
+\[
+ \|Q_N\psi\|^2\le\dist(\psi,\ker C(t)|_{\mathcal H_N(I)})^2
+ \le M\|A\psi\|^2 .
+\]
+There is no approximation of kernel projections here.
+Finitely supported states are dense and $\|A\|^2\le\binom N2$ at
+each count, proving the asserted estimate in the whole space.
+
+For the multiplier, on $\Ran A$ use the functional
+$A\psi\mapsto\langle Q_N u,\psi\rangle$ (inner product linear in the
+second argument). It is well defined and has norm at most
+$\sqrt M\|u\|$. Its representing vector in $\overline{\Ran A}$ gives
+$A^*y=Q_Nu$ with zero residual. In particular
+$\|c_0^\dagger g\|\le\|g\|$ gives the required parent-relative cost.
+This construction also preserves total momentum, with the pair sum
+included in the marked total. The estimate on \emph{all} physical
+$\psi$ already treats arbitrary coherent superpositions. It bypasses
+the loss induction and its localization constants.
+
+Finally $H_N=\sum_s L_s A_s^* A_s$ has the same kernel and dominates
+$L_{\min}\HH_N$ for $L_{\min}=\min(L_0,L_1)$. The spectral theorem
+gives the physical square bound. Here the sole restriction on the parameter was $t\le 2/3$.
+No planar limit is taken.
+
+\paragraph{Sources and scope.}
+The model and pair normalization are those of the supplied cylinder
+paper, Section 1, and the multiplier target is (10) of the preceding
+zero-mode derivation. Equation \eqref{calogero} uses the inverse-square
+potential familiar from the Calogero--Sutherland operator. All required
+identities, propagation bounds and projection estimates were derived
+above. No middle-interval matrix inequalities, external gap theorem
+or estimate on an unrestricted auxiliary inverse is assumed.
+
+\end{document}

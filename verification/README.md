@@ -1,5 +1,11 @@
 # Verification and mathematical audit records
 
+## Independent cylinder proof prepared for version 0.7
+
+The [zero-mode verification record](cylinder_zero_mode/README.md) covers the two original finite rational checkers, exact output comparisons, the rational endpoint arithmetic, preservation of both research packages, and the additive coverage note. Run `python3 scripts/verify_all.py fermion_cylinder_zero_mode` for this selection. It is also included in `cylinder` and `all`.
+
+These new finite checks are separate from the analytic uniform estimates and from the historical computational certificate replays listed below. The v0.6 transcripts retain their original scope and dates.
+
 ## Cylinder update prepared for version 0.6
 
 The [cylinder verification record](cylinder/README.md) documents fresh

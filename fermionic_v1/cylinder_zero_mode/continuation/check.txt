@@ -1,0 +1,9 @@
+Box -4 5 t = 1/2
+100 pivots, 362 nonzero marked coefficients
+C prime + C X - X C equals Z C on all 45 columns for N = 2
+C prime + C X - X C equals Z C on all 120 columns for N = 3
+C prime + C X - X C equals Z C on all 210 columns for N = 4
+C prime + C X - X C equals Z C on all 252 columns for N = 5
+Evolved 28 admissible patterns for N = 2 with zero pair residuals
+Evolved 20 admissible patterns for N = 3 with zero pair residuals
+Evolved 1 admissible patterns for N = 4 with zero pair residuals

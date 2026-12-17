@@ -1,6 +1,12 @@
 # Fermionic V1 materials: reading guide and AI assistance
 
-The fermionic materials include the original two uniform planar proofs with slim hand worksheets, a compact rational plane-and-sphere manuscript under partial review, stronger planar bounds supported by exact computational certificates, and the full infinite-cylinder proof at every circumference. A later cylinder reduction is included as supplementary progress toward a shorter manual argument. The research and documentation used substantial AI assistance, including the ChatGPT (OpenAI) collaboration, in mathematical exploration, certificate and code development, verification, exposition, and review. [AI_ASSISTANCE.md](../AI_ASSISTANCE.md) records the known roles and the limits of the model history.
+## New independent analytic cylinder proof
+
+The [zero-mode transport package](cylinder_zero_mode/README.md) and its [coverage note](cylinder_zero_mode/RANGE_COROLLARY.pdf) prove `Hhat_N >= Q_N/M` and `H_N^2 >= (Lambda_F(kappa)/M) H_N` for every `kappa>0`, finite `N>=2`, and total momentum. Here `M=M(3/4)` is explicitly defined and independent of particle number and circumference; it is extremely large. The original proof is preserved alongside the preceding criterion and obstruction note.
+
+The transport range begins at `sqrt(log(4/3))`, overlapping the independently analytic wide-cylinder range ending at `sqrt(2)*pi/8`. The wide branch retains the physical coefficient above `1/94`. This closes the qualitative hand-checkable cylinder argument without the archived middle-interval matrix certificates. The stronger `1/100` result below retains its computer-assisted proof.
+
+The fermionic materials include the original two uniform planar proofs with slim hand worksheets, a compact rational plane-and-sphere manuscript under partial review, stronger planar bounds supported by exact computational certificates, and the full infinite-cylinder proof at every circumference. The new zero-mode transport package supplies an independent hand-checkable cylinder proof at every circumference, with an explicit but much smaller constant. The preceding reduction is retained as historical supplementary research. The research and documentation used substantial AI assistance, including the ChatGPT (OpenAI) collaboration, in mathematical exploration, certificate and code development, verification, exposition, and review. [AI_ASSISTANCE.md](../AI_ASSISTANCE.md) records the known roles and the limits of the model history.
 
 ## Human-checkable planar proofs
 
@@ -22,13 +28,13 @@ for every $\kappa>0$ and every finite $N\ge2$ on the full orbital lattice $\math
 
 The [main proof](cylinder/fermion_cylinder.pdf) and matching [LaTeX source](cylinder/fermion_cylinder.tex) give a **computer-assisted all-circumference argument**. The finite quartet and intermediate-interval certificates accompany analytic reductions and tail estimates. The 56 supplied files are preserved, including the exact verifier, F11 wide-cylinder transfer, few-particle improvements, limitation note, coefficient data, attribution, journals, and historical logs. The [fresh verification record](../verification/cylinder/README.md) records successful main and F11 replays and states which supplemental checks remain historical.
 
-The gap is above the entire zero-mode space on the infinite axis. The theorem does not cover finite orbital windows with edges, a specified finite-cylinder boundary, a particular infinite-particle representation, or a torus. The stated constants do not assert a gap on the whole auxiliary spectator space.
+The gap is above the entire zero-mode space on the infinite axis. This earlier theorem is stated on the infinite lattice. The new continuation specifies its finite-box coercivity separately; no particular infinite-particle representation or torus theorem is added. The stated constants do not assert a gap on the whole auxiliary spectator space.
 
 ## Supplementary reduction of the intermediate comparison
 
 The later [reduction package](cylinder_hand_reduction/ARCHIVE_GUIDE.md) supplies two replacements for the comparison on $0.70\le\kappa\le0.95$, retaining the original quartet estimate, analytic tails, and outer regimes. Its [proof](cylinder_hand_reduction/reduction.pdf), [source](cylinder_hand_reduction/reduction.tex), and [arithmetic worksheet](cylinder_hand_reduction/worksheet.pdf) reduce the shape of the intermediate certificate. One construction still requires 122 matrices of order 18; the other requires 2,484 scalar row inequalities involving 18,078 triangular entries. **Both remain computer-assisted.**
 
-Together with the original outer proofs, either replacement gives the weaker uniform physical bound $10^{-4}\Lambda_F(\kappa)$ and projector bound $10^{-4}$. The original $1/100$ theorem remains available. A short fully manual proof throughout the intermediate interval remains open.
+Together with the original outer proofs, either replacement gives the weaker uniform physical bound $10^{-4}\Lambda_F(\kappa)$ and projector bound $10^{-4}$. The original $1/100$ theorem remains available. The new zero-mode transport proof independently establishes positivity throughout this interval; these earlier comparisons retain their original computational status.
 
 All 64 supplied files, including the original README, baseline archive, positive certificates, scoped obstruction notes, and logs, are preserved. The repository adds an [archive guide](cylinder_hand_reduction/ARCHIVE_GUIDE.md). The [fresh verification record](../verification/cylinder/README.md) reports successful one-star and pair replays. The negative tests exclude specified simplification methods; they do not imply a general impossibility of a hand proof or a failure of the physical gap.
 

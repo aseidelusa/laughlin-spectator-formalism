@@ -1,5 +1,7 @@
 # Reading guide: reductions of the fermionic cylinder comparison
 
+**v0.7 update:** an [independent zero-mode transport proof](../cylinder_zero_mode/README.md) now completes hand-checkable positivity at every circumference. Its [coverage note](../cylinder_zero_mode/RANGE_COROLLARY.pdf) explains the explicit range overlap and normalization. The present package and its historical proof status are retained; the stronger `1/100` result still uses its computational certificates.
+
 This directory is a **supplement to the [all-circumference fermionic cylinder package](../cylinder/README.md)**. It offers two alternative constructions for the middle interval $0.70\le\kappa\le0.95$, together with precise obstructions to several proposed simplifications. The original [README.md](README.md), [reduction.pdf](reduction.pdf), [reduction.tex](reduction.tex), and all supplied certificate files are preserved. This archive guide is an addition.
 
 **The supplement does not strengthen the base gap theorem.** It spends some of the available margin to simplify the intermediate construction, retaining a fallback factor $10^{-4}$. The base package's stronger all-radius factor $1/100$ remains available. Both replacement middle proofs are computer-assisted; a short manual proof over the whole middle interval is still the stated goal.

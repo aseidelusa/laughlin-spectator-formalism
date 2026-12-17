@@ -1,0 +1,177 @@
+{
+  "version": "0.7-draft",
+  "prepared_date": "2026-12-17",
+  "date_timezone": "America/Chicago",
+  "public_base_commit": "2446a8dcd4999275042e037da0dba544d9c69d03",
+  "publication_status": "Prepared only; no release or version DOI assigned",
+  "source_packages": [
+    {
+      "source_archive": "fermion-zero-mode-continuation.zip",
+      "archive_bytes": 287140,
+      "archive_sha256": "daeef99ef41b5aa8b917cec568a57d3aa9ffe75800e2ab8a22bbdeff9f08245e",
+      "repository_directory": "fermionic_v1/cylinder_zero_mode/continuation",
+      "files": [
+        {
+          "path": "fermionic_v1/cylinder_zero_mode/continuation/CONTINUATION_DERIVATION.pdf",
+          "bytes": 272298,
+          "sha256": "003b30aa546d8ef3fc375117257eb7a84667774d03bbf2c33b30fbf34609c985"
+        },
+        {
+          "path": "fermionic_v1/cylinder_zero_mode/continuation/CONTINUATION_DERIVATION.tex",
+          "bytes": 23613,
+          "sha256": "690cd41c15cc065120d38727ede5793d5f3a711440ad6fe88df056b1c2fbb2a9"
+        },
+        {
+          "path": "fermionic_v1/cylinder_zero_mode/continuation/CONTINUATION_REPORT.md",
+          "bytes": 3749,
+          "sha256": "b7eae52ce009f98003fae98510fb4aee465f8b2d78cb2b1a1aa22d0012b33ace"
+        },
+        {
+          "path": "fermionic_v1/cylinder_zero_mode/continuation/LOG.md",
+          "bytes": 3155,
+          "sha256": "6be13691992730af1ef5736ab8fd034569339bd83ef993a0e539a740afce9c60"
+        },
+        {
+          "path": "fermionic_v1/cylinder_zero_mode/continuation/check.py",
+          "bytes": 4395,
+          "sha256": "809f4b726ac4e1c53444601e9781dc0645bfcb26e2a5e2d09cd7fb80b905d34a"
+        },
+        {
+          "path": "fermionic_v1/cylinder_zero_mode/continuation/check.txt",
+          "bytes": 497,
+          "sha256": "5cdf56174d10e8cb188dde18c0bb118bd19a5ada7fcf2a5bf3b2c300c98b622c"
+        }
+      ]
+    },
+    {
+      "source_archive": "fermion-zero-mode.zip",
+      "archive_bytes": 19418,
+      "archive_sha256": "9e5e450b26486ce29cd8076955a131482a2ca7ae7a262ff8031277a222aa5f56",
+      "repository_directory": "fermionic_v1/cylinder_zero_mode/predecessor",
+      "files": [
+        {
+          "path": "fermionic_v1/cylinder_zero_mode/predecessor/DERIVATION.md",
+          "bytes": 17852,
+          "sha256": "abdb4bfe4e3b14387f545edbdd571a2f810ae8737d2200b08b1b871b2d8a56b4"
+        },
+        {
+          "path": "fermionic_v1/cylinder_zero_mode/predecessor/LOG.md",
+          "bytes": 4813,
+          "sha256": "d8c497a84902588e63c7a163fc5564dc9f2460dd4c7dadaf1108bc35277f7df9"
+        },
+        {
+          "path": "fermionic_v1/cylinder_zero_mode/predecessor/OBSTRUCTION.md",
+          "bytes": 8262,
+          "sha256": "8de01412b0500fd5dbfa15aac67108ac8e1fe733bf4db8dc5df4f119a472a880"
+        },
+        {
+          "path": "fermionic_v1/cylinder_zero_mode/predecessor/REPORT.md",
+          "bytes": 5827,
+          "sha256": "96cb6b2e1cec0eda90132b69eea036d0a1b8f6ea3da41abe4df1ab42401241a0"
+        },
+        {
+          "path": "fermionic_v1/cylinder_zero_mode/predecessor/check.py",
+          "bytes": 3441,
+          "sha256": "6e5179c1905df9fdf53ce61538087870faf9ca58e3bdc36286e3d61cd50218f3"
+        },
+        {
+          "path": "fermionic_v1/cylinder_zero_mode/predecessor/check.txt",
+          "bytes": 318,
+          "sha256": "29f582bad3293d7fd1c4217d599b16e0016264580f0419e205a88e6e825bcdb1"
+        }
+      ]
+    }
+  ],
+  "source_preservation": {
+    "original_new_files": 12,
+    "all_new_original_bytes_match": true,
+    "baseline_file_count": 348,
+    "baseline_files_removed": [],
+    "modified_baseline_paths": [
+      "AI_ASSISTANCE.md",
+      "CHANGELOG.md",
+      "CITATION.cff",
+      "MANIFEST.json",
+      "PROVENANCE.md",
+      "README.md",
+      "RESULTS.md",
+      "fermionic_v1/README.md",
+      "fermionic_v1/cylinder/README.md",
+      "fermionic_v1/cylinder_hand_reduction/ARCHIVE_GUIDE.md",
+      "scripts/verify_all.py",
+      "verification/README.md",
+      "verification/cylinder/README.md"
+    ],
+    "all_other_baseline_files_unchanged": true
+  },
+  "finite_replay": "verification/cylinder_zero_mode/replay.json",
+  "finite_replay_result": "PASS",
+  "older_matrix_certificates_replayed": false,
+  "nested_manifests": [
+    {
+      "path": "bosonic_v0/computational/SHA256SUMS",
+      "entries": 17,
+      "result": "PASS"
+    },
+    {
+      "path": "bosonic_v0/spherical_half_gap/SHA256SUMS",
+      "entries": 16,
+      "result": "PASS"
+    },
+    {
+      "path": "bosonic_v0/cylinder/SHA256SUMS",
+      "entries": 6,
+      "result": "PASS"
+    },
+    {
+      "path": "bosonic_v0/physical_half_gap/SHA256SUMS",
+      "entries": 13,
+      "result": "PASS"
+    },
+    {
+      "path": "fermionic_v1/computational/SHA256SUMS",
+      "entries": 38,
+      "result": "PASS"
+    },
+    {
+      "path": "fermionic_v1/cylinder_zero_mode/SHA256SUMS",
+      "entries": 19,
+      "result": "PASS"
+    },
+    {
+      "path": "fermionic_v1/cylinder_hand_reduction/SHA256SUMS",
+      "entries": 63,
+      "result": "PASS"
+    },
+    {
+      "path": "fermionic_v1/cylinder/SHA256SUMS",
+      "entries": 55,
+      "result": "PASS"
+    },
+    {
+      "path": "fermionic_v1/analytic/two_field/SHA256SUMS",
+      "entries": 13,
+      "result": "PASS"
+    },
+    {
+      "path": "fermionic_v1/analytic/seven_field/SHA256SUMS",
+      "entries": 10,
+      "result": "PASS"
+    }
+  ],
+  "relative_markdown_links_checked": 298,
+  "relative_markdown_link_failures": [],
+  "citation_yaml": "Parsed; prepared version has no release DOI/date; v0.6 DOI retained as a prior reference",
+  "coverage_note_build": {
+    "pages": 3,
+    "pdflatex_passes": 2,
+    "overfull_boxes": 0,
+    "visual_review": "All three rendered pages inspected; equations, type, links and page layout legible",
+    "tex_sha256": "d143ff9da3b1d9e2a6bb83a196dc8683d7a71eb70147a3fdac7eb9a34a5f61a0",
+    "pdf_sha256": "cf1b4f338c76d24f320da5e2e148f71791d1295e3fc8708bfb2af1965674b6f8"
+  },
+  "mathematical_review": "fermionic_v1/cylinder_zero_mode/REVIEW.md",
+  "parameter_extension": "All b-dependent constants reevaluated at b=3/4; exact overlap with analytic wide branch; common M>512>188 covers normalized wide branch",
+  "private_handoff": "Research influence credited; private source text not imported",
+  "scope": "No new discovery search; no external peer-review or proof-assistant claim; no torus result"
+}

@@ -1,5 +1,15 @@
 # Changes between research snapshots
 
+## 0.7-draft — prepared 17 December 2026
+
+- Added an independent hand-checkable fermionic cylinder proof based on inward pair flow, transport of exact annihilation constraints, conjugation estimates, and angles between constraint spaces. The proof gives a uniform norm cost on the full physical Hilbert space, including every finite particle number and total momentum.
+- Preserved all six files from each of the successful continuation and its preceding criterion/obstruction package. The earlier unresolved status remains historical; the continuation supplies the missing independent estimate.
+- Added a separate coverage note taking the transport cap from `b=2/3` to `b=3/4`, with all constants reevaluated. Its threshold `sqrt(log(4/3))` overlaps the existing analytic wide-cylinder range through `sqrt(2)*pi/8`. The same finite constant `M=M(3/4)` gives `Hhat >= Q/M` and `H^2 >= (Lambda_F(kappa)/M) H` at every circumference. The wide physical bound remains above `1/94`.
+- The new constant is extremely small. The stronger all-circumference `1/100` fermionic result remains computer-assisted; the earlier bosonic and fermionic numerical bounds are retained.
+- Credited the motivating Moore–Read exact-zero-mode handoff, which grew from Xiang Tang's particle-loss argument, while identifying the inward-flow and projection-angle construction as subsequent proof development. The private handoff itself is not imported.
+- Added the optional `fermion_cylinder_zero_mode` replay target to `cylinder` and `all`, source-preservation records, a bounded review note, and current release metadata. The new checker tests finite algebra/sign identities and exact overlap arithmetic; it does not machine-prove the uniform estimates.
+- Based on public main `2446a8dcd4999275042e037da0dba544d9c69d03`, including the v0.6 publication metadata. This preparation does not publish a release or assign a new DOI. The v0.6 DOI continues to identify its original archived tag.
+
 ## Publication follow-up for v0.6-draft
 
 - Recorded the assigned version DOI [10.5281/zenodo.25302360](https://doi.org/10.5281/zenodo.25302360), publication date 16 December 2026, and release commit `2f48d5772e9becb0ebdbe65e80d6fefe2ddab121` in the default-branch metadata.

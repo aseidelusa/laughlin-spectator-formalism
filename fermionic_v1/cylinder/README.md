@@ -1,5 +1,7 @@
 # Fermionic V1 gap on the infinite cylinder
 
+**v0.7 update:** an [independent zero-mode transport proof](../cylinder_zero_mode/README.md) now completes hand-checkable positivity at every circumference. Its [coverage note](../cylinder_zero_mode/RANGE_COROLLARY.pdf) explains the explicit range overlap and normalization. The present package and its historical proof status are retained; the stronger `1/100` result still uses its computational certificates.
+
 This guide locates the results and verification paths in the preserved all-circumference package. Start with [fermion_cylinder.pdf](fermion_cylinder.pdf), its [LaTeX source](fermion_cylinder.tex), and the supplied [REPORT.md](REPORT.md). The [hand-reduction supplement](../cylinder_hand_reduction/ARCHIVE_GUIDE.md) develops alternative intermediate-radius comparisons; the stronger all-radius theorem remains the one in this directory.
 
 ## Theorem and normalization
